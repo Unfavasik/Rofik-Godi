@@ -21,7 +21,6 @@ import { CustomerSupportRequestForm } from './CustomerSupportRequestForm';
 import { SupportConversation } from './SupportConversation';
 import { SupportTicketListSkeleton } from './AccountPageSkeleton';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
-import { VignetteBarBackdrop } from './VignetteBarBackdrop';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 
 type StatusFilter = 'all' | 'open' | 'in_progress' | 'resolved';
@@ -302,10 +301,9 @@ export const SupportCenter: React.FC<{
   };
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-full flex-1 flex-col overflow-x-hidden bg-[#F8FAFC] pb-[max(1rem,env(safe-area-inset-bottom))]">
-      {/* Compact Single-Row Edge-to-Edge Vignette Header */}
-      <header className="sticky top-0 z-20 relative isolate overflow-hidden border-b border-white/10 bg-[#090808] px-3 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:px-5">
-        <VignetteBarBackdrop variant="top" />
+    <main className="ios-glass-canvas mx-auto flex min-h-dvh w-full max-w-full flex-1 flex-col overflow-x-hidden pb-[max(1rem,env(safe-area-inset-bottom))]">
+      {/* Apple iOS Classic Glass Sticky Header */}
+      <header className="ios-glass-bar sticky top-0 z-20 relative isolate px-3 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:px-5">
         <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-2.5">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
             {isMobileSubView ? (
@@ -314,7 +312,7 @@ export const SupportCenter: React.FC<{
                   type="button"
                   onClick={handleReturnToList}
                   aria-label="Back to all support requests"
-                  className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/14 text-white backdrop-blur-md transition-all hover:bg-white/22 active:scale-95 lg:hidden"
+                  className="ios-glass-pill flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-full text-[#007AFF] transition-all hover:bg-white active:scale-95 lg:hidden cursor-pointer"
                 >
                   <ArrowLeft className="h-5 w-5" />
                 </button>
@@ -322,7 +320,7 @@ export const SupportCenter: React.FC<{
                   type="button"
                   onClick={onBack}
                   aria-label="Back to account"
-                  className="hidden min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/14 text-white backdrop-blur-md transition-all hover:bg-white/22 active:scale-95 lg:flex"
+                  className="ios-glass-pill hidden min-h-10 min-w-10 shrink-0 items-center justify-center rounded-full text-[#007AFF] transition-all hover:bg-white active:scale-95 lg:flex cursor-pointer"
                 >
                   <ArrowLeft className="h-5 w-5" />
                 </button>
@@ -332,16 +330,16 @@ export const SupportCenter: React.FC<{
                 type="button"
                 onClick={onBack}
                 aria-label="Back to account"
-                className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/14 text-white backdrop-blur-md transition-all hover:bg-white/22 active:scale-95"
+                className="ios-glass-pill flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-full text-[#007AFF] transition-all hover:bg-white active:scale-95 cursor-pointer"
               >
                 <ArrowLeft className="h-5 w-5" />
               </button>
             )}
-            <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/18 bg-white/14 text-[#FF4D58] backdrop-blur-md sm:flex">
+            <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-[#5856D6] text-white shadow-2xs sm:flex">
               <Headphones className="h-4.5 w-4.5" />
             </div>
             <div className="min-w-0">
-              <h1 className="truncate text-[17px] font-extrabold tracking-tight text-white sm:text-xl leading-tight">
+              <h1 className="truncate text-[18px] font-extrabold tracking-[-0.02em] text-[#1C1C1E] sm:text-xl leading-tight">
                 {showNewRequest ? (
                   <>
                     <span className="lg:hidden">New request</span>
@@ -356,7 +354,7 @@ export const SupportCenter: React.FC<{
                   'My support'
                 )}
               </h1>
-              <p className="hidden truncate text-[12px] font-medium text-white/75 sm:block">
+              <p className="hidden truncate text-[12px] font-medium text-[#636366] sm:block">
                 Your requests, replies and order follow-up in one place.
               </p>
             </div>
@@ -367,7 +365,7 @@ export const SupportCenter: React.FC<{
               type="button"
               onClick={() => void refresh(true)}
               aria-label="Refresh support requests"
-              className="inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/14 px-2.5 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-white/22 active:scale-95 sm:px-3.5 whitespace-nowrap shrink-0"
+              className="ios-glass-pill inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-[#1C1C1E] hover:text-[#007AFF] transition-colors active:scale-95 sm:px-3.5 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
@@ -378,7 +376,7 @@ export const SupportCenter: React.FC<{
                 setSelectedId(null);
                 setShowNewRequest((value) => !value);
               }}
-              className="banner-cta-shine group/cta inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#D9232D] to-[#B91822] px-3.5 text-[13px] font-bold text-white shadow-sm shadow-rose-950/30 transition-all hover:brightness-105 active:scale-95 whitespace-nowrap shrink-0"
+              className="banner-cta-shine group/cta inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-3.5 text-[13px] font-semibold text-white shadow-sm shadow-[#007AFF]/25 transition-all active:scale-95 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="h-4 w-4 transition-transform duration-200 group-hover/cta:scale-110" />
               <span className="sm:hidden">New</span>

@@ -14,7 +14,7 @@ import { AccountDeletionView } from './AccountDeletionView';
 import { SettingsCouponsSkeleton, SettingsPageSkeleton } from './AccountPageSkeleton';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
 import { SrishtiLabsLogo } from './SrishtiLabsLogo';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 import { useAppUpdate, type AppUpdateInfo } from '../hooks/useAppUpdate';
 import { useApkInstaller } from '../hooks/useApkInstaller';
@@ -48,14 +48,14 @@ interface SettingsViewProps {
 }
 
 const ChevronRight = () => (
-  <svg className="w-4 h-4 text-slate-400 stroke-[2.5] transition-transform group-hover/row:translate-x-0.5 group-hover/row:text-[#D9232D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <svg className="w-4.5 h-4.5 text-[#C7C7CC] stroke-[2.25] shrink-0 transition-transform group-hover/row:translate-x-0.5 group-hover/row:text-[#007AFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path d="M8.25 4.5l7.5 7.5-7.5 7.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
 const BackArrow = () => (
-  <svg className="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" strokeLinecap="round" strokeLinejoin="round" />
+  <svg className="w-5.5 h-5.5 stroke-[2.25]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path d="M15.75 19.5L8.25 12l7.5-7.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -73,35 +73,33 @@ const SettingsRow: React.FC<SettingsRowProps> = ({ icon, iconBg, title, subtitle
   <button
     onClick={onClick}
     type="button"
-    className={`group/row w-full flex items-center justify-between p-2.5 sm:p-3 bg-white rounded-xl shadow-[0_1px_3px_rgba(15,23,42,0.03)] border border-slate-200/85 hover:border-slate-300 hover:bg-slate-50/40 active:scale-[0.99] transition-colors duration-150 text-left ${
-      danger ? 'hover:bg-rose-50/40 hover:border-rose-200' : ''
+    className={`group/row w-full min-h-[56px] flex items-center justify-between px-4 py-3 hover:bg-[#F2F2F7]/60 active:bg-[#E5E5EA]/70 transition-colors duration-150 text-left ${
+      danger ? 'hover:bg-[#FF3B30]/[0.06]' : ''
     }`}
   >
-    <div className="flex items-center space-x-3 min-w-0 pr-2">
-      <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${iconBg}`}>{icon}</div>
+    <div className="flex items-center gap-3 min-w-0 pr-2">
+      <div className={`ios-icon-tile h-8 w-8 rounded-[8px] flex items-center justify-center flex-shrink-0 ${iconBg}`}>{icon}</div>
       <div className="min-w-0">
-        <div className="flex items-center gap-1.5">
-          <h2 className={`text-[13px] font-bold leading-snug truncate ${danger ? 'text-[#D9232D]' : 'text-slate-900'}`}>{title}</h2>
+        <div className="flex items-center gap-2">
+          <h2 className={`text-[15px] font-medium leading-snug truncate ${danger ? 'text-[#FF3B30]' : 'text-[#1C1C1E]'}`}>{title}</h2>
           {badge && (
-            <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[9.5px] font-bold text-slate-700 ring-1 ring-inset ring-slate-200/70 tabular-nums">
+            <span className="shrink-0 rounded-full bg-black/[0.06] px-2 py-0.5 text-[11px] font-medium text-[#636366] tabular-nums">
               {badge}
             </span>
           )}
         </div>
-        <p className="text-[11px] text-slate-500 font-medium truncate mt-0.5">{subtitle}</p>
+        <p className="text-[12.5px] text-[#6E6E73] font-normal truncate mt-0.5">{subtitle}</p>
       </div>
     </div>
     <ChevronRight />
   </button>
 );
 
-const SettingsGroup: React.FC<{ label: string; children: React.ReactNode; lightLabel?: boolean }> = ({ label, children, lightLabel }) => (
-  <div className="space-y-1.5">
-    <div className="px-1 pt-1">
-      <h2 className={`text-[11px] font-bold uppercase tracking-[0.12em] ${lightLabel ? 'text-white/80' : 'text-slate-500'}`}>{label}</h2>
-    </div>
-    <div className="space-y-1.5">{children}</div>
-  </div>
+const SettingsGroup: React.FC<{ label: string; children: React.ReactNode; lightLabel?: boolean }> = ({ label, children }) => (
+  <section className="space-y-2">
+    <h2 className="px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">{label}</h2>
+    <div className="classic-glass overflow-hidden rounded-2xl divide-y divide-black/[0.06]">{children}</div>
+  </section>
 );
 
 interface SectionPageProps {
@@ -114,26 +112,25 @@ interface SectionPageProps {
 
 /** Full-screen shell for routed settings sub-sections. */
 const SectionPage: React.FC<SectionPageProps> = ({ title, subtitle, eyebrow = 'Settings', onBack, children }) => (
-  <div className="w-full max-w-full flex-1 overflow-x-hidden bg-[#F8F9FB] min-h-full flex flex-col animate-fade-in font-sans">
-    <section className="sticky top-0 z-20 relative isolate overflow-hidden bg-[#090808] px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 sm:px-6" data-purpose="page-header">
-      <VignetteBarBackdrop variant="top" />
+  <div className="ios-glass-canvas w-full max-w-full flex-1 overflow-x-hidden min-h-full flex flex-col animate-fade-in font-sans text-[#1C1C1E]">
+    <section className="ios-glass-bar sticky top-0 z-20 relative isolate overflow-hidden px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 sm:px-6" data-purpose="page-header">
       <div className="relative z-10 mx-auto flex w-full max-w-3xl items-center gap-3">
         <button
           onClick={onBack}
           aria-label="Back to settings"
-          className="h-10 w-10 rounded-full border border-white/18 bg-white/14 hover:bg-white/22 text-white flex items-center justify-center backdrop-blur-md transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 cursor-pointer"
+          className="ios-glass-pill h-10 w-10 rounded-full text-[#1C1C1E] hover:bg-white/95 flex items-center justify-center transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/35 cursor-pointer"
           type="button"
         >
           <BackArrow />
         </button>
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold text-white/65">
-            <span className="font-bold text-rose-300">Settings</span>
+          <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#636366]">
+            <span className="font-bold text-[#007AFF]">Settings</span>
             <span aria-hidden="true">·</span>
             <span className="truncate">{eyebrow}</span>
           </p>
-          <h1 className="mt-0.5 text-[18px] sm:text-[19px] font-extrabold text-white tracking-tight leading-tight truncate">{title}</h1>
-          <p className="text-[11.5px] text-white/70 font-medium truncate">{subtitle}</p>
+          <h1 className="mt-0.5 text-[18px] sm:text-[19px] font-extrabold text-[#1C1C1E] tracking-tight leading-tight truncate">{title}</h1>
+          <p className="text-[11.5px] text-[#636366] font-medium truncate">{subtitle}</p>
         </div>
       </div>
     </section>
@@ -887,29 +884,28 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   /* -------------------------------- Settings hub ------------------------------- */
 
   return (
-    <div className="w-full max-w-full flex-1 overflow-x-hidden bg-[#F8F9FB] min-h-full flex flex-col animate-fade-in font-sans">
+    <div className="ios-glass-canvas w-full max-w-full flex-1 overflow-x-hidden min-h-full flex flex-col animate-fade-in font-sans text-[#1C1C1E]">
       {/* BEGIN: NavigationHeader */}
-      <section className="sticky top-0 z-20 relative isolate overflow-hidden bg-[#090808] px-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3" data-purpose="page-header">
-        <VignetteBarBackdrop variant="top" />
+      <section className="ios-glass-bar sticky top-0 z-20 relative isolate overflow-hidden px-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3" data-purpose="page-header">
         <div className="relative z-10 mx-auto flex w-full max-w-3xl items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               onClick={onBack}
               aria-label={t('common.back')}
-              className="h-10 w-10 rounded-full border border-white/18 bg-white/14 hover:bg-white/22 text-white backdrop-blur-md flex items-center justify-center transition-colors active:scale-95 shrink-0 cursor-pointer"
+              className="ios-glass-pill h-10 w-10 rounded-full text-[#1C1C1E] hover:bg-white/95 flex items-center justify-center transition-colors active:scale-95 shrink-0 cursor-pointer"
               type="button"
             >
               <BackArrow />
             </button>
             <div className="min-w-0">
-              <h1 className="text-[18px] sm:text-[19px] font-extrabold text-white tracking-tight leading-tight truncate">{t('settings.title')}</h1>
-              <p className="text-[11.5px] text-white/70 font-medium truncate">
+              <h1 className="text-[18px] sm:text-[19px] font-extrabold text-[#1C1C1E] tracking-tight leading-tight truncate">{t('settings.title')}</h1>
+              <p className="text-[11.5px] text-[#636366] font-medium truncate">
                 {t('settings.subtitle')}
               </p>
             </div>
           </div>
           <div className="hidden xs:flex flex-col items-end gap-1 shrink-0">
-            <span className="rounded-full border border-white/18 bg-white/14 backdrop-blur-md px-2.5 py-1 text-[10.5px] font-bold text-white">
+            <span className="ios-glass-pill rounded-full px-2.5 py-1 text-[10.5px] font-bold text-[#1C1C1E]">
               {languageLabel}
             </span>
           </div>
@@ -1098,24 +1094,24 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <SettingsGroup label="Preferences" lightLabel={!(resolvedAppUpdate && safeAppUpdateUrl) && !pwaInstallCard}>
           <SettingsRow
             onClick={() => openSection('notifications')}
-            iconBg="bg-slate-100 text-slate-700"
-            icon={<Bell className="w-4.5 h-4.5" />}
+            iconBg="bg-[#FF3B30] text-white"
+            icon={<Bell className="w-4 h-4" />}
             title={t('settings.notifications')}
             subtitle={t('settings.offersUpdates')}
             badge={`${enabledNotificationsCount}/4 on`}
           />
           <SettingsRow
             onClick={() => openSection('app')}
-            iconBg="bg-slate-100 text-slate-700"
-            icon={<Globe className="w-4.5 h-4.5" />}
+            iconBg="bg-[#007AFF] text-white"
+            icon={<Globe className="w-4 h-4" />}
             title={t('settings.appSettings')}
             subtitle={t('settings.appSettingsHint')}
             badge={languageLabel}
           />
           <SettingsRow
             onClick={() => void handleShareApp()}
-            iconBg="bg-slate-100 text-slate-700"
-            icon={<Share2 className="w-4.5 h-4.5" />}
+            iconBg="bg-[#34C759] text-white"
+            icon={<Share2 className="w-4 h-4" />}
             title="Invite friends"
             subtitle="Share the app with other riders"
           />
@@ -1124,16 +1120,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <SettingsGroup label="Offers & activity">
           <SettingsRow
             onClick={() => { setSelectedCouponOffer(null); openSection('coupons'); }}
-            iconBg="bg-slate-100 text-slate-700"
-            icon={<Tag className="w-4.5 h-4.5" />}
+            iconBg="bg-[#AF52DE] text-white"
+            icon={<Tag className="w-4 h-4" />}
             title={t('settings.coupons')}
             subtitle={t('settings.saveMore')}
           />
           {onOpenWishlist && (
             <SettingsRow
               onClick={onOpenWishlist}
-              iconBg="bg-slate-100 text-slate-700"
-              icon={<Heart className="w-4.5 h-4.5" />}
+              iconBg="bg-[#FF2D55] text-white"
+              icon={<Heart className="w-4 h-4" />}
               title="Wishlist"
               subtitle="Saved seat covers & favorites"
             />
@@ -1143,15 +1139,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               if (onOpenOrders) onOpenOrders();
               else openSection('help');
             }}
-            iconBg="bg-slate-100 text-slate-700"
-            icon={<Clock3 className="w-4.5 h-4.5" />}
+            iconBg="bg-[#FF9500] text-white"
+            icon={<Clock3 className="w-4 h-4" />}
             title={t('settings.orderHistory')}
             subtitle={t('settings.pastPurchases')}
           />
           <SettingsRow
             onClick={() => openSection('reviews')}
-            iconBg="bg-slate-100 text-slate-700"
-            icon={<Star className="w-4.5 h-4.5" />}
+            iconBg="bg-[#FF9500] text-white"
+            icon={<Star className="w-4 h-4" />}
             title={t('settings.reviews')}
             subtitle={t('settings.reviewPurchases')}
           />
@@ -1160,16 +1156,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <SettingsGroup label="Workshop & support">
           <SettingsRow
             onClick={() => onOpenContactSupport?.()}
-            iconBg="bg-slate-100 text-slate-700"
-            icon={<Phone className="w-4.5 h-4.5" />}
+            iconBg="bg-[#5856D6] text-white"
+            icon={<Phone className="w-4 h-4" />}
             title="Contact Support"
             subtitle="Message the workshop team"
           />
           {onOpenStoreInfo && (
             <SettingsRow
               onClick={onOpenStoreInfo}
-              iconBg="bg-slate-100 text-slate-700"
-              icon={<MapPin className="w-4.5 h-4.5" />}
+              iconBg="bg-[#FF3B30] text-white"
+              icon={<MapPin className="w-4 h-4" />}
               title="Store & Workshop"
               subtitle="Timings, location and store details"
             />
@@ -1179,16 +1175,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <SettingsGroup label="Legal & about">
           <SettingsRow
             onClick={() => onOpenPrivacyPage ? onOpenPrivacyPage() : setActiveDialog('privacy')}
-            iconBg="bg-slate-100 text-slate-700"
-            icon={<ShieldCheck className="w-4.5 h-4.5" />}
+            iconBg="bg-[#34C759] text-white"
+            icon={<ShieldCheck className="w-4 h-4" />}
             title={t('settings.privacy')}
             subtitle={t('settings.dataSecurity')}
           />
           <SettingsRow
             onClick={() => onOpenTermsPage ? onOpenTermsPage() : setActiveDialog('terms')}
-            iconBg="bg-slate-100 text-slate-700"
+            iconBg="bg-[#007AFF] text-white"
             icon={
-              <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             }
@@ -1197,22 +1193,22 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           />
           <SettingsRow
             onClick={() => (onOpenPersonalData ? onOpenPersonalData() : setActiveDialog('personal-data'))}
-            iconBg="bg-slate-100 text-slate-700"
-            icon={<Layers3 className="w-4.5 h-4.5" />}
+            iconBg="bg-[#30B0C7] text-white"
+            icon={<Layers3 className="w-4 h-4" />}
             title="Personal Data"
             subtitle="How your data is processed"
           />
           <SettingsRow
             onClick={() => openSection('about')}
-            iconBg="bg-slate-100 text-slate-700"
-            icon={<Award className="w-4.5 h-4.5" />}
+            iconBg="bg-[#8E8E93] text-white"
+            icon={<Award className="w-4 h-4" />}
             title={t('settings.about')}
             subtitle={t('settings.ourStory')}
           />
           <SettingsRow
             onClick={() => openSection('help')}
-            iconBg="bg-slate-100 text-slate-700"
-            icon={<HelpCircle className="w-4.5 h-4.5" />}
+            iconBg="bg-[#5856D6] text-white"
+            icon={<HelpCircle className="w-4 h-4" />}
             title={t('settings.help')}
             subtitle="Common questions"
           />
@@ -1222,8 +1218,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <SettingsRow
             danger
             onClick={() => openSection('delete-account')}
-            iconBg="bg-rose-50 text-[#D9232D]"
-            icon={<Trash2 className="w-4.5 h-4.5" />}
+            iconBg="bg-[#FF3B30] text-white"
+            icon={<Trash2 className="w-4 h-4" />}
             title="Delete account"
             subtitle="Schedule deletion with a 7-day grace period"
           />
@@ -1234,9 +1230,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               setLogoutError('');
               setActiveDialog('logout');
             }}
-            iconBg="bg-rose-50 text-[#D9232D]"
+            iconBg="bg-[#FF3B30] text-white"
             icon={
-              <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                 <path d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             }

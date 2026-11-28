@@ -1,25 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'DM Sans', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-accent: 'Manrope', 'Noto Sans Bengali', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-accent: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   :root {
-    --font-sans: 'DM Sans', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-display: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-accent: 'Manrope', 'Noto Sans Bengali', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --bg-primary: #F4F5F8;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+    --font-accent: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --bg-primary: #F2F2F7;
+    --ios-blue: #007AFF;
+    --ios-blue-hover: #0066D6;
+    --ios-red: #FF3B30;
+    --ios-green: #34C759;
+    --ios-orange: #FF9500;
+    --ios-indigo: #5856D6;
+    --ios-purple: #AF52DE;
+    --ios-pink: #FF2D55;
+    --ios-teal: #30B0C7;
+    --ios-gray: #8E8E93;
+    --ios-label: #1C1C1E;
+    --ios-secondary-label: #636366;
+    --ios-tertiary-label: #6E6E73;
+    --ios-separator: rgba(60, 60, 67, 0.12);
     --brand-red: #D9232D;
     --brand-red-hover: #BF1B24;
     --brand-red-soft: #FEECEC;
-    --brand-dark: #11141A;
+    --brand-dark: #1C1C1E;
     --surface-card: #FFFFFF;
-    --border-subtle: rgba(15, 23, 42, 0.08);
+    --border-subtle: rgba(0, 0, 0, 0.06);
   }
 
   html,
@@ -31,14 +45,16 @@
     overflow-x: hidden;
     overflow-x: clip;
     overscroll-behavior-y: contain;
-    background-color: #090808;
+    background-color: #F2F2F7;
   }
 
   body {
     min-height: 100vh;
     font-family: var(--font-sans);
-    background-color: #090808;
-    color: #13161B;
+    background-color: #F2F2F7;
+    color: #1C1C1E;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-tap-highlight-color: transparent;
   }
@@ -55,6 +71,13 @@
   h2,
   h3 {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* SF Symbols-inspired crisp icon stroke consistency */
+  svg.lucide {
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 }
 
@@ -355,40 +378,105 @@ canvas {
   animation: bannerAmbientPulse 5s ease-in-out infinite;
 }
 
-/* Classic Glass Styles */
+/* Clean Apple iOS Design System (Inset-Grouped Cards & Frosted Bars) */
+.ios-glass-canvas {
+  background-color: #F2F2F7;
+  background-image: none;
+}
+
 .classic-glass {
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(20px) saturate(175%);
-  -webkit-backdrop-filter: blur(20px) saturate(175%);
-  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.ios-glass-bar {
+  background: rgba(242, 242, 247, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: none;
+}
+
+.ios-glass-dock {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   box-shadow:
-    0 12px 34px -14px rgba(15, 23, 42, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 8px 24px -10px rgba(0, 0, 0, 0.14),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.ios-glass-pill {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.ios-glass-sheet {
+  background: #F2F2F7;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 -10px 36px -8px rgba(0, 0, 0, 0.14);
 }
 
 .dark-glass {
-  background: rgba(17, 20, 26, 0.85);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  background: rgba(28, 28, 30, 0.86);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+}
+
+/* iOS Settings & Contact Support Squircle Icon Tile */
+.ios-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.ios-section-label {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6E6E73;
+  padding-inline: 1rem;
+}
+
+/* iOS Segmented Control Track */
+.ios-segmented-track {
+  background: rgba(118, 118, 128, 0.12);
+  border-radius: 10px;
+  padding: 2px;
+}
+
+.ios-segmented-pill-active {
+  background: #FFFFFF;
+  color: #1C1C1E;
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.1),
+    0 0 0 0.5px rgba(0, 0, 0, 0.04);
 }
 
 /* Animated cloud spinner used by the startup splash screen. */
 .loader {
-  --cloud-color: #ffffff;
-  --arrows-color: #ffd9dc;
+  --cloud-color: #007AFF;
+  --arrows-color: #5AC8FA;
   --time-animation: 1s;
   width: 100px;
   margin-inline: auto;
-  transform: scale(0.72);
+  transform: scale(0.64);
   transform-origin: center;
 }
 
 .loader--inline {
-  --cloud-color: #4387f4;
-  --arrows-color: #80b1ff;
-  transform: scale(0.58);
+  --cloud-color: #007AFF;
+  --arrows-color: #5AC8FA;
+  transform: scale(0.56);
 }
 
 .cloud-loader {

@@ -83,17 +83,17 @@ export function CategoriesView({
     <section>
       <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="text-[9.5px] font-black uppercase tracking-[0.18em] text-[#D9232D]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
             Catalog structure
           </p>
-          <h2 className="mt-1 text-lg font-black tracking-tight md:text-xl">Categories</h2>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <h2 className="mt-0.5 text-[24px] font-bold tracking-[-0.025em] text-[#1C1C1E] sm:text-[28px]">Categories</h2>
+          <p className="mt-1 text-[13px] text-[#6E6E73]">
             Product categories currently supported by the storefront catalog.
           </p>
         </div>
         <button
           onClick={onManageProducts}
-          className="banner-cta-shine min-h-9 rounded-xl bg-[#D9232D] px-3.5 py-2 text-[11px] font-bold text-white shadow-sm shadow-red-600/20 transition hover:bg-[#b91822] active:scale-[0.98]"
+          className="min-h-10 rounded-[14px] bg-[#007AFF] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98]"
         >
           Manage products
         </button>
@@ -104,23 +104,23 @@ export function CategoriesView({
           return (
             <article
               key={category.id}
-              className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+              className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
             >
               <div className="flex items-start justify-between">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-red-50 text-[#D9232D]">
+                <span className="ios-icon-tile grid h-8 w-8 place-items-center bg-[#FF9500] text-white">
                   <Tag className="h-4 w-4" />
                 </span>
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+                <span className="rounded-full bg-[#F2F2F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#6E6E73]">
                   {rows.length} {rows.length === 1 ? 'product' : 'products'}
                 </span>
               </div>
-              <h3 className="mt-3 text-xs font-black sm:text-sm">{category.name}</h3>
-              <p className="mt-1 min-h-7 text-[11px] leading-relaxed text-slate-500">
+              <h3 className="mt-3 text-[15px] font-bold text-[#1C1C1E]">{category.name}</h3>
+              <p className="mt-1 min-h-7 text-[12px] leading-relaxed text-[#6E6E73]">
                 {category.description}
               </p>
-              <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[10px]">
-                <span className="text-slate-400">In stock</span>
-                <b>{rows.filter((product) => product.inStock).length}</b>
+              <div className="mt-3 flex items-center justify-between border-t border-[#E5E5EA] pt-2.5 text-[11px]">
+                <span className="text-[#8E8E93]">In stock</span>
+                <b className="text-[#1C1C1E]">{rows.filter((product) => product.inStock).length}</b>
               </div>
             </article>
           );
@@ -451,38 +451,38 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
   return (
     <section className="max-w-full space-y-4 overflow-x-hidden">
       {/* Header & Live Promotional Calendar Summary */}
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:flex-row sm:items-center sm:p-5">
         <div>
-          <p className="text-[9.5px] font-black uppercase tracking-[0.18em] text-[#D9232D]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
             Storefront content &amp; promotional calendar
           </p>
-          <h2 className="mt-1 text-lg font-black tracking-tight text-slate-900 md:text-xl">
+          <h2 className="mt-0.5 text-[24px] font-bold tracking-[-0.025em] text-[#1C1C1E] sm:text-[28px]">
             Banners
           </h2>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-1 text-[13px] text-[#6E6E73]">
             Design, order, and schedule promotional hero slides to auto-activate and deactivate on the home storefront.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[10.5px] font-bold text-slate-600 shadow-2xs">
-            <span className="inline-flex items-center gap-1 text-emerald-700">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-1.5 rounded-full bg-[#F2F2F7] px-3 py-1.5 text-[11px] font-semibold text-[#6E6E73]">
+            <span className="inline-flex items-center gap-1 text-[#248A3D]">
+              <span className="h-2 w-2 rounded-full bg-[#34C759]" aria-hidden="true" />
               <span>{counts.live} live</span>
             </span>
-            <span className="text-slate-300">·</span>
-            <span className="inline-flex items-center gap-1 text-sky-700">
+            <span className="text-[#C7C7CC]">·</span>
+            <span className="inline-flex items-center gap-1 text-[#007AFF]">
               <Clock className="h-3 w-3" aria-hidden="true" />
               <span>{counts.scheduled} scheduled</span>
             </span>
             {counts.expired > 0 && (
               <>
-                <span className="text-slate-300">·</span>
-                <span className="text-rose-600">{counts.expired} ended</span>
+                <span className="text-[#C7C7CC]">·</span>
+                <span className="text-[#FF3B30]">{counts.expired} ended</span>
               </>
             )}
-            <span className="text-slate-300">·</span>
-            <span className="text-slate-400">{counts.paused} paused</span>
+            <span className="text-[#C7C7CC]">·</span>
+            <span className="text-[#8E8E93]">{counts.paused} paused</span>
           </div>
           <button
             type="button"
@@ -490,22 +490,22 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
               setScheduleError('');
               setDraft(emptyBanner());
             }}
-            className="banner-cta-shine group/cta inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#D9232D] hover:bg-[#B91C1C] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-all active:scale-95"
+            className="group/cta inline-flex min-h-10 items-center gap-1.5 rounded-[14px] bg-[#007AFF] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98]"
           >
-            <Plus className="h-4 w-4 transition-transform duration-200 group-hover/cta:scale-110" />
+            <Plus className="h-4 w-4" />
             <span>Add banner</span>
           </button>
         </div>
       </div>
 
       {/* Concise Workshop Banner & Scheduling Guidelines */}
-      <div className="rounded-xl border border-slate-200/90 bg-gradient-to-r from-amber-50/80 via-white to-rose-50/50 p-3 text-[11px] leading-relaxed text-slate-700 shadow-2xs">
+      <div className="rounded-2xl bg-white p-3.5 text-[12px] leading-relaxed text-[#6E6E73] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span>
-            <b className="text-slate-900">Auto-scheduling:</b> Set optional start and end dates/times so seasonal or festival banners go live and expire automatically. When no custom banner is currently live, the default Rofik Godi Centre showcase banner appears.
+            <b className="text-[#1C1C1E]">Auto-scheduling:</b> Set optional start and end dates/times so seasonal or festival banners go live and expire automatically. When no custom banner is currently live, the default Rofik Godi Centre showcase banner appears.
           </span>
           <span>
-            <b className="text-slate-900">Recommended artwork:</b> <b>1200 × 800 px (3:2 ratio)</b> — auto-converted to crisp WebP on upload.
+            <b className="text-[#1C1C1E]">Recommended artwork:</b> <b className="text-[#1C1C1E]">1200 × 800 px (3:2 ratio)</b> — auto-converted to crisp WebP on upload.
           </span>
         </div>
       </div>
@@ -569,15 +569,15 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
 
                     {/* Top Badges: Slide Order + Destination + Schedule/Active Status */}
                     <div className="absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2">
-                      <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-900/55 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wider text-white ring-1 ring-white/40 backdrop-blur-md">
-                        <span className="text-[#FF8A8F]">#{index + 1}</span>
-                        <span className="text-white/40">·</span>
-                        <span className="normal-case tracking-normal text-white/95">
+                      <div className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-1 text-[10px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08] shadow-xs">
+                        <span className="text-[#007AFF]">#{index + 1}</span>
+                        <span className="text-[#C7C7CC]">·</span>
+                        <span>
                           {describeDestination(banner.linkUrl)}
                         </span>
                       </div>
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-extrabold backdrop-blur-md ${badgeMeta.badgeClass}`}
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold ${badgeMeta.badgeClass}`}
                       >
                         <span className={`h-1.5 w-1.5 rounded-full ${badgeMeta.dotClass}`} />
                         {badgeMeta.label}
@@ -587,42 +587,38 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                     {/* Poster-Only Mode CTA Pill (when no title/subtitle is entered) */}
                     {!banner.title.trim() && !banner.subtitle.trim() && (
                       <div className="absolute inset-x-3 bottom-2.5 z-20 flex items-center justify-between gap-2">
-                        <span className="banner-cta-shine inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#D9232D] via-[#E11D48] to-[#B91C1C] pl-2.5 pr-1 py-0.5 text-[10px] font-extrabold text-white shadow-md ring-1 ring-white/40">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] pl-2.5 pr-1 py-0.5 text-[10px] font-semibold text-white shadow-sm">
                           <span>{banner.buttonLabel || 'Shop now'}</span>
                           <span className="grid h-4 w-4 place-items-center rounded-full bg-white/20 text-white">
                             <ArrowRight className="h-2.5 w-2.5" />
                           </span>
                         </span>
-                        <span className="rounded-full bg-slate-900/45 px-2 py-0.5 text-[9.5px] font-bold text-white ring-1 ring-white/45 backdrop-blur-md">
+                        <span className="rounded-full bg-white/92 px-2 py-0.5 text-[10px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08]">
                           Poster only
                         </span>
                       </div>
                     )}
                   </div>
 
-                  {/* Bottom Stage: Gradient + Classic Glass Effect Editorial Bar */}
+                  {/* Bottom Stage: Clean White iOS Editorial Bar */}
                   {(banner.title.trim() || banner.subtitle.trim()) && (
-                    <div className="relative flex flex-col gap-2 border-t border-white/90 bg-gradient-to-br from-white/95 via-rose-50/60 to-slate-100/90 px-3.5 py-3 backdrop-blur-xl">
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#D9232D]/35 to-transparent"
-                      />
+                    <div className="relative flex flex-col gap-2 border-t border-[#E5E5EA] bg-white px-3.5 py-3">
                       <div className="min-w-0 w-full">
                         {banner.title.trim() && (
                           <h3
-                            className={`${getBannerFontClass(banner.fontStyle)} ${getBannerTitleSizeClass(banner.title, 'card')} break-words text-balance text-slate-900`}
+                            className={`${getBannerFontClass(banner.fontStyle)} ${getBannerTitleSizeClass(banner.title, 'card')} break-words text-balance text-[#1C1C1E]`}
                           >
                             {banner.title}
                           </h3>
                         )}
                         {banner.subtitle.trim() && (
-                          <p className="font-banner-subtitle mt-0.5 break-words text-[11px] font-medium leading-[1.38] text-slate-600">
+                          <p className="font-banner-subtitle mt-0.5 break-words text-[12px] font-normal leading-[1.38] text-[#6E6E73]">
                             {banner.subtitle}
                           </p>
                         )}
                       </div>
                       <div className="flex items-center justify-end">
-                        <span className="banner-cta-shine shrink-0 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#D9232D] via-[#E11D48] to-[#B91C1C] pl-3 pr-1 py-1 text-[10px] font-extrabold text-white shadow-[0_6px_16px_-4px_rgba(217,35,45,0.4)] ring-1 ring-white/40">
+                        <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] pl-3 pr-1 py-1 text-[10.5px] font-semibold text-white shadow-[0_4px_12px_-3px_rgba(0,122,255,0.45)]">
                           <span>{banner.buttonLabel || 'Shop now'}</span>
                           <span className="grid h-4 w-4 place-items-center rounded-full bg-white/20 text-white">
                             <ArrowRight className="h-2.5 w-2.5" />
@@ -727,7 +723,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                     <button
                       type="button"
                       onClick={() => remove(banner)}
-                      className="inline-flex min-h-8 items-center gap-1 rounded-lg bg-rose-50 hover:bg-rose-100 px-2.5 py-1 text-[10.5px] font-bold text-[#D9232D] transition-colors"
+                      className="inline-flex min-h-8 items-center gap-1 rounded-lg bg-[#FF3B30]/10 hover:bg-[#FF3B30]/15 px-2.5 py-1 text-[11px] font-semibold text-[#FF3B30] transition-colors"
                     >
                       <Trash2 className="h-3 w-3" />
                       <span>Delete</span>
@@ -739,12 +735,12 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
           })}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-9 text-center">
-          <div className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-rose-50 text-[#D9232D]">
+        <div className="rounded-2xl bg-white p-9 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="ios-icon-tile mx-auto grid h-11 w-11 place-items-center bg-[#007AFF] text-white">
             <Image className="h-5 w-5" />
           </div>
-          <p className="mt-2.5 text-xs font-black text-slate-800 sm:text-sm">No custom banners yet</p>
-          <p className="mx-auto mt-1 max-w-md text-[11px] text-slate-500">
+          <p className="mt-3 text-[15px] font-bold text-[#1C1C1E]">No custom banners yet</p>
+          <p className="mx-auto mt-1 max-w-md text-[13px] text-[#6E6E73]">
             The home storefront is currently showing the default Rofik Godi Centre showcase banner. Create a banner to launch your own promotion.
           </p>
           <button
@@ -753,9 +749,9 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
               setScheduleError('');
               setDraft(emptyBanner());
             }}
-            className="banner-cta-shine group/cta mt-3.5 inline-flex items-center gap-1.5 rounded-xl bg-[#D9232D] px-3.5 py-2 text-[11px] font-bold text-white shadow-xs transition hover:bg-[#B91C1C] active:scale-[0.98]"
+            className="group/cta mt-4 inline-flex items-center gap-1.5 rounded-[14px] bg-[#007AFF] px-4 py-2.5 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98]"
           >
-            <Plus className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:scale-110" />
+            <Plus className="h-4 w-4" />
             <span>Create first banner</span>
           </button>
         </div>
@@ -763,17 +759,17 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
 
       {/* Banner Studio Modal with Live Interactive Storefront Preview & Schedule Picker */}
       {draft && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center overflow-hidden bg-slate-950/50 p-0 backdrop-blur-xs sm:items-center sm:p-4">
+        <div className="fixed inset-0 z-50 flex items-end justify-center overflow-hidden bg-black/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
           <form
             onSubmit={(event) => void saveDraft(event)}
-            className="flex max-h-[92dvh] w-full max-w-full flex-col overflow-hidden rounded-t-2xl border border-slate-200/80 bg-white shadow-2xl sm:max-h-[90dvh] sm:max-w-lg sm:rounded-2xl"
+            className="flex max-h-[92dvh] w-full max-w-full flex-col overflow-hidden rounded-t-[20px] bg-white ring-1 ring-black/[0.08] shadow-2xl sm:max-h-[90dvh] sm:max-w-lg sm:rounded-[20px]"
           >
-            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:px-5">
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#E5E5EA] bg-[#F2F2F7]/90 px-4 py-3 backdrop-blur-xl sm:px-5">
               <div className="min-w-0">
-                <p className="text-[9.5px] font-black uppercase tracking-[0.16em] text-[#D9232D]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
                   Banner Studio &amp; Schedule
                 </p>
-                <h3 className="truncate text-base font-black text-slate-900">
+                <h3 className="truncate text-[17px] font-bold text-[#1C1C1E]">
                   {banners.some((banner) => banner.id === draft.id) ? 'Edit banner' : 'New banner'}
                 </h3>
               </div>
@@ -783,7 +779,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                   setScheduleError('');
                   setDraft(null);
                 }}
-                className="min-h-9 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-600 transition-colors"
+                className="min-h-9 shrink-0 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#007AFF] ring-1 ring-black/[0.06] transition hover:bg-[#F2F2F7]"
               >
                 Close
               </button>
@@ -832,41 +828,28 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                 </div>
               </div>
 
-              <div className="classic-glass relative overflow-hidden rounded-[22px] bg-gradient-to-br from-white/95 via-rose-50/45 to-slate-100/90 shadow-[0_16px_36px_-16px_rgba(15,23,42,0.14)] ring-1 ring-slate-900/[0.08]">
+              <div className="classic-glass relative overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+                {/* Top Stage: Smart Uncropped Image Showcase */}
                 <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-30 rounded-[22px] ring-1 ring-inset ring-white/80"
-                />
-                {/* Top Stage: Smart Uncropped Image Showcase with Classic Glass Ambient Aura */}
-                <div
-                  className={`relative w-full overflow-hidden bg-gradient-to-b from-white via-[#FAFBFD] to-rose-50/40 transition-all duration-300 ${
+                  className={`relative w-full overflow-hidden bg-[#F2F2F7] transition-all duration-300 ${
                     previewRatio === 'mobile' ? 'aspect-[16/9]' : 'aspect-[2/1]'
                   }`}
                 >
                   {draft.imageUrl ? (
-                    <>
-                      <img
-                        src={draft.imageUrl}
-                        alt=""
-                        aria-hidden="true"
-                        referrerPolicy="no-referrer"
-                        className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-25 blur-2xl saturate-150"
-                      />
-                      <img
-                        src={draft.imageUrl}
-                        alt="Banner preview"
-                        referrerPolicy="no-referrer"
-                        className="relative z-10 h-full w-full object-contain p-1.5 sm:p-2 drop-shadow-[0_10px_22px_rgba(15,23,42,0.12)]"
-                      />
-                    </>
+                    <img
+                      src={draft.imageUrl}
+                      alt="Banner preview"
+                      referrerPolicy="no-referrer"
+                      className="relative z-10 h-full w-full object-contain p-1.5 sm:p-2"
+                    />
                   ) : (
-                    <div className="absolute inset-0 bg-slate-100" />
+                    <div className="absolute inset-0 bg-[#F2F2F7]" />
                   )}
 
-                  {/* Bottom-Right Frosted Carousel Dot Indicators & Poster-Only CTA */}
+                  {/* Bottom-Right Carousel Dot Indicators & Poster-Only CTA */}
                   <div className="absolute inset-x-3.5 bottom-3 z-20 flex items-center justify-between gap-3 sm:inset-x-4">
                     {!(draft.title.trim() || draft.subtitle.trim() || !draft.imageUrl) ? (
-                      <div className="banner-cta-shine shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#D9232D] pl-3 pr-1.5 py-1 text-[10.5px] font-bold text-white shadow-sm ring-1 ring-white/35">
+                      <div className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] pl-3 pr-1.5 py-1 text-[10.5px] font-semibold text-white shadow-sm">
                         <span>{draft.buttonLabel.trim() || 'Shop now'}</span>
                         <span className="grid h-5 w-5 place-items-center rounded-full bg-white/20 text-white">
                           <ArrowRight className="h-3 w-3" />
@@ -876,38 +859,38 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                       <span />
                     )}
 
-                    <div className="ml-auto flex items-center gap-1.5 rounded-full bg-slate-900/45 px-2.5 py-1.5 shadow-[0_4px_14px_rgba(15,23,42,0.2)] ring-1 ring-white/55 backdrop-blur-md">
-                      <span className="relative h-1.5 w-6 overflow-hidden rounded-full bg-white/35">
-                        <span className="absolute inset-y-0 left-0 w-2/3 rounded-full bg-[#FF4D58]" />
+                    <div className="ml-auto flex items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-1.5 ring-1 ring-black/[0.08] shadow-xs">
+                      <span className="relative h-1.5 w-6 overflow-hidden rounded-full bg-[#E5E5EA]">
+                        <span className="absolute inset-y-0 left-0 w-2/3 rounded-full bg-[#007AFF]" />
                       </span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-white/65" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#C7C7CC]" />
                     </div>
                   </div>
                 </div>
 
                 {/* Bottom Stage: Clean Editorial Panel */}
                 {(draft.title.trim() || draft.subtitle.trim() || !draft.imageUrl) && (
-                  <div className="relative z-20 flex flex-col gap-2.5 border-t border-slate-200/80 bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="relative z-20 flex flex-col gap-2.5 border-t border-[#E5E5EA] bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="relative min-w-0 flex-1">
                       {(draft.title.trim() || !draft.imageUrl) && (
                         <p
                           className={`${getBannerFontClass(draft.fontStyle)} ${getBannerTitleSizeClass(
                             draft.title.trim() || 'Your headline appears here',
                             'preview',
-                          )} break-words text-balance text-slate-900`}
+                          )} break-words text-balance text-[#1C1C1E]`}
                         >
                           {draft.title.trim() || 'Your headline appears here'}
                         </p>
                       )}
                       {(draft.subtitle.trim() || (!draft.title.trim() && !draft.imageUrl)) && (
-                        <p className="font-banner-subtitle mt-1 break-words text-[11.5px] sm:text-xs font-medium leading-[1.4] text-slate-600">
+                        <p className="font-banner-subtitle mt-1 break-words text-[12px] font-normal leading-[1.4] text-[#6E6E73]">
                           {draft.subtitle.trim() || 'Add a subtitle to highlight offers, fitment or fabric quality.'}
                         </p>
                       )}
                     </div>
 
                     <div className="relative flex items-center justify-end sm:shrink-0">
-                      <div className="banner-cta-shine shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#D9232D] pl-3.5 pr-1.5 py-1 text-[10.5px] font-bold text-white shadow-sm">
+                      <div className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] pl-3.5 pr-1.5 py-1 text-[11px] font-semibold text-white shadow-sm">
                         <span>{draft.buttonLabel.trim() || 'Shop now'}</span>
                         <span className="grid h-5 w-5 place-items-center rounded-full bg-white/20 text-white">
                           <ArrowRight className="h-3 w-3" />
@@ -952,7 +935,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                         setField('title', tpl.title);
                         setField('subtitle', tpl.subtitle);
                       }}
-                      className="rounded-lg border border-slate-200 bg-white hover:border-[#D9232D] hover:text-[#D9232D] px-2 py-1 text-[10px] font-bold text-slate-600 transition-colors"
+                      className="rounded-lg bg-white px-2.5 py-1 text-[10px] font-semibold text-[#6E6E73] ring-1 ring-black/[0.08] transition-colors hover:text-[#007AFF] hover:ring-[#007AFF]/40"
                     >
                       + {tpl.label}
                     </button>
@@ -964,7 +947,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                         setField('title', '');
                         setField('subtitle', '');
                       }}
-                      className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 text-[10px] font-bold text-[#D9232D] transition-colors"
+                      className="rounded-lg bg-[#FF3B30]/10 px-2.5 py-1 text-[10px] font-semibold text-[#FF3B30] transition-colors hover:bg-[#FF3B30]/15"
                     >
                       Clear text (Image-only)
                     </button>
@@ -972,10 +955,10 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                 </div>
               </div>
 
-              <label className="text-[11px] font-bold text-slate-700">
+              <label className="text-[12px] font-semibold text-[#1C1C1E]">
                 <span className="flex items-center justify-between">
                   <span>Title</span>
-                  <span className="text-[10px] font-medium text-slate-400">
+                  <span className="text-[10px] font-normal text-[#8E8E93]">
                     Compact bottom-left headline ({draft.title.length}/90)
                   </span>
                 </span>
@@ -985,14 +968,14 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                   placeholder="e.g. Custom Monsoon Seat Covers (or leave blank for image-only banner)"
                   value={draft.title}
                   onChange={(event) => setField('title', event.target.value)}
-                  className="mt-1 min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-base font-semibold text-slate-900 focus:border-[#D9232D] focus:bg-white focus:outline-none sm:text-xs"
+                  className="mt-1 min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 focus:outline-none sm:text-[13px]"
                 />
               </label>
 
-              <label className="text-[11px] font-bold text-slate-700">
+              <label className="text-[12px] font-semibold text-[#1C1C1E]">
                 <span className="flex items-center justify-between">
                   <span>Subtitle</span>
-                  <span className="text-[10px] font-medium text-slate-400">
+                  <span className="text-[10px] font-normal text-[#8E8E93]">
                     Single-line caption ({draft.subtitle.length}/180)
                   </span>
                 </span>
@@ -1001,22 +984,22 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                   placeholder="e.g. Waterproof double-stitched covers custom-fitted for every ride"
                   value={draft.subtitle}
                   onChange={(event) => setField('subtitle', event.target.value)}
-                  className="mt-1 min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-base font-medium text-slate-900 focus:border-[#D9232D] focus:bg-white focus:outline-none sm:text-xs"
+                  className="mt-1 min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-base font-normal text-[#1C1C1E] ring-1 ring-black/[0.05] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 focus:outline-none sm:text-[13px]"
                 />
               </label>
 
               {/* Google Font Typography Selector */}
-              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+              <div className="rounded-2xl bg-[#F2F2F7] p-3.5">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="grid h-6 w-6 place-items-center rounded-lg bg-rose-50 text-[#D9232D]">
+                    <span className="ios-icon-tile grid h-7 w-7 place-items-center bg-[#5856D6] text-white">
                       <Type className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-[11px] font-extrabold text-slate-900">
+                      <p className="text-[12px] font-bold text-[#1C1C1E]">
                         Google Font Headline Style
                       </p>
-                      <p className="text-[10px] font-medium text-slate-500">
+                      <p className="text-[10px] text-[#6E6E73]">
                         Curated Google Fonts with automatic optical sizing for titles &amp; subtitles
                       </p>
                     </div>
@@ -1030,18 +1013,18 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                         key={option.id}
                         type="button"
                         onClick={() => setField('fontStyle', option.id)}
-                        className={`flex flex-col items-start rounded-lg border p-2 text-left transition-all ${
+                        className={`flex flex-col items-start rounded-xl p-2 text-left transition-all ${
                           selected
-                            ? 'border-[#D9232D] bg-white ring-2 ring-[#D9232D]/15 shadow-2xs'
-                            : 'border-slate-200/90 bg-white/80 hover:border-slate-300 hover:bg-white'
+                            ? 'bg-white ring-2 ring-[#007AFF] shadow-2xs'
+                            : 'bg-white/85 ring-1 ring-black/[0.06] hover:bg-white'
                         }`}
                       >
                         <span
-                          className={`${option.className} text-xs leading-tight text-slate-900`}
+                          className={`${option.className} text-xs leading-tight text-[#1C1C1E]`}
                         >
                           {option.label}
                         </span>
-                        <span className="mt-0.5 text-[9px] font-medium text-slate-500">
+                        <span className="mt-0.5 text-[9px] font-medium text-[#8E8E93]">
                           {option.familyName}
                         </span>
                       </button>
@@ -1070,8 +1053,8 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                         />
                       </div>
                       {uploadingImage && (
-                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-white/80 text-[11px] font-bold text-slate-700 backdrop-blur-[1px]">
-                          <LoaderCircle className="h-5 w-5 animate-spin text-[#D9232D]" />
+                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-white/85 text-[12px] font-semibold text-[#1C1C1E]">
+                          <LoaderCircle className="h-5 w-5 animate-spin text-[#007AFF]" />
                           <span>Uploading…</span>
                         </div>
                       )}
@@ -1080,7 +1063,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                           type="button"
                           onClick={() => imageInputRef.current?.click()}
                           disabled={uploadingImage}
-                          className="rounded-xl bg-white/95 px-3 py-1.5 text-[10.5px] font-bold text-slate-700 shadow disabled:opacity-50"
+                          className="rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-[#007AFF] shadow disabled:opacity-50"
                         >
                           Replace
                         </button>
@@ -1088,7 +1071,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                           type="button"
                           onClick={() => setField('imageUrl', '')}
                           disabled={uploadingImage}
-                          className="rounded-xl bg-white/95 px-3 py-1.5 text-[10.5px] font-bold text-red-600 shadow disabled:opacity-50"
+                          className="rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-[#FF3B30] shadow disabled:opacity-50"
                         >
                           Remove
                         </button>
@@ -1099,18 +1082,18 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                       type="button"
                       onClick={() => imageInputRef.current?.click()}
                       disabled={uploadingImage}
-                      className="grid aspect-[3/2] w-full place-items-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 text-center transition-colors hover:border-[#D9232D] hover:bg-red-50/40 disabled:opacity-50"
+                      className="grid aspect-[3/2] w-full place-items-center rounded-2xl border-2 border-dashed border-[#007AFF]/35 bg-[#007AFF]/[0.04] text-center transition-colors hover:border-[#007AFF] hover:bg-[#007AFF]/[0.08] disabled:opacity-50"
                     >
                       <span className="pointer-events-none px-4">
                         {uploadingImage ? (
-                          <LoaderCircle className="mx-auto h-6 w-6 animate-spin text-[#D9232D]" />
+                          <LoaderCircle className="mx-auto h-6 w-6 animate-spin text-[#007AFF]" />
                         ) : (
-                          <Upload className="mx-auto h-6 w-6 text-slate-400" />
+                          <Upload className="mx-auto h-6 w-6 text-[#007AFF]" />
                         )}
-                        <span className="mt-2 block text-[11px] font-bold text-slate-600">
+                        <span className="mt-2 block text-[12px] font-semibold text-[#1C1C1E]">
                           {uploadingImage ? 'Uploading…' : 'Click or drop an image to upload'}
                         </span>
-                        <span className="mt-1 block text-[10px] font-normal text-slate-400">
+                        <span className="mt-1 block text-[11px] font-normal text-[#8E8E93]">
                           JPG, PNG, WEBP or GIF · up to 10MB
                         </span>
                       </span>
@@ -1133,14 +1116,14 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                   value={draft.imageUrl}
                   onChange={(event) => setField('imageUrl', event.target.value)}
                   placeholder="…or paste an image URL (https://…)"
-                  className="mt-2 min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-base font-normal focus:border-[#D9232D] focus:bg-white focus:outline-none sm:text-[11px]"
+                  className="mt-2 min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-base font-normal text-[#1C1C1E] ring-1 ring-black/[0.05] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 focus:outline-none sm:text-[12px]"
                 />
-                <span className="mt-1 block text-[10px] font-normal text-slate-400">
+                <span className="mt-1 block text-[11px] font-normal text-[#8E8E93]">
                   Recommended: 1200 × 800 px (3:2 landscape). Automatically converted to WebP.
                 </span>
               </label>
 
-              <label className="text-[11px] font-bold text-slate-700">
+              <label className="text-[12px] font-semibold text-[#1C1C1E]">
                 Button destination
                 <span className="mt-1 block font-normal">
                   <BannerLinkPicker
@@ -1151,17 +1134,17 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
               </label>
 
               {/* Promotional Schedule Section */}
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
+              <div className="rounded-2xl bg-[#F2F2F7] p-3.5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="grid h-7 w-7 place-items-center rounded-lg bg-rose-50 text-[#D9232D]">
+                    <div className="ios-icon-tile grid h-7 w-7 place-items-center bg-[#FF9500] text-white">
                       <Calendar className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="text-xs font-extrabold text-slate-900">
-                        Promotional Schedule <span className="font-normal text-slate-400">(optional)</span>
+                      <p className="text-[13px] font-bold text-[#1C1C1E]">
+                        Promotional Schedule <span className="font-normal text-[#8E8E93]">(optional)</span>
                       </p>
-                      <p className="text-[10px] font-medium text-slate-500">
+                      <p className="text-[11px] text-[#6E6E73]">
                         Automatically activate and deactivate this banner by date &amp; time
                       </p>
                     </div>
@@ -1170,7 +1153,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                     <button
                       type="button"
                       onClick={() => applySchedulePreset('always')}
-                      className="rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-[10px] font-bold text-slate-600 hover:bg-slate-100 transition-colors"
+                      className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#007AFF] ring-1 ring-black/[0.06] hover:bg-[#F2F2F7] transition-colors"
                     >
                       Clear schedule
                     </button>
@@ -1179,7 +1162,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
 
                 {/* Quick Schedule Presets */}
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] font-bold text-slate-400 mr-1">Quick set:</span>
+                  <span className="text-[11px] font-semibold text-[#8E8E93] mr-1">Quick set:</span>
                   {[
                     { id: 'always' as const, label: 'Always on' },
                     { id: '24h' as const, label: 'Next 24h' },
@@ -1191,7 +1174,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                       key={preset.id}
                       type="button"
                       onClick={() => applySchedulePreset(preset.id)}
-                      className="rounded-lg border border-slate-200/90 bg-white hover:border-[#D9232D] hover:text-[#D9232D] px-2.5 py-1 text-[10px] font-bold text-slate-600 transition-colors"
+                      className="rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.06] hover:text-[#007AFF] hover:ring-[#007AFF]/40 transition-colors"
                     >
                       {preset.label}
                     </button>
@@ -1202,14 +1185,14 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="min-w-0">
                     <div className="flex items-center justify-between">
-                      <label htmlFor="banner-starts-at" className="text-[11px] font-bold text-slate-700">
+                      <label htmlFor="banner-starts-at" className="text-[11px] font-semibold text-[#1C1C1E]">
                         Start date &amp; time
                       </label>
                       {draft.startsAt && (
                         <button
                           type="button"
                           onClick={() => setField('startsAt', '')}
-                          className="text-[10px] font-bold text-slate-400 hover:text-slate-600"
+                          className="text-[11px] font-semibold text-[#007AFF]"
                         >
                           Clear
                         </button>
@@ -1220,23 +1203,23 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                       type="datetime-local"
                       value={draft.startsAt || ''}
                       onChange={(event) => setField('startsAt', event.target.value)}
-                      className="mt-1 min-h-9 w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-base font-semibold text-slate-900 focus:border-[#D9232D] focus:outline-none sm:text-xs"
+                      className="mt-1 min-h-10 w-full rounded-xl bg-white px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.06] focus:ring-2 focus:ring-[#007AFF]/35 focus:outline-none sm:text-xs"
                     />
-                    <span className="mt-1 block text-[10px] text-slate-400">
+                    <span className="mt-1 block text-[10px] text-[#8E8E93]">
                       Leave blank to start immediately
                     </span>
                   </div>
 
                   <div className="min-w-0">
                     <div className="flex items-center justify-between">
-                      <label htmlFor="banner-ends-at" className="text-[11px] font-bold text-slate-700">
+                      <label htmlFor="banner-ends-at" className="text-[11px] font-semibold text-[#1C1C1E]">
                         End date &amp; time
                       </label>
                       {draft.endsAt && (
                         <button
                           type="button"
                           onClick={() => setField('endsAt', '')}
-                          className="text-[10px] font-bold text-slate-400 hover:text-slate-600"
+                          className="text-[11px] font-semibold text-[#007AFF]"
                         >
                           Clear
                         </button>
@@ -1248,25 +1231,25 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                       value={draft.endsAt || ''}
                       min={draft.startsAt || undefined}
                       onChange={(event) => setField('endsAt', event.target.value)}
-                      className="mt-1 min-h-9 w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-base font-semibold text-slate-900 focus:border-[#D9232D] focus:outline-none sm:text-xs"
+                      className="mt-1 min-h-10 w-full rounded-xl bg-white px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.06] focus:ring-2 focus:ring-[#007AFF]/35 focus:outline-none sm:text-xs"
                     />
-                    <span className="mt-1 block text-[10px] text-slate-400">
+                    <span className="mt-1 block text-[10px] text-[#8E8E93]">
                       Leave blank to run indefinitely
                     </span>
                   </div>
                 </div>
 
                 {scheduleError && (
-                  <p role="alert" className="rounded-xl bg-red-50 border border-red-200/80 px-3 py-2 text-[11px] font-bold text-red-600">
+                  <p role="alert" className="rounded-xl bg-[#FF3B30]/10 px-3 py-2 text-[12px] font-semibold text-[#D70015]">
                     {scheduleError}
                   </p>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3 py-1.5 text-[10.5px] ring-1 ring-slate-200/80">
-                  <span className="min-w-0 truncate font-semibold text-slate-600">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-[11px] ring-1 ring-black/[0.05]">
+                  <span className="min-w-0 truncate font-medium text-[#6E6E73]">
                     {formatBannerScheduleWindow(draft.startsAt, draft.endsAt)}
                   </span>
-                  <span className="shrink-0 font-extrabold text-slate-800">
+                  <span className="shrink-0 font-semibold text-[#1C1C1E]">
                     Status: {draftBadgeMeta.label}
                   </span>
                 </div>
@@ -1274,12 +1257,12 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="min-w-0">
-                  <label className="block text-[11px] font-bold text-slate-700">
+                  <label className="block text-[12px] font-semibold text-[#1C1C1E]">
                     Button label
                     <input
                       value={draft.buttonLabel}
                       onChange={(event) => setField('buttonLabel', event.target.value)}
-                      className="mt-1 min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-base font-semibold text-slate-900 focus:border-[#D9232D] focus:bg-white focus:outline-none sm:text-xs"
+                      className="mt-1 min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 focus:outline-none sm:text-[13px]"
                     />
                   </label>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -1288,10 +1271,10 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                         key={preset}
                         type="button"
                         onClick={() => setField('buttonLabel', preset)}
-                        className={`min-h-7 rounded-lg px-2 py-1 text-[10px] font-bold transition-colors ${
+                        className={`min-h-7 rounded-lg px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
                           draft.buttonLabel === preset
-                            ? 'bg-[#D9232D] text-white'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                            ? 'bg-[#007AFF] text-white'
+                            : 'bg-[#F2F2F7] text-[#6E6E73] hover:bg-[#E5E5EA]'
                         }`}
                       >
                         {preset}
@@ -1300,16 +1283,16 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                   </div>
                 </div>
 
-                <label className="flex min-h-9 cursor-pointer items-center gap-2.5 self-start rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-bold text-slate-700 sm:mt-5">
+                <label className="flex min-h-10 cursor-pointer items-center gap-2.5 self-start rounded-xl bg-[#F2F2F7] px-3.5 py-2.5 text-xs font-semibold text-[#1C1C1E] sm:mt-5">
                   <input
                     type="checkbox"
                     checked={draft.active}
                     onChange={(event) => setField('active', event.target.checked)}
-                    className="h-4 w-4 accent-[#D9232D]"
+                    className="h-4 w-4 accent-[#007AFF]"
                   />
                   <div>
-                    <span className="block text-xs font-extrabold text-slate-900">Enabled</span>
-                    <span className="block text-[10px] font-medium text-slate-500">
+                    <span className="block text-[13px] font-semibold text-[#1C1C1E]">Enabled</span>
+                    <span className="block text-[11px] font-normal text-[#6E6E73]">
                       Uncheck to pause regardless of schedule
                     </span>
                   </div>
@@ -1318,20 +1301,20 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
             </div>
             </div>
 
-            <div className="flex shrink-0 items-center justify-end gap-2 border-t border-slate-100 bg-white px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-5">
+            <div className="flex shrink-0 items-center justify-end gap-2 border-t border-[#E5E5EA] bg-[#F2F2F7]/90 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:px-5">
               <button
                 type="button"
                 onClick={() => {
                   setScheduleError('');
                   setDraft(null);
                 }}
-                className="min-h-9 rounded-xl border border-slate-200 px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                className="min-h-10 rounded-[12px] bg-white px-4 py-2 text-[13px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08] hover:bg-[#F2F2F7]"
               >
                 Cancel
               </button>
               <button
                 disabled={saving}
-                className="banner-cta-shine inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl bg-[#D9232D] hover:bg-[#B91C1C] px-4 py-1.5 text-xs font-bold text-white shadow-xs transition-all active:scale-[0.98] disabled:opacity-50"
+                className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[12px] bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-50"
               >
                 {saving && <LoaderCircle className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
                 {saving ? 'Saving…' : 'Save banner'}
@@ -1460,33 +1443,32 @@ export function NotificationsView({
 
   return (
     <section>
-      <div className="relative mb-4 overflow-hidden rounded-2xl border border-slate-200/85 bg-gradient-to-br from-white via-white to-rose-50/35 p-3.5 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.08)] sm:p-4">
+      <div className="mb-4 overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200/70 bg-red-50/80 px-2 py-0.5 text-[9.5px] font-black uppercase tracking-[0.14em] text-[#D9232D]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D9232D]" />
+            <p className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
               Activity center
-            </span>
-            <h2 className="mt-1.5 font-display text-lg font-black tracking-tight text-slate-900 md:text-xl">
+            </p>
+            <h2 className="mt-0.5 text-[24px] font-bold tracking-[-0.025em] text-[#1C1C1E] sm:text-[28px]">
               Notifications
             </h2>
-            <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+            <p className="mt-1 text-[13px] text-[#6E6E73]">
               Compose an in-app campaign, then review notifications addressed to this administrator account.
             </p>
           </div>
           <button
             onClick={onReadAll}
-            className="min-h-9 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-700 shadow-2xs transition hover:border-red-200 hover:bg-red-50/40 hover:text-[#D9232D]"
+            className="min-h-9 rounded-full bg-[#007AFF]/10 px-4 py-1.5 text-[13px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15"
           >
             Mark all as read
           </button>
         </div>
 
-        <div className="mt-3.5 border-t border-slate-100 pt-3">
+        <div className="mt-3.5 border-t border-[#E5E5EA] pt-3">
           <div
             role="tablist"
             aria-label="Filter notifications by category"
-            className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-xl bg-slate-100/90 p-1"
+            className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-xl bg-[#F2F2F7] p-1"
           >
             {categoryOptions.map((category) => {
               const active = categoryFilter === category;
@@ -1498,14 +1480,14 @@ export function NotificationsView({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setCategoryFilter(category)}
-                  className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 py-1 text-[11px] font-bold transition-all whitespace-nowrap ${
+                  className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 py-1 text-[12px] font-semibold transition-all whitespace-nowrap ${
                     active
-                      ? 'bg-white text-[#D9232D] shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-[#007AFF] shadow-xs'
+                      : 'text-[#6E6E73] hover:text-[#1C1C1E]'
                   }`}
                 >
                   <span>{category}</span>
-                  <span className={`text-[10px] tabular-nums ${active ? 'text-[#D9232D]/75' : 'text-slate-400'}`}>
+                  <span className={`text-[10.5px] tabular-nums ${active ? 'text-[#007AFF]/80' : 'text-[#8E8E93]'}`}>
                     {count}
                   </span>
                 </button>
@@ -1525,48 +1507,48 @@ export function NotificationsView({
       <section className="mb-6">
         <div className="mb-2.5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div className="min-w-0">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#D9232D]">Sent campaigns</p>
-            <h3 className="mt-0.5 font-display text-sm font-black text-slate-900">Notifications sent to customers</h3>
-            <p className="mt-0.5 text-[11px] font-medium text-slate-500">Delete a campaign to remove it from every recipient’s inbox.</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">Sent campaigns</p>
+            <h3 className="mt-0.5 text-[16px] font-bold text-[#1C1C1E]">Notifications sent to customers</h3>
+            <p className="mt-0.5 text-[12px] text-[#6E6E73]">Delete a campaign to remove it from every recipient’s inbox.</p>
           </div>
-          <button type="button" onClick={() => void refreshCampaigns()} disabled={campaignsLoading} className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700 shadow-2xs transition hover:bg-slate-50 disabled:opacity-50 sm:self-auto">
-            <RefreshCw className={`h-3.5 w-3.5 ${campaignsLoading ? 'animate-spin text-[#D9232D]' : ''}`} aria-hidden="true" />
+          <button type="button" onClick={() => void refreshCampaigns()} disabled={campaignsLoading} className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#007AFF] ring-1 ring-black/[0.06] transition hover:bg-[#F2F2F7] disabled:opacity-50 sm:self-auto">
+            <RefreshCw className={`h-3.5 w-3.5 ${campaignsLoading ? 'animate-spin text-[#007AFF]' : ''}`} aria-hidden="true" />
             {campaignsLoading ? 'Refreshing…' : 'Refresh history'}
           </button>
         </div>
-        {campaignsError && <p role="alert" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-800">{campaignsError}</p>}
-        <div className="overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)]">
+        {campaignsError && <p role="alert" className="mb-3 rounded-2xl bg-[#FF9500]/10 px-3.5 py-2.5 text-[12px] font-medium text-[#9A5B00] ring-1 ring-[#FF9500]/25">{campaignsError}</p>}
+        <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           {campaignsLoading ? (
-            <div className="divide-y divide-slate-100 p-3.5 space-y-2.5">
+            <div className="divide-y divide-[#E5E5EA] p-3.5 space-y-2.5">
               <p className="sr-only">Loading sent notifications…</p>
               {Array.from({ length: 2 }).map((_, idx) => (
                 <div key={idx} className="flex items-center gap-3 py-1.5">
-                  <div className="h-12 w-14 shrink-0 rounded-xl bg-slate-200/80 animate-shimmer" />
+                  <div className="h-12 w-14 shrink-0 rounded-xl bg-[#E5E5EA] animate-shimmer" />
                   <div className="min-w-0 flex-1 space-y-2">
-                    <div className="h-3.5 w-44 max-w-full rounded-lg bg-slate-200/80 animate-shimmer" />
-                    <div className="h-3 w-64 max-w-full rounded-lg bg-slate-200/65 animate-shimmer" />
+                    <div className="h-3.5 w-44 max-w-full rounded-lg bg-[#E5E5EA] animate-shimmer" />
+                    <div className="h-3 w-64 max-w-full rounded-lg bg-[#F2F2F7] animate-shimmer" />
                   </div>
                 </div>
               ))}
             </div>
           ) : filteredCampaigns.length ? (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-[#E5E5EA]">
               {filteredCampaigns.map((campaign) => (
-                <article id={`admin-campaign-${campaign.campaign_id}`} key={campaign.campaign_id} className="flex min-w-0 flex-col gap-3 p-3.5 transition-colors hover:bg-slate-50/70 sm:flex-row sm:items-center">
+                <article id={`admin-campaign-${campaign.campaign_id}`} key={campaign.campaign_id} className="flex min-w-0 flex-col gap-3 p-4 transition-colors hover:bg-[#F2F2F7]/50 sm:flex-row sm:items-center">
                   {campaign.image_url ? (
                     <img src={campaign.image_url} alt="" className="h-12 w-16 shrink-0 rounded-xl object-cover shadow-2xs" />
                   ) : (
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-rose-50 text-[#D9232D] ring-1 ring-rose-100"><Bell className="h-4 w-4" /></span>
+                    <span className="ios-icon-tile grid h-10 w-10 shrink-0 place-items-center bg-[#FF3B30] text-white"><Bell className="h-4 w-4" /></span>
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="max-w-full break-words text-xs font-black text-slate-900 sm:truncate sm:text-sm">{campaign.title}</h4>
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-slate-600">{campaign.kind}</span>
+                      <h4 className="max-w-full break-words text-[14px] font-semibold text-[#1C1C1E] sm:truncate">{campaign.title}</h4>
+                      <span className="rounded-full bg-[#F2F2F7] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#6E6E73]">{campaign.kind}</span>
                     </div>
-                    <p className="mt-0.5 line-clamp-2 break-words text-[11px] leading-relaxed text-slate-600">{campaign.body}</p>
-                    <p className="mt-1.5 text-[10px] font-semibold text-slate-400 tabular-nums">{campaign.recipient_count} recipient{campaign.recipient_count === 1 ? '' : 's'} · {dateLabel(campaign.created_at)}</p>
+                    <p className="mt-0.5 line-clamp-2 break-words text-[12px] leading-relaxed text-[#6E6E73]">{campaign.body}</p>
+                    <p className="mt-1.5 text-[11px] font-medium text-[#8E8E93] tabular-nums">{campaign.recipient_count} recipient{campaign.recipient_count === 1 ? '' : 's'} · {dateLabel(campaign.created_at)}</p>
                   </div>
-                  <button type="button" onClick={() => setPendingCampaign(campaign)} className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-white px-3 py-1.5 text-[11px] font-black text-red-700 shadow-2xs transition hover:bg-red-50">
+                  <button type="button" onClick={() => setPendingCampaign(campaign)} className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#FF3B30]/10 px-3 py-1.5 text-[12px] font-semibold text-[#FF3B30] transition hover:bg-[#FF3B30]/15">
                     <Trash2 className="h-3.5 w-3.5" />Delete for everyone
                   </button>
                 </article>
@@ -1574,13 +1556,13 @@ export function NotificationsView({
             </div>
           ) : (
             <div className="p-9 text-center">
-              <span className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-slate-50 text-slate-400"><Bell className="h-4 w-4" /></span>
-              <p className="mt-2.5 text-xs font-extrabold text-slate-700">
+              <span className="ios-icon-tile mx-auto grid h-10 w-10 place-items-center bg-[#8E8E93] text-white"><Bell className="h-4 w-4" /></span>
+              <p className="mt-2.5 text-[14px] font-semibold text-[#1C1C1E]">
                 {campaigns.length > 0 && categoryFilter !== 'All'
                   ? `No ${categoryFilter.toLowerCase()} campaigns found`
                   : 'No active sent notifications'}
               </p>
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-1 text-[12px] text-[#8E8E93]">
                 {campaigns.length > 0 && categoryFilter !== 'All'
                   ? 'Switch category filters to view all sent campaigns.'
                   : 'Notifications you send will appear here for up to 7 days.'}
@@ -1589,7 +1571,7 @@ export function NotificationsView({
                 <button
                   type="button"
                   onClick={() => setCategoryFilter('All')}
-                  className="mt-3 min-h-9 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                  className="mt-3 min-h-9 rounded-full bg-[#007AFF]/10 px-4 py-1.5 text-[12px] font-semibold text-[#007AFF] hover:bg-[#007AFF]/15"
                 >
                   Show all categories
                 </button>
@@ -1599,29 +1581,29 @@ export function NotificationsView({
         </div>
       </section>
       <div className="mb-2.5 mt-6">
-        <p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">Admin inbox</p>
-        <h3 className="mt-0.5 font-display text-sm font-black text-slate-900">Notifications for this administrator</h3>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">Admin inbox</p>
+        <h3 className="mt-0.5 text-[16px] font-bold text-[#1C1C1E]">Notifications for this administrator</h3>
       </div>
-      <div className="overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)]">
+      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
         {filteredInboxNotifications.length ? (
           filteredInboxNotifications.map((item) => (
             <article
               key={item.id}
-              className={`flex flex-wrap items-start gap-3 border-b border-slate-100 p-3.5 last:border-0 sm:flex-nowrap sm:gap-3 ${item.read_at ? 'bg-white' : 'bg-red-50/35'}`}
+              className={`flex flex-wrap items-start gap-3 border-b border-[#E5E5EA] p-4 last:border-0 sm:flex-nowrap sm:gap-3 ${item.read_at ? 'bg-white' : 'bg-[#007AFF]/[0.04]'}`}
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-red-50 text-[#D9232D] ring-1 ring-red-100">
+              <span className="ios-icon-tile grid h-8 w-8 shrink-0 place-items-center bg-[#007AFF] text-white">
                 <Bell className="h-4 w-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="break-words text-xs font-black text-slate-900">{item.title}</p>
-                <p className="mt-0.5 break-words text-[11px] leading-relaxed text-slate-600">{item.body}</p>
+                <p className="break-words text-[13px] font-semibold text-[#1C1C1E]">{item.title}</p>
+                <p className="mt-0.5 break-words text-[12px] leading-relaxed text-[#6E6E73]">{item.body}</p>
                 {item.image_url && <img src={item.image_url} alt="" className="mt-2.5 max-h-28 max-w-full w-auto rounded-xl object-cover shadow-2xs" />}
-                <p className="mt-1.5 text-[10px] font-medium text-slate-400">{dateLabel(item.created_at)}</p>
+                <p className="mt-1.5 text-[11px] text-[#8E8E93]">{dateLabel(item.created_at)}</p>
               </div>
               {!item.read_at && (
                 <button
                   onClick={() => onRead(item.id)}
-                  className="min-h-8 shrink-0 self-center rounded-lg bg-red-50 px-2.5 py-1 text-[11px] font-extrabold text-[#D9232D] transition hover:bg-red-100"
+                  className="min-h-8 shrink-0 self-center rounded-full bg-[#007AFF]/10 px-3 py-1 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15"
                 >
                   Mark read
                 </button>
@@ -1746,25 +1728,24 @@ export function ReportsView({
   const maxLeaderQty = Math.max(1, ...leaders.map((leader) => leader.quantity));
   return (
     <section>
-      <div className="relative mb-4 overflow-hidden rounded-2xl border border-slate-200/85 bg-gradient-to-br from-white via-white to-rose-50/35 p-3.5 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.08)] sm:p-4">
+      <div className="mb-4 overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200/70 bg-red-50/80 px-2 py-0.5 text-[9.5px] font-black uppercase tracking-[0.14em] text-[#D9232D]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D9232D]" />
+            <p className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
               Business intelligence
-            </span>
-            <h2 className="mt-1.5 font-display text-lg font-black tracking-tight text-slate-900 md:text-xl">
+            </p>
+            <h2 className="mt-0.5 text-[24px] font-bold tracking-[-0.025em] text-[#1C1C1E] sm:text-[28px]">
               Reports
             </h2>
-            <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+            <p className="mt-1 text-[13px] text-[#6E6E73]">
               Aggregate figures from the admin metrics RPC and the latest 100 orders.
             </p>
           </div>
           <button
             onClick={onExport}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-slate-800"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-[14px] bg-[#007AFF] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98]"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-4 w-4" />
             Export CSV
           </button>
         </div>
@@ -1776,10 +1757,10 @@ export function ReportsView({
         <Summary label="Customers" value={metrics?.total_customers ?? 0} />
       </div>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <div className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)] sm:p-5">
+        <div className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="flex items-center justify-between">
-            <h3 className="font-display text-sm font-black text-slate-900">Order status summary</h3>
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 tabular-nums">
+            <h3 className="text-[16px] font-bold text-[#1C1C1E]">Order status summary</h3>
+            <span className="rounded-full bg-[#F2F2F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#6E6E73] tabular-nums">
               {orders.length} analyzed
             </span>
           </div>
@@ -1797,15 +1778,15 @@ export function ReportsView({
               const pct = orders.length ? Math.round((count / orders.length) * 100) : 0;
               return (
                 <div key={status}>
-                  <div className="mb-1 flex justify-between text-[11px]">
-                    <span className="font-extrabold text-slate-700">{status.replaceAll('_', ' ')}</span>
-                    <span className="font-bold text-slate-500 tabular-nums">
+                  <div className="mb-1 flex justify-between text-[12px]">
+                    <span className="font-semibold text-[#1C1C1E]">{status.replaceAll('_', ' ')}</span>
+                    <span className="font-medium text-[#6E6E73] tabular-nums">
                       {count} · {pct}%
                     </span>
                   </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-[#F2F2F7]">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#D9232D] to-rose-400 transition-all duration-300"
+                      className="h-full rounded-full bg-[#007AFF] transition-all duration-300"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -1815,14 +1796,14 @@ export function ReportsView({
           </div>
           <button
             onClick={() => onNavigate('orders')}
-            className="mt-4 inline-flex items-center gap-1 rounded-xl bg-red-50 px-3 py-1.5 text-[11px] font-extrabold text-[#D9232D] transition hover:bg-red-100"
+            className="mt-4 inline-flex items-center gap-1 rounded-full bg-[#007AFF]/10 px-3.5 py-1.5 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15"
           >
             Open orders →
           </button>
         </div>
-        <div className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)] sm:p-5">
-          <h3 className="font-display text-sm font-black text-slate-900">Top selling products</h3>
-          <div className="mt-2.5 divide-y divide-slate-100">
+        <div className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <h3 className="text-[16px] font-bold text-[#1C1C1E]">Top selling products</h3>
+          <div className="mt-2.5 divide-y divide-[#E5E5EA]">
             {leaders.map((leader, idx) => {
               const sharePct = Math.max(12, Math.round((leader.quantity / maxLeaderQty) * 100));
               return (
@@ -1830,30 +1811,30 @@ export function ReportsView({
                   <div className="flex items-center gap-2.5">
                     <div className="relative shrink-0">
                       <TopProductThumbnail src={leader.image} alt={leader.name} />
-                      <span className="absolute -left-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-md bg-[#D9232D] font-mono text-[9.5px] font-black text-white shadow-xs ring-2 ring-white">
+                      <span className="absolute -left-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-md bg-[#007AFF] font-mono text-[9.5px] font-bold text-white shadow-xs ring-2 ring-white">
                         0{idx + 1}
                       </span>
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="min-w-0 truncate text-xs font-extrabold text-slate-900">
+                        <span className="min-w-0 truncate text-[13px] font-semibold text-[#1C1C1E]">
                           {leader.name}
                         </span>
-                        <b className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-black text-emerald-700 tabular-nums">
+                        <b className="shrink-0 rounded-full bg-[#34C759]/12 px-2 py-0.5 text-[10.5px] font-semibold text-[#248A3D] tabular-nums">
                           {leader.quantity} sold
                         </b>
                       </div>
-                      <div className="mt-0.5 flex items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-400">
+                      <div className="mt-0.5 flex items-center justify-between gap-2 text-[11px] text-[#8E8E93]">
                         <span className="truncate">{leader.categoryLabel || 'Seat cover & accessory'}</span>
                         {leader.revenue > 0 && (
-                          <span className="shrink-0 font-bold text-slate-600 tabular-nums">
+                          <span className="shrink-0 font-semibold text-[#1C1C1E] tabular-nums">
                             {money(leader.revenue)}
                           </span>
                         )}
                       </div>
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#F2F2F7]">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#D9232D] to-rose-400"
+                          className="h-full rounded-full bg-[#007AFF]"
                           style={{ width: `${sharePct}%` }}
                         />
                       </div>
@@ -1863,20 +1844,20 @@ export function ReportsView({
               );
             })}
             {!leaders.length && (
-              <p className="py-8 text-center text-xs font-semibold text-slate-400">
+              <p className="py-8 text-center text-[13px] text-[#8E8E93]">
                 No completed or paid item data in the latest 100 orders.
               </p>
             )}
           </div>
           <button
             onClick={() => onNavigate('products')}
-            className="mt-4 inline-flex items-center gap-1 rounded-xl bg-red-50 px-3 py-1.5 text-[11px] font-extrabold text-[#D9232D] transition hover:bg-red-100"
+            className="mt-4 inline-flex items-center gap-1 rounded-full bg-[#007AFF]/10 px-3.5 py-1.5 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15"
           >
             Open products →
           </button>
         </div>
       </div>
-      <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/80 p-3 text-[11px] leading-relaxed text-blue-800">
+      <div className="mt-4 rounded-2xl bg-[#007AFF]/[0.06] p-3.5 text-[12px] leading-relaxed text-[#0051A8] ring-1 ring-[#007AFF]/15">
         <b>Data note:</b> KPI totals come from the secured database function. Product/status
         breakdowns are calculated from the most recent 100 order rows currently loaded.
       </div>
@@ -1886,10 +1867,9 @@ export function ReportsView({
 
 function Summary({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-slate-200/85 bg-white p-3.5 shadow-[0_6px_20px_-14px_rgba(15,23,42,0.07)]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#D9232D]/80 to-rose-300/40" />
-      <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">{label}</p>
-      <p className="mt-1 font-display text-lg font-black text-slate-900 tabular-nums sm:text-xl">{value}</p>
+    <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+      <p className="text-[12px] font-medium text-[#6E6E73]">{label}</p>
+      <p className="mt-1 text-[24px] font-bold tracking-[-0.02em] text-[#1C1C1E] tabular-nums">{value}</p>
     </div>
   );
 }

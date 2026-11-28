@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Scissors, Layers, ShoppingBag, Bike, CarFront, Type } from 'lucide-react';
 import { VEHICLE_BRANDS } from '../data/products';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { Product } from '../types';
 
 interface CustomSeatBuilderProps {
@@ -93,33 +93,32 @@ export const CustomSeatBuilder: React.FC<CustomSeatBuilderProps> = ({
           animate={{ y: 0 }}
           exit={{ y: '100%' }}
           transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-          className="relative w-full max-w-full sm:max-w-[440px] h-full sm:h-auto sm:max-h-[92dvh] bg-white rounded-none sm:rounded-2xl shadow-2xl flex flex-col z-10 overflow-hidden overflow-x-hidden sm:border sm:border-slate-200/85"
+          className="ios-glass-sheet relative w-full max-w-full sm:max-w-[440px] h-full sm:h-auto sm:max-h-[92dvh] rounded-none sm:rounded-[28px] flex flex-col z-10 overflow-hidden overflow-x-hidden text-[#1C1C1E]"
         >
-          {/* Vignette Top Bar */}
-          <div className="relative isolate flex shrink-0 justify-between items-center gap-2.5 overflow-hidden bg-[#090808] px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 text-white">
-            <VignetteBarBackdrop variant="top" />
+          {/* Apple iOS Classic Glass Top Bar */}
+          <div className="ios-glass-bar relative isolate flex shrink-0 justify-between items-center gap-2.5 overflow-hidden px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 text-[#1C1C1E]">
             <div className="relative z-10 flex min-w-0 items-center gap-2.5">
-              <div className="w-8.5 h-8.5 shrink-0 rounded-full bg-white/14 border border-white/18 backdrop-blur-md flex items-center justify-center text-white">
+              <div className="w-8.5 h-8.5 shrink-0 rounded-xl bg-[#007AFF]/12 flex items-center justify-center text-[#007AFF]">
                 <Scissors className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-[14.5px] font-extrabold tracking-tight leading-tight truncate text-white">
+                <h3 className="text-[14.5px] font-extrabold tracking-tight leading-tight truncate text-[#1C1C1E]">
                   Custom Seat &amp; Godi Studio
                 </h3>
-                <p className="text-[11px] text-white/70 truncate">Tailored by master craftsmen at Rofik Godi</p>
+                <p className="text-[11px] text-[#636366] truncate">Tailored by master craftsmen at Rofik Godi</p>
               </div>
             </div>
             <button
               onClick={onClose}
               aria-label="Close custom seat studio"
-              className="relative z-10 h-9 w-9 shrink-0 rounded-full border border-white/18 bg-white/14 hover:bg-white/22 text-white backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+              className="ios-glass-pill relative z-10 h-9 w-9 shrink-0 rounded-full text-[#1C1C1E] hover:bg-white/95 flex items-center justify-center transition-colors cursor-pointer active:scale-95"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Form Options Body */}
-          <div className="relative -mt-px min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto no-scrollbar bg-white text-slate-800">
+          <div className="ios-glass-canvas relative -mt-px min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto no-scrollbar text-[#1C1C1E]">
             <VignettePageCurtain className="h-[200px] sm:h-[220px]" />
             <div className="relative z-10 px-4 pt-3.5 pb-5 space-y-4">
             {/* Step 1: Vehicle selection */}

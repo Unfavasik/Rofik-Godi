@@ -41,7 +41,7 @@ function BrandLogo({ brand }: { brand: string }) {
   const url = getBrandLogoUrl(brand);
   if (!url || failed) {
     return (
-      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-slate-100 text-[8px] font-black text-[#D71920]">
+      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#F2F2F7] text-[8px] font-bold text-[#007AFF]">
         {getBrandInitials(brand)}
       </span>
     );
@@ -187,107 +187,106 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
 
   return (
     <section className="space-y-4">
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200/85 bg-gradient-to-br from-white via-white to-rose-50/35 p-3.5 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.08)] sm:p-4">
+      <div className="overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200/70 bg-red-50/80 px-2 py-0.5 text-[9.5px] font-black uppercase tracking-[0.14em] text-[#D9232D]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D9232D]" />
+            <p className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
               Vehicle fitment catalog
-            </span>
-            <h2 className="mt-1.5 font-display text-lg font-black tracking-tight text-slate-900 md:text-xl">
+            </p>
+            <h2 className="mt-0.5 text-[24px] font-bold tracking-[-0.025em] text-[#1C1C1E] sm:text-[28px]">
               Vehicle models
             </h2>
-            <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+            <p className="mt-1 text-[13px] text-[#6E6E73]">
               Manage Bike and Scooter companies, fitment models, and storefront visibility.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700 shadow-2xs tabular-nums">
+            <span className="rounded-full bg-[#F2F2F7] px-3 py-1.5 text-[12px] font-semibold text-[#1C1C1E] tabular-nums">
               {models.length} total models
             </span>
             <button
               type="button"
               onClick={() => void refresh()}
               aria-label="Refresh vehicle catalog"
-              className="grid size-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:border-red-200 hover:bg-red-50/40 hover:text-[#D9232D]"
+              className="grid size-9 place-items-center rounded-full bg-[#F2F2F7] text-[#007AFF] transition hover:bg-[#E5E5EA]"
             >
-              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-[#D9232D]' : ''}`} />
+              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-[#007AFF]' : ''}`} />
             </button>
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr] lg:items-start">
-        <div className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-3.5 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)] sm:p-4">
-          <div className="mb-3 flex items-center gap-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#D9232D] to-[#991B1B] text-white shadow-sm shadow-red-500/20">
+        <div className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <div className="mb-3.5 flex items-center gap-2.5">
+            <span className="ios-icon-tile grid size-8 shrink-0 place-items-center bg-[#007AFF] text-white">
               <Plus className="h-4 w-4" />
             </span>
             <div>
-              <h3 className="font-display text-sm font-extrabold leading-tight text-slate-900">
+              <h3 className="text-[15px] font-bold leading-tight text-[#1C1C1E]">
                 Create a New Fitment Model
               </h3>
-              <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+              <p className="mt-0.5 text-[12px] text-[#6E6E73]">
                 Add a vehicle, company and model with image.
               </p>
             </div>
           </div>
           <div className="space-y-3">
             <label className="block">
-              <span className="mb-1 block text-[11px] font-bold text-slate-800">
-                Vehicle Type <b className="text-[#D9232D]">*</b>
+              <span className="mb-1 block text-[12px] font-semibold text-[#1C1C1E]">
+                Vehicle Type <b className="text-[#FF3B30]">*</b>
               </span>
               <span className="relative block">
-                <Bike className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D9232D]" />
+                <Bike className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#007AFF]" />
                 <select
                   value={type}
                   onChange={(event) => setType(event.target.value as VehicleCatalogType)}
-                  className="min-h-9 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/70 py-1.5 pl-9 pr-9 text-base font-semibold text-slate-800 outline-none transition focus:border-[#D9232D] focus:bg-white focus:ring-2 focus:ring-red-100 sm:text-xs"
+                  className="min-h-10 w-full appearance-none rounded-xl bg-[#F2F2F7] py-2 pl-9 pr-9 text-base font-medium text-[#1C1C1E] outline-none ring-1 ring-black/[0.05] transition focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px]"
                 >
                   <option value="bike">Bike</option>
                   <option value="scooter">Scooty / Scooter</option>
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8E93]" />
               </span>
             </label>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <label className="block min-w-0">
-                <span className="mb-1 block text-[11px] font-bold text-slate-800">
-                  Company <b className="text-[#D9232D]">*</b>
+                <span className="mb-1 block text-[12px] font-semibold text-[#1C1C1E]">
+                  Company <b className="text-[#FF3B30]">*</b>
                 </span>
                 <input
                   value={brand}
                   onChange={(event) => setBrand(event.target.value)}
                   placeholder="Company name"
-                  className="min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-base font-semibold text-slate-800 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-[#D9232D] focus:bg-white focus:ring-2 focus:ring-red-100 sm:text-xs"
+                  className="min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-base font-medium text-[#1C1C1E] outline-none ring-1 ring-black/[0.05] transition placeholder:font-normal placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px]"
                 />
               </label>
               <label className="block min-w-0">
-                <span className="mb-1 block text-[11px] font-bold text-slate-800">
-                  Model <b className="text-[#D9232D]">*</b>
+                <span className="mb-1 block text-[12px] font-semibold text-[#1C1C1E]">
+                  Model <b className="text-[#FF3B30]">*</b>
                 </span>
                 <input
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   placeholder="Model name"
-                  className="min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-base font-semibold text-slate-800 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-[#D9232D] focus:bg-white focus:ring-2 focus:ring-red-100 sm:text-xs"
+                  className="min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-base font-medium text-[#1C1C1E] outline-none ring-1 ring-black/[0.05] transition placeholder:font-normal placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px]"
                 />
               </label>
             </div>
             <div>
-              <p className="mb-1 text-[11px] font-bold text-slate-800">
-                Model Image <span className="font-normal text-slate-400">(Optional)</span>
+              <p className="mb-1 text-[12px] font-semibold text-[#1C1C1E]">
+                Model Image <span className="font-normal text-[#8E8E93]">(Optional)</span>
               </p>
               <button
                 type="button"
                 onClick={() => createImageInputRef.current?.click()}
-                className="flex min-h-[72px] w-full flex-col items-center justify-center rounded-xl border border-dashed border-red-200 bg-red-50/20 px-3 py-2.5 text-center transition hover:border-[#D9232D] hover:bg-red-50/50"
+                className="flex min-h-[76px] w-full flex-col items-center justify-center rounded-xl border border-dashed border-[#007AFF]/40 bg-[#007AFF]/[0.04] px-3 py-3 text-center transition hover:border-[#007AFF] hover:bg-[#007AFF]/[0.08]"
               >
-                <ImagePlus className="h-5 w-5 text-[#D9232D]" />
-                <span className="mt-1 text-[11px] font-bold text-slate-700">
+                <ImagePlus className="h-5 w-5 text-[#007AFF]" />
+                <span className="mt-1 text-[12px] font-semibold text-[#1C1C1E]">
                   {imageFile?.name || 'Tap to upload image'}
                 </span>
-                <span className="text-[10px] font-medium text-slate-400">
+                <span className="text-[11px] text-[#8E8E93]">
                   Any size · auto-cropped to 800×600 WebP (Max 5MB)
                 </span>
               </button>
@@ -308,9 +307,9 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
               type="button"
               onClick={() => void addModel()}
               disabled={creating}
-              className="banner-cta-shine group/cta inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-[#D9232D] py-2 text-xs font-extrabold text-white shadow-sm shadow-red-600/20 transition hover:bg-red-700 hover:shadow-md active:scale-[0.98] disabled:cursor-wait disabled:opacity-60"
+              className="group/cta inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-[14px] bg-[#007AFF] py-2.5 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] disabled:cursor-wait disabled:opacity-60"
             >
-              {creating ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:scale-110" />}
+              {creating ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
               {creating ? 'Adding model…' : 'Add Model'}
             </button>
           </div>
@@ -326,14 +325,14 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search vehicles, models or companies..."
-                className="h-10 w-full rounded-xl border border-slate-200/90 bg-white pl-9 pr-9 text-base font-semibold text-slate-700 shadow-2xs outline-none transition placeholder:text-slate-400 focus:border-[#D9232D] focus:ring-2 focus:ring-red-100 sm:text-xs"
+                className="h-10 w-full rounded-xl bg-white pl-9 pr-9 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.06] outline-none transition placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px]"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200"
+                  className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-[#F2F2F7] text-[#6E6E73] transition hover:bg-[#E5E5EA]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -342,14 +341,14 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
             <details className="relative shrink-0">
               <summary
                 aria-label={`Filter models, currently ${visibilityFilter}`}
-                className={`flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-xl px-3.5 shadow-2xs transition [&::-webkit-details-marker]:hidden ${
+                className={`flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-xl px-3.5 transition [&::-webkit-details-marker]:hidden ${
                   visibilityFilter === 'all'
-                    ? 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                    : 'bg-[#D9232D] text-white'
+                    ? 'bg-white text-[#1C1C1E] ring-1 ring-black/[0.06] hover:bg-[#F2F2F7]'
+                    : 'bg-[#007AFF] text-white'
                 }`}
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
-                <span className="text-xs font-extrabold">
+                <span className="text-xs font-semibold">
                   {visibilityFilter === 'all'
                     ? 'Filter'
                     : visibilityFilter === 'active'
@@ -357,7 +356,7 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                       : 'Hidden'}
                 </span>
               </summary>
-              <div className="absolute right-0 top-11 z-20 w-44 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl">
+              <div className="absolute right-0 top-11 z-20 w-44 max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-1.5 ring-1 ring-black/[0.08] shadow-xl">
                 {(
                   [
                     ['all', 'All models', SlidersHorizontal],
@@ -372,10 +371,10 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                       event.currentTarget.closest('details')?.removeAttribute('open');
                       setVisibilityFilter(value);
                     }}
-                    className={`flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-bold transition ${
+                    className={`flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-semibold transition ${
                       visibilityFilter === value
-                        ? 'bg-red-50 text-[#D9232D]'
-                        : 'text-slate-700 hover:bg-slate-50'
+                        ? 'bg-[#007AFF]/10 text-[#007AFF]'
+                        : 'text-[#1C1C1E] hover:bg-[#F2F2F7]'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -387,9 +386,9 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
           </div>
 
           {/* Vehicle Type & Company Selector Card */}
-          <div className="rounded-2xl border border-slate-200/85 bg-white p-4 shadow-2xs space-y-3.5">
+          <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3.5">
             <div>
-              <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
                 01. Choose Vehicle Type
               </h3>
               <div className="mt-2 grid grid-cols-2 gap-2">
@@ -400,10 +399,10 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                     setSelectedBrand('');
                     setShowAllBrands(false);
                   }}
-                  className={`flex min-h-9 items-center justify-center gap-2 rounded-xl border py-1.5 px-3 text-xs font-extrabold transition ${
+                  className={`flex min-h-10 items-center justify-center gap-2 rounded-xl py-2 px-3 text-[13px] font-semibold transition ${
                     selectedType === 'bike'
-                      ? 'border-red-300 bg-red-50 text-[#D9232D] shadow-2xs'
-                      : 'border-slate-200/80 bg-slate-50/60 text-slate-700 hover:bg-white'
+                      ? 'bg-[#007AFF] text-white shadow-xs'
+                      : 'bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]'
                   }`}
                 >
                   <Bike className="h-4 w-4 shrink-0" />
@@ -416,13 +415,13 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                     setSelectedBrand('');
                     setShowAllBrands(false);
                   }}
-                  className={`flex min-h-9 items-center justify-center gap-2 rounded-xl border py-1.5 px-3 text-xs font-extrabold transition ${
+                  className={`flex min-h-10 items-center justify-center gap-2 rounded-xl py-2 px-3 text-[13px] font-semibold transition ${
                     selectedType === 'scooter'
-                      ? 'border-red-300 bg-red-50 text-[#D9232D] shadow-2xs'
-                      : 'border-slate-200/80 bg-slate-50/60 text-slate-700 hover:bg-white'
+                      ? 'bg-[#007AFF] text-white shadow-xs'
+                      : 'bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]'
                   }`}
                 >
-                  <Motorbike className={`h-4 w-4 shrink-0 ${selectedType === 'scooter' ? '' : 'text-amber-500'}`} />
+                  <Motorbike className={`h-4 w-4 shrink-0 ${selectedType === 'scooter' ? '' : 'text-[#FF9500]'}`} />
                   <span className="truncate">Scooty / Scooter</span>
                 </button>
               </div>
@@ -430,9 +429,9 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
 
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
                   02. Choose Company{' '}
-                  <span className="text-[10px] font-semibold text-slate-400 tabular-nums">
+                  <span className="text-[11px] font-normal text-[#8E8E93] tabular-nums">
                     ({typeBrands.length} companies)
                   </span>
                 </h3>
@@ -440,7 +439,7 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                   <button
                     type="button"
                     onClick={() => setShowAllBrands((value) => !value)}
-                    className="min-h-8 px-2 text-xs font-extrabold text-[#D9232D]"
+                    className="min-h-8 px-2 text-xs font-semibold text-[#007AFF]"
                   >
                     {showAllBrands ? 'Show Less' : 'View All'}
                   </button>
@@ -457,17 +456,17 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                       key={item}
                       type="button"
                       onClick={() => setSelectedBrand(active ? '' : item)}
-                      className={`inline-flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold shadow-2xs transition ${
+                      className={`inline-flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[12px] font-semibold transition ${
                         active
-                          ? 'border-red-300 bg-red-50 text-slate-900'
+                          ? 'bg-[#007AFF]/10 text-[#007AFF] ring-2 ring-[#007AFF]'
                           : brandHidden
-                            ? 'border-dashed border-slate-300 bg-slate-50 text-slate-400'
-                            : 'border-slate-200/80 bg-white text-slate-800 hover:border-red-200'
+                            ? 'border border-dashed border-[#C7C7CC] bg-[#F2F2F7] text-[#8E8E93]'
+                            : 'bg-[#F2F2F7]/70 text-[#1C1C1E] ring-1 ring-black/[0.05] hover:bg-[#F2F2F7]'
                       }`}
                     >
                       <BrandLogo brand={item} />
                       <span className="truncate">{item}</span>
-                      {brandHidden && <EyeOff className="h-3 w-3 shrink-0 text-slate-400" />}
+                      {brandHidden && <EyeOff className="h-3 w-3 shrink-0 text-[#8E8E93]" />}
                     </button>
                   );
                 })}
@@ -478,12 +477,12 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                   const visibleCount = brandModels.filter((model) => model.isActive).length;
                   const makeVisible = visibleCount === 0;
                   return (
-                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5">
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F2F2F7] p-3">
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-extrabold text-slate-900">
+                        <p className="truncate text-[13px] font-bold text-[#1C1C1E]">
                           {selectedBrand}
                         </p>
-                        <p className="text-[11px] font-medium text-slate-500 tabular-nums">
+                        <p className="text-[11px] text-[#6E6E73] tabular-nums">
                           {visibleCount}/{brandModels.length} models visible to users
                         </p>
                       </div>
@@ -491,10 +490,10 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                         type="button"
                         onClick={() => void toggleBrandVisibility()}
                         disabled={brandUpdating}
-                        className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition disabled:opacity-60 ${
+                        className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition disabled:opacity-60 ${
                           makeVisible
-                            ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                            : 'bg-red-50 text-[#D9232D] hover:bg-red-100'
+                            ? 'bg-[#34C759]/12 text-[#248A3D] hover:bg-[#34C759]/20'
+                            : 'bg-[#FF3B30]/10 text-[#FF3B30] hover:bg-[#FF3B30]/15'
                         }`}
                       >
                         {brandUpdating ? (
@@ -554,7 +553,7 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                         setSelectedBrand('');
                         setVisibilityFilter('all');
                       }}
-                      className="mt-3 min-h-9 rounded-xl bg-red-50 px-3.5 py-1.5 text-xs font-extrabold text-[#D9232D]"
+                      className="mt-3 min-h-9 rounded-full bg-[#007AFF]/10 px-4 py-1.5 text-xs font-semibold text-[#007AFF]"
                     >
                       Clear filters
                     </button>
@@ -564,20 +563,20 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                     <div
                       key={model.id}
                       className={`group flex min-h-[60px] items-center justify-between gap-2.5 py-2.5 transition-colors sm:gap-3 ${
-                        model.isActive ? '' : 'bg-rose-50/40'
+                        model.isActive ? '' : 'opacity-70'
                       }`}
                     >
                       {model.image ? (
                         <img
                           src={model.image}
                           alt={`${model.brand} ${model.name}`}
-                          className={`h-11 w-16 shrink-0 rounded-xl bg-slate-50 object-cover shadow-2xs ring-1 ring-slate-200/70 ${
+                          className={`h-11 w-16 shrink-0 rounded-xl bg-[#F2F2F7] object-cover ring-1 ring-black/[0.06] ${
                             model.isActive ? '' : 'opacity-60'
                           }`}
                         />
                       ) : (
                         <div
-                          className={`flex h-11 w-16 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-slate-400 ring-1 ring-slate-200/70 ${
+                          className={`flex h-11 w-16 shrink-0 items-center justify-center rounded-xl bg-[#F2F2F7] text-[#8E8E93] ring-1 ring-black/[0.06] ${
                             model.isActive ? '' : 'opacity-60'
                           }`}
                         >
@@ -585,17 +584,17 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                         </div>
                       )}
                       <div className={`min-w-0 flex-1 ${model.isActive ? '' : 'opacity-60'}`}>
-                        <p className="truncate text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-[#8E8E93]">
                           {model.brand}
                         </p>
-                        <p className="truncate text-xs font-extrabold leading-snug text-slate-900 sm:text-sm">
+                        <p className="truncate text-[14px] font-semibold leading-snug text-[#1C1C1E]">
                           {model.name}
                         </p>
                         <p
-                          className={`mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-extrabold ${
+                          className={`mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                             model.isActive
-                              ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70'
-                              : 'bg-slate-100 text-slate-500'
+                              ? 'bg-[#34C759]/12 text-[#248A3D]'
+                              : 'bg-[#F2F2F7] text-[#8E8E93]'
                           }`}
                         >
                           <Eye className="h-2.5 w-2.5" />
@@ -609,25 +608,25 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                             navigate(`/admin/Vehicle/${encodeURIComponent(model.id)}/edit`)
                           }
                           aria-label={`Edit ${model.name}`}
-                          className="grid size-9 place-items-center rounded-xl bg-blue-50 text-blue-600 transition hover:bg-blue-100"
+                          className="grid size-9 place-items-center rounded-xl bg-[#007AFF]/10 text-[#007AFF] transition hover:bg-[#007AFF]/15"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                         </button>
                         <details className="relative">
                           <summary
                             aria-label={`More actions for ${model.name}`}
-                            className="grid size-9 cursor-pointer list-none place-items-center rounded-xl bg-slate-50 text-slate-500 transition hover:bg-slate-100 [&::-webkit-details-marker]:hidden"
+                            className="grid size-9 cursor-pointer list-none place-items-center rounded-xl bg-[#F2F2F7] text-[#6E6E73] transition hover:bg-[#E5E5EA] [&::-webkit-details-marker]:hidden"
                           >
                             <Ellipsis className="h-4 w-4" />
                           </summary>
-                          <div className="absolute right-0 top-10 z-20 w-44 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl">
+                          <div className="absolute right-0 top-10 z-20 w-44 max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-1.5 ring-1 ring-black/[0.08] shadow-xl">
                             <button
                               type="button"
                               onClick={(event) => {
                                 event.currentTarget.closest('details')?.removeAttribute('open');
                                 void toggleModel(model);
                               }}
-                              className="flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-bold text-slate-700 hover:bg-slate-50"
+                              className="flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-semibold text-[#1C1C1E] hover:bg-[#F2F2F7]"
                             >
                               {model.isActive ? (
                                 <EyeOff className="h-3.5 w-3.5" />
@@ -646,10 +645,10 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                                 }
                               }}
                               disabled={uploadingModelId === model.id}
-                              className="flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                              className="flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-semibold text-[#1C1C1E] hover:bg-[#F2F2F7] disabled:opacity-50"
                             >
                               {uploadingModelId === model.id ? (
-                                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D9232D]" />
+                                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#007AFF]" />
                               ) : (
                                 <Upload className="h-3.5 w-3.5" />
                               )}

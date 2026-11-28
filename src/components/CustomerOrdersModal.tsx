@@ -36,7 +36,7 @@ import { CustomerOrderDetailsSkeleton, CustomerOrdersListSkeleton } from './Acco
 import { formatInr, useI18n, type TranslationKey } from '../lib/i18n';
 import type { PreferredLanguage } from '../lib/customerPreferences';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 
 interface CustomerOrdersModalProps {
@@ -326,20 +326,19 @@ export const CustomerOrdersModal: React.FC<CustomerOrdersModalProps> = ({ orders
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 12, scale: 0.99 }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
-        className="relative z-10 flex h-[100dvh] w-full max-w-full flex-col overflow-hidden overflow-x-hidden bg-[#f7f7f8] shadow-2xl sm:h-[85vh] sm:max-h-[760px] sm:max-w-[540px] sm:rounded-2xl sm:border sm:border-white/70"
+        className="ios-glass-canvas relative z-10 flex h-[100dvh] w-full max-w-full flex-col overflow-hidden overflow-x-hidden shadow-2xl sm:h-[85vh] sm:max-h-[760px] sm:max-w-[540px] sm:rounded-[28px] sm:border sm:border-white/75 text-[#1C1C1E]"
       >
-        <header className="relative isolate shrink-0 overflow-hidden bg-[#090808] px-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 text-white sm:px-4">
-          <VignetteBarBackdrop variant="top" />
+        <header className="ios-glass-bar relative isolate shrink-0 overflow-hidden px-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 text-[#1C1C1E] sm:px-4">
           <div className="relative z-10 flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-start gap-2.5">
-              {selectedOrder && <button type="button" onClick={() => { setSelectedOrderId(null); onBackToOrdersRoute?.(); }} aria-label={t('orders.backAll')} className="mt-0.5 grid h-8.5 w-8.5 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition hover:bg-white/22"><ArrowLeft className="h-4 w-4" /></button>}
+              {selectedOrder && <button type="button" onClick={() => { setSelectedOrderId(null); onBackToOrdersRoute?.(); }} aria-label={t('orders.backAll')} className="ios-glass-pill mt-0.5 grid h-8.5 w-8.5 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition hover:bg-white/95 active:scale-95"><ArrowLeft className="h-4 w-4" /></button>}
               <div className="min-w-0">
-                <p className="flex items-center gap-1 text-[8.5px] font-extrabold uppercase tracking-[0.16em] text-rose-300"><Store className="h-2.5 w-2.5 shrink-0" /><span className="truncate">{t('orders.pickupOrders')}</span></p>
-                <h2 id="customer-orders-title" className="mt-0.5 truncate text-[16px] font-black tracking-tight text-white sm:text-[17.5px]">{selectedOrder || showOrderDetailsSkeleton ? t('orders.details') : t('orders.title')}</h2>
-                <p className="truncate text-[10.5px] font-medium text-white/70">{selectedOrder ? `Order #${selectedOrder.order_number}` : showOrderDetailsSkeleton ? t('common.loading') : t('orders.subtitle')}</p>
+                <p className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.14em] text-[#007AFF]"><Store className="h-2.5 w-2.5 shrink-0" /><span className="truncate">{t('orders.pickupOrders')}</span></p>
+                <h2 id="customer-orders-title" className="mt-0.5 truncate text-[16px] font-extrabold tracking-tight text-[#1C1C1E] sm:text-[17.5px]">{selectedOrder || showOrderDetailsSkeleton ? t('orders.details') : t('orders.title')}</h2>
+                <p className="truncate text-[10.5px] font-medium text-[#636366]">{selectedOrder ? `Order #${selectedOrder.order_number}` : showOrderDetailsSkeleton ? t('common.loading') : t('orders.subtitle')}</p>
               </div>
             </div>
-            <button type="button" onClick={onClose} aria-label={t('orders.close')} className="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition hover:bg-white/22"><X className="h-4 w-4" /></button>
+            <button type="button" onClick={onClose} aria-label={t('orders.close')} className="ios-glass-pill grid h-8.5 w-8.5 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition hover:bg-white/95 active:scale-95"><X className="h-4 w-4" /></button>
           </div>
           {!selectedOrder && !showOrderDetailsSkeleton && (
             <div className="relative z-10 mt-2.5 grid grid-cols-3 gap-1.5 sm:gap-2">
@@ -377,8 +376,8 @@ export const CustomerOrdersModal: React.FC<CustomerOrdersModalProps> = ({ orders
                   ['completed', 'orders.completed', completedCount],
                   ['cancelled', 'orders.cancelled', orders.filter((order) => order.status === 'CANCELLED').length],
                 ] as [OrderFilter, TranslationKey, number][]).map(([value, labelKey, count]) => (
-                  <button key={value} type="button" role="tab" aria-selected={filter === value} onClick={() => setFilter(value)} className={`inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-extrabold transition ${filter === value ? 'bg-white text-slate-950 shadow-[0_4px_12px_rgba(0,0,0,0.22)]' : 'border border-white/20 bg-white/14 text-white/90 backdrop-blur-md hover:bg-white/22'}`}>
-                    {t(labelKey)}<span className={`rounded-full px-1.5 py-0.5 text-[9px] ${filter === value ? 'bg-[#D9232D]/12 text-[#D9232D]' : 'bg-white/15 text-white'}`}>{count}</span>
+                  <button key={value} type="button" role="tab" aria-selected={filter === value} onClick={() => setFilter(value)} className={`inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-bold transition ${filter === value ? 'bg-[#007AFF] text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.45)]' : 'ios-glass-pill text-[#1C1C1E] hover:bg-white/95'}`}>
+                    {t(labelKey)}<span className={`rounded-full px-1.5 py-0.5 text-[9.5px] tabular-nums ${filter === value ? 'bg-white/20 text-white' : 'bg-black/[0.06] text-[#636366]'}`}>{count}</span>
                   </button>
                 ))}
               </div>
@@ -416,9 +415,9 @@ export const CustomerOrdersModal: React.FC<CustomerOrdersModalProps> = ({ orders
 };
 
 const SummaryTile = ({ label, value, icon }: { label: string; value: number; icon: React.ReactNode }) => (
-  <div className="rounded-xl border border-white/15 bg-white/[0.08] px-2.5 py-2 backdrop-blur-md">
-    <div className="flex items-center gap-1 text-white/75">{icon}<span className="text-[8.5px] font-bold">{label}</span></div>
-    <p className="mt-1 text-[14px] font-black leading-none text-white tabular-nums">{value}</p>
+  <div className="classic-glass rounded-2xl px-2.5 py-2">
+    <div className="flex items-center gap-1 text-[#007AFF]">{icon}<span className="text-[9px] font-bold text-[#636366]">{label}</span></div>
+    <p className="mt-1 text-[14px] font-extrabold leading-none text-[#1C1C1E] tabular-nums">{value}</p>
   </div>
 );
 

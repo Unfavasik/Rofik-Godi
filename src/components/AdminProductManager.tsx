@@ -141,13 +141,13 @@ const Field: React.FC<{
 const Input = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
   <input
     {...props}
-    className={`min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-base font-semibold outline-none transition focus:border-[#D9232D] focus:bg-white sm:text-xs ${props.className || ''}`}
+    className={`min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-base font-medium text-[#1C1C1E] outline-none ring-1 ring-black/[0.05] transition focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px] ${props.className || ''}`}
   />
 );
 const Textarea = (props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => (
   <textarea
     {...props}
-    className={`w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-base font-semibold outline-none transition focus:border-[#D9232D] focus:bg-white sm:text-xs ${props.className || ''}`}
+    className={`w-full resize-y rounded-xl bg-[#F2F2F7] px-3.5 py-2.5 text-base font-medium text-[#1C1C1E] outline-none ring-1 ring-black/[0.05] transition focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px] ${props.className || ''}`}
   />
 );
 
@@ -526,24 +526,23 @@ export const AdminProductManager: React.FC<{
 
   return (
     <section className="max-w-full overflow-x-hidden">
-      <div className="mb-4 flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.06)] backdrop-blur-md sm:flex-row sm:items-center sm:p-4">
+      <div className="mb-4 flex flex-col justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:flex-row sm:items-center sm:p-5">
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50/90 px-2 py-0.5 text-[9.5px] font-black uppercase tracking-[0.14em] text-[#D9232D] ring-1 ring-inset ring-red-100">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#D9232D]" />
+          <p className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
             Catalog control
-          </span>
-          <h2 className="mt-1.5 text-lg font-black tracking-tight text-slate-900 md:text-xl">
+          </p>
+          <h2 className="mt-0.5 text-[24px] font-bold tracking-[-0.025em] text-[#1C1C1E] sm:text-[28px]">
             Products
           </h2>
-          <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500">
+          <p className="mt-1 text-[13px] leading-relaxed text-[#6E6E73]">
             Manage product details, image galleries, price, stock and storefront visibility.
           </p>
         </div>
         <button
           onClick={openNew}
-          className="banner-cta-shine group/cta inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#b91822] px-3.5 py-1.5 text-xs font-black text-white shadow-sm shadow-red-600/20 transition hover:brightness-105 active:scale-[0.98]"
+          className="group/cta inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-[14px] bg-[#007AFF] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98]"
         >
-          <Plus className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:scale-110" />
+          <Plus className="h-4 w-4" />
           Add product
         </button>
       </div>
@@ -552,34 +551,34 @@ export const AdminProductManager: React.FC<{
         <ProductOrderList products={filtered} saving={savingOrder} onMove={moveProduct} />
       )}
       <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Summary label="Total products" value={products.length.toString()} tone="text-slate-900" loading={loadState === 'loading'} />
+        <Summary label="Total products" value={products.length.toString()} tone="text-[#1C1C1E]" loading={loadState === 'loading'} />
         <Summary
           label="Visible in store"
           value={products.filter((product) => product.inStock).length.toString()}
-          tone="text-emerald-600"
+          tone="text-[#34C759]"
           loading={loadState === 'loading'}
         />
         <Summary
           label="Low / out of stock"
           value={products.filter((product) => !product.inStock).length.toString()}
-          tone="text-red-600"
+          tone="text-[#FF3B30]"
           loading={loadState === 'loading'}
         />
       </div>
-      <div className="mb-3.5 flex flex-col gap-2.5 rounded-2xl border border-slate-200/80 bg-white/95 p-2.5 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.06)] backdrop-blur-md sm:flex-row">
-        <div className="flex min-h-9 min-w-0 flex-1 items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-3 py-1.5 focus-within:border-red-200 focus-within:bg-white focus-within:ring-2 focus-within:ring-red-100">
-          <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+      <div className="mb-3.5 flex flex-col gap-2.5 rounded-2xl bg-white p-3 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:flex-row">
+        <div className="flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-xl bg-[#F2F2F7] px-3 py-1.5 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/35">
+          <Search className="h-4 w-4 shrink-0 text-[#8E8E93]" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by product name, category or slug..."
-            className="min-w-0 w-full bg-transparent text-base font-semibold outline-none sm:text-xs"
+            className="min-w-0 w-full bg-transparent text-base font-medium text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] sm:text-[13px]"
           />
         </div>
         <select
           value={category}
           onChange={(event) => setCategory(event.target.value as 'all' | VehicleCategory)}
-          className="min-h-9 max-w-full rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-base font-bold text-slate-600 outline-none focus:border-[#D9232D] sm:text-xs"
+          className="min-h-10 max-w-full rounded-xl bg-[#F2F2F7] px-3.5 py-1.5 text-base font-semibold text-[#1C1C1E] outline-none ring-1 ring-black/[0.05] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px]"
         >
           <option value="all">All categories</option>
           {categories.map((item) => (
@@ -592,32 +591,32 @@ export const AdminProductManager: React.FC<{
       {loadState === 'loading' && (
         <p
           role="status"
-          className="mb-3 inline-flex w-full items-center gap-2 rounded-xl border border-slate-200/80 bg-white/90 px-3.5 py-2 text-xs font-semibold text-slate-600 shadow-sm"
+          className="mb-3 inline-flex w-full items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-[13px] font-medium text-[#6E6E73] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
         >
-          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#D9232D]" aria-hidden="true" />
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#007AFF]" aria-hidden="true" />
           Loading products…
         </p>
       )}
       {loadState === 'error' && (
         <div
           role="alert"
-          className="mb-3 flex flex-col gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 sm:flex-row sm:items-center sm:justify-between"
+          className="mb-3 flex flex-col gap-2 rounded-2xl bg-[#FF9500]/10 px-4 py-3 text-[13px] font-medium text-[#9A5B00] ring-1 ring-[#FF9500]/25 sm:flex-row sm:items-center sm:justify-between"
         >
           <span>Could not load products from the server. Showing no data.</span>
           <button
             type="button"
             onClick={() => void loadProducts()}
-            className="self-start rounded-lg border border-amber-300 bg-white px-3 py-1 text-[11px] font-bold text-amber-800 hover:bg-amber-100 sm:self-auto"
+            className="self-start rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08] hover:bg-[#F2F2F7] sm:self-auto"
           >
             Retry
           </button>
         </div>
       )}
-      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 shadow-[0_10px_28px_-16px_rgba(15,23,42,0.06)] backdrop-blur-md">
+      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[820px] text-left">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/80 text-[10px] font-black uppercase tracking-wider text-slate-400">
+              <tr className="border-b border-[#E5E5EA] bg-[#F2F2F7]/65 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
                 <th className="px-4 py-2.5">Product</th>
                 <th className="py-2.5">Category</th>
                 <th className="py-2.5">Price</th>
@@ -627,7 +626,7 @@ export const AdminProductManager: React.FC<{
                 <th className="py-2.5 pr-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#E5E5EA]">
               {loadState === 'loading' && filtered.length === 0
                 ? [0, 1, 2, 3].map((row) => (
                     <tr key={row}>
@@ -652,11 +651,11 @@ export const AdminProductManager: React.FC<{
                 <tr
                   id={`admin-product-${product.id}`}
                   key={product.id}
-                  className="text-xs transition hover:bg-red-50/25"
+                  className="text-xs transition hover:bg-[#F2F2F7]/50"
                 >
                   <td className="px-4 py-2.5">
                     <div className="flex items-center gap-2.5">
-                      <div className="h-9 w-9 overflow-hidden rounded-lg border border-slate-200/70 bg-slate-100 shadow-xs">
+                      <div className="h-9 w-9 overflow-hidden rounded-lg bg-[#F2F2F7] ring-1 ring-black/[0.06]">
                         <img
                           src={product.image}
                           alt=""
@@ -667,39 +666,39 @@ export const AdminProductManager: React.FC<{
                         />
                       </div>
                       <div>
-                        <p className="max-w-[230px] truncate font-black text-slate-900">
+                        <p className="max-w-[230px] truncate font-semibold text-[#1C1C1E]">
                           {product.title}
                         </p>
-                        <p className="mt-0.5 max-w-[240px] truncate font-mono text-[10px] text-slate-400">
+                        <p className="mt-0.5 max-w-[240px] truncate font-mono text-[10px] text-[#8E8E93]">
                           /{product.slug}
                         </p>
                       </div>
                     </div>
                   </td>
-                  <td className="py-2.5 font-semibold text-slate-600">{product.categoryLabel}</td>
+                  <td className="py-2.5 font-medium text-[#6E6E73]">{product.categoryLabel}</td>
                   <td className="py-2.5 tabular-nums">
-                    <p className="font-black text-slate-900">{money(product.price)}</p>
-                    <p className="text-[10px] text-slate-400 line-through">
+                    <p className="font-semibold text-[#1C1C1E]">{money(product.price)}</p>
+                    <p className="text-[10px] text-[#8E8E93] line-through">
                       {money(product.originalPrice)}
                     </p>
                   </td>
-                  <td className="py-2.5 font-semibold text-slate-600">
+                  <td className="py-2.5 font-medium text-[#6E6E73]">
                     {product.inStock ? 'Available' : 'Hidden'}
                   </td>
                   <td className="py-2.5">
                     {normalizeGuaranteeDate(product.guaranteeValidUntil) ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200/80 tabular-nums">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#34C759]/12 px-2.5 py-0.5 text-[10px] font-semibold text-[#248A3D] tabular-nums">
                         <ShieldCheck className="h-3 w-3 shrink-0" />
                         Until {formatGuaranteeDateLabel(normalizeGuaranteeDate(product.guaranteeValidUntil)!)}
                       </span>
                     ) : (
-                      <span className="text-[11px] font-medium text-slate-400">Not set</span>
+                      <span className="text-[11px] font-medium text-[#8E8E93]">Not set</span>
                     )}
                   </td>
                   <td className="py-2.5">
                     <button
                       onClick={() => toggleStock(product.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-black ring-1 ring-inset transition ${product.inStock ? 'bg-emerald-50 text-emerald-700 ring-emerald-200/80 hover:bg-emerald-100/70' : 'bg-red-50 text-red-700 ring-red-200/80 hover:bg-red-100/70'}`}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${product.inStock ? 'bg-[#34C759]/12 text-[#248A3D] hover:bg-[#34C759]/20' : 'bg-[#FF3B30]/10 text-[#D70015] hover:bg-[#FF3B30]/15'}`}
                     >
                       <span className="h-1.5 w-1.5 rounded-full bg-current" />
                       {product.inStock ? 'Published' : 'Unpublished'}
@@ -710,21 +709,21 @@ export const AdminProductManager: React.FC<{
                       <button
                         title="Edit product"
                         onClick={() => openEdit(product)}
-                        className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-[#D9232D]"
+                        className="grid h-8 w-8 place-items-center rounded-lg text-[#007AFF] transition hover:bg-[#007AFF]/10"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
                       <button
                         title="Duplicate product"
                         onClick={() => duplicate(product)}
-                        className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-800"
+                        className="grid h-8 w-8 place-items-center rounded-lg text-[#6E6E73] transition hover:bg-[#F2F2F7] hover:text-[#1C1C1E]"
                       >
                         <Copy className="h-3.5 w-3.5" />
                       </button>
                       <button
                         title="Delete product"
                         onClick={() => remove(product.id)}
-                        className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+                        className="grid h-8 w-8 place-items-center rounded-lg text-[#FF3B30] transition hover:bg-[#FF3B30]/10"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -772,17 +771,17 @@ const ProductOrderList: React.FC<{
   const draggedProductId = useRef<string | null>(null);
   if (!products.length) return null;
   return (
-    <details open className="mb-4 rounded-2xl border border-slate-200/80 bg-white/95 p-3 shadow-[0_6px_20px_-14px_rgba(15,23,42,0.06)] backdrop-blur-md">
-      <summary className="cursor-pointer list-none text-xs font-black text-slate-900">
+    <details open className="mb-4 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+      <summary className="cursor-pointer list-none text-[13px] font-bold text-[#1C1C1E]">
         Arrange storefront order{' '}
-        <span className="ml-2 text-[10px] font-semibold text-slate-400">
+        <span className="ml-2 text-[11px] font-medium text-[#8E8E93]">
           Drag products or use the arrows
         </span>
       </summary>
-      <p className="mt-1 text-[11px] text-slate-500">
+      <p className="mt-1 text-[12px] text-[#6E6E73]">
         This sequence is the default order customers see in Home, Shop and Search.
         {saving && (
-          <span role="status" className="ml-2 inline-flex items-center gap-1 font-bold text-[#D9232D]">
+          <span role="status" className="ml-2 inline-flex items-center gap-1 font-semibold text-[#007AFF]">
             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
             Saving…
           </span>
@@ -791,7 +790,7 @@ const ProductOrderList: React.FC<{
       <div
         role="list"
         aria-label="Storefront product order"
-        className="mt-2.5 max-h-60 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-100 bg-white"
+        className="mt-2.5 max-h-60 divide-y divide-[#E5E5EA] overflow-y-auto rounded-xl bg-[#F2F2F7]/50 ring-1 ring-black/[0.05]"
       >
         {products.map((product, index) => (
           <div
@@ -816,16 +815,16 @@ const ProductOrderList: React.FC<{
             onDragEnd={() => {
               draggedProductId.current = null;
             }}
-            className="flex min-w-0 items-center gap-2 px-3 py-1.5 text-xs transition hover:bg-red-50/30"
+            className="flex min-w-0 items-center gap-2 bg-white px-3 py-1.5 text-xs transition hover:bg-[#007AFF]/[0.04]"
           >
             <GripVertical
               aria-hidden="true"
-              className="h-3.5 w-3.5 shrink-0 cursor-grab text-slate-300"
+              className="h-3.5 w-3.5 shrink-0 cursor-grab text-[#C7C7CC]"
             />
-            <span className="w-5 shrink-0 text-center font-black tabular-nums text-slate-400">{index + 1}</span>
-            <span className="min-w-0 flex-1 truncate font-bold text-slate-800">
+            <span className="w-5 shrink-0 text-center font-semibold tabular-nums text-[#8E8E93]">{index + 1}</span>
+            <span className="min-w-0 flex-1 truncate font-semibold text-[#1C1C1E]">
               {product.title}
-              <span className="ml-2 font-medium text-slate-400">{product.categoryLabel}</span>
+              <span className="ml-2 font-normal text-[#8E8E93]">{product.categoryLabel}</span>
             </span>
             <button
               type="button"
@@ -833,7 +832,7 @@ const ProductOrderList: React.FC<{
               title="Move up"
               disabled={saving || index === 0}
               onClick={() => void onMove(product.id, products[index - 1].id)}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-[#D9232D] disabled:opacity-30"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#007AFF] hover:bg-[#007AFF]/10 disabled:opacity-30"
             >
               <ArrowUp className="h-3.5 w-3.5" />
             </button>
@@ -843,7 +842,7 @@ const ProductOrderList: React.FC<{
               title="Move down"
               disabled={saving || index === products.length - 1}
               onClick={() => void onMove(product.id, products[index + 1].id)}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-[#D9232D] disabled:opacity-30"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#007AFF] hover:bg-[#007AFF]/10 disabled:opacity-30"
             >
               <ArrowDown className="h-3.5 w-3.5" />
             </button>
@@ -860,13 +859,12 @@ const Summary: React.FC<{ label: string; value: string; tone: string; loading?: 
   tone,
   loading,
 }) => (
-  <div className="group relative overflow-hidden rounded-xl border border-slate-200/80 bg-white/95 p-3.5 shadow-[0_6px_20px_-14px_rgba(15,23,42,0.06)] backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-red-100">
-    <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#D9232D]/80 via-rose-400/50 to-transparent opacity-80" />
-    <p className="text-[10.5px] font-bold text-slate-500">{label}</p>
+  <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+    <p className="text-[12px] font-medium text-[#6E6E73]">{label}</p>
     {loading ? (
-      <div className="skeleton-shimmer mt-1.5 h-6 w-14 rounded-lg bg-slate-200/80" />
+      <div className="skeleton-shimmer mt-1.5 h-6 w-14 rounded-lg bg-[#E5E5EA]" />
     ) : (
-      <p className={`mt-0.5 text-xl font-black tracking-tight tabular-nums ${tone}`}>{value}</p>
+      <p className={`mt-1 text-[24px] font-bold tracking-[-0.02em] tabular-nums ${tone}`}>{value}</p>
     )}
   </div>
 );
@@ -946,7 +944,7 @@ const AdminConnectionPanel: React.FC<{ notify: (message: string) => void }> = ({
           />
           <button
             disabled={busy}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-[11px] font-bold text-white disabled:opacity-60"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-[12px] bg-[#007AFF] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#0066D6] disabled:opacity-60"
           >
             {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
             {busy ? 'Connecting...' : 'Sign in'}
@@ -1184,7 +1182,7 @@ const ProductEditor: React.FC<{
                   <select
                     value={form.category}
                     onChange={(event) => set('category', event.target.value as VehicleCategory)}
-                    className="min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-base font-semibold outline-none focus:border-[#D9232D] sm:text-xs"
+                    className="min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-base font-medium text-[#1C1C1E] outline-none ring-1 ring-black/[0.05] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px]"
                   >
                     {categories.map((item) => (
                       <option key={item} value={item}>
@@ -1272,7 +1270,7 @@ const ProductEditor: React.FC<{
                         <button
                           type="button"
                           onClick={() => set('guaranteeValidUntil', null)}
-                          className="min-h-8 rounded-xl border border-rose-200 bg-rose-50 px-2.5 text-[11px] font-bold text-[#D9232D] transition hover:bg-rose-100"
+                          className="min-h-8 rounded-xl bg-[#FF3B30]/10 px-2.5 text-[11px] font-semibold text-[#FF3B30] transition hover:bg-[#FF3B30]/15"
                         >
                           Clear
                         </button>
@@ -1280,20 +1278,20 @@ const ProductEditor: React.FC<{
                     </div>
                   </div>
                   {normalizeGuaranteeDate(form.guaranteeValidUntil) ? (
-                    <p className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
+                    <p className="inline-flex items-center gap-1.5 rounded-lg bg-[#34C759]/12 px-2.5 py-1 text-[11px] font-semibold text-[#248A3D]">
                       <ShieldCheck className="h-3.5 w-3.5" />
                       Active guarantee preview: Valid until{' '}
                       {formatGuaranteeDateLabel(normalizeGuaranteeDate(form.guaranteeValidUntil)!)}
                     </p>
                   ) : (
-                    <p className="text-[11px] font-medium text-slate-400">
+                    <p className="text-[11px] font-medium text-[#8E8E93]">
                       No guarantee will be shown on this product page.
                     </p>
                   )}
                 </div>
               </Field>
               <div className="block min-w-0">
-                <span className="mb-1 block text-[11px] font-bold text-slate-600">Badge</span>
+                <span className="mb-1 block text-[11px] font-bold text-[#6E6E73]">Badge</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -1303,7 +1301,7 @@ const ProductEditor: React.FC<{
                     });
                     setBadgeSheetOpen(true);
                   }}
-                  className="flex min-h-9 w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left text-xs font-semibold hover:border-[#D9232D] hover:bg-white"
+                  className="flex min-h-10 w-full items-center justify-between gap-2 rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-left text-xs font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] hover:bg-white hover:ring-[#007AFF]/40"
                 >
                   <span className="flex min-w-0 items-center gap-2 truncate">
                     {form.badge ? (
@@ -1312,12 +1310,12 @@ const ProductEditor: React.FC<{
                           aria-hidden="true"
                           className={`h-2.5 w-2.5 shrink-0 rounded-full ${
                             form.badgeColor === 'green'
-                              ? 'bg-emerald-500'
+                              ? 'bg-[#34C759]'
                               : form.badgeColor === 'blue'
-                                ? 'bg-blue-500'
+                                ? 'bg-[#007AFF]'
                                 : form.badgeColor === 'orange'
-                                  ? 'bg-orange-500'
-                                  : 'bg-[#D9232D]'
+                                  ? 'bg-[#FF9500]'
+                                  : 'bg-[#FF3B30]'
                           }`}
                         />
                         <span className="truncate">{form.badge}</span>
@@ -1326,30 +1324,30 @@ const ProductEditor: React.FC<{
                       'No badge'
                     )}
                   </span>
-                  <span className="shrink-0 text-[10px] font-bold text-[#D9232D]">Edit in sheet</span>
+                  <span className="shrink-0 text-[11px] font-semibold text-[#007AFF]">Edit in sheet</span>
                 </button>
               </div>
               <div className="block min-w-0">
-                <span className="mb-1 block text-[11px] font-bold text-slate-600">
+                <span className="mb-1 block text-[11px] font-bold text-[#6E6E73]">
                   Compatible vehicles
                 </span>
                 <button
                   type="button"
                   onClick={() => setCompatibilityPickerOpen(true)}
-                  className="flex min-h-9 w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left text-xs font-semibold hover:border-[#D9232D] hover:bg-white"
+                  className="flex min-h-10 w-full items-center justify-between gap-2 rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-left text-xs font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] hover:bg-white hover:ring-[#007AFF]/40"
                 >
                   <span className="min-w-0 truncate">
                     {(form.compatibility || []).length > 0
                       ? `${form.compatibility.length} vehicle ${form.compatibility.length === 1 ? 'model' : 'models'} selected`
                       : 'Choose the bikes this seat cover fits'}
                   </span>
-                  <span className="shrink-0 text-[10px] font-bold text-[#D9232D]">
+                  <span className="shrink-0 text-[11px] font-semibold text-[#007AFF]">
                     {(form.compatibility || []).length > 0 ? 'Edit list' : 'Pick vehicles'}
                   </span>
                 </button>
               </div>
               <div className="block min-w-0">
-                <span className="mb-1 block text-[11px] font-bold text-slate-600">
+                <span className="mb-1 block text-[11px] font-bold text-[#6E6E73]">
                   Product details
                 </span>
                 <button
@@ -1365,10 +1363,10 @@ const ProductEditor: React.FC<{
                     });
                     setDetailsSheetOpen(true);
                   }}
-                  className="flex min-h-9 w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left text-xs font-semibold hover:border-[#D9232D] hover:bg-white"
+                  className="flex min-h-10 w-full items-center justify-between gap-2 rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-left text-xs font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] hover:bg-white hover:ring-[#007AFF]/40"
                 >
                   <span className="min-w-0 truncate">{detailsDraft.subtitle || 'Subtitle, features & fit details'}</span>
-                  <span className="shrink-0 text-[10px] font-bold text-[#D9232D]">Edit in sheet</span>
+                  <span className="shrink-0 text-[11px] font-semibold text-[#007AFF]">Edit in sheet</span>
                 </button>
               </div>
             </div>
@@ -1395,7 +1393,7 @@ const ProductEditor: React.FC<{
                 installation: form.installation || '',
               }}
             />
-            <div className="flex flex-wrap gap-x-5 gap-y-3 rounded-xl bg-slate-50 p-4">
+            <div className="flex flex-wrap gap-x-5 gap-y-3 rounded-2xl bg-[#F2F2F7] p-4">
               {[
                 ['isBestseller', 'Bestseller'],
                 ['isNew', 'New arrival'],
@@ -1405,7 +1403,7 @@ const ProductEditor: React.FC<{
               ].map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center gap-2 text-[11px] font-bold text-slate-600"
+                  className="flex items-center gap-2 text-[12px] font-semibold text-[#1C1C1E]"
                 >
                   <input
                     type="checkbox"
@@ -1413,7 +1411,7 @@ const ProductEditor: React.FC<{
                     onChange={(event) =>
                       set(key as keyof ProductDraft, event.target.checked as never)
                     }
-                    className="h-4 w-4 accent-[#D9232D]"
+                    className="h-4 w-4 accent-[#007AFF]"
                   />
                   {label}
                 </label>
@@ -1502,18 +1500,18 @@ const ProductEditor: React.FC<{
           </div>
         </div>
         </div>
-        <div className="z-20 flex shrink-0 justify-end gap-2 border-t border-slate-200 bg-white/95 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-8px_25px_rgba(15,23,42,0.08)] backdrop-blur sm:px-6">
+        <div className="z-20 flex shrink-0 justify-end gap-2 border-t border-black/[0.08] bg-[#F2F2F7]/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:px-6">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-9 rounded-xl border border-slate-200 px-3.5 py-1.5 text-xs font-bold text-slate-600"
+            className="min-h-10 rounded-[12px] bg-white px-4 py-2 text-[13px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08] hover:bg-[#F2F2F7]"
           >
             Cancel
           </button>
           <button
             disabled={saving}
             type="submit"
-            className="banner-cta-shine inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-[#D9232D] px-4 py-1.5 text-xs font-bold text-white shadow-sm shadow-red-600/20 transition hover:bg-[#b91822] hover:shadow-md active:scale-[0.98] disabled:opacity-60"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-[12px] bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-60"
           >
             {saving ? (
               <>
@@ -1534,18 +1532,18 @@ const ProductEditor: React.FC<{
           onClose={() => setDetailsSheetOpen(false)}
         >
           <div className="space-y-3">
-            <p className="text-xs leading-relaxed text-slate-500">
+            <p className="text-xs leading-relaxed text-[#6E6E73]">
               Set default product details here. A colour can override each value from its own Edit
               details sheet. Compatible vehicles are picked with the dedicated vehicle picker.
             </p>
-            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/90">
+            <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05]">
               <div className="flex items-start gap-2.5 p-3.5 pb-2.5">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white">
+                <div className="ios-icon-tile flex h-8 w-8 shrink-0 items-center justify-center bg-[#5856D6] text-white">
                   <Wand2 className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-extrabold text-slate-900 sm:text-sm">Gemini AI autofill</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-slate-600">
+                  <p className="text-[13px] font-bold text-[#1C1C1E] sm:text-sm">Gemini AI autofill</p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-[#6E6E73]">
                     Create product details from the primary colour photo.
                   </p>
                 </div>
@@ -1555,7 +1553,7 @@ const ProductEditor: React.FC<{
                   type="button"
                   onClick={() => void autoFillDetailsFromImage()}
                   disabled={imageAssistBusy || !derived.image}
-                  className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-bold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-55"
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[12px] bg-[#007AFF] px-3.5 py-2 text-[13px] font-semibold text-white transition hover:bg-[#0066D6] disabled:cursor-not-allowed disabled:opacity-55"
                 >
                   {imageAssistBusy ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -1641,7 +1639,7 @@ const ProductEditor: React.FC<{
                   setForm((current) => ({ ...current, ...detailsDraft }));
                   setDetailsSheetOpen(false);
                 }}
-                className="banner-cta-shine min-h-9 rounded-xl bg-[#D9232D] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#b91822] active:scale-[0.98]"
+                className="min-h-10 rounded-[12px] bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98]"
               >
                 Save details
               </button>
@@ -1776,10 +1774,10 @@ const ProductEditor: React.FC<{
                       key={label}
                       type="button"
                       onClick={() => setBadgeDraft((current) => ({ ...current, label }))}
-                      className={`min-h-9 rounded-xl border px-3 py-1.5 text-[12.5px] font-semibold transition active:scale-[0.97] ${
+                      className={`min-h-9 rounded-xl px-3 py-1.5 text-[12.5px] font-semibold ring-1 transition active:scale-[0.97] ${
                         isActiveLabel
-                          ? 'border-[#D9232D] bg-rose-50 text-[#B91822] shadow-2xs'
-                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                          ? 'bg-[#007AFF] text-white ring-[#007AFF]'
+                          : 'bg-white text-[#1C1C1E] ring-black/[0.08] hover:bg-[#F2F2F7]'
                       }`}
                     >
                       {label}
@@ -1789,11 +1787,11 @@ const ProductEditor: React.FC<{
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 border-t border-slate-200/80 pt-3.5">
+            <div className="flex items-center justify-end gap-2.5 border-t border-[#E5E5EA] pt-3.5">
               <button
                 type="button"
                 onClick={() => setBadgeSheetOpen(false)}
-                className="min-h-11 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[13.5px] font-bold text-slate-700 transition hover:bg-slate-50 active:scale-[0.98] sm:flex-none"
+                className="min-h-11 flex-1 rounded-[12px] bg-white px-4 py-2.5 text-[13.5px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08] transition hover:bg-[#F2F2F7] active:scale-[0.98] sm:flex-none"
               >
                 Cancel
               </button>
@@ -1805,7 +1803,7 @@ const ProductEditor: React.FC<{
                   set('badgeColor', badgeDraft.label.trim() ? badgeDraft.color : undefined);
                   setBadgeSheetOpen(false);
                 }}
-                className="banner-cta-shine min-h-11 flex-1 rounded-xl bg-[#D9232D] px-5 py-2.5 text-[13.5px] font-extrabold text-white shadow-sm transition hover:bg-[#b91822] active:scale-[0.98] sm:flex-none"
+                className="min-h-11 flex-1 rounded-[12px] bg-[#007AFF] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] sm:flex-none"
               >
                 Save badge
               </button>

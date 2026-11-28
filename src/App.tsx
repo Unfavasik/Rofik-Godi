@@ -43,6 +43,7 @@ const AccountView = lazyWithRetry(() => import('./components/AccountView').then(
 import {
   AccountPageSkeleton,
   AccountProfileEditorSkeleton,
+  AdminWorkspaceSkeleton,
   ContactSupportPageSkeleton,
   ProductGridSkeleton,
   SettingsPageSkeleton,
@@ -1916,11 +1917,7 @@ export default function App() {
           goToPhase('auth');
         }}
       >
-        <Suspense
-          fallback={
-            <div className="min-h-screen p-8 text-sm font-bold">Loading admin workspace…</div>
-          }
-        >
+        <Suspense fallback={<AdminWorkspaceSkeleton />}>
           <AdminPanel
             onBackToStore={() => {
               adminStorefrontRequested.current = true;
@@ -1965,7 +1962,7 @@ export default function App() {
   if (appPhase === 'auth') {
     return (
       <Suspense fallback={<SplashScreen />}>
-      <div className="min-h-screen bg-[#f7d9de] flex justify-center selection:bg-[#e0182d] selection:text-white font-sans antialiased text-[#0f1a3a]">
+      <div className="min-h-screen bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">
         <AuthScreen
           initialMode={authInitialMode}
           onSuccess={handleLoginSuccess}
@@ -2045,8 +2042,8 @@ export default function App() {
       {/* App Container (Edge-to-Edge Full Width or Mobile Frame toggle) */}
       <div
         onClickCapture={handleAppHapticTap}
-        className={`w-full min-w-0 overflow-x-hidden bg-[#FDFDFD] min-h-screen flex flex-col relative transition-all duration-300 ${
-          hidesBottomNavigation ? '' : 'pb-20 sm:pb-22'
+        className={`ios-glass-canvas w-full min-w-0 overflow-x-hidden min-h-screen flex flex-col relative transition-all duration-300 ${
+          hidesBottomNavigation ? '' : 'pb-22 sm:pb-24'
         } ${isMobileFrameMode ? 'max-w-[440px] shadow-2xl' : 'w-full'}`}
       >
         {/* Main Header */}
@@ -2111,7 +2108,7 @@ export default function App() {
                 )}
               </main>
             ) : (
-              <main className="flex min-h-[40vh] flex-1 items-center justify-center">
+              <main className="flex min-h-[50vh] flex-1 items-center justify-center bg-[#F2F2F7]">
                 <CloudLoader label="Loading view…" />
               </main>
             )
@@ -2328,7 +2325,7 @@ export default function App() {
             />
           </main>
         ) : activeTab === 'cart' || activeTab === 'wishlist' || activeTab === 'custom' ? (
-          <main className="min-h-screen flex-1 bg-[#FDFDFD]" aria-label={`${activeTab} view`} />
+          <main className="ios-glass-canvas min-h-screen flex-1" aria-label={`${activeTab} view`} />
         ) : (
           <main className="flex-1 flex flex-col">
             {/* Hero Section Banner */}
@@ -2374,7 +2371,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={scrollToShop}
-                    className="text-[11.5px] font-bold text-[#D9232D] hover:text-[#BE1C25] flex items-center gap-1 cursor-pointer transition-colors"
+                    className="text-[12px] font-semibold text-[#007AFF] hover:text-[#0066D6] flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <span>{translate(uiLanguage, 'home.seeAll')}</span>
                     <span aria-hidden="true" className="text-xs">→</span>
@@ -2426,41 +2423,41 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Sort & Filter toolbar — unified with /shop */}
+              {/* Sort & Filter toolbar — unified iOS Classic Glass with /shop */}
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <div className="flex gap-1.5">
                   <button
                     type="button"
                     onClick={() => setIsHomeSortOpen(true)}
                     aria-label="Sort products"
-                    className="btn-squash-stretch flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200/85 bg-white hover:border-slate-300 px-3 py-1 text-[11.5px] font-semibold text-slate-700 transition-colors cursor-pointer"
+                    className="ios-glass-pill btn-squash-stretch flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1 text-[12px] font-semibold text-[#1C1C1E] hover:text-[#007AFF] transition-colors cursor-pointer"
                   >
-                    <ArrowUpDown className="h-3.5 w-3.5 text-slate-500" /> {SORT_LABELS[sortBy]?.label || 'Sort'}
+                    <ArrowUpDown className="h-3.5 w-3.5 text-[#007AFF]" /> {SORT_LABELS[sortBy]?.label || 'Sort'}
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsHomeFilterOpen(true)}
                     aria-label="Filter products"
-                    className="btn-squash-stretch flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200/85 bg-white hover:border-slate-300 px-3 py-1 text-[11.5px] font-semibold text-slate-700 transition-colors cursor-pointer"
+                    className="ios-glass-pill btn-squash-stretch flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1 text-[12px] font-semibold text-[#1C1C1E] hover:text-[#007AFF] transition-colors cursor-pointer"
                   >
-                    <SlidersHorizontal className="h-3.5 w-3.5 text-slate-500" /> Filter
+                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#007AFF]" /> Filter
                     {activeHomeFiltersCount > 0 && (
-                      <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#D9232D] px-1 text-[9px] font-bold text-white tabular-nums">
+                      <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#007AFF] px-1 text-[9.5px] font-bold text-white tabular-nums">
                         {activeHomeFiltersCount}
                       </span>
                     )}
                   </button>
                 </div>
-                <div className="flex shrink-0 items-center rounded-xl bg-slate-200/70 p-0.5 border border-slate-200/80">
+                <div className="ios-glass-pill flex shrink-0 items-center rounded-full p-0.5">
                   <button
                     type="button"
                     onClick={() => setShopLayoutMode('grid')}
                     aria-label="Grid view"
                     aria-pressed={shopLayoutMode === 'grid'}
-                    className={`btn-squash-stretch grid h-8 w-8 place-items-center rounded-lg transition-all cursor-pointer ${
+                    className={`btn-squash-stretch grid h-8 w-8 place-items-center rounded-full transition-all cursor-pointer ${
                       shopLayoutMode === 'grid'
-                        ? 'bg-white text-[#D9232D] shadow-2xs'
-                        : 'text-slate-500 hover:text-slate-800'
+                        ? 'bg-[#007AFF] text-white shadow-xs'
+                        : 'text-[#636366] hover:text-[#1C1C1E]'
                     }`}
                   >
                     <LayoutGrid className="h-4 w-4" />
@@ -2470,10 +2467,10 @@ export default function App() {
                     onClick={() => setShopLayoutMode('list')}
                     aria-label="List view"
                     aria-pressed={shopLayoutMode === 'list'}
-                    className={`btn-squash-stretch grid h-8 w-8 place-items-center rounded-lg transition-all cursor-pointer ${
+                    className={`btn-squash-stretch grid h-8 w-8 place-items-center rounded-full transition-all cursor-pointer ${
                       shopLayoutMode === 'list'
-                        ? 'bg-white text-[#D9232D] shadow-2xs'
-                        : 'text-slate-500 hover:text-slate-800'
+                        ? 'bg-[#007AFF] text-white shadow-xs'
+                        : 'text-[#636366] hover:text-[#1C1C1E]'
                     }`}
                   >
                     <List className="h-4 w-4" />

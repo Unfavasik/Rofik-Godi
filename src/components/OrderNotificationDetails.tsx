@@ -23,7 +23,7 @@ import { formatInr, useI18n, type TranslationKey } from '../lib/i18n';
 import { isOrderComplete } from '../lib/orderPresentation';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
 import { CUSTOMER_ORDERS_UPDATED_EVENT } from '../lib/localCache';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 
 const money = formatInr;
@@ -503,24 +503,23 @@ export function OrderNotificationDetails({
 function OrderHeader({ orderNumber, onBack }: { orderNumber: string; onBack: () => void }) {
   const { t } = useI18n();
   return (
-    <header className="relative isolate z-10 shrink-0 overflow-hidden bg-[#090808] text-white">
-      <VignetteBarBackdrop variant="top" />
+    <header className="ios-glass-bar relative isolate z-10 shrink-0 overflow-hidden text-[#1C1C1E]">
       <div className="relative z-10 mx-auto flex min-h-[58px] w-full max-w-2xl shrink-0 items-center gap-3 px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 sm:px-5">
         <button
           type="button"
           onClick={onBack}
           aria-label={t('notification.back')}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition hover:bg-white/22 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 active:scale-95"
+          className="ios-glass-pill grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/35 active:scale-95"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-rose-300">{t('notification.header')}</p>
-          <h1 className="truncate text-[19px] font-black leading-tight tracking-tight text-white sm:text-[21px]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#007AFF]">{t('notification.header')}</p>
+          <h1 className="truncate text-[19px] font-extrabold leading-tight tracking-tight text-[#1C1C1E] sm:text-[21px]">
             {t('notification.orderUpdate')}
           </h1>
         </div>
-        <span className="max-w-[44%] shrink-0 truncate rounded-full border border-white/18 bg-white/14 px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-white backdrop-blur-md">
+        <span className="ios-glass-pill max-w-[44%] shrink-0 truncate rounded-full px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-[#1C1C1E]">
           #{orderNumber}
         </span>
       </div>

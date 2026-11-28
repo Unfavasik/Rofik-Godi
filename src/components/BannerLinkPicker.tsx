@@ -145,10 +145,10 @@ export const BannerLinkPicker: React.FC<{
   const selectedColorName = mode === 'product' ? colorNameFromBannerLink(value) : null;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-3">
+    <div className="rounded-2xl bg-[#F2F2F7] p-3 ring-1 ring-black/[0.05]">
       {/* Mode switcher */}
       <div
-        className="flex flex-wrap sm:flex-nowrap gap-1 rounded-xl bg-white p-1 ring-1 ring-slate-200"
+        className="flex flex-wrap sm:flex-nowrap gap-1 rounded-[12px] bg-[#E5E5EA]/75 p-1"
         role="tablist"
         aria-label={isCampaign ? 'Campaign action link destination' : 'Banner link destination'}
       >
@@ -159,10 +159,10 @@ export const BannerLinkPicker: React.FC<{
             role="tab"
             aria-selected={mode === option.id}
             onClick={() => switchMode(option.id)}
-            className={`flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[11px] font-bold transition-colors ${
+            className={`flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-[9px] px-2 py-1.5 text-[11px] font-semibold transition-colors ${
               mode === option.id
-                ? 'bg-[#D9232D] text-white shadow-sm'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-800'
+                ? 'bg-white text-[#007AFF] shadow-[0_1px_3px_rgba(0,0,0,0.08)]'
+                : 'text-[#636366] hover:text-[#1C1C1E]'
             }`}
           >
             {option.icon}
@@ -173,7 +173,7 @@ export const BannerLinkPicker: React.FC<{
 
       <div className="mt-3">
         {mode === 'shop' && (
-          <p className="text-[11px] leading-relaxed text-slate-600">
+          <p className="text-[11px] leading-relaxed text-[#636366]">
             {isCampaign
               ? 'The campaign link opens the shop tab with the full catalog.'
               : 'The banner button opens the shop tab with the full catalog.'}
@@ -181,16 +181,16 @@ export const BannerLinkPicker: React.FC<{
         )}
 
         {mode === 'external' && (
-          <label className="block text-[11px] font-bold text-slate-700">
+          <label className="block text-[11px] font-semibold text-[#636366]">
             Website URL
             <input
               type="url"
               value={value}
               onChange={(event) => onChange(event.target.value)}
               placeholder="https://example.com/page"
-              className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-base sm:text-xs font-normal text-slate-900 outline-none focus:border-[#D9232D]"
+              className="mt-1 min-h-10 w-full rounded-[12px] bg-white px-3 py-2 text-base sm:text-xs font-normal text-[#1C1C1E] ring-1 ring-black/[0.06] outline-none focus:ring-2 focus:ring-[#007AFF]/35"
             />
-            <span className="mt-1 block text-[10.5px] font-normal text-slate-500">
+            <span className="mt-1 block text-[10.5px] font-normal text-[#8E8E93]">
               Opens in a new tab. Must start with https://
             </span>
           </label>
@@ -228,7 +228,7 @@ export const BannerLinkPicker: React.FC<{
                       key={color.name}
                       type="button"
                       onClick={() => handleColorTap(pendingProduct, color.name)}
-                      className="flex min-h-11 w-full items-center gap-2.5 border-b border-slate-100 p-2 text-left transition-colors last:border-b-0 hover:bg-red-50/60"
+                      className="flex min-h-11 w-full items-center gap-2.5 border-b border-[#E5E5EA] p-2 text-left transition-colors last:border-b-0 hover:bg-[#007AFF]/5"
                     >
                       <span
                         className="h-5 w-5 shrink-0 rounded-full ring-1 ring-slate-200"
@@ -279,7 +279,7 @@ export const BannerLinkPicker: React.FC<{
                   <button
                     type="button"
                     onClick={() => setPendingProduct(selectedProduct)}
-                    className="min-h-10 shrink-0 rounded-lg bg-white px-2.5 py-1.5 text-[10.5px] font-bold text-[#D9232D] ring-1 ring-emerald-200"
+                    className="min-h-10 shrink-0 rounded-[10px] bg-white px-2.5 py-1.5 text-[10.5px] font-semibold text-[#007AFF] ring-1 ring-emerald-200"
                   >
                     Change colour
                   </button>
@@ -296,34 +296,34 @@ export const BannerLinkPicker: React.FC<{
             ) : (
               <>
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8E8E93]" />
                   <input
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Search products by name or category…"
-                    className="min-h-11 w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-base sm:text-xs font-normal text-slate-900 outline-none focus:border-[#D9232D]"
+                    className="min-h-10 w-full rounded-[12px] bg-white py-2 pl-9 pr-3 text-base sm:text-xs font-normal text-[#1C1C1E] ring-1 ring-black/[0.06] outline-none focus:ring-2 focus:ring-[#007AFF]/35"
                     aria-label="Search products"
                   />
                 </div>
-                <div ref={listRef} className="mt-2 max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-white">
+                <div ref={listRef} className="mt-2 max-h-52 overflow-y-auto rounded-xl bg-white ring-1 ring-black/[0.05]">
                   {loadFailed ? (
-                    <p className="p-3 text-[11px] text-slate-600">
+                    <p className="p-3 text-[11px] text-[#636366]">
                       Could not load products. Check your connection and try again.
                     </p>
                   ) : products === null ? (
-                    <div className="flex items-center justify-center gap-2 p-4 text-[11px] font-bold text-slate-500">
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <div className="flex items-center justify-center gap-2 p-4 text-[11px] font-semibold text-[#636366]">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-[#007AFF]" />
                       Loading products…
                     </div>
                   ) : filteredProducts.length === 0 ? (
-                    <p className="p-3 text-[11px] text-slate-600">No products match “{query}”.</p>
+                    <p className="p-3 text-[11px] text-[#636366]">No products match “{query}”.</p>
                   ) : (
                     filteredProducts.map((product) => (
                       <button
                         key={product.id}
                         type="button"
                         onClick={() => handleProductTap(product)}
-                        className="flex min-h-11 w-full items-center gap-2.5 border-b border-slate-100 p-2 text-left transition-colors last:border-b-0 hover:bg-red-50/60"
+                        className="flex min-h-11 w-full items-center gap-2.5 border-b border-[#E5E5EA] p-2 text-left transition-colors last:border-b-0 hover:bg-[#007AFF]/5"
                       >
                         <img
                           src={product.image}

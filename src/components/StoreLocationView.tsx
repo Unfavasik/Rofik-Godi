@@ -22,7 +22,6 @@ import {
 } from 'lucide-react';
 import { WORKSHOP_INFO } from '../data/products';
 import { useI18n } from '../lib/i18n';
-import { VignetteBarBackdrop } from './VignetteBarBackdrop';
 
 const STORE_IMAGE = '/images/rofik-godi-store.webp';
 const BRAND_ICON = '/images/rofik-center-splash.webp';
@@ -860,9 +859,8 @@ export function StoreLocationView({ onClose, startInNavigation = false, onStartN
   const BannerIcon = banner ? maneuverIcon(banner.type) : ArrowUp;
 
   return (
-    <div className="fixed inset-0 z-[95] flex flex-col overflow-x-hidden bg-[#F8FAFC] font-sans" role="dialog" aria-modal="true" aria-label="Visit our store">
-      <header className="relative isolate flex shrink-0 items-center gap-3 overflow-hidden bg-[#090808] px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 shadow-[0_10px_28px_-14px_rgba(9,8,8,0.5)]">
-        <VignetteBarBackdrop variant="top" />
+    <div className="ios-glass-canvas fixed inset-0 z-[95] flex flex-col overflow-x-hidden font-sans" role="dialog" aria-modal="true" aria-label="Visit our store">
+      <header className="ios-glass-bar relative isolate flex shrink-0 items-center gap-3 overflow-hidden px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
         <button
           type="button"
           onClick={() => {
@@ -873,14 +871,14 @@ export function StoreLocationView({ onClose, startInNavigation = false, onStartN
             onClose();
           }}
           aria-label="Go back"
-          className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-transform hover:bg-white/22 active:scale-95"
+          className="ios-glass-pill relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#1C1C1E] transition-transform hover:bg-white/95 active:scale-95"
         >
           <ArrowLeft className="h-5 w-5" strokeWidth={2.2} />
         </button>
-        <img src={BRAND_ICON} alt="" className="relative z-10 h-9 w-9 rounded-lg object-cover ring-1 ring-white/20" />
+        <img src={BRAND_ICON} alt="" className="relative z-10 h-9 w-9 rounded-xl object-cover ring-1 ring-black/[0.08] shadow-xs" />
         <div className="relative z-10 min-w-0">
-          <h1 className="truncate text-base font-black leading-tight tracking-tight text-white">ROFIK GODI CENTRE</h1>
-          <p className="text-[9px] font-bold tracking-[0.18em] text-white/65">BIKE &bull; TOTO &bull; SEAT COVERS</p>
+          <h1 className="truncate text-base font-extrabold leading-tight tracking-tight text-[#1C1C1E]">ROFIK GODI CENTRE</h1>
+          <p className="text-[9.5px] font-bold tracking-[0.14em] text-[#636366]">BIKE &bull; TOTO &bull; SEAT COVERS</p>
         </div>
       </header>
 

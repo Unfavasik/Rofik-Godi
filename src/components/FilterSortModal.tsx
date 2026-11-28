@@ -16,7 +16,7 @@ import { INITIAL_FILTERS, SORT_LABELS } from '../data/filterOptions';
 import type { FilterState, SortOption } from '../data/filterOptions';
 import type { Product } from '../types';
 import { filterAndSortSearchProducts } from '../lib/searchProducts';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 export { INITIAL_FILTERS, SORT_LABELS } from '../data/filterOptions';
 export type { FilterState, SortOption } from '../data/filterOptions';
 
@@ -106,22 +106,21 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '100%', opacity: 0 }}
               transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-              className="relative w-full max-w-full sm:max-w-md bg-[#F8FAFC] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col z-10 overflow-hidden overflow-x-hidden text-gray-800 max-h-[85dvh]"
+              className="ios-glass-sheet relative w-full max-w-full sm:max-w-md rounded-t-[28px] sm:rounded-[28px] flex flex-col z-10 overflow-hidden overflow-x-hidden text-[#1C1C1E] max-h-[85dvh]"
             >
               {/* Header */}
-              <div className="relative isolate shrink-0 overflow-hidden bg-[#090808] px-4 pt-2.5 pb-3 text-white">
-                <VignetteBarBackdrop variant="top" />
-                <div className="relative z-10 sm:hidden w-10 h-1 bg-white/30 rounded-full mx-auto mb-2 shrink-0" />
+              <div className="ios-glass-bar relative isolate shrink-0 overflow-hidden px-4 pt-2.5 pb-3 text-[#1C1C1E]">
+                <div className="relative z-10 sm:hidden w-10 h-1 bg-[#C7C7CC] rounded-full mx-auto mb-2 shrink-0" />
                 <div className="relative z-10 flex justify-between items-center gap-2.5">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="w-8 h-8 shrink-0 rounded-full border border-white/18 bg-white/14 backdrop-blur-md flex items-center justify-center text-rose-300">
+                    <div className="w-8 h-8 shrink-0 rounded-xl bg-[#007AFF]/12 flex items-center justify-center text-[#007AFF]">
                       <ArrowUpDown className="w-3.5 h-3.5" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-[14px] font-black text-white leading-tight truncate">
+                      <h3 className="text-[14px] font-extrabold text-[#1C1C1E] leading-tight truncate">
                         Sort Products
                       </h3>
-                      <p className="text-[10.5px] text-white/70 font-medium truncate">
+                      <p className="text-[10.5px] text-[#636366] font-medium truncate">
                         Select how you want to order results
                       </p>
                     </div>
@@ -129,7 +128,7 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
                   <button
                     onClick={onCloseSort}
                     aria-label="Close sort options"
-                    className="h-9 w-9 shrink-0 rounded-full border border-white/18 bg-white/14 hover:bg-white/22 text-white backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+                    className="ios-glass-pill h-9 w-9 shrink-0 rounded-full text-[#1C1C1E] hover:bg-white/95 flex items-center justify-center transition-colors cursor-pointer active:scale-95"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -207,22 +206,21 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '100%', opacity: 0 }}
               transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-              className="relative w-full max-w-full sm:max-w-lg bg-[#F8FAFC] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col z-10 overflow-hidden overflow-x-hidden text-gray-800 max-h-[90dvh]"
+              className="ios-glass-sheet relative w-full max-w-full sm:max-w-lg rounded-t-[28px] sm:rounded-[28px] flex flex-col z-10 overflow-hidden overflow-x-hidden text-[#1C1C1E] max-h-[90dvh]"
             >
               {/* Modal Header */}
-              <div className="relative isolate shrink-0 overflow-hidden bg-[#090808] px-4 pt-2.5 pb-3 text-white sticky top-0 z-10">
-                <VignetteBarBackdrop variant="top" />
-                <div className="relative z-10 sm:hidden w-10 h-1 bg-white/30 rounded-full mx-auto mb-2 shrink-0" />
+              <div className="ios-glass-bar relative isolate shrink-0 overflow-hidden px-4 pt-2.5 pb-3 text-[#1C1C1E] sticky top-0 z-10">
+                <div className="relative z-10 sm:hidden w-10 h-1 bg-[#C7C7CC] rounded-full mx-auto mb-2 shrink-0" />
                 <div className="relative z-10 flex justify-between items-center gap-2">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="w-8 h-8 shrink-0 rounded-full border border-white/18 bg-white/14 backdrop-blur-md flex items-center justify-center text-rose-300">
+                    <div className="w-8 h-8 shrink-0 rounded-xl bg-[#007AFF]/12 flex items-center justify-center text-[#007AFF]">
                       <SlidersHorizontal className="w-3.5 h-3.5" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-[14px] font-black text-white leading-tight truncate">
+                      <h3 className="text-[14px] font-extrabold text-[#1C1C1E] leading-tight truncate">
                         Filter Products
                       </h3>
-                      <p className="text-[10.5px] text-white/70 font-medium truncate">
+                      <p className="text-[10.5px] text-[#636366] font-medium truncate">
                         Refine by vehicle, price, features & rating
                       </p>
                     </div>
@@ -232,7 +230,7 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="min-h-8.5 text-[11px] font-bold text-white/80 hover:text-white transition-colors flex items-center gap-1 px-2.5 py-1 rounded-full border border-white/15 bg-white/10 hover:bg-white/20 backdrop-blur-md cursor-pointer"
+                      className="ios-glass-pill min-h-8.5 text-[11px] font-bold text-[#007AFF] hover:bg-white/95 transition-colors flex items-center gap-1 px-2.5 py-1 rounded-full cursor-pointer"
                     >
                       <RotateCcw className="w-3 h-3" />
                       Reset
@@ -240,7 +238,7 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
                     <button
                       onClick={onCloseFilter}
                       aria-label="Close filter options"
-                      className="h-9 w-9 rounded-full border border-white/18 bg-white/14 hover:bg-white/22 text-white backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+                      className="ios-glass-pill h-9 w-9 rounded-full text-[#1C1C1E] hover:bg-white/95 flex items-center justify-center transition-colors cursor-pointer active:scale-95"
                     >
                       <X className="w-4 h-4" />
                     </button>

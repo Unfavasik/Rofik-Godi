@@ -27,7 +27,7 @@ import { CatalogStatus } from './CatalogStatus';
 import { FilterSortModal } from './FilterSortModal';
 import { VoiceSearchBanner } from './VoiceSearchBanner';
 import { VoiceSearchHint } from './VoiceSearchHint';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import type { PreferredLanguage } from '../lib/customerPreferences';
 import { useVoiceSearch } from '../hooks/useVoiceSearch';
 import { persistRecentSearchTerms, readRecentSearchTerms } from '../lib/voiceSearch';
@@ -245,10 +245,9 @@ export const SearchView: React.FC<SearchViewProps> = ({
                 : 'Discount';
 
   return (
-    <div className="flex-1 flex w-full max-w-full flex-col overflow-x-hidden bg-[#F8FAFC] pb-[max(2.5rem,env(safe-area-inset-bottom))] min-h-dvh text-slate-900">
-      {/* Compact Sticky Edge-to-Edge Vignette Top Search Bar */}
-      <div className="sticky top-0 z-30 relative isolate w-full overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)]">
-        <VignetteBarBackdrop variant="top" />
+    <div className="ios-glass-canvas flex-1 flex w-full max-w-full flex-col overflow-x-hidden pb-[max(2.5rem,env(safe-area-inset-bottom))] min-h-dvh text-[#1C1C1E]">
+      {/* Compact Sticky Apple iOS Classic Glass Top Search Bar */}
+      <div className="ios-glass-bar sticky top-0 z-30 relative isolate w-full overflow-hidden pt-[env(safe-area-inset-top)]">
         <div className="relative z-10 mx-auto w-full max-w-5xl px-3.5 py-2.5">
           <div className="flex items-center gap-2 min-w-0">
             <button
@@ -256,14 +255,14 @@ export const SearchView: React.FC<SearchViewProps> = ({
               aria-label="Go back"
               title="Go back"
               type="button"
-              className="min-h-10 min-w-10 rounded-full border border-white/18 bg-white/14 hover:bg-white/22 backdrop-blur-md flex items-center justify-center text-white transition-colors active:scale-95 shrink-0 cursor-pointer"
+              className="ios-glass-pill min-h-10 min-w-10 rounded-full flex items-center justify-center text-[#1C1C1E] hover:bg-white/95 transition-colors active:scale-95 shrink-0 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
 
             {/* Search Input Form */}
             <form onSubmit={handleSearchSubmit} className="relative min-w-0 flex-1 flex items-center">
-              <Search className="w-4 h-4 text-white/75 absolute left-3.5 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#636366] absolute left-3.5 pointer-events-none" />
               <input
                 ref={searchInputRef}
                 type="text"
@@ -280,9 +279,9 @@ export const SearchView: React.FC<SearchViewProps> = ({
                   }
                 }}
                 placeholder="Search by bike model, seat cover, or cushion..."
-                className={`min-h-10 w-full bg-white/14 hover:bg-white/18 focus:bg-white/20 backdrop-blur-md border border-white/20 focus:border-white/55 focus:ring-2 focus:ring-white/20 rounded-full pl-9.5 ${
+                className={`min-h-10 w-full bg-white/75 hover:bg-white/90 focus:bg-white backdrop-blur-md border border-black/[0.08] focus:border-[#007AFF]/45 focus:ring-2 focus:ring-[#007AFF]/20 rounded-full pl-9.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] ${
                   searchQuery ? 'pr-20' : 'pr-11'
-                } py-1.5 text-base sm:text-[13px] font-medium text-white placeholder:text-white/65 focus:outline-hidden transition-all`}
+                } py-1.5 text-base sm:text-[13px] font-medium text-[#1C1C1E] placeholder:text-[#8E8E93] focus:outline-hidden transition-all`}
                 enterKeyHint="search"
               />
               <AnimatePresence>
@@ -298,7 +297,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
                     }}
                     aria-label="Clear search query"
                     title="Clear search"
-                    className="absolute right-9.5 flex h-8 w-8 items-center justify-center text-white/75 hover:text-white rounded-full hover:bg-white/15 transition-all cursor-pointer"
+                    className="absolute right-9.5 flex h-8 w-8 items-center justify-center text-[#636366] hover:text-[#1C1C1E] rounded-full hover:bg-black/[0.05] transition-all cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </motion.button>
@@ -320,8 +319,8 @@ export const SearchView: React.FC<SearchViewProps> = ({
                 }
                 className={`absolute right-1.5 flex h-8 w-8 items-center justify-center rounded-full transition-all cursor-pointer ${
                   voiceSearch.isListening
-                    ? 'voice-mic-pulse bg-[#D9232D] text-white shadow-xs'
-                    : 'text-white/80 hover:text-white hover:bg-white/15'
+                    ? 'voice-mic-pulse bg-[#FF3B30] text-white shadow-xs'
+                    : 'text-[#636366] hover:text-[#1C1C1E] hover:bg-black/[0.05]'
                 }`}
               >
                 <Mic className="w-4 h-4" />
@@ -333,16 +332,16 @@ export const SearchView: React.FC<SearchViewProps> = ({
               type="button"
               onClick={() => setIsFilterModalOpen(true)}
               aria-label="Open product filters"
-              className={`min-h-10 shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border backdrop-blur-md ${
+              className={`min-h-10 shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 activeFiltersCount > 0
-                  ? 'bg-white text-slate-950 border-white'
-                  : 'bg-white/14 hover:bg-white/22 border-white/18 text-white'
+                  ? 'bg-[#007AFF] text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.5)]'
+                  : 'ios-glass-pill text-[#1C1C1E] hover:bg-white/95'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline whitespace-nowrap">Filters</span>
               {activeFiltersCount > 0 && (
-                <span className="min-w-4 h-4 px-1 rounded-full bg-[#D9232D] text-white text-[10px] font-extrabold flex items-center justify-center tabular-nums">
+                <span className="min-w-4 h-4 px-1 rounded-full bg-white text-[#007AFF] text-[10px] font-extrabold flex items-center justify-center tabular-nums">
                   {activeFiltersCount}
                 </span>
               )}
@@ -354,7 +353,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
             visible={showVoiceHint}
             onDismiss={voiceSearch.dismissHint}
             alignClassName="pr-12 sm:pr-24"
-            tone="dark"
+            tone="light"
           />
 
           <VoiceSearchBanner

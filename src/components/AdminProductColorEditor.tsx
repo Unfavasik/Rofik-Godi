@@ -294,7 +294,7 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                     setCopyFrom('');
                     setDetailsIndex(index);
                   }}
-                  className="min-h-8 shrink-0 rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-white"
+                  className="min-h-8 shrink-0 rounded-lg bg-[#007AFF] px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#0066D6]"
                 >
                   Edit details
                 </button>
@@ -304,12 +304,12 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                   type="button"
                   onClick={() => openFilePicker(index)}
                   disabled={!onUploadFiles || uploadingIndex !== null}
-                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold"
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-xs font-semibold text-[#1C1C1E] ring-1 ring-black/[0.06] transition hover:bg-[#E5E5EA]"
                 >
                   {uploadingIndex === index ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#007AFF]" />
                   ) : (
-                    <Upload className="h-3.5 w-3.5" />
+                    <Upload className="h-3.5 w-3.5 text-[#007AFF]" />
                   )}
                   Upload images
                 </button>
@@ -320,13 +320,13 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                       setUrlDrafts((current) => ({ ...current, [index]: event.target.value }))
                     }
                     placeholder="Paste image URL"
-                    className="min-h-9 min-w-0 flex-1 rounded-lg border bg-slate-50 px-2.5 py-1.5 text-base sm:text-xs"
+                    className="min-h-9 min-w-0 flex-1 rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
                   />
                   <button
                     type="button"
                     onClick={() => addUrl(index)}
                     aria-label="Add image URL"
-                    className="grid min-h-9 min-w-9 shrink-0 place-items-center rounded-lg bg-slate-900 px-2 text-white"
+                    className="grid min-h-9 min-w-9 shrink-0 place-items-center rounded-xl bg-[#007AFF] px-2 text-white transition hover:bg-[#0066D6]"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -400,14 +400,14 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                       </button>
                     </div>
                     {imageIndex === 0 ? (
-                      <div className="bg-slate-900 px-1 py-1.5 text-center text-[8px] font-black text-white">
+                      <div className="bg-[#007AFF] px-1 py-1.5 text-center text-[9px] font-semibold text-white">
                         Colour main
                       </div>
                     ) : (
                       <button
                         type="button"
                         onClick={() => setColorPrimary(index, imageIndex)}
-                        className="w-full bg-white px-1 py-1.5 text-[8px] font-black text-[#D9232D]"
+                        className="w-full bg-white px-1 py-1.5 text-[9px] font-semibold text-[#007AFF] hover:bg-[#007AFF]/5"
                       >
                         Set as main
                       </button>
@@ -557,7 +557,7 @@ const ColorDetailsForm: React.FC<{
               installation: installation.trim() || undefined,
             })
           }
-          className="banner-cta-shine min-h-9 rounded-xl bg-[#D9232D] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#b91822] active:scale-[0.98]"
+          className="min-h-10 rounded-[12px] bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98]"
         >
           Save details
         </button>

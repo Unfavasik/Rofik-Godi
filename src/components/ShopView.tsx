@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, Bike, Search, ShoppingCart, SlidersHorizontal, ArrowUpDown, LayoutGrid, List } from 'lucide-react';
+import { Bike, ChevronLeft, Search, ShoppingCart, SlidersHorizontal, ArrowUpDown, LayoutGrid, List } from 'lucide-react';
 import type { Product } from '../types';
 import { ProductCard } from './ProductCard';
 import { ProductCardErrorBoundary } from './ProductCardErrorBoundary';
 import { CatalogStatus } from './CatalogStatus';
 import { CartBadge } from './CartBadge';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { useCartLandingStage } from '../hooks/useCartLandingStage';
 import {
   getWishlistHeartbeatEntry,
@@ -97,43 +97,37 @@ export const ShopView: React.FC<ShopViewProps> = ({
   }, [activeCategory, renderableProducts]);
 
   return (
-    <main className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#F8F9FB] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-slate-900">
-      <header className="sticky top-0 z-30 relative isolate w-full overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)]">
-        <VignetteBarBackdrop variant="top" />
-
-        <div className="relative z-10 flex items-center justify-between gap-2 px-3.5 pb-2 pt-3 sm:px-5">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={onBack}
-              aria-label="Go back"
-              className="btn-squash-stretch grid min-h-10 min-w-10 shrink-0 place-items-center rounded-full bg-white/14 hover:bg-white/22 border border-white/18 backdrop-blur-md text-white transition-colors cursor-pointer"
-            >
-              <ArrowLeft className="h-4.5 w-4.5" />
-            </button>
-            <div className="min-w-0">
-              <h1 className="truncate text-[18px] font-extrabold tracking-tight leading-none text-white">Shop</h1>
-              <p className="mt-0.5 truncate text-[11px] font-medium text-white/70">Seat covers &amp; workshop essentials</p>
-            </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-1">
+    <main className="ios-glass-canvas min-h-dvh w-full max-w-full overflow-x-hidden bg-[#F2F2F7] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[#1C1C1E]">
+      <header className="sticky top-0 z-30 border-b border-black/[0.08] bg-[#F2F2F7]/85 pt-[max(0.45rem,env(safe-area-inset-top))] backdrop-blur-xl">
+        <div className="flex h-11 items-center justify-between gap-2 px-3 sm:px-5">
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label="Go back"
+            className="inline-flex min-h-10 items-center gap-0.5 rounded-full pr-2 text-[17px] font-normal text-[#007AFF] active:opacity-60 transition-opacity cursor-pointer"
+          >
+            <ChevronLeft className="h-6 w-6 -ml-1 stroke-[2.25]" />
+            <span>Back</span>
+          </button>
+          <span className="truncate text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">Shop</span>
+          <div className="flex shrink-0 items-center justify-end">
             <button
               type="button"
               aria-label="Go to Cart"
               data-cart-target="true"
               data-cart-staged={isCartStaged ? 'true' : 'false'}
               onClick={onOpenCart}
-              className={`btn-squash-stretch relative grid min-h-10 min-w-10 place-items-center rounded-full bg-white/14 hover:bg-white/22 border backdrop-blur-md text-white transition-colors cursor-pointer ${
+              className={`ios-glass-pill btn-squash-stretch relative grid min-h-9 min-w-9 place-items-center rounded-full text-[#1C1C1E] hover:text-[#007AFF] transition-colors cursor-pointer ${
                 isCartStaged
-                  ? 'border-rose-300/90 bg-white/26 ring-2 ring-[#FF4D58]/70 shadow-[0_0_24px_rgba(255,77,88,0.55)]'
-                  : 'border-white/18'
+                  ? 'ring-2 ring-[#007AFF]/70 bg-white shadow-[0_0_20px_rgba(0,122,255,0.28)]'
+                  : ''
               }`}
             >
               {isCartStaged && (
                 <span
                   key={`shop-cart-stage-${cartStagePulse}`}
                   aria-hidden="true"
-                  className="staging-focus-spotlight pointer-events-none absolute -inset-1.5 rounded-full border-2 border-[#FF4D58]/80 bg-[#FF4D58]/20"
+                  className="staging-focus-spotlight pointer-events-none absolute -inset-1.5 rounded-full border-2 border-[#007AFF]/70 bg-[#007AFF]/15"
                 />
               )}
               <span
@@ -145,25 +139,34 @@ export const ShopView: React.FC<ShopViewProps> = ({
               <CartBadge
                 count={cartCount}
                 showZero
-                className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D9232D] px-1 text-[9.5px] font-bold text-white border-2 border-[#181412] shadow-xs tabular-nums"
-                ringColorClassName="bg-[#D9232D]/45"
+                className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[9.5px] font-bold text-white ring-2 ring-white tabular-nums"
+                ringColorClassName="bg-[#007AFF]/40"
               />
             </button>
           </div>
         </div>
 
-        <div className="relative z-10 px-3.5 pb-3 sm:px-5">
-          <div className="flex min-h-10 items-center rounded-full border border-white/20 bg-white/14 backdrop-blur-md px-3.5 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] focus-within:border-white/55 focus-within:ring-2 focus-within:ring-white/20 transition-all">
-            <Search className="h-4 w-4 shrink-0 text-white/75" />
+        <div className="px-3.5 pb-2.5 pt-1 sm:px-5">
+          <div className="flex min-h-10 items-center rounded-xl bg-white px-3.5 py-1 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:ring-2 focus-within:ring-[#007AFF]/40 transition-all">
+            <Search className="h-4 w-4 shrink-0 text-[#8E8E93]" />
             <input
               aria-label="Search seat covers"
               onChange={(event) => onSearch(event.target.value)}
-              className="ml-2 min-h-8 w-full min-w-0 bg-transparent text-base sm:text-[13px] text-white outline-none placeholder:text-white/65"
+              className="ml-2 min-h-8 w-full min-w-0 bg-transparent text-base sm:text-[14px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]"
               placeholder="Search seat covers, cushions..."
             />
           </div>
         </div>
       </header>
+
+      <div className="px-4 pt-3.5 pb-0.5 sm:px-5">
+        <h1 className="text-[28px] sm:text-[32px] font-bold tracking-[-0.025em] leading-[1.12] text-[#1C1C1E]">
+          Shop
+        </h1>
+        <p className="mt-0.5 text-[13px] font-normal text-[#6E6E73]">
+          Seat covers &amp; workshop essentials
+        </p>
+      </div>
 
       <div className="relative -mt-px flex-1">
         <VignettePageCurtain className="h-[112px] sm:h-[120px]" />
@@ -176,10 +179,10 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 type="button"
                 onClick={() => setCategory(item)}
                 aria-pressed={activeCategory === item}
-                className={`btn-squash-stretch min-h-8.5 shrink-0 rounded-full px-3.5 py-1 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+                className={`btn-squash-stretch min-h-9 shrink-0 rounded-full px-3.5 py-1 text-[12px] font-semibold transition-all cursor-pointer ${
                   activeCategory === item
-                    ? 'bg-white text-slate-950 shadow-[0_6px_18px_-6px_rgba(9,8,8,0.45)]'
-                    : 'bg-white/16 border border-white/22 backdrop-blur-md text-white hover:bg-white/25'
+                    ? 'bg-[#007AFF] text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.5)]'
+                    : 'ios-glass-pill text-[#1C1C1E] hover:bg-white'
                 }`}
               >
                 {item}
@@ -193,19 +196,19 @@ export const ShopView: React.FC<ShopViewProps> = ({
           type="button"
           onClick={onOpenSort}
           aria-label="Sort products"
-          className="btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl border border-slate-200/85 bg-white hover:border-slate-300 px-3 py-1 text-[11.5px] font-semibold text-slate-700 transition-colors whitespace-nowrap cursor-pointer"
+          className="ios-glass-pill btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1 text-[12px] font-semibold text-[#1C1C1E] hover:text-[#007AFF] transition-colors whitespace-nowrap cursor-pointer"
         >
-          <ArrowUpDown className="h-3.5 w-3.5 text-slate-500" /> {sortLabel}
+          <ArrowUpDown className="h-3.5 w-3.5 text-[#007AFF]" /> {sortLabel}
         </button>
         <button
           type="button"
           onClick={onOpenFilter}
           aria-label="Filter products"
-          className="btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl border border-slate-200/85 bg-white hover:border-slate-300 px-3 py-1 text-[11.5px] font-semibold text-slate-700 transition-colors whitespace-nowrap cursor-pointer"
+          className="ios-glass-pill btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1 text-[12px] font-semibold text-[#1C1C1E] hover:text-[#007AFF] transition-colors whitespace-nowrap cursor-pointer"
         >
-          <SlidersHorizontal className="h-3.5 w-3.5 text-slate-500" /> Filter
+          <SlidersHorizontal className="h-3.5 w-3.5 text-[#007AFF]" /> Filter
           {activeFilterCount > 0 && (
-            <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#D9232D] px-1 text-[9px] font-bold text-white tabular-nums">
+            <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#007AFF] px-1 text-[9.5px] font-bold text-white tabular-nums">
               {activeFilterCount}
             </span>
           )}
@@ -215,36 +218,36 @@ export const ShopView: React.FC<ShopViewProps> = ({
             type="button"
             onClick={onOpenVehicleFinder}
             aria-label="Open Vehicle Fitment Finder"
-            className={`btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+            className={`btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1 text-[12px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               activeVehicleFilter
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                : 'border-slate-200/85 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-950'
+                ? 'border border-[#34C759]/40 bg-[#34C759]/12 text-[#1E7E34]'
+                : 'ios-glass-pill text-[#1C1C1E] hover:text-[#007AFF]'
             }`}
           >
-            <Bike className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <Bike className="h-3.5 w-3.5 shrink-0 text-[#007AFF]" aria-hidden="true" />
             <span className="max-w-[120px] truncate">{activeVehicleFilter || 'Fitment'}</span>
           </button>
         )}
       </div>
 
       <div className="relative z-10 mt-2.5 flex items-center justify-between gap-2 px-3.5 sm:px-5">
-        <p className="text-xs font-semibold text-slate-800 tabular-nums" aria-live="polite">
+        <p className="text-xs font-semibold text-[#636366] tabular-nums" aria-live="polite">
           {isLoading && renderableProducts.length === 0
             ? 'Loading products…'
             : error && renderableProducts.length === 0
               ? 'Products unavailable'
               : `${visibleProducts.length} ${visibleProducts.length === 1 ? 'product' : 'products'} found`}
         </p>
-        <div className="flex shrink-0 items-center rounded-xl bg-slate-200/70 p-0.5 border border-slate-200/80">
+        <div className="ios-glass-pill flex shrink-0 items-center rounded-full p-0.5">
           <button
             type="button"
             onClick={() => setLayout('grid')}
             aria-label="Grid view"
             aria-pressed={layout === 'grid'}
-            className={`grid h-7.5 w-7.5 place-items-center rounded-lg transition-all cursor-pointer ${
+            className={`grid h-7.5 w-7.5 place-items-center rounded-full transition-all cursor-pointer ${
               layout === 'grid'
-                ? 'bg-white text-[#D9232D] shadow-2xs'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-[#007AFF] text-white shadow-xs'
+                : 'text-[#636366] hover:text-[#1C1C1E]'
             }`}
           >
             <LayoutGrid className="h-3.5 w-3.5" />
@@ -254,10 +257,10 @@ export const ShopView: React.FC<ShopViewProps> = ({
             onClick={() => setLayout('list')}
             aria-label="List view"
             aria-pressed={layout === 'list'}
-            className={`grid h-7.5 w-7.5 place-items-center rounded-lg transition-all cursor-pointer ${
+            className={`grid h-7.5 w-7.5 place-items-center rounded-full transition-all cursor-pointer ${
               layout === 'list'
-                ? 'bg-white text-[#D9232D] shadow-2xs'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-[#007AFF] text-white shadow-xs'
+                : 'text-[#636366] hover:text-[#1C1C1E]'
             }`}
           >
             <List className="h-3.5 w-3.5" />

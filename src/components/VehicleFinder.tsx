@@ -768,20 +768,20 @@ export const VehicleFitmentTriggerBar: React.FC<VehicleFitmentTriggerBarProps> =
   return (
     <section className="mb-3.5 px-3.5 sm:px-5" data-purpose="vehicle-fitment-trigger">
       <div
-        className={`flex min-h-[54px] items-center justify-between gap-2.5 rounded-2xl border px-3 py-2 shadow-[0_8px_22px_-16px_rgba(15,23,42,0.16)] backdrop-blur-xl transition-colors ${
+        className={`classic-glass flex min-h-[54px] items-center justify-between gap-2.5 rounded-2xl px-3 py-2 transition-all ${
           activeVehicleFilter
-            ? 'border-emerald-200/90 bg-emerald-50/55'
-            : 'border-slate-200/85 bg-white/92 hover:border-rose-200/80'
+            ? 'border-[#34C759]/45 bg-[#34C759]/10'
+            : 'hover:bg-white/90'
         }`}
       >
         <button
           type="button"
           onClick={onOpen}
-          className="flex min-w-0 flex-1 items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] rounded-xl py-0.5 cursor-pointer"
+          className="flex min-w-0 flex-1 items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40 rounded-xl py-0.5 cursor-pointer"
         >
           {activeVehicleFilter ? (
             activeImage ? (
-              <span className="flex h-9 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-emerald-200/80 bg-white">
+              <span className="flex h-9 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#34C759]/35 bg-white">
                 <img
                   src={activeImage}
                   alt={activeVehicleFilter}
@@ -792,21 +792,21 @@ export const VehicleFitmentTriggerBar: React.FC<VehicleFitmentTriggerBarProps> =
                 />
               </span>
             ) : (
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#34C759] text-white shadow-xs">
                 <CheckCircle2 className="h-4.5 w-4.5" aria-hidden="true" />
               </span>
             )
           ) : (
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-[#D9232D] ring-1 ring-inset ring-rose-200/70">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#007AFF]/12 text-[#007AFF]">
               <ShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />
             </span>
           )}
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-extrabold leading-tight text-slate-900">
+            <p className="truncate text-[13px] font-bold leading-tight text-[#1C1C1E]">
               {activeVehicleFilter ? `Fitted for ${activeVehicleFilter}` : 'Vehicle Fitment Finder'}
             </p>
-            <p className="mt-0.5 truncate text-[11px] font-medium text-slate-500">
+            <p className="mt-0.5 truncate text-[11px] font-medium text-[#636366]">
               {activeVehicleFilter
                 ? matchingCount !== undefined
                   ? `${matchingCount} compatible ${matchingCount === 1 ? 'cover' : 'covers'} found`
@@ -817,7 +817,7 @@ export const VehicleFitmentTriggerBar: React.FC<VehicleFitmentTriggerBarProps> =
             </p>
           </div>
 
-          <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-bold text-[#D9232D] whitespace-nowrap">
+          <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-[#007AFF] whitespace-nowrap">
             <span>{activeVehicleFilter ? 'Change' : 'Select ride'}</span>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
@@ -828,7 +828,7 @@ export const VehicleFitmentTriggerBar: React.FC<VehicleFitmentTriggerBarProps> =
             type="button"
             onClick={onClear}
             aria-label="Clear vehicle filter"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-slate-500 transition-colors hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D]"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#636366] transition-colors hover:bg-white/90 hover:text-[#1C1C1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

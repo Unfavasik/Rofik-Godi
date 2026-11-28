@@ -77,7 +77,7 @@ export function NotificationAudiencePicker({
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by name, email or phone"
               aria-label="Search customers"
-              className="min-h-11 min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-base outline-none focus:border-[#D9232D] sm:text-xs"
+              className="min-h-10 min-w-0 flex-1 rounded-[10px] bg-[#F2F2F7] px-3 py-2 text-base ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
             />
             <button
               type="button"
@@ -106,7 +106,7 @@ export function NotificationAudiencePicker({
                   type="checkbox"
                   checked={selectedUserIds.includes(customer.id)}
                   onChange={() => toggleCustomer(customer.id)}
-                  className="h-4 w-4 accent-[#D9232D]"
+                  className="h-4 w-4 accent-[#007AFF]"
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[11px] font-bold text-slate-800">
@@ -149,10 +149,10 @@ function AudienceOption({
       type="button"
       aria-pressed={checked}
       onClick={onClick}
-      className={`rounded-xl border p-3 text-left transition ${checked ? 'border-[#D9232D] bg-red-50 ring-2 ring-red-100' : 'border-slate-200 bg-white hover:border-slate-300'}`}
+      className={`rounded-2xl p-3 text-left transition ${checked ? 'bg-[#007AFF]/10 ring-2 ring-[#007AFF]' : 'bg-white ring-1 ring-black/[0.06] hover:bg-[#F2F2F7]/60'}`}
     >
-      <span className="block text-[11px] font-black text-slate-800">{label}</span>
-      <span className="mt-1 block text-[10px] text-slate-500">{detail}</span>
+      <span className="block text-[12px] font-bold text-[#1C1C1E]">{label}</span>
+      <span className="mt-1 block text-[10.5px] text-[#636366]">{detail}</span>
     </button>
   );
 }

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { BadgeCheck, LoaderCircle, Star, X } from 'lucide-react';
 import { createProductReview, updateProductReview, type ProductReviewRecord } from '../lib/supabaseReviews';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 
 interface ReviewComposerProps {
   productId: string;
@@ -37,12 +37,11 @@ export const ReviewComposer: React.FC<ReviewComposerProps> = ({ productId, order
   };
 
   return <div className="fixed inset-0 z-[90] flex items-end justify-center overflow-x-hidden bg-slate-950/60 p-0 sm:items-center sm:p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget && !saved) onClose(); }}>
-    <form onSubmit={submit} role="dialog" aria-modal="true" aria-labelledby="review-composer-title" className="flex max-h-[92dvh] w-full max-w-full flex-col overflow-hidden overflow-x-hidden rounded-t-2xl bg-[#F8FAFC] shadow-2xl sm:max-w-[420px] sm:rounded-2xl">
-      <div className="relative isolate shrink-0 overflow-hidden bg-[#090808] px-4 py-3.5 text-white">
-        <VignetteBarBackdrop variant="top" />
+    <form onSubmit={submit} role="dialog" aria-modal="true" aria-labelledby="review-composer-title" className="ios-glass-sheet flex max-h-[92dvh] w-full max-w-full flex-col overflow-hidden overflow-x-hidden rounded-t-[28px] sm:max-w-[420px] sm:rounded-[28px] text-[#1C1C1E]">
+      <div className="ios-glass-bar relative isolate shrink-0 overflow-hidden px-4 py-3.5 text-[#1C1C1E]">
         <div className="relative z-10 flex items-start justify-between gap-3">
-          <div className="min-w-0 flex-1"><p className="text-[10px] font-black uppercase tracking-[.16em] text-rose-300">Verified purchase review</p><h2 id="review-composer-title" className="mt-0.5 text-base font-black text-white">{review ? 'Edit your review' : 'Rate this product'}</h2><p className="mt-0.5 break-words text-xs text-white/70">{productTitle}{orderNumber ? ` · Order #${orderNumber}` : ''}</p></div>
-          <button type="button" aria-label="Close review form" onClick={onClose} disabled={busy || saved} className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-colors hover:bg-white/22 disabled:opacity-50"><X className="h-4.5 w-4.5" /></button>
+          <div className="min-w-0 flex-1"><p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#007AFF]">Verified purchase review</p><h2 id="review-composer-title" className="mt-0.5 text-base font-extrabold text-[#1C1C1E]">{review ? 'Edit your review' : 'Rate this product'}</h2><p className="mt-0.5 break-words text-xs text-[#636366]">{productTitle}{orderNumber ? ` · Order #${orderNumber}` : ''}</p></div>
+          <button type="button" aria-label="Close review form" onClick={onClose} disabled={busy || saved} className="ios-glass-pill grid h-9 w-9 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95 disabled:opacity-50"><X className="h-4.5 w-4.5" /></button>
         </div>
       </div>
       <div className="relative -mt-px min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">

@@ -11,7 +11,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import type { CustomerCouponOffer } from '../lib/supabaseCoupons';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 
 interface CouponDetailsViewProps {
   offer: CustomerCouponOffer;
@@ -107,21 +107,20 @@ export function CouponDetailsView({ offer, onBack, onShopNow }: CouponDetailsVie
 
   return (
     <main
-      className="fixed inset-x-0 top-0 z-[90] flex min-h-0 flex-col overflow-hidden bg-[#F8FAFC] font-sans text-slate-900"
+      className="ios-glass-canvas fixed inset-x-0 top-0 z-[90] flex min-h-0 flex-col overflow-hidden font-sans text-[#1C1C1E]"
       style={{ height: viewportHeight ? `${viewportHeight}px` : '100dvh' }}
     >
-      <header className="relative isolate shrink-0 overflow-hidden bg-[#090808] text-white">
-        <VignetteBarBackdrop variant="top" />
+      <header className="ios-glass-bar relative isolate shrink-0 overflow-hidden text-[#1C1C1E]">
         <div className="relative z-10 mx-auto flex min-h-[54px] w-full max-w-2xl items-center gap-2.5 px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 sm:px-5">
           <button
             type="button"
             onClick={onBack}
             aria-label="Back"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition hover:bg-white/22 active:scale-95"
+            className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition hover:bg-white/95 active:scale-95"
           >
             <ArrowLeft className="h-5 w-5" strokeWidth={2.3} />
           </button>
-          <h1 className="truncate text-[18px] sm:text-[19px] font-extrabold tracking-tight text-white">
+          <h1 className="truncate text-[18px] sm:text-[19px] font-extrabold tracking-tight text-[#1C1C1E]">
             Coupon Details
           </h1>
         </div>

@@ -23,7 +23,7 @@ import {
   type AccountDeletionRequest,
 } from '../lib/supabaseAccountDeletion';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 
 export interface AccountDeletionViewProps {
   onBack: () => void;
@@ -193,27 +193,26 @@ export const AccountDeletionView: React.FC<AccountDeletionViewProps> = ({
   };
 
   return (
-    <div className="min-h-full w-full max-w-full flex-1 overflow-x-hidden bg-[#F8FAFC] font-sans text-slate-900">
-      {/* Sticky Edge-to-Edge Vignette Sub-Page Header */}
+    <div className="ios-glass-canvas min-h-full w-full max-w-full flex-1 overflow-x-hidden font-sans text-[#1C1C1E]">
+      {/* Sticky Apple iOS Classic Glass Sub-Page Header */}
       <header
         data-purpose="page-header"
-        className="sticky top-0 z-20 relative isolate overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)] text-white"
+        className="ios-glass-bar sticky top-0 z-20 relative isolate overflow-hidden pt-[env(safe-area-inset-top)] text-[#1C1C1E]"
       >
-        <VignetteBarBackdrop variant="top" />
         <div className="relative z-10 mx-auto flex w-full max-w-4xl items-center gap-3 px-4 py-3 sm:px-6">
           <button
             type="button"
             onClick={onBack}
             aria-label="Back to settings"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-colors hover:bg-white/22 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/70"
+            className="ios-glass-pill grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#007AFF]/35"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-rose-300">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#FF3B30]">
               Account &amp; Privacy
             </p>
-            <h1 className="truncate text-lg sm:text-xl font-black tracking-tight text-white">
+            <h1 className="truncate text-lg sm:text-xl font-extrabold tracking-tight text-[#1C1C1E]">
               Delete account
             </h1>
           </div>

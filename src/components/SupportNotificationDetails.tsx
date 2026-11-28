@@ -18,7 +18,7 @@ import {
   type SupportRequestRecord,
 } from '../lib/supabaseSupport';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 
 type SupportNotificationDetailsProps = {
   requestId: string | null;
@@ -149,26 +149,25 @@ export function SupportNotificationDetails({
   const replyTime = latestReply?.created_at || notificationCreatedAt;
 
   return (
-    <main className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#F8FAFC] pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-slate-900">
-      <header className="sticky top-0 z-20 relative isolate overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)] text-white">
-        <VignetteBarBackdrop variant="top" />
+    <main className="ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-[#1C1C1E]">
+      <header className="ios-glass-bar sticky top-0 z-20 relative isolate overflow-hidden pt-[env(safe-area-inset-top)] text-[#1C1C1E]">
         <div className="relative z-10 mx-auto flex min-h-[58px] w-full max-w-2xl items-center gap-3 px-3 py-2 sm:px-5">
           <button
             type="button"
             onClick={onBack}
             aria-label="Back to notifications"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-colors hover:bg-white/22 active:scale-95"
+            className="ios-glass-pill grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <h1 className="min-w-0 flex-1 truncate text-[19px] sm:text-[21px] font-extrabold tracking-tight text-white">
+          <h1 className="min-w-0 flex-1 truncate text-[19px] sm:text-[21px] font-extrabold tracking-tight text-[#1C1C1E]">
             Notification Details
           </h1>
           <button
             type="button"
             onClick={onContactSupport}
             aria-label="Contact support"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-colors hover:bg-white/22 active:scale-95"
+            className="ios-glass-pill grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
           >
             <Headphones className="h-5 w-5" />
           </button>

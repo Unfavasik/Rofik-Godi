@@ -96,26 +96,26 @@ export const PickupVerification: React.FC<PickupVerificationProps> = ({ onVerifi
 
   return (
     <>
-      <button type="button" onClick={() => { setIsOpen(true); setMessage(''); }} className="banner-cta-shine group/cta inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:brightness-105 hover:shadow-md active:scale-95">
+      <button type="button" onClick={() => { setIsOpen(true); setMessage(''); }} className="group/cta inline-flex min-h-9 items-center gap-1.5 rounded-[12px] bg-[#007AFF] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-95">
         <QrCode className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:scale-105" /> Scan pickup QR
       </button>
-      {isOpen && <div className="fixed inset-0 z-50 flex items-end justify-center overflow-x-hidden bg-slate-950/60 p-0 sm:items-center sm:p-4">
-        <div className="max-h-[92dvh] w-full max-w-full overflow-x-hidden overflow-y-auto rounded-t-2xl bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-md sm:rounded-2xl">
+      {isOpen && <div className="fixed inset-0 z-50 flex items-end justify-center overflow-x-hidden bg-black/40 p-0 backdrop-blur-xs sm:items-center sm:p-4">
+        <div className="max-h-[92dvh] w-full max-w-full overflow-x-hidden overflow-y-auto rounded-t-[24px] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-md sm:rounded-[24px]">
           <div className="flex items-start justify-between gap-2.5">
-            <div className="min-w-0 flex-1"><h3 className="text-sm font-black sm:text-base">Verify store pickup</h3><p className="mt-0.5 text-[11px] text-slate-500">A valid one-time QR records pickup and completes the order.</p></div>
-            <button type="button" onClick={() => { stopScanner(); setIsOpen(false); }} aria-label="Close pickup verification" className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-400 hover:bg-slate-100"><X className="h-4 w-4" /></button>
+            <div className="min-w-0 flex-1"><h3 className="text-[16px] font-bold text-[#1C1C1E]">Verify store pickup</h3><p className="mt-0.5 text-[12px] text-[#636366]">A valid one-time QR records pickup and completes the order.</p></div>
+            <button type="button" onClick={() => { stopScanner(); setIsOpen(false); }} aria-label="Close pickup verification" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F2F2F7] text-[#636366] hover:bg-[#E5E5EA]"><X className="h-4 w-4" /></button>
           </div>
-          <div className="mt-3 overflow-hidden rounded-xl bg-slate-950">
+          <div className="mt-3 overflow-hidden rounded-2xl bg-[#1C1C1E]">
             <video ref={videoRef} muted playsInline className={`aspect-video w-full object-cover ${isScanning ? 'block' : 'hidden'}`} />
-            {!isScanning && <div className="flex aspect-video items-center justify-center px-3 text-center text-xs font-semibold text-slate-400"><Camera className="mr-2 h-4 w-4 shrink-0" />Camera preview starts when you scan</div>}
+            {!isScanning && <div className="flex aspect-video items-center justify-center px-3 text-center text-xs font-semibold text-[#8E8E93]"><Camera className="mr-2 h-4 w-4 shrink-0" />Camera preview starts when you scan</div>}
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" onClick={() => void startScanner()} disabled={isScanning || isBusy} className="min-h-9 flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 disabled:opacity-50"><Camera className="mr-1 inline h-3.5 w-3.5" />{isScanning ? 'Scanning…' : 'Scan QR'}</button>
-            {isScanning && <button type="button" onClick={stopScanner} className="min-h-9 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-600">Stop</button>}
+            <button type="button" onClick={() => void startScanner()} disabled={isScanning || isBusy} className="min-h-10 flex-1 rounded-[12px] bg-[#F2F2F7] px-3 py-2 text-xs font-semibold text-[#1C1C1E] transition hover:bg-[#E5E5EA] disabled:opacity-50"><Camera className="mr-1 inline h-3.5 w-3.5 text-[#007AFF]" />{isScanning ? 'Scanning…' : 'Scan QR'}</button>
+            {isScanning && <button type="button" onClick={stopScanner} className="min-h-10 rounded-[12px] bg-[#F2F2F7] px-3.5 py-2 text-xs font-semibold text-[#636366]">Stop</button>}
           </div>
-          <label className="mt-3 block text-[11px] font-bold text-slate-600">Pickup token<input value={token} onChange={(event) => setToken(event.target.value)} placeholder="Paste or type the customer pickup token" className="mt-1 min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-base sm:text-xs outline-none focus:border-[#D9232D]" /></label>
-          <button type="button" onClick={() => void verify()} disabled={isBusy || !token.trim()} className="banner-cta-shine mt-2.5 min-h-9 w-full rounded-xl bg-slate-900 py-2 text-xs font-black text-white hover:bg-black active:scale-[0.98] disabled:opacity-50">{isBusy ? 'Verifying…' : 'Verify & Complete Order'}</button>
-          {message && <p className="mt-2.5 flex items-start gap-2 rounded-xl bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-600 break-words"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />{message}</p>}
+          <label className="mt-3 block text-[11px] font-semibold text-[#636366]">Pickup token<input value={token} onChange={(event) => setToken(event.target.value)} placeholder="Paste or type the customer pickup token" className="mt-1 min-h-10 w-full rounded-[12px] bg-[#F2F2F7] px-3 py-2 text-base text-[#1C1C1E] ring-1 ring-black/[0.05] sm:text-xs outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35" /></label>
+          <button type="button" onClick={() => void verify()} disabled={isBusy || !token.trim()} className="mt-3 min-h-11 w-full rounded-[14px] bg-[#007AFF] py-2 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-50">{isBusy ? 'Verifying…' : 'Verify & Complete Order'}</button>
+          {message && <p className="mt-2.5 flex items-start gap-2 rounded-xl bg-[#F2F2F7] px-3 py-2 text-[11px] font-medium text-[#1C1C1E] break-words"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34C759]" />{message}</p>}
         </div>
       </div>}
     </>

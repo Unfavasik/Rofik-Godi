@@ -10,7 +10,7 @@ import {
 import { MAX_ORDER_ITEM_QUANTITY } from '../lib/cart';
 import { useI18n } from '../lib/i18n';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { EmptyCartState } from './EmptyCartState';
 import { getSquashStretchMotionProps } from '../lib/motionChoreography';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
@@ -171,7 +171,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+          className="fixed inset-0 bg-black/35 backdrop-blur-[2px]"
         />
 
         {/* Drawer Panel */}
@@ -184,18 +184,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           aria-modal="true"
           aria-labelledby="cart-dialog-title"
           tabIndex={-1}
-          className="relative w-full max-w-full sm:max-w-[420px] bg-white h-full shadow-2xl flex flex-col z-10 overflow-hidden overflow-x-hidden"
+          className="ios-glass-canvas relative w-full max-w-full sm:max-w-[420px] h-full shadow-2xl flex flex-col z-10 overflow-hidden overflow-x-hidden"
         >
-          {/* Edge-to-Edge Vignette Header */}
-          <div className="relative isolate flex shrink-0 justify-between items-center overflow-hidden bg-[#090808] px-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 sm:px-4">
-            <VignetteBarBackdrop variant="top" />
+          {/* Apple iOS Classic Glass Header */}
+          <div className="ios-glass-bar relative isolate flex shrink-0 justify-between items-center px-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 sm:px-4">
             <div className="relative z-10 flex items-center gap-2.5">
-              <div className="w-8.5 h-8.5 rounded-full bg-white/14 border border-white/18 backdrop-blur-md flex items-center justify-center text-white">
-                <ShoppingBag className="w-4 h-4" />
+              <div className="w-9 h-9 rounded-[11px] bg-[#007AFF] flex items-center justify-center text-white shadow-2xs">
+                <ShoppingBag className="w-4.5 h-4.5" />
               </div>
               <div>
-                <h3 id="cart-dialog-title" className="text-[14.5px] font-extrabold text-white leading-tight">{t('cart.title')}</h3>
-                <p className="text-[10.5px] text-white/70 font-medium">
+                <h3 id="cart-dialog-title" className="text-[16px] font-bold text-[#1C1C1E] leading-tight">{t('cart.title')}</h3>
+                <p className="text-[11.5px] text-[#636366] font-medium">
                   {t('cart.selectedItems', { count: items.length })}
                 </p>
               </div>
@@ -204,23 +203,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               type="button"
               onClick={onClose}
               aria-label={t('common.close')}
-              className="btn-squash-stretch relative z-10 h-9 w-9 rounded-full border border-white/18 bg-white/14 hover:bg-white/22 text-white backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+              className="ios-glass-pill btn-squash-stretch relative z-10 h-9 w-9 rounded-full text-[#3C3C43] hover:text-[#1C1C1E] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Scrollable Edge-to-Edge Vignette Canvas */}
-          <div className="relative -mt-px min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto no-scrollbar bg-white">
-            <VignettePageCurtain className="h-[235px] sm:h-[260px]" />
+          {/* Scrollable iOS Classic Glass Canvas */}
+          <div className="relative -mt-px min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto no-scrollbar">
+            <VignettePageCurtain className="h-[180px] sm:h-[200px]" />
             <div className="relative z-10 px-3.5 pt-3 pb-4 space-y-2.5 sm:px-4">
-              {/* Store Pickup Floating Pill Card */}
-              <div className="rounded-2xl border border-white/80 bg-white/95 px-3.5 py-2.5 shadow-[0_10px_26px_-14px_rgba(9,8,8,0.28)] backdrop-blur-md">
-                <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-slate-900">
-                  <Store className="h-3.5 w-3.5 text-[#D9232D]" />
+              {/* Store Pickup Classic Glass Card */}
+              <div className="classic-glass rounded-2xl px-3.5 py-2.5">
+                <div className="flex items-center gap-1.5 text-[12px] font-bold text-[#1C1C1E]">
+                  <Store className="h-3.5 w-3.5 text-[#007AFF]" />
                   <span>{t('cart.pickupTitle')}</span>
                 </div>
-                <p className="mt-0.5 pl-5 text-[10.5px] text-slate-500">{t('cart.pickupHint')}</p>
+                <p className="mt-0.5 pl-5 text-[11px] text-[#636366]">{t('cart.pickupHint')}</p>
               </div>
 
               {reorderNotice && <div role="status" aria-live="polite" className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold leading-relaxed text-amber-950 shadow-xs">
@@ -299,7 +298,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                     {/* Price & Quantity Stepper */}
                     <div className="flex flex-wrap justify-between items-center gap-2 mt-1.5 pt-1 border-t border-gray-50">
-                      <div className="text-[12.5px] font-black text-[#D9232D] shrink-0">
+                      <div className="text-[13px] font-bold text-[#1C1C1E] tabular-nums shrink-0">
                         {formatMoney(item.unitPrice * item.quantity)}
                       </div>
 
@@ -340,12 +339,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 {/* Compact Single-Row Header */}
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-1.5">
-                    <div className="grid h-6 w-6 shrink-0 place-items-center rounded-lg border border-rose-100/90 bg-rose-50 text-[#D9232D]">
+                    <div className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#AF52DE] text-white">
                       <TicketPercent className="h-3.5 w-3.5" aria-hidden="true" />
                     </div>
                     <h4
                       id="cart-coupon-heading"
-                      className="truncate text-[11.5px] font-black tracking-tight text-slate-900"
+                      className="truncate text-[12.5px] font-semibold tracking-tight text-[#1C1C1E]"
                     >
                       {t('cart.haveCoupon')}
                     </h4>
@@ -354,7 +353,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <button
                       type="button"
                       onClick={handleRemoveCoupon}
-                      className="inline-flex h-6.5 shrink-0 items-center gap-0.5 rounded-md px-1.5 text-[10.5px] font-bold text-[#D9232D] transition-colors hover:bg-rose-50 active:scale-[0.97]"
+                      className="inline-flex h-6.5 shrink-0 items-center gap-0.5 rounded-md px-1.5 text-[11px] font-semibold text-[#FF3B30] transition-colors hover:bg-[#FF3B30]/10 active:scale-[0.97]"
                     >
                       <X className="h-3 w-3" aria-hidden="true" />
                       <span>{t('cart.remove')}</span>
@@ -410,10 +409,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           void handleApplyCoupon();
                         }}
                         noValidate
-                        className={`flex min-w-0 items-center gap-1 rounded-lg border p-0.5 transition-all ${
+                        className={`flex min-w-0 items-center gap-1 rounded-xl border p-0.5 transition-all ${
                           couponError
-                            ? 'border-rose-300 bg-rose-50/40 focus-within:border-[#D9232D] focus-within:bg-white focus-within:ring-2 focus-within:ring-rose-100'
-                            : 'border-slate-200/90 bg-slate-50/80 focus-within:border-[#D9232D] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#D9232D]/12'
+                            ? 'border-[#FF3B30]/50 bg-[#FF3B30]/5 focus-within:border-[#FF3B30] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#FF3B30]/15'
+                            : 'border-black/[0.08] bg-[#F2F2F7] focus-within:border-[#007AFF] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/20'
                         }`}
                       >
                         <input
@@ -431,7 +430,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           autoCapitalize="characters"
                           autoComplete="off"
                           spellCheck={false}
-                          className="h-8 min-w-0 flex-1 bg-transparent px-2 text-base font-bold uppercase tracking-[0.05em] text-slate-900 placeholder:text-xs placeholder:font-medium placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:outline-none disabled:opacity-60 sm:text-[11.5px] sm:placeholder:text-[11px]"
+                          className="h-8 min-w-0 flex-1 bg-transparent px-2 text-base font-semibold uppercase tracking-[0.04em] text-[#1C1C1E] placeholder:text-xs placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-[#8E8E93] focus:outline-none disabled:opacity-60 sm:text-[12px] sm:placeholder:text-[11.5px]"
                         />
                         {couponCode.length > 0 && !isApplyingCoupon && (
                           <button
@@ -441,7 +440,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                               if (couponError) setCouponError('');
                             }}
                             aria-label={t('cart.clearCoupon')}
-                            className="grid h-6.5 w-6.5 shrink-0 place-items-center rounded-md text-slate-400 transition-colors hover:bg-slate-200/70 hover:text-slate-700"
+                            className="grid h-6.5 w-6.5 shrink-0 place-items-center rounded-md text-[#8E8E93] transition-colors hover:bg-black/[0.06] hover:text-[#1C1C1E]"
                           >
                             <X className="h-3 w-3" aria-hidden="true" />
                           </button>
@@ -449,11 +448,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         <button
                           type="submit"
                           disabled={isApplyingCoupon}
-                          className={`btn-squash-stretch banner-cta-shine inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-md px-3 text-[11px] font-extrabold text-white transition-all disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap ${
-                            couponCode.trim().length > 0
-                              ? 'bg-[#D9232D] hover:bg-[#be1d26]'
-                              : 'bg-slate-900 hover:bg-slate-800'
-                          }`}
+                          className="btn-squash-stretch inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-[9px] bg-[#007AFF] hover:bg-[#0066D6] px-3 text-[12px] font-semibold text-white transition-all disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap"
                         >
                           {isApplyingCoupon && !applyingOfferCode ? (
                             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
@@ -471,9 +466,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       role="alert"
                       aria-live="polite"
                       data-testid="cart-coupon-error"
-                      className="mt-1.5 flex items-start gap-1.5 rounded-lg border border-rose-200/90 bg-rose-50/90 px-2 py-1.5 text-[10.5px] font-semibold text-rose-700"
+                      className="mt-1.5 flex items-start gap-1.5 rounded-xl bg-[#FF3B30]/10 px-2.5 py-1.5 text-[11px] font-medium text-[#D70015]"
                     >
-                      <AlertCircle className="mt-0.5 h-3 w-3 shrink-0 text-[#D9232D]" aria-hidden="true" />
+                      <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF3B30]" aria-hidden="true" />
                       <span className="min-w-0 break-words">{couponError}</span>
                     </div>
                   )}
@@ -514,44 +509,44 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             <div
                               key={offer.code}
                               data-testid={`cart-coupon-offer-${offer.code}`}
-                              className={`rounded-lg border border-l-[3px] px-2.5 py-1.5 transition-all ${
+                              className={`rounded-xl border border-l-[3px] px-2.5 py-2 transition-all ${
                                 status.isUnlocked
-                                  ? 'border-slate-200/85 border-l-[#D9232D] bg-white hover:border-[#D9232D]/40'
-                                  : 'border-slate-200/70 border-l-slate-300 bg-slate-50/70'
+                                  ? 'border-black/[0.06] border-l-[#007AFF] bg-white hover:border-[#007AFF]/40'
+                                  : 'border-black/[0.05] border-l-[#C7C7CC] bg-[#F2F2F7]'
                               }`}
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <div className="min-w-0 flex-1">
                                   <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                                     <span
-                                      className={`text-[11.5px] font-black tracking-tight tabular-nums ${
-                                        status.isUnlocked ? 'text-slate-900' : 'text-slate-600'
+                                      className={`text-[12px] font-bold tracking-tight tabular-nums ${
+                                        status.isUnlocked ? 'text-[#1C1C1E]' : 'text-[#6E6E73]'
                                       }`}
                                     >
                                       {discountHeadline}
                                     </span>
                                     <span
-                                      className={`rounded border border-dashed px-1.5 py-px font-mono text-[9.5px] font-extrabold tracking-wide ${
+                                      className={`rounded border border-dashed px-1.5 py-px font-mono text-[10px] font-semibold tracking-wide ${
                                         status.isUnlocked
-                                          ? 'border-[#D9232D]/35 bg-rose-50/70 text-[#D9232D]'
-                                          : 'border-slate-300 bg-white text-slate-500'
+                                          ? 'border-[#007AFF]/35 bg-[#007AFF]/8 text-[#007AFF]'
+                                          : 'border-[#C7C7CC] bg-white text-[#6E6E73]'
                                       }`}
                                     >
                                       {offer.code}
                                     </span>
                                     {status.isUnlocked && status.estimatedSavings !== null && status.estimatedSavings > 0 ? (
-                                      <span className="text-[10px] font-bold text-emerald-700 tabular-nums">
+                                      <span className="text-[10.5px] font-semibold text-[#34C759] tabular-nums">
                                         {t('cart.estimatedSavings', { amount: formatMoney(status.estimatedSavings) })}
                                       </span>
                                     ) : offer.discount_type === 'PERCENTAGE' && offer.max_discount !== null && offer.max_discount > 0 ? (
-                                      <span className="text-[9.5px] font-semibold text-slate-500 tabular-nums">
+                                      <span className="text-[10px] font-medium text-[#6E6E73] tabular-nums">
                                         {t('cart.upTo', { amount: formatMoney(offer.max_discount) })}
                                       </span>
                                     ) : null}
                                   </div>
 
                                   {status.isUnlocked ? (
-                                    <p className="mt-0.5 truncate text-[9.5px] font-medium text-slate-500 tabular-nums">
+                                    <p className="mt-0.5 truncate text-[10px] font-normal text-[#6E6E73] tabular-nums">
                                       {status.minimumOrder > 0
                                         ? t('cart.minimumOrder', { amount: formatMoney(status.minimumOrder) })
                                         : t('cart.noMinimum')}
@@ -563,12 +558,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                                     </p>
                                   ) : (
                                     <div className="mt-0.5">
-                                      <p className="text-[9.5px] font-bold text-amber-800 tabular-nums">
+                                      <p className="text-[10px] font-semibold text-[#B25E00] tabular-nums">
                                         {t('cart.addMoreToUnlock', { amount: formatMoney(status.remainingAmount) })}
                                       </p>
-                                      <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-slate-200/85">
+                                      <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#E5E5EA]">
                                         <div
-                                          className="h-full rounded-full bg-[#D9232D]/75 transition-all duration-200"
+                                          className="h-full rounded-full bg-[#007AFF] transition-all duration-200"
                                           style={{ width: `${status.progressPercent}%` }}
                                         />
                                       </div>
@@ -582,7 +577,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                                     onClick={() => void handleApplyCoupon(offer.code)}
                                     disabled={isApplyingCoupon}
                                     aria-label={`${t('cart.apply')} ${offer.code}`}
-                                    className="btn-squash-stretch inline-flex h-7 shrink-0 items-center justify-center rounded-md border border-rose-200/90 bg-rose-50/90 px-2.5 text-[10.5px] font-extrabold text-[#D9232D] transition-all hover:border-[#D9232D] hover:bg-[#D9232D] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap"
+                                    className="btn-squash-stretch inline-flex h-7 shrink-0 items-center justify-center rounded-full bg-[#007AFF]/12 px-3 text-[11px] font-semibold text-[#007AFF] transition-all hover:bg-[#007AFF] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap"
                                   >
                                     {isThisOfferApplying ? (
                                       <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
@@ -592,7 +587,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                                   </button>
                                 ) : (
                                   <span
-                                    className="grid h-6.5 w-6.5 shrink-0 place-items-center rounded-md bg-slate-200/70 text-slate-400"
+                                    className="grid h-6.5 w-6.5 shrink-0 place-items-center rounded-md bg-[#E5E5EA] text-[#8E8E93]"
                                     aria-hidden="true"
                                   >
                                     <Lock className="h-3 w-3" />
@@ -648,9 +643,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <span>{t('cart.storePickup')}</span>
                   <strong>{t('cart.free')}</strong>
                 </div>
-                <div className="flex justify-between text-[13.5px] font-black text-gray-900 pt-1 border-t border-gray-100">
+                <div className="flex justify-between text-[15px] font-bold text-[#1C1C1E] pt-1.5 border-t border-[#E5E5EA] tabular-nums">
                   <span>{t('cart.grandTotal')}</span>
-                  <span className="text-[#D9232D]">{formatMoney(grandTotal)}</span>
+                  <span className="text-[#007AFF]">{formatMoney(grandTotal)}</span>
                 </div>
               </div>
 
@@ -660,14 +655,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   intensity: 'standard',
                 })}
                 onClick={() => onProceedToCheckout(discount, appliedCoupon?.code || '', appliedCoupon ? { subtotal: appliedCoupon.subtotal, total: appliedCoupon.total } : undefined)} disabled={hasUnavailableItems}
-                className="btn-squash-stretch banner-cta-shine group/cta w-full min-h-11 py-2.5 bg-gradient-to-r from-[#D9232D] via-[#E11D48] to-[#B91C1C] hover:brightness-105 text-white rounded-xl text-[12.5px] font-black shadow-[0_8px_20px_-4px_rgba(217,35,45,0.4)] hover:shadow-[0_10px_24px_-4px_rgba(217,35,45,0.5)] flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:shadow-none"
+                className="btn-squash-stretch group/cta w-full min-h-12 py-2.5 bg-[#007AFF] hover:bg-[#0066D6] text-white rounded-[14px] text-[15px] font-semibold shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:shadow-none"
               >
                 <span>{hasUnavailableItems ? t('cart.removeUnavailable') : t('cart.proceedCheckout')}</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
               </motion.button>
 
-              <div className="flex items-center justify-center gap-1.5 text-[10px] text-gray-400">
-                <ShieldCheck className="w-3 h-3 text-emerald-600" />
+              <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#8E8E93]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#34C759]" />
                 <span>{t('cart.secureOrder')}</span>
               </div>
             </div>

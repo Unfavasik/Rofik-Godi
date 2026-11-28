@@ -33,7 +33,7 @@ import { getCouponOfferForNotification, isCouponNotification } from '../lib/coup
 import { NewProductNotificationDetails } from './NewProductNotificationDetails';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
 import { SupportNotificationDetails } from './SupportNotificationDetails';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 import {
   getCustomerNotificationCategory,
@@ -676,19 +676,18 @@ export function NotificationsView({
         );
       }
       return (
-        <main className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#F8FAFC] pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-slate-900">
-          <header className="sticky top-0 z-20 relative isolate overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)]">
-            <VignetteBarBackdrop variant="top" />
+        <main className="ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-[#1C1C1E]">
+          <header className="ios-glass-bar sticky top-0 z-20 relative isolate overflow-hidden pt-[env(safe-area-inset-top)]">
             <div className="relative z-10 mx-auto flex min-h-[52px] w-full max-w-2xl items-center gap-2.5 px-3 py-1.5 sm:px-5">
               <button
                 type="button"
                 onClick={() => setSelectedNotification(null)}
                 aria-label="Back to notifications"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-colors hover:bg-white/22 active:scale-95"
+                className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
               >
                 <ArrowLeft className="h-5 w-5" />
               </button>
-              <h1 className="truncate text-[18px] sm:text-[19px] font-extrabold tracking-tight text-white">
+              <h1 className="truncate text-[18px] sm:text-[19px] font-extrabold tracking-tight text-[#1C1C1E]">
                 Coupon Details
               </h1>
             </div>
@@ -738,19 +737,18 @@ export function NotificationsView({
     }
     const detailCategory = getCustomerNotificationCategory(selectedNotification);
     return (
-      <main className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#F8FAFC] pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-slate-900">
-        <header className="sticky top-0 z-20 relative isolate overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)]">
-          <VignetteBarBackdrop variant="top" />
+      <main className="ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-[#1C1C1E]">
+        <header className="ios-glass-bar sticky top-0 z-20 relative isolate overflow-hidden pt-[env(safe-area-inset-top)]">
           <div className="relative z-10 mx-auto flex min-h-[52px] w-full max-w-2xl items-center gap-2.5 px-3 py-1.5 sm:px-5">
             <button
               type="button"
               onClick={() => setSelectedNotification(null)}
               aria-label="Back to notifications"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-colors hover:bg-white/22 active:scale-95"
+              className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <h1 className="truncate text-[18px] sm:text-[19px] font-extrabold tracking-tight text-white">
+            <h1 className="truncate text-[18px] sm:text-[19px] font-extrabold tracking-tight text-[#1C1C1E]">
               Notification Details
             </h1>
           </div>
@@ -821,26 +819,25 @@ export function NotificationsView({
   }
 
   return (
-    <main className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#F8FAFC] pb-[max(2rem,env(safe-area-inset-bottom))] text-slate-900 font-sans">
-      <header className="sticky top-0 z-30 relative isolate overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)]">
-        <VignetteBarBackdrop variant="top" />
+    <main className="ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] text-[#1C1C1E] font-sans">
+      <header className="ios-glass-bar sticky top-0 z-30 relative isolate overflow-hidden pt-[env(safe-area-inset-top)]">
         <div className="relative z-10 mx-auto flex min-h-[52px] w-full max-w-2xl items-center gap-2 px-3 py-1.5 sm:px-5">
           <button
             type="button"
             onClick={onBack}
             aria-label="Go back"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-colors hover:bg-white/22 active:scale-95"
+            className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-[18px] sm:text-[19px] font-black tracking-tight text-white leading-tight">
+            <h1 className="truncate text-[18px] sm:text-[19px] font-extrabold tracking-tight text-[#1C1C1E] leading-tight">
               Notifications
             </h1>
             {!isGuest && !loading && (
-              <p className="text-[11px] font-semibold text-white/70 tabular-nums">
+              <p className="text-[11px] font-semibold text-[#636366] tabular-nums">
                 {totalUnreadCount > 0 ? (
-                  <span className="text-rose-300">{totalUnreadCount} unread</span>
+                  <span className="text-[#007AFF]">{totalUnreadCount} unread</span>
                 ) : (
                   'All caught up'
                 )}
@@ -852,9 +849,9 @@ export function NotificationsView({
               type="button"
               onClick={() => void handleMarkAllRead()}
               disabled={markingAllRead}
-              className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full border border-white/18 bg-white/14 px-2.5 py-1.5 text-[11.5px] font-bold text-white backdrop-blur-md transition-colors hover:bg-white/22 active:scale-95 disabled:opacity-50 whitespace-nowrap"
+              className="ios-glass-pill inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[11.5px] font-bold text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95 disabled:opacity-50 whitespace-nowrap"
             >
-              <CheckCheck className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+              <CheckCheck className="h-4 w-4 shrink-0 text-[#007AFF]" aria-hidden="true" />
               <span>Mark all read</span>
             </button>
           )}
@@ -862,7 +859,7 @@ export function NotificationsView({
             type="button"
             onClick={() => (onOpenSettingsRoute ? onOpenSettingsRoute() : setShowSettings(true))}
             aria-label="Notification settings"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-colors hover:bg-white/22 active:scale-95"
+            className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
           >
             <Settings className="h-4.5 w-4.5" />
           </button>
@@ -892,14 +889,14 @@ export function NotificationsView({
                   }}
                   className={`relative inline-flex min-h-8.5 shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-all whitespace-nowrap cursor-pointer sm:gap-1.5 sm:px-3 ${
                     isActive
-                      ? 'bg-white text-slate-950 shadow-[0_6px_18px_-6px_rgba(9,8,8,0.45)]'
-                      : 'border border-white/22 bg-white/16 text-white backdrop-blur-md hover:bg-white/25'
+                      ? 'bg-[#007AFF] text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.5)]'
+                      : 'ios-glass-pill text-[#1C1C1E] hover:bg-white/95'
                   }`}
                 >
                   <span>{name}</span>
                   <span
                     className={`text-[10.5px] font-bold tabular-nums ${
-                      isActive ? 'text-[#D9232D]' : 'text-white/75'
+                      isActive ? 'text-white/90' : 'text-[#636366]'
                     }`}
                   >
                     {counts[name]}
@@ -907,7 +904,7 @@ export function NotificationsView({
                   {name === 'Support' && hasUnreadSupport && (
                     <span
                       aria-label="Unread support reply"
-                      className="h-1.5 w-1.5 rounded-full bg-[#D9232D]"
+                      className={`h-1.5 w-1.5 rounded-full ${isActive ? 'bg-white' : 'bg-[#FF3B30]'}`}
                     />
                   )}
                 </button>
@@ -1240,23 +1237,22 @@ function NotificationSettingsView({
   };
 
   return (
-    <main className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#F8FAFC] pb-[max(2rem,env(safe-area-inset-bottom))] text-slate-900 font-sans">
-      <header className="sticky top-0 z-20 relative isolate overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)]">
-        <VignetteBarBackdrop variant="top" />
+    <main className="ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] text-[#1C1C1E] font-sans">
+      <header className="ios-glass-bar sticky top-0 z-20 relative isolate overflow-hidden pt-[env(safe-area-inset-top)]">
         <div className="relative z-10 mx-auto flex min-h-[52px] w-full max-w-2xl items-center gap-2.5 px-3 py-1.5 sm:px-5">
           <button
             type="button"
             onClick={onBack}
             aria-label="Go back"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-colors hover:bg-white/22 active:scale-95"
+            className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="min-w-0">
-            <h1 className="truncate text-[18px] sm:text-[19px] font-extrabold leading-tight tracking-tight text-white">
+            <h1 className="truncate text-[18px] sm:text-[19px] font-extrabold leading-tight tracking-tight text-[#1C1C1E]">
               Notification Settings
             </h1>
-            <p className="text-[11.5px] text-white/70">Choose what appears in your in-app inbox</p>
+            <p className="text-[11.5px] text-[#636366]">Choose what appears in your in-app inbox</p>
           </div>
         </div>
       </header>

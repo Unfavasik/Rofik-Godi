@@ -37,7 +37,7 @@ import { validateProfileName } from '../lib/profileValidation';
 import { getPhoneCountry, validatePhoneNumber, type CountryCode } from '../utils/phoneValidation';
 import { PhoneNumberField } from './PhoneNumberField';
 import { VehicleModelPicker } from './VehicleModelPicker';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { MAX_ORDER_ITEM_QUANTITY } from '../lib/cart';
 import { formatInr, useI18n } from '../lib/i18n';
 import { loadCustomerCouponOffers, type CustomerCouponOffer } from '../lib/supabaseCoupons';
@@ -675,19 +675,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 14 }}
           transition={{ duration: 0.2 }}
-          className="relative flex h-full sm:h-auto max-h-dvh sm:max-h-[92vh] w-full max-w-full flex-col overflow-hidden rounded-none bg-gradient-to-br from-[#F8FAFC] via-[#F4F6FB] to-[#FFF5F6] text-slate-900 shadow-2xl sm:max-w-[960px] sm:rounded-2xl"
+          className="ios-glass-canvas relative flex h-full sm:h-auto max-h-dvh sm:max-h-[92vh] w-full max-w-full flex-col overflow-hidden rounded-none text-[#1C1C1E] shadow-2xl sm:max-w-[960px] sm:rounded-[28px] sm:border sm:border-white/75"
         >
-          {/* Edge-to-Edge Vignette Header & Step Progress */}
-          <header className="relative isolate shrink-0 overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)]">
-            <VignetteBarBackdrop variant="top" />
+          {/* Apple iOS Classic Glass Header & Step Progress */}
+          <header className="ios-glass-bar relative isolate shrink-0 overflow-hidden pt-[env(safe-area-inset-top)]">
             <div className="relative z-10 flex min-w-0 items-center justify-between gap-2.5 px-4 py-2.5 sm:px-5">
               <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/18 bg-white/14 text-[#FF4D58] backdrop-blur-md">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#007AFF]/12 text-[#007AFF] ring-1 ring-[#007AFF]/15">
                   <Store className="h-4.5 w-4.5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[10px] font-extrabold text-rose-300">Rofik Godi Centre</p>
-                  <h2 className="truncate text-[15px] font-black tracking-tight text-white sm:text-base">
+                  <p className="truncate text-[10px] font-bold uppercase tracking-wider text-[#007AFF]">Rofik Godi Centre</p>
+                  <h2 className="truncate text-[15px] font-extrabold tracking-tight text-[#1C1C1E] sm:text-base">
                     {step === 3 ? t('checkout.placedTitle') : t('checkout.title')}
                   </h2>
                 </div>
@@ -696,22 +695,22 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label={t('common.close')}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-colors hover:bg-white/22"
+                className="ios-glass-pill flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {step < 3 && (
-              <div className="relative z-10 flex min-w-0 items-center gap-2.5 border-t border-white/12 px-4 py-2 sm:px-5">
-                <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-white/18">
+              <div className="relative z-10 flex min-w-0 items-center gap-2.5 border-t border-black/[0.06] px-4 py-2 sm:px-5">
+                <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-black/[0.08]">
                   <i
-                    className={`block h-full rounded-full bg-gradient-to-r from-[#FF4D58] to-[#FB7185] transition-all duration-300 ${
+                    className={`block h-full rounded-full bg-[#007AFF] transition-all duration-300 ${
                       step === 1 ? 'w-1/2' : 'w-full'
                     }`}
                   />
                 </span>
-                <span className="shrink-0 whitespace-nowrap text-[10.5px] font-bold text-white/80 tabular-nums">
+                <span className="shrink-0 whitespace-nowrap text-[10.5px] font-bold text-[#636366] tabular-nums">
                   {step === 1 ? t('checkout.progressPickup') : t('checkout.progressPayment')} · {step}/2
                 </span>
               </div>
@@ -719,7 +718,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </header>
 
           {/* Scrollable Body */}
-          <main className="no-scrollbar relative -mt-px min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain bg-[#F8FAFC]">
+          <main className="no-scrollbar ios-glass-canvas relative -mt-px min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
             <VignettePageCurtain className="h-[220px] sm:h-[250px]" />
             <div className="relative z-10 px-3.5 py-3 sm:px-5 sm:py-4">
             {profileLoad === 'loading' && step < 3 && (

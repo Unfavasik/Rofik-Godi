@@ -104,7 +104,7 @@ const ProductCardOpenButton: React.FC<{ product: Product; onSelectProduct: (p: P
     type="button"
     onClick={() => onSelectProduct(product)}
     aria-label={t('product.view', { title: product.title })}
-    className="absolute inset-0 z-0 m-0 appearance-none rounded-xl border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D9232D]"
+    className="absolute inset-0 z-0 m-0 appearance-none rounded-xl border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#007AFF]"
   />;
 };
 
@@ -204,8 +204,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         animate="rest"
         whileHover={shouldReduceMotion ? undefined : 'hover'}
         data-staging-focus={isStagingCartFocus ? 'true' : 'false'}
-        className={`w-full bg-white rounded-xl p-2.5 border shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-slate-300 md:hover:-translate-y-0.5 md:hover:shadow-[0_10px_24px_-10px_rgba(15,23,42,0.12)] flex items-center justify-between gap-2.5 relative overflow-hidden group cursor-pointer transition-all duration-200 ease-out will-change-transform select-none ${
-          isStagingCartFocus ? 'staging-focus-card border-[#D9232D]/55' : 'border-slate-200/80'
+        className={`classic-glass w-full rounded-2xl p-2.5 md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_28px_-12px_rgba(15,23,42,0.16)] flex items-center justify-between gap-2.5 relative overflow-hidden group cursor-pointer transition-all duration-200 ease-out will-change-transform select-none ${
+          isStagingCartFocus ? 'staging-focus-card ring-2 ring-[#007AFF]/45' : ''
         }`}
       >
         <ProductCardOpenButton product={product} onSelectProduct={onSelectProduct} />
@@ -223,13 +223,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Middle: Title, Subtitle, Rating, Price */}
         <div className="relative z-10 pointer-events-none flex-1 min-w-0 pr-1">
-          <h4 className="line-clamp-2 text-[12px] font-bold text-slate-900 group-hover:text-[#D9232D] transition-colors leading-snug break-words">
+          <h4 className="line-clamp-2 text-[12px] font-bold text-[#1C1C1E] group-hover:text-[#007AFF] transition-colors leading-snug break-words">
             {product.title}
           </h4>
           <p className={`mt-0.5 text-[10px] font-semibold ${availabilityClass}`}>{availabilityLabel}</p>
 
           {cardSubtitle && (
-            <p className="line-clamp-1 text-[10px] text-slate-500 font-medium mt-0.5 break-words">
+            <p className="line-clamp-1 text-[10px] text-[#6E6E73] font-medium mt-0.5 break-words">
               {cardSubtitle}
             </p>
           )}
@@ -240,32 +240,32 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400 mr-0.5" />
               <span>{product.rating.toFixed(1)}</span>
             </div>
-            <span className="text-[10px] text-slate-400 font-medium tabular-nums">
+            <span className="text-[10px] text-[#8E8E93] font-medium tabular-nums">
               ({t('product.reviews', { count: product.reviewCount })})
             </span>
           </div>}
 
           {/* Price */}
           <div className="flex items-baseline gap-1.5 mt-1 tabular-nums">
-            <span className="font-accent text-[14px] font-bold text-slate-950 leading-none">
+            <span className="font-accent text-[14px] font-bold text-[#1C1C1E] leading-none">
               {formatPrice(product.price)}
             </span>
             {product.originalPrice && (
-              <span className="text-[10.5px] text-slate-400 line-through leading-none">
+              <span className="text-[10.5px] text-[#8E8E93] line-through leading-none">
                 {formatPrice(product.originalPrice)}
               </span>
             )}
           </div>
         </div>
 
-        {/* Right: Wishlist Heart & Red Add Button */}
+        {/* Right: Wishlist Heart & Add Button */}
         <div className="relative z-10 pointer-events-none flex flex-col items-center justify-between self-stretch py-0.5 flex-shrink-0">
           <button
             type="button"
             onClick={handleWishlistClick}
             aria-label={isWishlisted ? t('product.removeFromWishlist') : t('product.addToWishlist')}
             aria-pressed={isWishlisted}
-            className="btn-squash-stretch pointer-events-auto grid min-h-9 min-w-9 place-items-center rounded-full text-slate-400 hover:text-[#D9232D] transition-colors"
+            className="btn-squash-stretch pointer-events-auto grid min-h-9 min-w-9 place-items-center rounded-full text-[#8E8E93] hover:text-[#FF3B30] transition-colors"
           >
             <Heart
               key={heartKey}
@@ -273,8 +273,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 shouldAnimateHeartbeat ? 'wishlist-heartbeat ' : ''
               }${
                 isWishlisted
-                  ? 'text-[#D9232D] fill-[#D9232D]'
-                  : 'text-slate-400'
+                  ? 'text-[#FF3B30] fill-[#FF3B30]'
+                  : 'text-[#8E8E93]'
               }`}
             />
           </button>
@@ -286,10 +286,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             disabled={!sellable && !isInCart && (!onNotifyMe || notifySubmitting)}
             aria-label={isInCart ? t('product.goToCart') : sellable ? t('product.addToCart') : t('product.notifyMe')}
             title={isInCart ? t('product.goToCart') : sellable ? t('product.addToCart') : t('product.notifyMe')}
-            className={`btn-squash-stretch pointer-events-auto ${!sellable && !isInCart ? 'min-h-9 min-w-[72px] px-2 text-[9.5px] font-bold' : 'h-9 w-9'} rounded-lg flex items-center justify-center transition-colors ${
+            className={`btn-squash-stretch pointer-events-auto ${!sellable && !isInCart ? 'min-h-9 min-w-[72px] px-2 text-[9.5px] font-bold' : 'h-9 w-9'} rounded-xl flex items-center justify-center transition-colors shadow-xs ${
               isInCart
-                ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                : 'banner-cta-shine bg-[#D9232D] text-white hover:bg-[#BE1C25]'
+                ? 'bg-[#34C759] text-white hover:bg-[#2DB34E]'
+                : 'banner-cta-shine bg-[#007AFF] text-white hover:bg-[#0066D6]'
             }`}
           >
             {isInCart ? (
@@ -313,9 +313,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       whileHover={shouldReduceMotion ? undefined : 'hover'}
       data-staging-focus={isStagingCartFocus ? 'true' : 'false'}
       className={`${
-        layoutMode === 'shelf' ? 'flex-shrink-0 w-[144px] sm:w-[158px]' : 'w-full'
-      } bg-white rounded-xl p-2 border shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-slate-300 md:hover:-translate-y-0.5 md:hover:shadow-[0_12px_24px_-12px_rgba(15,23,42,0.14)] flex flex-col justify-between relative overflow-hidden group cursor-pointer transition-all duration-200 ease-out will-change-transform select-none ${
-        isStagingCartFocus ? 'staging-focus-card border-[#D9232D]/55' : 'border-slate-200/80'
+        layoutMode === 'shelf' ? 'flex-shrink-0 w-[148px] sm:w-[162px]' : 'w-full'
+      } classic-glass rounded-2xl p-2.5 md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_28px_-12px_rgba(15,23,42,0.16)] flex flex-col justify-between relative overflow-hidden group cursor-pointer transition-all duration-200 ease-out will-change-transform select-none ${
+        isStagingCartFocus ? 'staging-focus-card ring-2 ring-[#007AFF]/45' : ''
       }`}
     >
       <ProductCardOpenButton product={product} onSelectProduct={onSelectProduct} />
@@ -328,7 +328,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         />
       )}
       {/* Card Image & Badges Container (1:1 800x800 ratio) */}
-      <div className="relative z-10 pointer-events-none w-full aspect-square bg-[#F4F5F7] rounded-lg overflow-hidden flex items-center justify-center mb-2">
+      <div className="relative z-10 pointer-events-none w-full aspect-square bg-[#F2F4F8] rounded-xl overflow-hidden flex items-center justify-center mb-2 ring-1 ring-black/[0.04]">
         <ProductImage src={product.image} alt={product.title} variant="grid" />
 
         {/* Wishlist Heart */}
@@ -337,7 +337,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           onClick={handleWishlistClick}
           aria-label={isWishlisted ? t('product.removeFromWishlist') : t('product.addToWishlist')}
           aria-pressed={isWishlisted}
-          className="btn-squash-stretch pointer-events-auto absolute top-1.5 right-1.5 z-10 grid h-8 w-8 place-items-center rounded-full bg-white/92 backdrop-blur-xs text-slate-600 hover:text-[#D9232D] border border-slate-200/60 shadow-2xs transition-colors"
+          className="ios-glass-pill btn-squash-stretch pointer-events-auto absolute top-1.5 right-1.5 z-10 grid h-8 w-8 place-items-center rounded-full text-slate-600 hover:text-[#FF3B30] transition-colors"
         >
           <Heart
             key={heartKey}
@@ -345,21 +345,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               shouldAnimateHeartbeat ? 'wishlist-heartbeat ' : ''
             }${
               isWishlisted
-                ? 'text-[#D9232D] fill-[#D9232D]'
-                : 'text-slate-600'
+                ? 'text-[#FF3B30] fill-[#FF3B30]'
+                : 'text-[#6E6E73]'
             }`}
           />
         </button>
 
         {/* Rating overlay badge */}
-        {product.reviewCount > 0 && <div className="absolute bottom-1.5 left-1.5 bg-slate-900/75 backdrop-blur-xs text-white text-[9.5px] font-semibold px-1.5 py-0.5 rounded-md flex items-center gap-0.5 tabular-nums">
-          <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
+        {product.reviewCount > 0 && <div className="absolute bottom-1.5 left-1.5 bg-white/92 text-[#1C1C1E] ring-1 ring-black/[0.06] text-[9.5px] font-semibold px-1.5 py-0.5 rounded-md flex items-center gap-0.5 tabular-nums">
+          <Star className="w-2.5 h-2.5 fill-[#FF9500] text-[#FF9500]" />
           <span>{product.rating.toFixed(1)}</span>
         </div>}
       </div>
 
       {/* Product Title */}
-      <h4 className="relative z-10 pointer-events-none line-clamp-2 min-h-[30px] text-[12px] font-bold text-slate-900 leading-[1.25] mb-0.5 break-words group-hover:text-[#D9232D] transition-colors">
+      <h4 className="relative z-10 pointer-events-none line-clamp-2 min-h-[30px] text-[12px] font-bold text-[#1C1C1E] leading-[1.25] mb-0.5 break-words group-hover:text-[#007AFF] transition-colors">
         {product.title}
       </h4>
       <p className={`relative z-10 pointer-events-none text-[10px] font-semibold ${availabilityClass}`}>{availabilityLabel}</p>
@@ -391,10 +391,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           disabled={!sellable && !isInCart && (!onNotifyMe || notifySubmitting)}
           aria-label={isInCart ? t('product.goToCart') : sellable ? t('product.addToCart') : t('product.notifyMe')}
           title={isInCart ? t('product.goToCart') : sellable ? t('product.addToCart') : t('product.notifyMe')}
-          className={`btn-squash-stretch pointer-events-auto ${!sellable && !isInCart ? 'min-h-9 min-w-[74px] px-2 text-[9.5px] font-bold' : 'h-9 w-9'} rounded-lg flex items-center justify-center transition-colors ${
+          className={`btn-squash-stretch pointer-events-auto ${!sellable && !isInCart ? 'min-h-9 min-w-[74px] px-2 text-[9.5px] font-bold' : 'h-9 w-9'} rounded-xl flex items-center justify-center transition-colors shadow-xs ${
             isInCart
-              ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-              : 'banner-cta-shine bg-[#D9232D] text-white hover:bg-[#BE1C25]'
+              ? 'bg-[#34C759] text-white hover:bg-[#2DB34E]'
+              : 'banner-cta-shine bg-[#007AFF] text-white hover:bg-[#0066D6]'
           }`}
         >
           {isInCart ? (

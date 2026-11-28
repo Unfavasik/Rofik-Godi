@@ -18,7 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import {
   deleteVehicleModel,
   loadVehicleModels,
@@ -210,34 +210,33 @@ export function AdminVehicleModelEdit({ modelId, notify }: Props) {
   };
 
   if (loading) {
-    return <div className="flex min-h-[420px] items-center justify-center rounded-2xl border border-slate-200 bg-white"><Loader2 className="h-6 w-6 animate-spin text-[#D9232D]" /></div>;
+    return <div className="flex min-h-[420px] items-center justify-center rounded-2xl bg-white ring-1 ring-black/[0.05]"><Loader2 className="h-6 w-6 animate-spin text-[#007AFF]" /></div>;
   }
 
   if (!model) {
-    return <div className="mx-auto max-w-2xl rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm font-semibold text-rose-700">This vehicle model could not be found.</div>;
+    return <div className="mx-auto max-w-2xl rounded-2xl border border-[#FF3B30]/25 bg-[#FF3B30]/10 p-6 text-sm font-semibold text-[#D70015]">This vehicle model could not be found.</div>;
   }
 
   const displayName = name || model.name;
   const displayBrand = brand || model.brand;
 
   return (
-    <section className="min-h-full w-full max-w-full overflow-x-hidden bg-[#F4F5F9]">
-      <header className="relative isolate overflow-hidden bg-[#090808] px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-4 text-white sm:px-5">
-        <VignetteBarBackdrop variant="top" />
+    <section className="ios-glass-canvas min-h-full w-full max-w-full overflow-x-hidden text-[#1C1C1E]">
+      <header className="ios-glass-bar relative isolate overflow-hidden px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3.5 text-[#1C1C1E] sm:px-5">
         <div className="relative z-10 flex items-center gap-2 sm:gap-2.5">
-          <button type="button" onClick={() => navigate('/admin/Vehicle')} aria-label="Back to vehicle models" className="-ml-1 grid size-9 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition hover:bg-white/22">
+          <button type="button" onClick={() => navigate('/admin/Vehicle')} aria-label="Back to vehicle models" className="-ml-1 inline-flex min-h-9 shrink-0 items-center gap-0.5 rounded-full px-1.5 text-[15px] font-medium text-[#007AFF] transition active:opacity-60">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-base font-extrabold tracking-tight sm:text-lg">Edit Vehicle Model</h1>
-            <p className="mt-0.5 truncate text-[11px] text-white/75">Update model details, image and status</p>
+            <h1 className="truncate text-[17px] font-bold tracking-[-0.015em] text-[#1C1C1E]">Edit Vehicle Model</h1>
+            <p className="mt-0.5 truncate text-[11px] text-[#636366]">Update model details, image and status</p>
           </div>
           <details className="relative shrink-0">
-            <summary aria-label="More options" className="grid size-9 cursor-pointer list-none place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition hover:bg-white/22 [&::-webkit-details-marker]:hidden">
+            <summary aria-label="More options" className="grid size-9 cursor-pointer list-none place-items-center rounded-full bg-black/[0.05] text-[#1C1C1E] transition hover:bg-black/[0.08] [&::-webkit-details-marker]:hidden">
               <EllipsisVertical className="h-4 w-4" />
             </summary>
-            <div className="absolute right-0 top-10 z-30 w-44 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white p-1.5 text-slate-900 shadow-xl">
-              <button type="button" onClick={(event) => { event.currentTarget.closest('details')?.removeAttribute('open'); void removeModel(); }} className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50">
+            <div className="absolute right-0 top-10 z-30 w-44 max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-1.5 text-[#1C1C1E] ring-1 ring-black/[0.08] shadow-xl">
+              <button type="button" onClick={(event) => { event.currentTarget.closest('details')?.removeAttribute('open'); void removeModel(); }} className="flex min-h-9 w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-[#FF3B30] hover:bg-[#FF3B30]/10">
                 <Trash2 className="h-3.5 w-3.5" />Delete model
               </button>
             </div>
@@ -248,30 +247,30 @@ export function AdminVehicleModelEdit({ modelId, notify }: Props) {
       <div className="relative -mt-px">
         <VignettePageCurtain className="h-[180px]" />
         <div className="relative z-10 mx-auto w-full max-w-[440px] space-y-3 px-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3.5 sm:px-4">
-        <section className="rounded-2xl border border-slate-100 bg-white p-3.5 shadow-sm" aria-label="Vehicle summary">
+        <section className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]" aria-label="Vehicle summary">
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-3">
-            <button type="button" onClick={() => fileInputRef.current?.click()} aria-label="Change model image" className="relative h-[72px] w-[96px] shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-100">
+            <button type="button" onClick={() => fileInputRef.current?.click()} aria-label="Change model image" className="relative h-[72px] w-[96px] shrink-0 overflow-hidden rounded-xl bg-[#F2F2F7] ring-1 ring-black/[0.05]">
               {model.image ? (
                 <img src={model.image} alt={`${displayBrand} ${displayName}`} className="h-full w-full object-cover" />
               ) : (
-                <span className="grid h-full w-full place-items-center"><ImageIcon className="h-7 w-7 text-slate-300" /></span>
+                <span className="grid h-full w-full place-items-center"><ImageIcon className="h-7 w-7 text-[#AEAEB2]" /></span>
               )}
-              <span className="absolute bottom-1 right-1 grid size-7 place-items-center rounded-full border-2 border-white bg-[#e5454d] text-white shadow-sm">
+              <span className="absolute bottom-1 right-1 grid size-7 place-items-center rounded-full border-2 border-white bg-[#007AFF] text-white shadow-sm">
                 <Camera className="h-3 w-3" />
               </span>
             </button>
             <div className="w-full min-w-0 flex-1">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <h2 className="min-w-0 truncate pt-0.5 text-base font-extrabold leading-tight tracking-tight text-slate-900">{displayName}</h2>
-                <label className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-[#FCEBEB] px-2.5 py-1 text-[10.5px] font-extrabold text-[#db1a24] transition hover:bg-red-100">
+                <h2 className="min-w-0 truncate pt-0.5 text-base font-bold leading-tight tracking-tight text-[#1C1C1E]">{displayName}</h2>
+                <label className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-[#007AFF]/10 px-2.5 py-1 text-[11px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15">
                   {uploading ? <Loader2 className="h-3 w-3 animate-spin" /> : <Pencil className="h-3 w-3" />}
                   {uploading ? 'Uploading…' : 'Change Image'}
                   <input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadImage} disabled={uploading} className="hidden" aria-label="Change vehicle model image" />
                 </label>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500"><Building2 className="h-3.5 w-3.5 text-slate-400" />{displayBrand}</span>
-                <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#636366]"><Building2 className="h-3.5 w-3.5 text-[#8E8E93]" />{displayBrand}</span>
+                <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${isActive ? 'bg-[#34C759]/12 text-[#248A3D]' : 'bg-[#F2F2F7] text-[#636366]'}`}>
                   <Eye className="h-3 w-3" />{isActive ? 'Visible' : 'Hidden'}
                 </span>
               </div>
@@ -279,106 +278,106 @@ export function AdminVehicleModelEdit({ modelId, notify }: Props) {
           </div>
         </section>
 
-        <section className="space-y-3 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-sm">
-          <div className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-lg bg-[#FCEBEB] text-[#db1a24]"><Pencil className="h-3.5 w-3.5" /></span>
-            <h3 className="text-sm font-extrabold text-slate-900">Model Information</h3>
+        <section className="space-y-3 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="flex items-center gap-2.5">
+            <span className="ios-icon-tile grid size-8 place-items-center rounded-[8px] bg-[#007AFF] text-white"><Pencil className="h-3.5 w-3.5" /></span>
+            <h3 className="text-[14px] font-bold text-[#1C1C1E]">Model Information</h3>
           </div>
           <label className="block">
-            <span className="mb-1 block text-xs font-extrabold text-slate-900">Vehicle Type <span className="text-[#db1a24]">*</span></span>
+            <span className="mb-1 block text-xs font-semibold text-[#1C1C1E]">Vehicle Type <span className="text-[#FF3B30]">*</span></span>
             <span className="relative block">
-              <Bike className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#db1a24]" />
-              <select value={type} onChange={(event) => setType(event.target.value as VehicleCatalogType)} className="min-h-9 w-full appearance-none rounded-xl border border-slate-200 bg-white py-1.5 pl-9 pr-9 text-base font-semibold text-slate-800 outline-none focus:border-[#db1a24] focus:ring-1 focus:ring-[#db1a24] sm:text-xs">
+              <Bike className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#007AFF]" />
+              <select value={type} onChange={(event) => setType(event.target.value as VehicleCatalogType)} className="min-h-10 w-full appearance-none rounded-[12px] bg-[#F2F2F7] py-1.5 pl-9 pr-9 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs">
                 <option value="bike">Bike</option>
                 <option value="scooter">Scooty / Scooter</option>
               </select>
-              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8E93]" />
             </span>
           </label>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <label className="block min-w-0">
-              <span className="mb-1 block text-xs font-extrabold text-slate-900">Company <span className="text-[#db1a24]">*</span></span>
+              <span className="mb-1 block text-xs font-semibold text-[#1C1C1E]">Company <span className="text-[#FF3B30]">*</span></span>
               <span className="relative block">
-                <select value={brand} onChange={(event) => setBrand(event.target.value)} className="min-h-9 w-full appearance-none rounded-xl border border-slate-200 bg-white py-1.5 pl-3 pr-8 text-base font-semibold text-slate-800 outline-none focus:border-[#db1a24] focus:ring-1 focus:ring-[#db1a24] sm:text-xs">
+                <select value={brand} onChange={(event) => setBrand(event.target.value)} className="min-h-10 w-full appearance-none rounded-[12px] bg-[#F2F2F7] py-1.5 pl-3 pr-8 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs">
                   {brand && !allBrands.includes(brand) && <option value={brand}>{brand}</option>}
                   {allBrands.map((item) => <option key={item} value={item}>{item}</option>)}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8E93]" />
               </span>
             </label>
             <label className="block min-w-0">
-              <span className="mb-1 block text-xs font-extrabold text-slate-900">Model Name <span className="text-[#db1a24]">*</span></span>
-              <input value={name} onChange={(event) => handleNameChange(event.target.value)} required maxLength={120} className="min-h-9 w-full rounded-xl border border-slate-200 px-3 py-1.5 text-base font-semibold text-slate-800 outline-none focus:border-[#db1a24] focus:ring-1 focus:ring-[#db1a24] sm:text-xs" />
+              <span className="mb-1 block text-xs font-semibold text-[#1C1C1E]">Model Name <span className="text-[#FF3B30]">*</span></span>
+              <input value={name} onChange={(event) => handleNameChange(event.target.value)} required maxLength={120} className="min-h-10 w-full rounded-[12px] bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs" />
             </label>
           </div>
           <label className="block">
-            <span className="mb-1 flex items-center gap-1.5 text-xs font-extrabold text-slate-900">Model Slug (URL) <Info className="h-3.5 w-3.5 text-slate-400" /></span>
+            <span className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#1C1C1E]">Model Slug (URL) <Info className="h-3.5 w-3.5 text-[#8E8E93]" /></span>
             <span className="relative block">
-              <Link2 className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
-              <input value={slug} onChange={(event) => { setSlugEdited(true); setSlug(event.target.value); }} placeholder="model-url-slug" maxLength={140} className="min-h-9 w-full rounded-xl border border-slate-200 bg-white py-1.5 pl-9 pr-3 text-base font-semibold text-slate-800 outline-none placeholder:font-normal placeholder:text-slate-400 focus:border-[#db1a24] focus:ring-1 focus:ring-[#db1a24] sm:text-xs" />
+              <Link2 className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8E8E93]" />
+              <input value={slug} onChange={(event) => { setSlugEdited(true); setSlug(event.target.value); }} placeholder="model-url-slug" maxLength={140} className="min-h-10 w-full rounded-[12px] bg-[#F2F2F7] py-1.5 pl-9 pr-3 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none placeholder:font-normal placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs" />
             </span>
           </label>
           <label className="block">
-            <span className="mb-1 block text-xs font-extrabold text-slate-900">Short Description <span className="font-medium text-slate-400">(Optional)</span></span>
+            <span className="mb-1 block text-xs font-semibold text-[#1C1C1E]">Short Description <span className="font-normal text-[#8E8E93]">(Optional)</span></span>
             <span className="relative block">
-              <textarea value={description} onChange={(event) => setDescription(event.target.value.slice(0, MAX_DESCRIPTION_LENGTH))} maxLength={MAX_DESCRIPTION_LENGTH} rows={3} placeholder="Write a short description for this model..." className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-2 pb-6 text-base font-medium leading-relaxed text-slate-800 outline-none placeholder:font-normal placeholder:text-slate-400 focus:border-[#db1a24] focus:ring-1 focus:ring-[#db1a24] sm:text-xs" />
-              <span className="pointer-events-none absolute bottom-2 right-3 text-[10.5px] font-medium text-slate-400">{description.length}/{MAX_DESCRIPTION_LENGTH}</span>
+              <textarea value={description} onChange={(event) => setDescription(event.target.value.slice(0, MAX_DESCRIPTION_LENGTH))} maxLength={MAX_DESCRIPTION_LENGTH} rows={3} placeholder="Write a short description for this model..." className="w-full resize-none rounded-[12px] bg-[#F2F2F7] px-3 py-2 pb-6 text-base font-normal leading-relaxed text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs" />
+              <span className="pointer-events-none absolute bottom-2 right-3 text-[10.5px] font-medium text-[#8E8E93]">{description.length}/{MAX_DESCRIPTION_LENGTH}</span>
             </span>
           </label>
         </section>
 
-        <section className="space-y-2.5 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-sm">
-          <div className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-lg bg-[#FCEBEB] text-[#db1a24]"><ImageIcon className="h-3.5 w-3.5" /></span>
-            <h3 className="text-sm font-extrabold text-slate-900">Model Image</h3>
+        <section className="space-y-2.5 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="flex items-center gap-2.5">
+            <span className="ios-icon-tile grid size-8 place-items-center rounded-[8px] bg-[#5856D6] text-white"><ImageIcon className="h-3.5 w-3.5" /></span>
+            <h3 className="text-[14px] font-bold text-[#1C1C1E]">Model Image</h3>
           </div>
-          <p className="text-[11px] font-medium text-slate-500">Update the model image — any size works, auto-cropped to 800×600 WebP (Max 5MB)</p>
-          <div className="flex flex-col items-stretch gap-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-2.5 sm:flex-row sm:items-center">
+          <p className="text-[11px] font-medium text-[#636366]">Update the model image — any size works, auto-cropped to 800×600 WebP (Max 5MB)</p>
+          <div className="flex flex-col items-stretch gap-2.5 rounded-xl border border-dashed border-[#007AFF]/30 bg-[#F2F2F7] p-2.5 sm:flex-row sm:items-center">
             {model.image ? (
-              <div className="relative mx-auto aspect-[4/3] w-full max-w-[140px] shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white sm:mx-0 sm:h-[72px] sm:w-[96px]">
+              <div className="relative mx-auto aspect-[4/3] w-full max-w-[140px] shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.05] sm:mx-0 sm:h-[72px] sm:w-[96px]">
                 <img src={model.image} alt="Current model preview" className="h-full w-full object-cover" />
-                <button type="button" onClick={() => void removeImage()} disabled={removingImage} aria-label="Remove model image" className="absolute right-1 top-1 grid size-7 place-items-center rounded-full bg-white text-slate-600 shadow transition hover:text-rose-600 disabled:opacity-50">
+                <button type="button" onClick={() => void removeImage()} disabled={removingImage} aria-label="Remove model image" className="absolute right-1 top-1 grid size-7 place-items-center rounded-full bg-white text-[#636366] shadow transition hover:text-[#FF3B30] disabled:opacity-50">
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
             ) : (
-              <div className="mx-auto grid h-[72px] w-[96px] shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-300 sm:mx-0"><ImageIcon className="h-6 w-6" /></div>
+              <div className="mx-auto grid h-[72px] w-[96px] shrink-0 place-items-center rounded-lg bg-white text-[#AEAEB2] ring-1 ring-black/[0.05] sm:mx-0"><ImageIcon className="h-6 w-6" /></div>
             )}
             <button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploading} className="flex min-h-9 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg py-1.5 text-center transition hover:opacity-80 disabled:opacity-60">
-              {uploading ? <Loader2 className="h-7 w-7 animate-spin text-[#db1a24]" /> : <CloudUpload className="h-7 w-7 text-[#db1a24]" />}
-              <span className="text-xs font-extrabold text-slate-900">{uploading ? 'Uploading…' : 'Replace Image'}</span>
-              <span className="text-[10.5px] font-medium text-slate-400">Tap to upload or choose from gallery</span>
+              {uploading ? <Loader2 className="h-7 w-7 animate-spin text-[#007AFF]" /> : <CloudUpload className="h-7 w-7 text-[#007AFF]" />}
+              <span className="text-xs font-semibold text-[#1C1C1E]">{uploading ? 'Uploading…' : 'Replace Image'}</span>
+              <span className="text-[10.5px] font-medium text-[#8E8E93]">Tap to upload or choose from gallery</span>
             </button>
           </div>
           <UploadProgressBar state={imageUploadProgress.state} compact />
         </section>
 
-        <section className="space-y-2.5 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-sm">
-          <div className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-lg bg-[#FCEBEB] text-[#db1a24]"><Eye className="h-3.5 w-3.5" /></span>
-            <h3 className="text-sm font-extrabold text-slate-900">Visibility</h3>
+        <section className="space-y-2.5 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="flex items-center gap-2.5">
+            <span className="ios-icon-tile grid size-8 place-items-center rounded-[8px] bg-[#34C759] text-white"><Eye className="h-3.5 w-3.5" /></span>
+            <h3 className="text-[14px] font-bold text-[#1C1C1E]">Visibility</h3>
           </div>
-          <p className="text-[11px] font-medium text-slate-500">Control whether this model is visible to users.</p>
-          <div className="flex items-center justify-between gap-3 rounded-xl bg-[#FDF1F1] p-2.5">
+          <p className="text-[11px] font-medium text-[#636366]">Control whether this model is visible to users.</p>
+          <div className="flex items-center justify-between gap-3 rounded-xl bg-[#F2F2F7] p-2.5">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#FCEBEB] text-[#db1a24]"><Eye className="h-4 w-4" /></span>
+              <span className="ios-icon-tile grid size-8 shrink-0 place-items-center rounded-[8px] bg-[#34C759] text-white"><Eye className="h-4 w-4" /></span>
               <div className="min-w-0">
-                <p className="truncate text-xs font-extrabold text-slate-900">Visible to Users</p>
-                <p className="mt-0.5 truncate text-[10.5px] font-medium text-slate-400">Show this model in the public catalog</p>
+                <p className="truncate text-xs font-semibold text-[#1C1C1E]">Visible to Users</p>
+                <p className="mt-0.5 truncate text-[10.5px] font-medium text-[#8E8E93]">Show this model in the public catalog</p>
               </div>
             </div>
-            <button type="button" role="switch" aria-checked={isActive} aria-label="Visible to users" onClick={() => setIsActive((value) => !value)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${isActive ? 'bg-[#db1a24]' : 'bg-slate-300'}`}>
-              <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${isActive ? 'left-[22px]' : 'left-0.5'}`} />
+            <button type="button" role="switch" aria-checked={isActive} aria-label="Visible to users" onClick={() => setIsActive((value) => !value)} className={`relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors ${isActive ? 'bg-[#34C759]' : 'bg-[#E5E5EA]'}`}>
+              <span className={`absolute top-[2px] h-[27px] w-[27px] rounded-full bg-white shadow transition-all ${isActive ? 'left-[22px]' : 'left-[2px]'}`} />
             </button>
           </div>
         </section>
 
         <div className="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2 sm:gap-3">
-          <button type="button" onClick={() => void removeModel()} disabled={deleting || saving} className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[#FCEBEB] px-3 py-2 text-xs font-extrabold text-[#db1a24] transition hover:bg-red-100 disabled:opacity-50">
+          <button type="button" onClick={() => void removeModel()} disabled={deleting || saving} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[14px] bg-[#FF3B30]/10 px-3 py-2 text-xs font-semibold text-[#FF3B30] transition hover:bg-[#FF3B30]/15 disabled:opacity-50">
             {deleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
             {deleting ? 'Deleting…' : 'Delete Model'}
           </button>
-          <button type="button" onClick={() => void saveChanges()} disabled={saving || deleting || !brand.trim() || !name.trim()} className="banner-cta-shine inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[#db1a24] px-3 py-2 text-xs font-extrabold text-white shadow-sm shadow-red-600/20 transition hover:bg-[#c4151e] hover:shadow-md active:scale-[0.98] disabled:opacity-50">
+          <button type="button" onClick={() => void saveChanges()} disabled={saving || deleting || !brand.trim() || !name.trim()} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[14px] bg-[#007AFF] px-3 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-50">
             {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}{saving ? 'Saving…' : 'Save Changes'}
           </button>
         </div>

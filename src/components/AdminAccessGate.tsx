@@ -33,13 +33,71 @@ export const AdminAccessGate: React.FC<{
   }, [authStatus, isAdmin]);
 
   if (state === 'allowed') return <>{children}</>;
-  return <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
-    <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-5 shadow-lg">
-      <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${state === 'checking' ? 'bg-slate-100 text-slate-500' : 'bg-amber-50 text-amber-700'}`}>{state === 'checking' ? <Loader2 className="h-4 w-4 animate-spin" /> : <AlertCircle className="h-4 w-4" />}</span>
-      <p className="mt-4 text-[10px] font-black uppercase tracking-[0.18em] text-[#D9232D]">Rofik Godi · Admin</p>
-      <h1 className="mt-1 text-lg font-black text-slate-900">{state === 'checking' ? 'Checking access' : 'Admin access required'}</h1>
-      <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{message}</p>
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row">{needsSignIn && <button onClick={onSignIn} className="banner-cta-shine group/cta inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#D9232D] px-3.5 py-2 text-xs font-black text-white shadow-sm shadow-red-600/20 transition hover:bg-[#b91822] active:scale-[0.98]"><LogIn className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />Sign in</button>}<button onClick={onBackToStore} className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-black text-white"><ArrowLeft className="h-3.5 w-3.5" />Back to storefront</button><span className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-[10px] font-bold text-emerald-800"><ShieldCheck className="h-3.5 w-3.5" />Server-verified role</span></div>
+  return (
+    <div className="min-h-dvh w-full bg-[#F2F2F7] font-sans text-[#1C1C1E] antialiased flex flex-col">
+      <header className="sticky top-0 z-20 border-b border-black/[0.08] bg-[#F2F2F7]/85 pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur-xl">
+        <div className="mx-auto grid min-h-[48px] w-full max-w-2xl grid-cols-[1fr_auto_1fr] items-center px-3 pb-2">
+          <button
+            type="button"
+            onClick={onBackToStore}
+            className="inline-flex min-h-10 items-center gap-1 justify-self-start text-[16px] font-medium text-[#007AFF] hover:opacity-75"
+          >
+            <ArrowLeft className="h-4.5 w-4.5" />
+            <span>Back</span>
+          </button>
+          <span className="text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">
+            Admin
+          </span>
+          <span />
+        </div>
+      </header>
+
+      <div className="flex flex-1 items-center justify-center p-4">
+        <div className="w-full max-w-sm overflow-hidden rounded-2xl bg-white p-5 ring-1 ring-black/[0.05] shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+          <span
+            className={`ios-icon-tile flex h-11 w-11 items-center justify-center rounded-[10px] text-white ${
+              state === 'checking' ? 'bg-[#007AFF]' : 'bg-[#FF9500]'
+            }`}
+          >
+            {state === 'checking' ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : (
+              <AlertCircle className="h-5 w-5" />
+            )}
+          </span>
+          <p className="mt-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
+            Rofik Godi · Admin
+          </p>
+          <h1 className="mt-1 text-[22px] font-bold tracking-[-0.025em] text-[#1C1C1E]">
+            {state === 'checking' ? 'Checking access' : 'Admin access required'}
+          </h1>
+          <p className="mt-1.5 text-[14px] leading-relaxed text-[#636366]">{message}</p>
+          <div className="mt-5 flex flex-col gap-2.5">
+            {needsSignIn && (
+              <button
+                type="button"
+                onClick={onSignIn}
+                className="btn-squash-stretch inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#007AFF] px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6]"
+              >
+                <LogIn className="h-4 w-4" />
+                <span>Sign in</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onBackToStore}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#F2F2F7] px-4 py-2.5 text-[15px] font-semibold text-[#1C1C1E] transition hover:bg-[#E5E5EA]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Back to storefront</span>
+            </button>
+            <span className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#34C759]/12 px-3 py-2 text-[12px] font-semibold text-[#1B7A37]">
+              <ShieldCheck className="h-4 w-4" />
+              <span>Server-verified role</span>
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>;
+  );
 };

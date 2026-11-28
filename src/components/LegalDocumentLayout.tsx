@@ -18,7 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { WORKSHOP_INFO } from '../data/products';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 
 export interface LegalClauseItem {
   label: string;
@@ -286,28 +286,27 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
   return (
     <div
       ref={rootRef}
-      className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#F8FAFC] bg-gradient-to-b from-[#F8FAFC] via-[#F5F7FB] to-[#FFF6F7] text-slate-900 select-text font-sans"
+      className="ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden text-[#1C1C1E] select-text font-sans"
     >
-      {/* Persistent Sticky Edge-to-Edge Vignette Top Header + Quick Jump Menu */}
+      {/* Persistent Sticky Apple iOS Classic Glass Top Header + Quick Jump Menu */}
       <header className="sticky top-0 z-30">
-        <div className="relative isolate overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)]">
-          <VignetteBarBackdrop variant="top" />
+        <div className="ios-glass-bar relative isolate overflow-hidden pt-[env(safe-area-inset-top)]">
           <div className="relative z-10 mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
                 onClick={onBack}
                 aria-label="Go back"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-all hover:bg-white/22 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 active:scale-95"
+                className="ios-glass-pill flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#1C1C1E] transition-all hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/35 active:scale-95"
               >
                 <ArrowLeft className="h-4.5 w-4.5 stroke-[2.2]" />
               </button>
               <div className="min-w-0">
-                <h1 className="truncate text-[16px] font-black tracking-tight text-white sm:text-[17px]">
+                <h1 className="truncate text-[16px] font-extrabold tracking-tight text-[#1C1C1E] sm:text-[17px]">
                   {documentTitle}
                 </h1>
-                <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] font-semibold text-white/70">
-                  <span className="font-bold text-rose-300">{WORKSHOP_INFO.name}</span>
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] font-semibold text-[#636366]">
+                  <span className="font-bold text-[#007AFF]">{WORKSHOP_INFO.name}</span>
                   <span aria-hidden="true">·</span>
                   <span className="truncate">{documentSubtitle}</span>
                 </p>
@@ -318,16 +317,16 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
               type="button"
               onClick={() => void handleShare()}
               aria-label={`Copy ${documentTitle} link`}
-              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/18 bg-white/14 px-3 text-[11.5px] font-bold text-white backdrop-blur-md transition-colors hover:bg-white/22 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 active:scale-95 whitespace-nowrap"
+              className="ios-glass-pill inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-[11.5px] font-bold text-[#1C1C1E] transition-colors hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/35 active:scale-95 whitespace-nowrap"
             >
               {copiedLink ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-300" />
-                  <span className="text-emerald-200">Copied</span>
+                  <Check className="h-3.5 w-3.5 text-[#34C759]" />
+                  <span className="text-[#1B7A37]">Copied</span>
                 </>
               ) : (
                 <>
-                  <Share2 className="h-3.5 w-3.5 text-white/90" />
+                  <Share2 className="h-3.5 w-3.5 text-[#007AFF]" />
                   <span className="hidden sm:inline">Copy link</span>
                 </>
               )}
@@ -336,7 +335,7 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
         </div>
 
         {/* Persistent Quick Jump Bar */}
-        <div className="border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
+        <div className="border-b border-black/[0.06] bg-white/75 backdrop-blur-xl">
           <nav
             aria-label="Quick Jump navigation"
             className="mx-auto flex max-w-3xl items-center gap-1.5 overflow-x-auto no-scrollbar px-4 py-2 sm:px-6"

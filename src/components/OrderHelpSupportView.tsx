@@ -36,7 +36,7 @@ import { isOrderComplete } from '../lib/orderPresentation';
 import { GuaranteeTerms } from './GuaranteeTerms';
 import { InvoiceTemplate } from './InvoiceTemplate';
 import { StoreLocationView } from './StoreLocationView';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import {
   ORDER_HELP_TOPICS,
   buildOrderHelpWhatsappUrl,
@@ -431,18 +431,17 @@ export function OrderHelpSupportView({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 10 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[80] w-full max-w-full overflow-y-auto overflow-x-hidden bg-[#F8FAFC] bg-[radial-gradient(circle_at_top_left,_rgba(217,35,45,0.09),_transparent_42%),radial-gradient(circle_at_top_right,_rgba(59,130,246,0.08),_transparent_45%)] font-sans text-slate-800"
+      className="ios-glass-canvas fixed inset-0 z-[80] w-full max-w-full overflow-y-auto overflow-x-hidden font-sans text-[#1C1C1E]"
       role="dialog"
       aria-modal="true"
       aria-label="Help and support"
       aria-busy={isSkeleton}
     >
-      {/* Edge-to-Edge Vignette Sticky Top Bar */}
+      {/* Apple iOS Classic Glass Sticky Top Bar */}
       <header
         data-testid="order-help-topbar"
-        className="sticky top-0 z-30 relative isolate overflow-hidden bg-[#090808] px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 sm:px-5 sm:pb-2.5"
+        className="ios-glass-bar classic-glass sticky top-0 z-30 relative isolate overflow-hidden px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 sm:px-5 sm:pb-2.5"
       >
-        <VignetteBarBackdrop variant="top" />
         <div className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between gap-2">
           {/* Left: Frosted Back Button + Order Help Identity Capsule */}
           <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -450,23 +449,23 @@ export function OrderHelpSupportView({
               type="button"
               onClick={onBack}
               aria-label="Go back"
-              className="group flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-all duration-200 hover:-translate-x-0.5 hover:bg-white/22 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 active:scale-95 sm:h-10 sm:w-10"
+              className="ios-glass-pill group flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#1C1C1E] transition-all duration-200 hover:-translate-x-0.5 hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/35 active:scale-95 sm:h-10 sm:w-10"
             >
               <ArrowLeft className="h-4.5 w-4.5 stroke-[2.25] transition-transform duration-200 group-hover:-translate-x-0.5" />
             </button>
 
-            <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/15 bg-white/10 py-1 pl-2 pr-2.5 backdrop-blur-md sm:flex-initial sm:pr-3.5">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/14 text-[#FF4D58] ring-1 ring-white/15">
+            <div className="ios-glass-pill flex min-w-0 flex-1 items-center gap-2 rounded-2xl py-1 pl-2 pr-2.5 sm:flex-initial sm:pr-3.5">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-[#007AFF]/12 text-[#007AFF]">
                 <Headset className="h-3.5 w-3.5" />
               </span>
               <div className="min-w-0 flex-1">
-                <h1 className="truncate text-xs font-black leading-tight text-white sm:text-[13px]">
+                <h1 className="truncate text-xs font-extrabold leading-tight text-[#1C1C1E] sm:text-[13px]">
                   Help &amp; Support
                 </h1>
                 {isSkeleton ? (
-                  <div className="skeleton-shimmer mt-0.5 h-3 w-20 rounded-md bg-white/20" />
+                  <div className="skeleton-shimmer mt-0.5 h-3 w-20 rounded-md bg-black/10" />
                 ) : (
-                  <p className="truncate font-mono text-[10px] font-extrabold leading-tight text-rose-300 tabular-nums">
+                  <p className="truncate font-mono text-[10px] font-bold leading-tight text-[#007AFF] tabular-nums">
                     #{safeOrder.order_number}
                   </p>
                 )}
@@ -475,18 +474,18 @@ export function OrderHelpSupportView({
           </div>
 
           {/* Right: Frosted Action Dock */}
-          <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 p-1 backdrop-blur-md">
+          <div className="ios-glass-pill flex shrink-0 items-center gap-1.5 rounded-full p-1">
             {onOpenSupportRequests && (
               <button
                 type="button"
                 onClick={onOpenSupportRequests}
                 aria-label="My support tickets"
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/18 bg-white/14 px-2.5 text-[11px] font-extrabold text-white transition hover:bg-white/22"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/80 px-2.5 text-[11px] font-bold text-[#1C1C1E] ring-1 ring-black/[0.06] transition hover:bg-white"
               >
-                <Ticket className="h-3.5 w-3.5 text-rose-300" />
+                <Ticket className="h-3.5 w-3.5 text-[#007AFF]" />
                 <span className="hidden sm:inline">My Tickets</span>
                 {orderTickets.length > 0 && (
-                  <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#D9232D] px-1 text-[9px] font-extrabold text-white tabular-nums">
+                  <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#FF3B30] px-1 text-[9px] font-extrabold text-white tabular-nums">
                     {orderTickets.length}
                   </span>
                 )}
@@ -495,9 +494,9 @@ export function OrderHelpSupportView({
             <a
               href={phoneHref}
               aria-label="Call workshop support desk"
-              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/20 px-2.5 text-[11px] font-extrabold text-emerald-100 transition hover:bg-emerald-500/30"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#34C759]/14 px-2.5 text-[11px] font-bold text-[#1B7A37] ring-1 ring-[#34C759]/30 transition hover:bg-[#34C759]/22"
             >
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="h-2 w-2 rounded-full bg-[#34C759]" />
               <span className="hidden sm:inline">Workshop Desk</span>
               <Phone className="h-3.5 w-3.5 sm:hidden" />
             </a>

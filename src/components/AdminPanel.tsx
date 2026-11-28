@@ -44,7 +44,7 @@ import { AdminProductManager } from './AdminProductManager';
 import { AdminVehicleCatalogManager } from './AdminVehicleCatalogManager';
 import { AdminVehicleModelEdit } from './AdminVehicleModelEdit';
 import { CouponManagement } from './CouponManagement';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { AdminReviewsView } from './AdminReviewsView';
 import { InvoiceTemplate } from './InvoiceTemplate';
 import { AdminOrderDetails } from './AdminOrderDetails';
@@ -104,30 +104,30 @@ const navGroups = [
   {
     label: 'Workspace',
     items: [
-      { id: 'overview' as AdminSection, label: 'Dashboard', icon: LayoutDashboard },
-      { id: 'orders' as AdminSection, label: 'Orders', icon: ClipboardList },
-      { id: 'products' as AdminSection, label: 'Products', icon: Package },
-      { id: 'vehicle' as AdminSection, label: 'Vehicle', icon: Bike },
-      { id: 'categories' as AdminSection, label: 'Categories', icon: Tag },
-      { id: 'customers' as AdminSection, label: 'Customers', icon: Users },
-      { id: 'activity' as AdminSection, label: 'Notifications', icon: Activity },
-      { id: 'support' as AdminSection, label: 'Support', icon: MessageSquareText },
+      { id: 'overview' as AdminSection, label: 'Dashboard', icon: LayoutDashboard, iconBg: 'bg-[#007AFF]' },
+      { id: 'orders' as AdminSection, label: 'Orders', icon: ClipboardList, iconBg: 'bg-[#FF9500]' },
+      { id: 'products' as AdminSection, label: 'Products', icon: Package, iconBg: 'bg-[#5856D6]' },
+      { id: 'vehicle' as AdminSection, label: 'Vehicle', icon: Bike, iconBg: 'bg-[#30B0C7]' },
+      { id: 'categories' as AdminSection, label: 'Categories', icon: Tag, iconBg: 'bg-[#FF2D55]' },
+      { id: 'customers' as AdminSection, label: 'Customers', icon: Users, iconBg: 'bg-[#34C759]' },
+      { id: 'activity' as AdminSection, label: 'Notifications', icon: Activity, iconBg: 'bg-[#FF3B30]' },
+      { id: 'support' as AdminSection, label: 'Support', icon: MessageSquareText, iconBg: 'bg-[#007AFF]' },
     ],
   },
   {
     label: 'Store & engagement',
     items: [
-      { id: 'reviews' as AdminSection, label: 'Reviews', icon: Star },
-      { id: 'marketing' as AdminSection, label: 'Coupons', icon: Tag },
-      { id: 'banners' as AdminSection, label: 'Banners', icon: Image },
-      { id: 'notifications' as AdminSection, label: 'Campaigns', icon: Bell },
+      { id: 'reviews' as AdminSection, label: 'Reviews', icon: Star, iconBg: 'bg-[#FF9500]' },
+      { id: 'marketing' as AdminSection, label: 'Coupons', icon: Tag, iconBg: 'bg-[#AF52DE]' },
+      { id: 'banners' as AdminSection, label: 'Banners', icon: Image, iconBg: 'bg-[#FF9500]' },
+      { id: 'notifications' as AdminSection, label: 'Campaigns', icon: Bell, iconBg: 'bg-[#5856D6]' },
     ],
   },
   {
     label: 'Insights',
     items: [
-      { id: 'reports' as AdminSection, label: 'Reports', icon: BarChart3 },
-      { id: 'app-update' as AdminSection, label: 'App update', icon: Rocket },
+      { id: 'reports' as AdminSection, label: 'Reports', icon: BarChart3, iconBg: 'bg-[#34C759]' },
+      { id: 'app-update' as AdminSection, label: 'App update', icon: Rocket, iconBg: 'bg-[#007AFF]' },
     ],
   },
 ];
@@ -161,14 +161,14 @@ function StatusPill({ status }: { status: string }) {
   const cancelled = status === 'CANCELLED';
   const ready = status === 'READY_FOR_PICKUP' || status === 'PICKED_UP';
   const toneClass = complete
-    ? 'bg-emerald-50/90 text-emerald-700 ring-emerald-200/90'
+    ? 'bg-[#34C759]/12 text-[#1E7E34] ring-[#34C759]/25'
     : cancelled
-      ? 'bg-rose-50/90 text-rose-700 ring-rose-200/90'
+      ? 'bg-[#FF3B30]/12 text-[#D70015] ring-[#FF3B30]/25'
       : ready
-        ? 'bg-sky-50/90 text-sky-700 ring-sky-200/90'
-        : 'bg-amber-50/90 text-amber-800 ring-amber-200/90';
+        ? 'bg-[#007AFF]/12 text-[#007AFF] ring-[#007AFF]/25'
+        : 'bg-[#FF9500]/14 text-[#B25E00] ring-[#FF9500]/25';
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-extrabold tracking-tight ring-1 shadow-2xs ${toneClass}`}>
+    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-[-0.01em] ring-1 ${toneClass}`}>
       <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-current" />
       {getOrderStatusLabel(status)}
     </span>
@@ -199,15 +199,15 @@ function MetricCard({
     <Wrapper
       type={onClick ? 'button' : undefined}
       onClick={onClick}
-      className={`group relative overflow-hidden rounded-xl border border-slate-200/85 bg-white p-3.5 text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-colors duration-200 md:hover:border-slate-300 ${onClick ? 'w-full cursor-pointer' : ''}`}
+      className={`group relative overflow-hidden rounded-2xl bg-white p-4 text-left ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ${onClick ? 'w-full cursor-pointer hover:bg-[#FAFAFC] active:scale-[0.99]' : ''}`}
     >
       <div className="flex items-start justify-between gap-2.5">
-        <div className={`flex h-8 w-8 items-center justify-center rounded-xl transition-colors ${tone}`}>
+        <div className={`ios-icon-tile flex h-8 w-8 items-center justify-center rounded-[8px] ${tone}`}>
           <Icon className="h-4 w-4" />
         </div>
         {change ? (
           <span
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${positive ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70' : 'bg-rose-50 text-rose-600 ring-1 ring-rose-200/70'}`}
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold tabular-nums ${positive ? 'bg-[#34C759]/12 text-[#1E7E34]' : 'bg-[#FF3B30]/12 text-[#D70015]'}`}
           >
             {positive ? (
               <ArrowUpRight className="h-3 w-3" />
@@ -217,19 +217,17 @@ function MetricCard({
             {change}
           </span>
         ) : onClick ? (
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-50 text-slate-400 transition-colors group-hover:bg-slate-100 group-hover:text-slate-700">
-            <ChevronRight className="h-3.5 w-3.5" />
-          </span>
+          <ChevronRight className="h-4 w-4 text-[#C7C7CC] transition-transform group-hover:translate-x-0.5 group-hover:text-[#007AFF]" />
         ) : null}
       </div>
-      <p className="mt-2.5 text-[10.5px] font-bold uppercase tracking-[0.06em] text-slate-500">{label}</p>
+      <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">{label}</p>
       {loading ? (
-        <div className="mt-1.5 h-6 w-24 rounded-lg bg-slate-200/80 animate-shimmer" aria-hidden="true" />
+        <div className="mt-1.5 h-6 w-24 rounded-lg bg-[#E5E5EA] animate-shimmer" aria-hidden="true" />
       ) : (
-        <p className="mt-0.5 font-display text-lg font-extrabold tracking-tight text-slate-950 tabular-nums md:text-xl">{value}</p>
+        <p className="mt-0.5 text-[22px] font-bold tracking-[-0.02em] text-[#1C1C1E] tabular-nums">{value}</p>
       )}
       {sublabel && (
-        <p className="mt-1 truncate text-[10.5px] font-medium text-slate-500">{sublabel}</p>
+        <p className="mt-1 truncate text-[12px] font-normal text-[#6E6E73]">{sublabel}</p>
       )}
     </Wrapper>
   );
@@ -246,19 +244,17 @@ function PageIntro({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-4 rounded-2xl border border-slate-200/85 bg-white p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:px-4 sm:py-3.5">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#D9232D]">
-            {eyebrow}
-          </p>
-          <h2 className="mt-1 font-display text-lg font-extrabold tracking-tight text-slate-950 md:text-xl">
-            {title}
-          </h2>
-          <p className="mt-0.5 max-w-2xl text-[11.5px] font-medium leading-relaxed text-slate-500">{description}</p>
-        </div>
-        {action && <div className="shrink-0">{action}</div>}
+    <div className="mb-5 flex flex-col justify-between gap-3 px-0.5 sm:flex-row sm:items-end">
+      <div className="min-w-0">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#6E6E73]">
+          {eyebrow}
+        </p>
+        <h2 className="mt-0.5 text-[26px] font-bold tracking-[-0.025em] leading-[1.15] text-[#1C1C1E] sm:text-[30px]">
+          {title}
+        </h2>
+        <p className="mt-1 max-w-2xl text-[13.5px] font-normal leading-[1.45] text-[#6E6E73]">{description}</p>
       </div>
+      {action && <div className="shrink-0">{action}</div>}
     </div>
   );
 }
@@ -656,21 +652,21 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
 
   const getNavBadge = (id: AdminSection): { count: number | string; tone: string } | null => {
     if (id === 'orders' && activeOrderCount > 0) {
-      return { count: activeOrderCount, tone: 'bg-amber-100 text-amber-800 ring-amber-200/80' };
+      return { count: activeOrderCount, tone: 'bg-[#FF9500]/15 text-[#B25E00]' };
     }
     if (id === 'products') {
       if (lowOrOutOfStockCount > 0) {
-        return { count: `${products.length} · !`, tone: 'bg-rose-100 text-[#D9232D] ring-rose-200/80' };
+        return { count: `${products.length} · !`, tone: 'bg-[#FF3B30]/12 text-[#FF3B30]' };
       }
-      return { count: products.length, tone: 'bg-slate-100 text-slate-600 ring-slate-200/80' };
+      return { count: products.length, tone: 'bg-[#F2F2F7] text-[#6E6E73]' };
     }
     if (id === 'customers' && customers.length > 0) {
-      return { count: customers.length, tone: 'bg-slate-100 text-slate-600 ring-slate-200/80' };
+      return { count: customers.length, tone: 'bg-[#F2F2F7] text-[#6E6E73]' };
     }
     if (id === 'activity' && activityUnreadCount > 0) {
       return {
         count: activityUnreadCount > 99 ? '99+' : activityUnreadCount,
-        tone: 'bg-[#D9232D] text-white ring-[#D9232D]',
+        tone: 'bg-[#FF3B30] text-white',
       };
     }
     return null;
@@ -681,7 +677,7 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
       ...navGroups.flatMap((group) =>
         group.items.map((item) => ({ ...item, groupLabel: group.label })),
       ),
-      { id: 'settings' as AdminSection, label: 'Settings', icon: Settings, groupLabel: 'System' },
+      { id: 'settings' as AdminSection, label: 'Settings', icon: Settings, iconBg: 'bg-[#8E8E93]', groupLabel: 'System' },
     ],
     [],
   );
@@ -704,37 +700,37 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
   }, [orders, commandQuery]);
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-gradient-to-br from-[#f6f8fc] via-[#f4f6fb] to-[#fdf4f5] font-sans text-slate-900 selection:bg-red-100 selection:text-[#D9232D]">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#F2F2F7] font-sans text-[#1C1C1E] antialiased selection:bg-[#007AFF] selection:text-white">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-slate-950/35 backdrop-blur-xs transition-opacity lg:hidden"
+          className="fixed inset-0 z-30 bg-black/30 backdrop-blur-[2px] transition-opacity lg:hidden"
           onClick={() => setSidebarOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      {/* Enhanced Glassmorphic Sidebar */}
+      {/* Apple iPadOS Settings Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[228px] max-w-[85vw] flex-col border-r border-slate-200/85 bg-white/92 px-3 py-3.5 shadow-[6px_0_32px_-14px_rgba(15,23,42,0.08)] backdrop-blur-xl transition-transform duration-200 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}
+        className={`fixed inset-y-0 left-0 z-40 flex w-[248px] max-w-[85vw] flex-col border-r border-black/[0.08] bg-[#F2F2F7] px-3 py-3.5 transition-transform duration-200 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}`}
       >
-        <div className="flex items-center justify-between gap-2 px-1.5">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#D9232D] to-[#991B1B] text-[11px] font-black text-white shadow-sm shadow-red-500/25">
+        <div className="flex items-center justify-between gap-2 px-1">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-[#007AFF] text-[12px] font-bold text-white">
               RG
             </span>
             <div className="min-w-0">
-              <p className="truncate font-display text-xs font-black tracking-tight text-slate-900">
-                ROFIK <span className="text-[#D9232D]">GODI</span>
+              <p className="truncate text-[14px] font-bold tracking-[-0.015em] text-[#1C1C1E]">
+                Rofik Godi
               </p>
-              <span className="inline-flex items-center gap-1 text-[9.5px] font-bold text-slate-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#6E6E73]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#34C759]" />
                 Admin Console
               </span>
             </div>
           </div>
           <button
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 lg:hidden"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-black/[0.06] text-[#6E6E73] hover:bg-black/[0.1] hover:text-[#1C1C1E] lg:hidden"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close navigation"
           >
@@ -742,20 +738,20 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
           </button>
         </div>
 
-        {/* Sidebar Quick Command Search Trigger */}
+        {/* iOS Search / Quick Jump Field */}
         <button
           type="button"
           onClick={() => {
             setSidebarOpen(false);
             setCommandOpen(true);
           }}
-          className="mt-3.5 flex w-full items-center justify-between rounded-xl border border-slate-200/90 bg-slate-50/85 px-2.5 py-2 text-left text-[11px] font-semibold text-slate-500 shadow-2xs transition hover:border-red-200 hover:bg-white hover:text-slate-800"
+          className="mt-3 flex w-full items-center justify-between rounded-[10px] bg-black/[0.06] px-2.5 py-2 text-left text-[13px] font-normal text-[#6E6E73] transition hover:bg-black/[0.09] hover:text-[#1C1C1E]"
         >
           <span className="flex items-center gap-1.5">
-            <Search className="h-3.5 w-3.5 text-[#D9232D]" />
+            <Search className="h-3.5 w-3.5 text-[#8E8E93]" />
             <span>Quick jump…</span>
           </span>
-          <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-slate-400">
+          <kbd className="rounded-[5px] bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#6E6E73] shadow-[0_1px_1px_rgba(0,0,0,0.06)]">
             ⌘K
           </kbd>
         </button>
@@ -763,11 +759,11 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
         <div className="mt-4 flex-1 space-y-4 overflow-y-auto pr-0.5">
           {navGroups.map((group) => (
             <div key={group.label}>
-              <p className="mb-1.5 px-2.5 text-[9.5px] font-black uppercase tracking-[0.16em] text-slate-400">
+              <p className="mb-1.5 px-3 text-[11px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
                 {group.label}
               </p>
-              <div className="space-y-0.5">
-                {group.items.map(({ id, label, icon: Icon }) => {
+              <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] divide-y divide-[#E5E5EA]">
+                {group.items.map(({ id, label, icon: Icon, iconBg }) => {
                   const active = section === id;
                   const badge = getNavBadge(id);
                   return (
@@ -775,25 +771,15 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                       key={id}
                       onClick={() => goTo(id)}
                       aria-current={active ? 'page' : undefined}
-                      className={`group relative flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left text-[11.5px] font-bold transition-colors ${
+                      className={`group relative flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] transition-colors ${
                         active
-                          ? 'bg-rose-50/85 text-[#D9232D] ring-1 ring-rose-200/70'
-                          : 'text-slate-600 hover:bg-slate-100/75 hover:text-slate-900'
+                          ? 'bg-[#007AFF]/12 font-semibold text-[#007AFF]'
+                          : 'font-medium text-[#1C1C1E] hover:bg-[#F9F9FB]'
                       }`}
                     >
-                      {active && (
+                      <span className="flex min-w-0 items-center gap-2.5">
                         <span
-                          className="absolute left-0 top-1/2 h-4 w-1 -translate-y-1/2 rounded-r-full bg-[#D9232D]"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="flex min-w-0 items-center gap-2">
-                        <span
-                          className={`grid h-6 w-6 shrink-0 place-items-center rounded-lg transition-colors ${
-                            active
-                              ? 'bg-[#D9232D] text-white'
-                              : 'bg-slate-100/80 text-slate-500 group-hover:bg-white group-hover:text-slate-800'
-                          }`}
+                          className={`ios-icon-tile grid h-7 w-7 shrink-0 place-items-center rounded-[7px] text-white ${iconBg}`}
                         >
                           <Icon className="h-3.5 w-3.5" />
                         </span>
@@ -801,7 +787,7 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                       </span>
                       {badge && (
                         <span
-                          className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9.5px] font-extrabold tabular-nums ring-1 ${badge.tone}`}
+                          className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${badge.tone}`}
                         >
                           {badge.count}
                         </span>
@@ -814,76 +800,71 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
           ))}
         </div>
 
-        <div className="mt-3 space-y-1 border-t border-slate-200/75 pt-3">
+        <div className="mt-3 overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] divide-y divide-[#E5E5EA]">
           <button
             onClick={() => goTo('settings')}
             aria-current={section === 'settings' ? 'page' : undefined}
-            className={`flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-[11.5px] font-bold transition ${
+            className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors ${
               section === 'settings'
-                ? 'bg-red-50 text-[#D9232D] ring-1 ring-red-200/70'
-                : 'text-slate-600 hover:bg-slate-100/75 hover:text-slate-900'
+                ? 'bg-[#007AFF]/12 font-semibold text-[#007AFF]'
+                : 'font-medium text-[#1C1C1E] hover:bg-[#F9F9FB]'
             }`}
           >
-            <span
-              className={`grid h-6 w-6 place-items-center rounded-lg ${
-                section === 'settings' ? 'bg-[#D9232D] text-white' : 'bg-slate-100 text-slate-500'
-              }`}
-            >
+            <span className="ios-icon-tile grid h-7 w-7 place-items-center rounded-[7px] bg-[#8E8E93] text-white">
               <Settings className="h-3.5 w-3.5" />
             </span>
-            Settings
+            <span>Settings</span>
           </button>
           <button
             onClick={onBackToStore}
-            className="flex w-full items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/70 px-2.5 py-1.5 text-left text-[11.5px] font-bold text-slate-700 transition hover:border-red-200 hover:bg-red-50/40 hover:text-[#D9232D]"
+            className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition-colors hover:bg-[#F9F9FB]"
           >
-            <span className="flex items-center gap-2">
-              <span className="grid h-6 w-6 place-items-center rounded-lg bg-white text-slate-600 shadow-2xs">
+            <span className="flex items-center gap-2.5">
+              <span className="ios-icon-tile grid h-7 w-7 place-items-center rounded-[7px] bg-[#007AFF] text-white">
                 <ShoppingBag className="h-3.5 w-3.5" />
               </span>
-              Back to storefront
+              <span>Back to storefront</span>
             </span>
-            <ExternalLink className="h-3 w-3 text-slate-400" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#C7C7CC]" />
           </button>
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <div className="min-w-0 lg:pl-[228px]">
-        <header className="sticky top-0 z-30 relative isolate overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)]">
-          <VignetteBarBackdrop variant="top" />
-          <div className="relative z-10 flex min-h-[56px] items-center justify-between gap-2 px-3 sm:px-6">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+      <div className="min-w-0 lg:pl-[248px]">
+        <header className="sticky top-0 z-30 border-b border-black/[0.08] bg-[#F2F2F7]/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+          <div className="flex min-h-[54px] items-center justify-between gap-2 px-3.5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
             <button
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md hover:bg-white/22 lg:hidden"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#007AFF] ring-1 ring-black/[0.06] hover:bg-[#F9F9FB] active:scale-95 lg:hidden"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open navigation"
             >
-              <Menu className="h-4 w-4" />
+              <Menu className="h-4.5 w-4.5" />
             </button>
             <div className="min-w-0">
-              <p className="hidden text-[9px] font-extrabold uppercase tracking-[0.16em] text-white/60 sm:block">
+              <p className="hidden text-[10.5px] font-medium text-[#6E6E73] sm:block">
                 Rofik Godi Workspace
               </p>
-              <h1 className="truncate font-display text-base font-black tracking-tight text-white">{headerTitle}</h1>
+              <h1 className="truncate text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">{headerTitle}</h1>
             </div>
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
             {/* Global Search Box */}
-            <div className="hidden items-center gap-2 rounded-full border border-white/18 bg-white/14 px-3 py-1.5 backdrop-blur-md transition focus-within:border-white/40 focus-within:bg-white/20 md:flex">
-              <Search className="h-3.5 w-3.5 text-white/70" />
+            <div className="hidden items-center gap-2 rounded-[10px] bg-black/[0.06] px-3 py-1.5 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/35 md:flex">
+              <Search className="h-3.5 w-3.5 text-[#8E8E93]" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search orders or customers..."
-                className="w-40 bg-transparent text-[11.5px] font-semibold text-white outline-none placeholder:font-medium placeholder:text-white/60"
+                className="w-44 bg-transparent text-[13px] font-normal text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="rounded-full bg-white/18 p-0.5 text-white/80 hover:text-white"
+                  className="rounded-full bg-black/[0.1] p-0.5 text-[#6E6E73] hover:text-[#1C1C1E]"
                   aria-label="Clear search"
                 >
                   <X className="h-3 w-3" />
@@ -897,11 +878,11 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
               onClick={() => setCommandOpen(true)}
               title="Open Quick Command Palette (Ctrl+K)"
               aria-label="Open Quick Command Palette"
-              className="inline-flex min-h-9 h-9 items-center gap-1.5 rounded-full border border-white/18 bg-white/14 px-2.5 py-1.5 text-[11px] font-bold text-white backdrop-blur-md transition hover:bg-white/22"
+              className="inline-flex min-h-9 h-9 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.06] transition hover:bg-[#FAFAFC] active:scale-95"
             >
-              <Command className="h-3.5 w-3.5 text-rose-300" />
+              <Command className="h-3.5 w-3.5 text-[#007AFF]" />
               <span className="hidden sm:inline">Jump</span>
-              <kbd className="hidden rounded bg-white/15 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-white/80 lg:inline">
+              <kbd className="hidden rounded bg-[#F2F2F7] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#6E6E73] lg:inline">
                 ⌘K
               </kbd>
             </button>
@@ -913,9 +894,9 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
               disabled={isRefreshing}
               title="Refresh live workspace data"
               aria-label="Refresh workspace"
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition hover:bg-white/22 disabled:opacity-50"
+              className="grid h-9 w-9 place-items-center rounded-full bg-white text-[#007AFF] ring-1 ring-black/[0.06] transition hover:bg-[#FAFAFC] active:scale-95 disabled:opacity-50"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin text-rose-300' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
             </button>
 
             {/* Activity Notification Bell */}
@@ -923,11 +904,11 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
               <button
                 onClick={() => goTo('activity')}
                 aria-label={`Open activity notifications${activityUnreadCount ? `, ${activityUnreadCount} unread` : ''}`}
-                className="relative grid h-9 w-9 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition hover:bg-white/22"
+                className="relative grid h-9 w-9 place-items-center rounded-full bg-white text-[#1C1C1E] ring-1 ring-black/[0.06] transition hover:text-[#007AFF] active:scale-95"
               >
-                <Bell className="h-3.5 w-3.5" />
+                <Bell className="h-4 w-4" />
                 {activityUnreadCount > 0 && (
-                  <span className="absolute -right-1 -top-1 min-w-4 rounded-full border border-[#181412] bg-[#D9232D] px-1 py-0.5 text-[9px] font-black leading-none text-white tabular-nums shadow-xs">
+                  <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full border-2 border-white bg-[#FF3B30] px-1 py-0.5 text-[9px] font-bold leading-none text-white tabular-nums">
                     {activityUnreadCount > 99 ? '99+' : activityUnreadCount}
                   </span>
                 )}
@@ -936,9 +917,9 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
 
             <button
               onClick={() => onBackToStore ? onBackToStore() : navigate('/home')}
-              className="hidden min-h-9 items-center gap-1.5 rounded-full border border-white/18 bg-white/14 px-3 py-1.5 text-[11px] font-extrabold text-white backdrop-blur-md transition hover:bg-white/22 sm:inline-flex"
+              className="hidden min-h-9 items-center gap-1.5 rounded-full bg-[#007AFF] px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-95 sm:inline-flex"
             >
-              <Store className="h-3.5 w-3.5 text-rose-300" />
+              <Store className="h-3.5 w-3.5" />
               Preview store
             </button>
           </div>
@@ -947,16 +928,18 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
 
         <div className="relative -mt-px">
           <VignettePageCurtain className="h-[190px] sm:h-[220px]" />
-          <main className="relative z-10 mx-auto w-full min-w-0 max-w-[1320px] p-3 pb-[max(5rem,calc(4.5rem+env(safe-area-inset-bottom)))] sm:p-5 md:p-6 md:pb-20">
+          <main className="relative z-10 mx-auto w-full min-w-0 max-w-[1320px] p-3.5 pb-[max(5rem,calc(4.5rem+env(safe-area-inset-bottom)))] sm:p-5 md:p-6 md:pb-20">
           {error && (
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-red-200/90 bg-gradient-to-r from-red-50 via-rose-50/80 to-white px-3.5 py-2.5 text-[11px] font-semibold text-red-800 shadow-2xs">
-              <span className="flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-[#D9232D]" />
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-white px-4 py-3 text-[13px] font-medium text-[#D70015] ring-1 ring-[#FF3B30]/25 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <span className="flex items-center gap-2.5">
+                <span className="ios-icon-tile grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-[#FF3B30] text-white">
+                  <AlertTriangle className="h-4 w-4" />
+                </span>
                 {error}
               </span>
               <button
                 onClick={() => void triggerManualRefresh()}
-                className="rounded-xl bg-[#D9232D] px-3 py-1.5 text-[11px] font-black text-white shadow-2xs hover:bg-red-700"
+                className="rounded-full bg-[#007AFF] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#0066D6]"
               >
                 Retry
               </button>
@@ -1122,12 +1105,12 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
         </div>
       </div>
 
-      {/* Floating Glass Quick-Action Toolbar */}
+      {/* Floating Apple iOS Quick-Action Menu */}
       <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex flex-col items-end gap-2 sm:right-5">
         {quickDockOpen && (
-          <div className="mb-1 flex max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-2xl border border-slate-200/90 bg-white/95 p-2 shadow-2xl backdrop-blur-xl">
-            <p className="px-2.5 py-0.5 text-[9.5px] font-black uppercase tracking-[0.14em] text-slate-400">
-              Quick Workspace Actions
+          <div className="mb-1 flex w-60 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.08] shadow-[0_12px_36px_-8px_rgba(0,0,0,0.18)] divide-y divide-[#E5E5EA]">
+            <p className="bg-[#F2F2F7] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
+              Quick Actions
             </p>
             <button
               type="button"
@@ -1135,9 +1118,11 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                 setQuickDockOpen(false);
                 goTo('orders');
               }}
-              className="flex min-h-9 items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-[11px] font-bold text-slate-700 transition hover:bg-red-50 hover:text-[#D9232D]"
+              className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
             >
-              <ClipboardList className="h-3.5 w-3.5 shrink-0 text-[#D9232D]" />
+              <span className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#FF9500] text-white">
+                <ClipboardList className="h-3.5 w-3.5" />
+              </span>
               <span>Order Queue ({activeOrderCount} active)</span>
             </button>
             <button
@@ -1146,9 +1131,11 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                 setQuickDockOpen(false);
                 goTo('products');
               }}
-              className="flex min-h-9 items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-[11px] font-bold text-slate-700 transition hover:bg-red-50 hover:text-[#D9232D]"
+              className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
             >
-              <Package className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+              <span className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#5856D6] text-white">
+                <Package className="h-3.5 w-3.5" />
+              </span>
               <span>Manage Products ({products.length})</span>
             </button>
             <button
@@ -1157,9 +1144,11 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                 setQuickDockOpen(false);
                 goTo('marketing');
               }}
-              className="flex min-h-9 items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-[11px] font-bold text-slate-700 transition hover:bg-red-50 hover:text-[#D9232D]"
+              className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
             >
-              <Tag className="h-3.5 w-3.5 shrink-0 text-violet-600" />
+              <span className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#AF52DE] text-white">
+                <Tag className="h-3.5 w-3.5" />
+              </span>
               <span>Create / Edit Coupons</span>
             </button>
             <button
@@ -1168,9 +1157,11 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                 setQuickDockOpen(false);
                 exportOrders();
               }}
-              className="flex min-h-9 items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-[11px] font-bold text-slate-700 transition hover:bg-red-50 hover:text-[#D9232D]"
+              className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
             >
-              <Download className="h-3.5 w-3.5 shrink-0 text-sky-600" />
+              <span className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#34C759] text-white">
+                <Download className="h-3.5 w-3.5" />
+              </span>
               <span>Export Orders CSV</span>
             </button>
             <button
@@ -1179,9 +1170,9 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                 setQuickDockOpen(false);
                 setCommandOpen(true);
               }}
-              className="flex min-h-9 items-center gap-2 rounded-xl border-t border-slate-100 px-2.5 pt-2 pb-1 text-left text-[11px] font-extrabold text-[#D9232D] transition hover:bg-red-50"
+              className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/5"
             >
-              <Command className="h-3.5 w-3.5 shrink-0" />
+              <Command className="h-4 w-4 shrink-0" />
               <span>Command Palette (⌘K)</span>
             </button>
           </div>
@@ -1190,9 +1181,9 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
           type="button"
           onClick={() => setQuickDockOpen((prev) => !prev)}
           aria-label="Toggle quick actions toolbar"
-          className="banner-cta-shine inline-flex min-h-10 items-center gap-1.5 rounded-full border border-red-200/80 bg-gradient-to-r from-[#D9232D] to-[#B91C1C] px-3.5 py-2 text-[11px] font-extrabold text-white shadow-[0_10px_24px_-8px_rgba(217,35,45,0.5)] transition-all hover:scale-105 active:scale-95"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_18px_-4px_rgba(0,122,255,0.5)] transition hover:bg-[#0066D6] active:scale-95"
         >
-          {quickDockOpen ? <X className="h-3.5 w-3.5" /> : <Zap className="h-3.5 w-3.5" />}
+          {quickDockOpen ? <X className="h-4 w-4" /> : <Zap className="h-4 w-4" />}
           <span className="hidden sm:inline">{quickDockOpen ? 'Close' : 'Quick Actions'}</span>
         </button>
       </div>
@@ -1200,37 +1191,37 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
       {/* Command Palette Modal (Ctrl+K / Cmd+K) */}
       {commandOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-hidden bg-slate-950/45 p-3 pt-10 backdrop-blur-xs sm:p-4 sm:pt-14"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-hidden bg-black/35 p-3 pt-10 backdrop-blur-[2px] sm:p-4 sm:pt-14"
           onClick={() => setCommandOpen(false)}
         >
           <div
-            className="flex max-h-[82dvh] w-full max-w-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white/98 shadow-2xl backdrop-blur-xl sm:max-w-lg"
+            className="flex max-h-[82dvh] w-full max-w-full flex-col overflow-hidden rounded-2xl bg-[#F2F2F7] ring-1 ring-black/[0.08] shadow-2xl sm:max-w-lg"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex shrink-0 items-center gap-2.5 border-b border-slate-100 px-3.5 py-2.5">
-              <Search className="h-4 w-4 shrink-0 text-[#D9232D]" />
+            <div className="flex shrink-0 items-center gap-2.5 border-b border-black/[0.08] bg-white px-4 py-3">
+              <Search className="h-4 w-4 shrink-0 text-[#007AFF]" />
               <input
                 autoFocus
                 value={commandQuery}
                 onChange={(event) => setCommandQuery(event.target.value)}
-                placeholder="Jump to any section, search order #, customer name, or action..."
-                className="min-h-9 min-w-0 flex-1 bg-transparent text-base font-semibold text-slate-900 outline-none placeholder:text-slate-400 sm:text-xs"
+                placeholder="Jump to any section, search order #, customer name..."
+                className="min-h-8 min-w-0 flex-1 bg-transparent text-[15px] font-normal text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]"
               />
               <button
                 type="button"
                 onClick={() => setCommandOpen(false)}
-                className="min-h-8 shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-500 hover:bg-slate-200"
+                className="min-h-8 shrink-0 rounded-lg bg-[#F2F2F7] px-2.5 py-1 text-[11px] font-semibold text-[#6E6E73] hover:bg-[#E5E5EA]"
               >
                 ESC
               </button>
             </div>
-            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overflow-x-hidden p-2.5">
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overflow-x-hidden p-3.5">
               <div>
-                <p className="px-2 pb-1 text-[9.5px] font-black uppercase tracking-[0.14em] text-slate-400">
+                <p className="px-2 pb-1.5 text-[11px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
                   Admin Sections
                 </p>
-                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-                  {matchingCommandSections.map(({ id, label, icon: Icon, groupLabel }) => (
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                  {matchingCommandSections.map(({ id, label, icon: Icon, iconBg, groupLabel }) => (
                     <button
                       key={id}
                       type="button"
@@ -1239,17 +1230,19 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                         setCommandQuery('');
                         goTo(id);
                       }}
-                      className={`flex min-h-9 min-w-0 items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-[11.5px] font-bold transition ${
+                      className={`flex min-h-10 min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[13px] transition ${
                         section === id
-                          ? 'bg-red-50 text-[#D9232D] ring-1 ring-red-200/70'
-                          : 'text-slate-700 hover:bg-slate-100/80'
+                          ? 'bg-[#007AFF]/12 font-semibold text-[#007AFF] ring-1 ring-[#007AFF]/20'
+                          : 'bg-white font-medium text-[#1C1C1E] ring-1 ring-black/[0.04] hover:bg-[#FAFAFC]'
                       }`}
                     >
                       <span className="flex min-w-0 items-center gap-2">
-                        <Icon className="h-3.5 w-3.5 shrink-0 text-[#D9232D]" />
+                        <span className={`ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] text-white ${iconBg}`}>
+                          <Icon className="h-3.5 w-3.5" />
+                        </span>
                         <span className="truncate">{label}</span>
                       </span>
-                      <span className="shrink-0 text-[10px] font-semibold text-slate-400">{groupLabel}</span>
+                      <span className="shrink-0 text-[10.5px] font-normal text-[#8E8E93]">{groupLabel}</span>
                     </button>
                   ))}
                 </div>
@@ -1257,10 +1250,10 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
 
               {matchingCommandOrders.length > 0 && (
                 <div>
-                  <p className="px-2 pb-1 text-[9.5px] font-black uppercase tracking-[0.14em] text-slate-400">
+                  <p className="px-2 pb-1.5 text-[11px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
                     Matching Orders
                   </p>
-                  <div className="space-y-1">
+                  <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] divide-y divide-[#E5E5EA]">
                     {matchingCommandOrders.map((order) => (
                       <button
                         key={order.id}
@@ -1270,14 +1263,14 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                           setCommandQuery('');
                           openOrder(order);
                         }}
-                        className="flex min-h-9 w-full min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-[11.5px] transition hover:bg-slate-100/80"
+                        className="flex min-h-11 w-full min-w-0 flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-left text-[13px] transition hover:bg-[#F9F9FB]"
                       >
                         <div className="min-w-0">
-                          <span className="font-mono font-black text-slate-900">{order.id}</span>
-                          <span className="ml-2 font-bold text-slate-700">{order.customer}</span>
+                          <span className="font-mono font-semibold text-[#1C1C1E]">{order.id}</span>
+                          <span className="ml-2 font-medium text-[#6E6E73]">{order.customer}</span>
                         </div>
                         <div className="flex shrink-0 items-center gap-2">
-                          <span className="font-bold tabular-nums text-slate-900">{money(order.amount)}</span>
+                          <span className="font-semibold tabular-nums text-[#1C1C1E]">{money(order.amount)}</span>
                           <StatusPill status={order.status} />
                         </div>
                       </button>
@@ -1314,9 +1307,9 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
         </div>
       )}
       {toast && (
-        <div className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-2.5 rounded-2xl border border-slate-700/80 bg-slate-900/95 px-4 py-3 text-xs font-bold text-white shadow-2xl backdrop-blur-md">
-          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-emerald-500/20 text-emerald-400">
-            <Check className="h-3.5 w-3.5" />
+        <div className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08] shadow-[0_8px_28px_-6px_rgba(0,0,0,0.18)]">
+          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#34C759] text-white">
+            <Check className="h-3 w-3 stroke-[2.75]" />
           </span>
           <span className="min-w-0 break-words">{toast}</span>
         </div>
@@ -1430,14 +1423,14 @@ function Overview({
             <button
               type="button"
               onClick={() => onNavigate('orders')}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700 shadow-2xs transition hover:border-red-200 hover:bg-red-50/40 hover:text-[#D9232D]"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08] transition hover:bg-[#FAFAFC]"
             >
-              <ClipboardList className="h-3.5 w-3.5 text-[#D9232D]" />
+              <ClipboardList className="h-3.5 w-3.5 text-[#FF9500]" />
               Order Queue ({activeQueueCount})
             </button>
             <button
               onClick={onExport}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm transition hover:bg-slate-800"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#007AFF] px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6]"
             >
               <Download className="h-3.5 w-3.5" />
               Export report
@@ -1452,7 +1445,7 @@ function Overview({
           value={String(metrics?.total_orders ?? orders.length)}
           sublabel={`${activeQueueCount} active in pickup queue`}
           icon={ClipboardList}
-          tone="bg-slate-100 text-slate-700"
+          tone="bg-[#FF9500] text-white"
           onClick={() => onNavigate('orders')}
         />
         <MetricCard
@@ -1460,7 +1453,7 @@ function Overview({
           value={metrics ? money(metrics.total_revenue) : '—'}
           sublabel={metrics ? `${metrics.verified_payments ?? 0} verified payments` : 'Syncing revenue ledger'}
           icon={Wallet}
-          tone="bg-rose-50 text-[#D9232D]"
+          tone="bg-[#34C759] text-white"
           onClick={() => onNavigate('reports')}
         />
         <MetricCard
@@ -1468,7 +1461,7 @@ function Overview({
           value={String(metrics?.total_customers ?? '—')}
           sublabel="Registered store accounts"
           icon={Users}
-          tone="bg-slate-100 text-slate-700"
+          tone="bg-[#007AFF] text-white"
           onClick={() => onNavigate('customers')}
         />
         <MetricCard
@@ -1476,7 +1469,7 @@ function Overview({
           value={String(metrics?.total_products ?? products.length)}
           sublabel={`${inStockCount} published in storefront`}
           icon={Package}
-          tone="bg-slate-100 text-slate-700"
+          tone="bg-[#5856D6] text-white"
           onClick={() => onNavigate('products')}
         />
       </div>
@@ -1494,15 +1487,15 @@ function Overview({
         );
         if (!outOfStock.length && !lowStock.length) return null;
         return (
-          <section className="mt-4 overflow-hidden rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-amber-50/50 to-white p-3.5 shadow-2xs">
+          <section className="mt-4 overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-[#FF9500]/30 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div className="flex flex-wrap items-start justify-between gap-2.5">
               <div className="flex items-start gap-2.5">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-800">
+                <span className="ios-icon-tile grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-[#FF9500] text-white">
                   <AlertTriangle className="h-4 w-4" />
                 </span>
                 <div>
-                  <h3 className="text-xs font-black text-amber-950">Inventory alerts</h3>
-                  <p className="mt-0.5 text-[11px] font-medium text-amber-800/90">
+                  <h3 className="text-[14px] font-semibold text-[#1C1C1E]">Inventory alerts</h3>
+                  <p className="mt-0.5 text-[12px] font-normal text-[#6E6E73]">
                     {outOfStock.length + lowStock.length}{' '}
                     {outOfStock.length + lowStock.length === 1 ? 'product needs' : 'products need'}{' '}
                     attention — out of stock or running low.
@@ -1511,7 +1504,7 @@ function Overview({
               </div>
               <button
                 onClick={() => onNavigate('products')}
-                className="shrink-0 rounded-xl bg-amber-900 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-2xs transition hover:bg-amber-950"
+                className="shrink-0 rounded-full bg-[#007AFF] px-3.5 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#0066D6]"
               >
                 Manage products
               </button>
@@ -1522,27 +1515,27 @@ function Overview({
                 return (
                   <div
                     key={product.id}
-                    className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-amber-200/60 bg-white/95 px-3 py-2 shadow-2xs"
+                    className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-[#F2F2F7] px-3 py-2"
                   >
                     <div className="flex min-w-0 items-center gap-2">
                       {product.image ? (
                         <img
                           src={product.image}
                           alt=""
-                          className="h-7 w-7 shrink-0 rounded-lg object-cover bg-slate-100"
+                          className="h-7 w-7 shrink-0 rounded-lg object-cover bg-white"
                         />
                       ) : (
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-400">
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white text-[#8E8E93]">
                           <Package className="h-3.5 w-3.5" />
                         </span>
                       )}
-                      <span className="min-w-0 truncate text-[11.5px] font-extrabold text-slate-800">
+                      <span className="min-w-0 truncate text-[12.5px] font-medium text-[#1C1C1E]">
                         {product.title}
                       </span>
                     </div>
                     <span
-                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-black tabular-nums ${
-                        out ? 'bg-red-50 text-red-700 ring-1 ring-red-200' : 'bg-amber-100 text-amber-900'
+                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold tabular-nums ${
+                        out ? 'bg-[#FF3B30]/12 text-[#D70015]' : 'bg-[#FF9500]/15 text-[#B25E00]'
                       }`}
                     >
                       {out ? 'Out of stock' : `Only ${product.stockQuantity} left`}
@@ -1556,25 +1549,27 @@ function Overview({
       })()}
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-[1.5fr_1fr]">
-        <section className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)] sm:p-5">
+        <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-2.5">
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <TrendingUp className="h-4 w-4 text-[#D9232D]" />
-                <h3 className="font-display text-xs font-black text-slate-900 sm:text-sm">Sales overview</h3>
+              <div className="flex items-center gap-2">
+                <span className="ios-icon-tile grid h-6 w-6 place-items-center rounded-[6px] bg-[#007AFF] text-white">
+                  <TrendingUp className="h-3.5 w-3.5" />
+                </span>
+                <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Sales overview</h3>
               </div>
-              <p className="mt-0.5 text-[10.5px] font-medium text-slate-500">
+              <p className="mt-1 text-[12px] font-normal text-[#6E6E73]">
                 Paid or completed orders · last 7 days
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-black text-emerald-700 ring-1 ring-emerald-200/70 tabular-nums">
+              <span className="rounded-full bg-[#34C759]/12 px-2.5 py-0.5 text-[12px] font-semibold text-[#1E7E34] tabular-nums">
                 ₹ {totalSevenDaySales.toLocaleString('en-IN')}
               </span>
             </div>
           </div>
           <div
-            className="mt-4 flex h-36 w-full min-w-0 items-end gap-1.5 overflow-x-auto rounded-xl bg-slate-50/70 p-2.5 ring-1 ring-slate-100 sm:gap-2.5 sm:p-3"
+            className="mt-4 flex h-36 w-full min-w-0 items-end gap-1.5 overflow-x-auto rounded-xl bg-[#F2F2F7] p-2.5 sm:gap-2.5 sm:p-3"
             role="img"
             aria-label="Seven-day sales bar chart"
           >
@@ -1585,57 +1580,57 @@ function Overview({
                   key={day.label}
                   className="group flex h-full min-w-[30px] flex-1 flex-col items-center justify-end gap-1.5"
                 >
-                  <span className="max-w-full truncate text-[9px] font-extrabold text-slate-500 tabular-nums transition-colors group-hover:text-[#D9232D]">
+                  <span className="max-w-full truncate text-[10px] font-semibold text-[#6E6E73] tabular-nums transition-colors group-hover:text-[#007AFF]">
                     {day.amount ? money(day.amount) : '—'}
                   </span>
                   <div className="relative flex w-full flex-1 items-end justify-center">
                     <div
                       className={`w-full max-w-[36px] rounded-t-lg transition-colors duration-200 ${
                         day.amount > 0
-                          ? 'bg-[#D9232D] group-hover:bg-[#BE1C25]'
-                          : 'bg-slate-200/75'
+                          ? 'bg-[#007AFF] group-hover:bg-[#0066D6]'
+                          : 'bg-[#D1D1D6]'
                       }`}
                       style={{ height: `${barPct}%` }}
                     />
                   </div>
-                  <span className="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
                     {day.label}
                   </span>
                 </div>
               );
             })}
           </div>
-          <p className="mt-2.5 text-[10px] font-medium text-slate-400">
+          <p className="mt-2.5 text-[11px] font-normal text-[#8E8E93]">
             Sales chart uses the latest 100 order records available to this dashboard.
           </p>
         </section>
 
-        <section className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)] sm:p-5">
+        <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
-              <h3 className="font-display text-xs font-black text-slate-900 sm:text-sm">Order status</h3>
-              <p className="mt-0.5 text-[10.5px] font-medium text-slate-500">
+              <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Order status</h3>
+              <p className="mt-0.5 text-[12px] font-normal text-[#6E6E73]">
                 Latest {orders.length} orders
               </p>
             </div>
             <button
               onClick={() => onNavigate('orders')}
-              className="min-h-8 shrink-0 rounded-lg bg-red-50 px-2.5 py-1 text-[10.5px] font-extrabold text-[#D9232D] transition hover:bg-red-100"
+              className="min-h-8 shrink-0 rounded-full bg-[#007AFF]/10 px-3 py-1 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/18"
             >
               View all
             </button>
           </div>
           <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row">
             <div
-              className="grid h-28 w-28 shrink-0 place-items-center rounded-full p-2.5 shadow-inner"
+              className="grid h-28 w-28 shrink-0 place-items-center rounded-full p-2.5"
               style={{ background: `conic-gradient(${statusGradient})` }}
             >
-              <div className="grid h-18 w-18 place-items-center rounded-full bg-white text-center shadow-sm">
+              <div className="grid h-18 w-18 place-items-center rounded-full bg-white text-center shadow-xs">
                 <span>
-                  <b className="block font-display text-lg font-black text-slate-900 tabular-nums">
+                  <b className="block text-[18px] font-bold text-[#1C1C1E] tabular-nums">
                     {orders.length}
                   </b>
-                  <small className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                  <small className="text-[10px] font-medium uppercase tracking-[0.04em] text-[#8E8E93]">
                     orders
                   </small>
                 </span>
@@ -1647,14 +1642,14 @@ function Overview({
                 return (
                   <div
                     key={status.key}
-                    className="flex min-w-0 items-center gap-1.5 rounded-lg bg-slate-50/80 px-2 py-1 text-[10.5px] font-semibold text-slate-600 ring-1 ring-slate-100"
+                    className="flex min-w-0 items-center gap-1.5 rounded-xl bg-[#F2F2F7] px-2.5 py-1.5 text-[11.5px] font-medium text-[#6E6E73]"
                   >
                     <span
                       className="h-2 w-2 shrink-0 rounded-full"
                       style={{ backgroundColor: status.color }}
                     />
                     <span className="truncate">{status.label}</span>
-                    <b className="ml-auto font-black text-slate-900 tabular-nums">{count}</b>
+                    <b className="ml-auto font-semibold text-[#1C1C1E] tabular-nums">{count}</b>
                   </div>
                 );
               })}
@@ -1664,87 +1659,87 @@ function Overview({
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <section className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)] sm:p-5">
+        <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
-              <h3 className="font-display text-xs font-black text-slate-900 sm:text-sm">Recent orders</h3>
-              <p className="mt-0.5 text-[10.5px] font-medium text-slate-500">
-                Click any order to inspect items or update status
+              <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Recent orders</h3>
+              <p className="mt-0.5 text-[12px] font-normal text-[#6E6E73]">
+                Tap any order to inspect items or update status
               </p>
             </div>
             <button
               onClick={() => onNavigate('orders')}
-              className="min-h-8 shrink-0 rounded-lg bg-red-50 px-2.5 py-1 text-[10.5px] font-extrabold text-[#D9232D] transition hover:bg-red-100"
+              className="min-h-8 shrink-0 rounded-full bg-[#007AFF]/10 px-3 py-1 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/18"
             >
-              See all orders
+              See all
             </button>
           </div>
-          <div className="mt-3 divide-y divide-slate-100">
+          <div className="mt-3 divide-y divide-[#E5E5EA]">
             {orders.slice(0, 5).map((order) => (
               <button
                 key={order.id}
                 onClick={() => onOpenOrder(order)}
-                className="group flex w-full min-w-0 items-center justify-between gap-2.5 rounded-xl px-2 py-2 text-left transition hover:bg-slate-50/90"
+                className="group flex w-full min-w-0 items-center justify-between gap-2.5 py-2.5 text-left transition hover:bg-[#F9F9FB]"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <AdminCustomerAvatar
                     name={order.customer}
                     initials={order.initials || 'RG'}
                     avatarUrl={order.customerAvatarUrl}
-                    className="h-8 w-8 rounded-lg bg-slate-100 text-slate-700 ring-1 ring-slate-200/70 group-hover:bg-red-50 group-hover:text-[#D9232D]"
-                    textClassName="font-mono text-[10.5px] font-black"
+                    className="h-9 w-9 rounded-full bg-[#007AFF]/12 text-[#007AFF]"
+                    textClassName="font-mono text-[11px] font-bold"
                   />
                   <span className="min-w-0">
-                    <b className="block truncate text-[11.5px] font-extrabold text-slate-900">
+                    <b className="block truncate text-[13px] font-semibold text-[#1C1C1E]">
                       <span className="font-mono">{order.id}</span> · {order.customer}
                     </b>
-                    <small className="text-[10px] font-medium text-slate-400">
+                    <small className="text-[11.5px] font-normal text-[#8E8E93]">
                       {dateLabel(order.createdAt)}
                     </small>
                   </span>
                 </span>
                 <span className="flex shrink-0 items-center gap-2 text-right">
                   <span>
-                    <b className="block text-[11.5px] font-black text-slate-900 tabular-nums">
+                    <b className="block text-[13px] font-semibold text-[#1C1C1E] tabular-nums">
                       {money(order.amount)}
                     </b>
-                    <small className="text-[10px] font-bold text-slate-500">
+                    <small className="text-[11px] font-medium text-[#6E6E73]">
                       {getOrderStatusLabel(order.status)}
                     </small>
                   </span>
-                  <ChevronRight className="h-3.5 w-3.5 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-[#D9232D]" />
+                  <ChevronRight className="h-4 w-4 text-[#C7C7CC] transition-transform group-hover:translate-x-0.5 group-hover:text-[#007AFF]" />
                 </span>
               </button>
             ))}
             {!orders.length && (
-              <p className="py-8 text-center text-xs font-semibold text-slate-400">No orders yet</p>
+              <p className="py-8 text-center text-[13px] font-normal text-[#8E8E93]">No orders yet</p>
             )}
           </div>
         </section>
 
-        <section className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)] sm:p-5">
+        <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
-              <h3 className="font-display text-xs font-black text-slate-900 sm:text-sm">Top products</h3>
-              <p className="mt-0.5 text-[10.5px] font-medium text-slate-500">
+              <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Top products</h3>
+              <p className="mt-0.5 text-[12px] font-normal text-[#6E6E73]">
                 Highest velocity seat covers &amp; accessories
               </p>
             </div>
             <button
               onClick={() => onNavigate('products')}
-              className="min-h-8 shrink-0 rounded-lg bg-red-50 px-2.5 py-1 text-[10.5px] font-extrabold text-[#D9232D] transition hover:bg-red-100"
+              className="min-h-8 shrink-0 rounded-full bg-[#007AFF]/10 px-3 py-1 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/18"
             >
-              Manage products
+              Manage
             </button>
           </div>
-          <div className="mt-3 divide-y divide-slate-100">
+          <div className="mt-3 divide-y divide-[#E5E5EA]">
             {bestsellers.map((product, index) => {
               const pct = Math.max(12, Math.round((product.quantity / maxBestsellerQty) * 100));
               return (
-                <div key={product.key} className="py-2">
+                <div key={product.key} className="py-2.5">
                   <div className="flex items-center gap-2.5">
                     <div className="relative shrink-0">
-                      <div className="grid h-9 w-9 place-items-center overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 shadow-2xs">
+                      <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-[#F2F2F7] ring-1 ring-black/[0.05]">
                         {product.image ? (
                           <img
                             src={product.image}
@@ -1753,31 +1748,31 @@ function Overview({
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <Package className="h-4 w-4 text-slate-300" />
+                          <Package className="h-4 w-4 text-[#8E8E93]" />
                         )}
                       </div>
-                      <span className="absolute -left-1.5 -top-1.5 grid h-4.5 w-4.5 place-items-center rounded-md bg-[#D9232D] font-mono text-[9px] font-black text-white shadow-xs ring-2 ring-white">
+                      <span className="absolute -left-1.5 -top-1.5 grid h-4.5 w-4.5 place-items-center rounded-md bg-[#007AFF] font-mono text-[9.5px] font-bold text-white ring-2 ring-white">
                         0{index + 1}
                       </span>
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-                        <span className="min-w-0 truncate text-[11.5px] font-extrabold text-slate-900">
+                        <span className="min-w-0 truncate text-[13px] font-semibold text-[#1C1C1E]">
                           {product.name}
                         </span>
                         <span className="shrink-0 text-right">
-                          <b className="text-[11.5px] font-black text-slate-900 tabular-nums">
+                          <b className="text-[12.5px] font-semibold text-[#1C1C1E] tabular-nums">
                             {product.quantity} sold
                           </b>
-                          <span className="mx-1 text-slate-300">·</span>
-                          <small className="text-[10.5px] font-bold text-emerald-700 tabular-nums">
+                          <span className="mx-1 text-[#C7C7CC]">·</span>
+                          <small className="text-[12px] font-semibold text-[#34C759] tabular-nums">
                             {money(product.revenue)}
                           </small>
                         </span>
                       </div>
-                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E5EA]">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#D9232D] to-rose-400"
+                          className="h-full rounded-full bg-[#007AFF]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -1787,7 +1782,7 @@ function Overview({
               );
             })}
             {!bestsellers.length && (
-              <p className="py-8 text-center text-xs font-semibold text-slate-400">
+              <p className="py-8 text-center text-[13px] font-normal text-[#8E8E93]">
                 Product sales will appear after orders are placed.
               </p>
             )}
@@ -1795,61 +1790,56 @@ function Overview({
         </section>
       </div>
 
-      <section className="mt-4 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)] sm:p-5">
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="font-display text-xs font-black text-slate-900 sm:text-sm">Quick actions</h3>
-            <p className="mt-0.5 text-[10.5px] font-medium text-slate-500">
-              Direct shortcuts to everyday store operations
-            </p>
-          </div>
-        </div>
-        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="mt-4">
+        <p className="mb-2 px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
+          Quick Actions
+        </p>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
           {[
             {
               label: 'Add a product',
               detail: 'Update your catalog',
               section: 'products' as AdminSection,
               icon: Package,
-              tone: 'bg-red-50 text-[#D9232D]',
+              tone: 'bg-[#5856D6] text-white',
             },
             {
               label: 'Review new orders',
               detail: 'Check order queue',
               section: 'orders' as AdminSection,
               icon: ClipboardList,
-              tone: 'bg-blue-50 text-blue-600',
+              tone: 'bg-[#FF9500] text-white',
             },
             {
               label: 'Create a coupon',
               detail: 'Promote your store',
               section: 'marketing' as AdminSection,
               icon: Tag,
-              tone: 'bg-violet-50 text-violet-600',
+              tone: 'bg-[#AF52DE] text-white',
             },
             {
               label: 'View reports',
               detail: 'Export business data',
               section: 'reports' as AdminSection,
               icon: BarChart3,
-              tone: 'bg-emerald-50 text-emerald-600',
+              tone: 'bg-[#34C759] text-white',
             },
           ].map(({ label, detail, section: targetSection, icon: Icon, tone }) => (
             <button
               key={label}
               onClick={() => onNavigate(targetSection)}
-              className="group flex items-center gap-2.5 rounded-xl border border-slate-200/85 bg-slate-50/40 p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-red-200 hover:bg-white hover:shadow-md"
+              className="group flex items-center gap-3 rounded-2xl bg-white p-3.5 text-left ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:bg-[#FAFAFC] active:scale-[0.99]"
             >
-              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-transform group-hover:scale-105 ${tone}`}>
-                <Icon className="h-4 w-4" />
+              <span className={`ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[9px] ${tone}`}>
+                <Icon className="h-4.5 w-4.5" />
               </span>
               <span className="min-w-0 flex-1">
-                <b className="block truncate text-[11.5px] font-extrabold text-slate-900 group-hover:text-[#D9232D]">
+                <b className="block truncate text-[13.5px] font-semibold text-[#1C1C1E] group-hover:text-[#007AFF]">
                   {label}
                 </b>
-                <small className="text-[10.5px] font-medium text-slate-500">{detail}</small>
+                <small className="text-[12px] font-normal text-[#6E6E73]">{detail}</small>
               </span>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-[#D9232D]" />
+              <ChevronRight className="h-4 w-4 text-[#C7C7CC] transition-transform group-hover:translate-x-0.5 group-hover:text-[#007AFF]" />
             </button>
           ))}
         </div>
@@ -1913,20 +1903,20 @@ function OrdersView({
       <PageIntro
         eyebrow="Store operations"
         title="Orders"
-        description="Live orders from Supabase, auto-refreshed every 30 seconds. Fulfillment currently follows the store-pickup workflow."
+        description="Live orders from Supabase, auto-refreshed every 30 seconds. Fulfillment follows the store-pickup workflow."
         action={
           <div className="flex flex-wrap gap-2">
             <PickupVerification onVerified={onRefresh} />
             <button
               onClick={onExport}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700 shadow-2xs transition hover:bg-slate-50"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08] transition hover:bg-[#FAFAFC]"
             >
-              <Download className="h-3.5 w-3.5" />
+              <Download className="h-3.5 w-3.5 text-[#007AFF]" />
               Export
             </button>
             <button
               onClick={onRefresh}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm transition hover:bg-slate-800"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#007AFF] px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Refresh
@@ -1937,43 +1927,43 @@ function OrdersView({
 
       {/* Order Queue Summary Strip */}
       <div className="mb-4 grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:grid-cols-4">
-        <div className="rounded-xl border border-slate-200/80 bg-white p-3 shadow-2xs">
-          <p className="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400">
+        <div className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
             Total Orders
           </p>
-          <p className="mt-0.5 font-display text-lg font-black text-slate-900 tabular-nums">
+          <p className="mt-0.5 text-[20px] font-bold text-[#1C1C1E] tabular-nums">
             {allOrders.length}
           </p>
         </div>
-        <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-3 shadow-2xs">
-          <p className="text-[9.5px] font-extrabold uppercase tracking-wider text-amber-700">
+        <div className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#FF9500]">
             Awaiting Action
           </p>
-          <p className="mt-0.5 font-display text-lg font-black text-amber-900 tabular-nums">
+          <p className="mt-0.5 text-[20px] font-bold text-[#1C1C1E] tabular-nums">
             {(countByStatus.NEW || 0) + (countByStatus.CONFIRMED || 0) + (countByStatus.PREPARING || 0)}
           </p>
         </div>
-        <div className="rounded-xl border border-sky-200/80 bg-sky-50/40 p-3 shadow-2xs">
-          <p className="text-[9.5px] font-extrabold uppercase tracking-wider text-sky-700">
+        <div className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#007AFF]">
             Ready for Pickup
           </p>
-          <p className="mt-0.5 font-display text-lg font-black text-sky-900 tabular-nums">
+          <p className="mt-0.5 text-[20px] font-bold text-[#1C1C1E] tabular-nums">
             {countByStatus.READY_FOR_PICKUP || 0}
           </p>
         </div>
-        <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-3 shadow-2xs">
-          <p className="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-700">
+        <div className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#34C759]">
             Verified Value
           </p>
-          <p className="mt-0.5 font-display text-lg font-black text-emerald-900 tabular-nums">
+          <p className="mt-0.5 text-[20px] font-bold text-[#1C1C1E] tabular-nums">
             {money(paidRevenue)}
           </p>
         </div>
       </div>
 
       {/* Status Filter Pills with Live Counts */}
-      <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/90 p-2 shadow-2xs">
-        <span className="inline-flex items-center gap-1 px-1.5 text-[10.5px] font-extrabold text-slate-400">
+      <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-2xl bg-white p-2 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <span className="inline-flex items-center gap-1 px-2 text-[11px] font-semibold text-[#6E6E73]">
           <Filter className="h-3 w-3" />
           Status
         </span>
@@ -1995,16 +1985,16 @@ function OrdersView({
             <button
               key={value}
               onClick={() => setFilter(value)}
-              className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10.5px] font-extrabold transition ${
+              className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-semibold transition ${
                 active
-                  ? 'bg-[#D9232D] text-white shadow-xs'
-                  : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
+                  ? 'bg-[#007AFF] text-white'
+                  : 'bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]'
               }`}
             >
               <span>{value === 'All' ? value : getOrderStatusLabel(value)}</span>
               <span
-                className={`rounded-full px-1.5 py-0.2 text-[9.5px] font-black tabular-nums ${
-                  active ? 'bg-white/20 text-white' : 'bg-white text-slate-500'
+                className={`rounded-full px-1.5 py-0.2 text-[10px] font-semibold tabular-nums ${
+                  active ? 'bg-white/25 text-white' : 'bg-white text-[#6E6E73]'
                 }`}
               >
                 {count}
@@ -2015,27 +2005,27 @@ function OrdersView({
       </div>
 
       <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-xl border border-slate-200/90 bg-white px-3 shadow-2xs focus-within:border-red-300 focus-within:ring-2 focus-within:ring-red-100 sm:max-w-lg">
-          <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+        <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl bg-white px-3.5 ring-1 ring-black/[0.06] focus-within:ring-2 focus-within:ring-[#007AFF]/40 sm:max-w-lg">
+          <Search className="h-4 w-4 shrink-0 text-[#8E8E93]" />
           <input
             value={orderSearch}
             onChange={(event) => setOrderSearch(event.target.value)}
             placeholder="Search order ID, customer, phone, vehicle or product"
             aria-label="Search orders"
-            className="min-w-0 flex-1 bg-transparent text-base font-semibold outline-none placeholder:font-normal placeholder:text-slate-400 sm:text-xs"
+            className="min-w-0 flex-1 bg-transparent text-base font-normal text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] sm:text-[13.5px]"
           />
           {orderSearch && (
             <button
               type="button"
               onClick={() => setOrderSearch('')}
               aria-label="Clear order search"
-              className="text-[10px] font-bold text-slate-500 hover:text-slate-800"
+              className="text-[11px] font-semibold text-[#007AFF] hover:underline"
             >
               Clear
             </button>
           )}
         </label>
-        <p className="text-[11px] font-bold text-slate-400 tabular-nums">
+        <p className="text-[12px] font-medium text-[#6E6E73] tabular-nums">
           {visibleOrders.length} of {orders.length} shown
         </p>
       </div>
@@ -2053,44 +2043,44 @@ function OrdersView({
           return (
             <article
               key={order.id}
-              className="group rounded-2xl border border-slate-200/85 bg-white p-3.5 shadow-[0_6px_20px_-14px_rgba(15,23,42,0.08)] transition-all duration-200 hover:border-slate-300 hover:shadow-md sm:p-4"
+              className="group rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:ring-black/[0.1]"
             >
               <div className="flex flex-wrap items-start justify-between gap-2.5">
-                <div className="flex min-w-0 items-start gap-2.5">
+                <div className="flex min-w-0 items-start gap-3">
                   <AdminCustomerAvatar
                     name={order.customer}
                     initials={order.initials || 'RG'}
                     avatarUrl={order.customerAvatarUrl}
-                    className="h-9 w-9 rounded-xl bg-gradient-to-br from-slate-900 to-slate-700 text-white shadow-2xs ring-1 ring-slate-200/80"
-                    textClassName="font-mono text-[11px] font-black"
+                    className="h-10 w-10 rounded-full bg-[#007AFF]/12 text-[#007AFF]"
+                    textClassName="font-mono text-[11px] font-bold"
                   />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <b className="font-mono text-xs font-black text-[#0F172A]">{order.id}</b>
+                      <b className="font-mono text-[13px] font-bold text-[#1C1C1E]">{order.id}</b>
                       <StatusPill status={order.status} />
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-extrabold ring-1 ${
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                           isPaid
-                            ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
-                            : 'bg-amber-50 text-amber-800 ring-amber-200'
+                            ? 'bg-[#34C759]/12 text-[#1E7E34]'
+                            : 'bg-[#FF9500]/14 text-[#B25E00]'
                         }`}
                       >
                         {order.paymentStatus}
                       </span>
                     </div>
-                    <p className="mt-1 truncate text-xs font-extrabold text-slate-900">
+                    <p className="mt-1 truncate text-[13.5px] font-semibold text-[#1C1C1E]">
                       {order.customer}{' '}
-                      <span className="font-semibold text-slate-500">
+                      <span className="font-normal text-[#6E6E73]">
                         · {order.phone || 'No phone'}
                       </span>
                     </p>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] font-medium text-slate-500">
+                    <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] font-normal text-[#6E6E73]">
                       <span>{dateLabel(order.createdAt)}</span>
                       {order.vehicleModel && (
                         <>
-                          <span className="text-slate-300">·</span>
-                          <span className="inline-flex items-center gap-1 font-semibold text-slate-600">
-                            <Bike className="h-3 w-3 text-[#D9232D]" />
+                          <span className="text-[#C7C7CC]">·</span>
+                          <span className="inline-flex items-center gap-1 font-medium text-[#1C1C1E]">
+                            <Bike className="h-3.5 w-3.5 text-[#007AFF]" />
                             {order.vehicleCompany ? `${order.vehicleCompany} ` : ''}
                             {order.vehicleModel}
                           </span>
@@ -2100,24 +2090,24 @@ function OrdersView({
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="font-display text-base font-black text-slate-900 tabular-nums">
+                  <p className="text-[17px] font-bold text-[#1C1C1E] tabular-nums">
                     {money(order.amount)}
                   </p>
-                  <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
+                  <p className="text-[10.5px] font-medium uppercase tracking-[0.04em] text-[#8E8E93]">
                     {order.paymentMethod.replaceAll('_', ' ')}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-slate-100 bg-[#F8FAFC] p-2">
+              <div className="mt-3 flex items-center gap-2.5 rounded-xl bg-[#F2F2F7] p-2.5">
                 <div className="flex shrink-0 items-center">
                   {previews.slice(0, 3).map((item, index) => {
                     const image = resolveOrderItemProductImage(item, productsById, productsByName);
                     return (
                       <div
                         key={`${item.product_id || item.product_name}-${index}`}
-                        className={`grid h-9 w-9 place-items-center overflow-hidden rounded-lg border border-white bg-white shadow-2xs ${
-                          index ? '-ml-2 ring-2 ring-[#F8FAFC]' : ''
+                        className={`grid h-9 w-9 place-items-center overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.06] ${
+                          index ? '-ml-2 ring-2 ring-[#F2F2F7]' : ''
                         }`}
                       >
                         {image ? (
@@ -2128,39 +2118,39 @@ function OrdersView({
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <Package className="h-3.5 w-3.5 text-slate-300" />
+                          <Package className="h-3.5 w-3.5 text-[#8E8E93]" />
                         )}
                       </div>
                     );
                   })}
                   {previews.length > 3 && (
-                    <span className="-ml-2 grid h-9 w-9 place-items-center rounded-lg border-2 border-[#F8FAFC] bg-slate-200 text-[9.5px] font-black text-slate-600">
+                    <span className="-ml-2 grid h-9 w-9 place-items-center rounded-lg border-2 border-[#F2F2F7] bg-[#E5E5EA] text-[10px] font-bold text-[#6E6E73]">
                       +{previews.length - 3}
                     </span>
                   )}
                 </div>
-                <p className="min-w-0 flex-1 truncate text-[11.5px] font-extrabold text-slate-700">
+                <p className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-[#1C1C1E]">
                   {previews.length
                     ? `${previews[0]?.product_name || order.product}${
                         previews.length > 1 ? ` + ${previews.length - 1} more` : ''
                       }`
                     : 'No product details saved'}
                   {order.items.length > 0 && (
-                    <span className="ml-1.5 font-semibold text-slate-400 tabular-nums">
+                    <span className="ml-1.5 font-normal text-[#6E6E73] tabular-nums">
                       · {order.items.reduce((sum, item) => sum + Number(item.quantity || 0), 0)} units
                     </span>
                   )}
                 </p>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
-                <div className="flex min-w-0 flex-wrap gap-1.5">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E5EA] pt-3">
+                <div className="flex min-w-0 flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => onSelect(order)}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[11px] font-extrabold text-slate-800 shadow-2xs transition hover:border-red-200 hover:bg-red-50/40 hover:text-[#D9232D]"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#007AFF]/10 px-3.5 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/18"
                   >
-                    <Eye className="h-3.5 w-3.5 text-slate-500" /> Details
+                    <Eye className="h-3.5 w-3.5" /> Details
                   </button>
                   <button
                     type="button"
@@ -2171,10 +2161,10 @@ function OrdersView({
                         ? 'Open order invoice'
                         : 'Invoice available after pickup'
                     }
-                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl border px-3 text-[11px] font-extrabold transition disabled:cursor-not-allowed disabled:opacity-45 ${
+                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45 ${
                       isOrderComplete(order.status)
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-                        : 'border-slate-200 bg-slate-50 text-slate-400'
+                        ? 'bg-[#34C759]/12 text-[#1E7E34] hover:bg-[#34C759]/20'
+                        : 'bg-[#F2F2F7] text-[#8E8E93]'
                     }`}
                   >
                     <Printer className="h-3.5 w-3.5" /> Invoice
@@ -2186,7 +2176,7 @@ function OrdersView({
           );
         })}
         {!visibleOrders.length && (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-xs font-semibold text-slate-400">
+          <div className="rounded-2xl bg-white p-10 text-center text-[13px] font-normal text-[#8E8E93] ring-1 ring-black/[0.05]">
             {orderSearch ? 'No orders match your search' : 'No orders found'}
           </div>
         )}
@@ -2373,7 +2363,7 @@ function CustomersView({
         action={
           <button
             onClick={onExport}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700 shadow-2xs transition hover:bg-slate-50"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#007AFF] px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6]"
           >
             <Download className="h-3.5 w-3.5" />
             Export customers
@@ -2382,66 +2372,66 @@ function CustomersView({
       />
 
       <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200/80 bg-white p-3 shadow-2xs">
-          <p className="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400">
+        <div className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
             Total Customers
           </p>
-          <p className="mt-0.5 font-display text-lg font-black text-slate-900 tabular-nums">
+          <p className="mt-0.5 text-[20px] font-bold text-[#1C1C1E] tabular-nums">
             {customers.length}
           </p>
         </div>
-        <div className="rounded-xl border border-violet-200/80 bg-violet-50/40 p-3 shadow-2xs">
-          <p className="text-[9.5px] font-extrabold uppercase tracking-wider text-violet-700">
+        <div className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#5856D6]">
             Repeat Buyers
           </p>
-          <p className="mt-0.5 font-display text-lg font-black text-violet-900 tabular-nums">
+          <p className="mt-0.5 text-[20px] font-bold text-[#1C1C1E] tabular-nums">
             {returningCount}
           </p>
         </div>
-        <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-3 shadow-2xs">
-          <p className="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-700">
+        <div className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#34C759]">
             Total Customer Spend
           </p>
-          <p className="mt-0.5 font-display text-lg font-black text-emerald-900 tabular-nums">
+          <p className="mt-0.5 text-[20px] font-bold text-[#1C1C1E] tabular-nums">
             {money(totalLifetimeSpend)}
           </p>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)]">
+      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-left text-xs">
-            <thead className="border-b border-slate-100 bg-slate-50/80 text-[10px] font-black uppercase tracking-wider text-slate-400">
+          <table className="w-full min-w-[720px] text-left text-[13px]">
+            <thead className="border-b border-[#E5E5EA] bg-[#F9F9FB] text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
               <tr>
-                <th className="px-4 py-2.5">Customer</th>
-                <th className="py-2.5">Phone/email</th>
-                <th className="py-2.5">Orders</th>
-                <th className="py-2.5">Spent</th>
-                <th className="py-2.5">Last order</th>
-                <th className="py-2.5 pr-4 text-right">Profile</th>
+                <th className="px-4 py-3">Customer</th>
+                <th className="py-3">Phone/email</th>
+                <th className="py-3">Orders</th>
+                <th className="py-3">Spent</th>
+                <th className="py-3">Last order</th>
+                <th className="py-3 pr-4 text-right">Profile</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#E5E5EA]">
               {isLoading && !customers.length
                 ? Array.from({ length: 4 }).map((_, index) => (
                     <tr key={index}>
-                      <td className="px-4 py-2.5">
-                        <div className="h-4 w-32 rounded-lg bg-slate-200/80 animate-shimmer" />
+                      <td className="px-4 py-3">
+                        <div className="h-4 w-32 rounded-lg bg-[#E5E5EA] animate-shimmer" />
                       </td>
-                      <td className="py-2.5">
-                        <div className="h-4 w-40 rounded-lg bg-slate-200/80 animate-shimmer" />
+                      <td className="py-3">
+                        <div className="h-4 w-40 rounded-lg bg-[#E5E5EA] animate-shimmer" />
                       </td>
-                      <td className="py-2.5">
-                        <div className="h-4 w-10 rounded-lg bg-slate-200/70 animate-shimmer" />
+                      <td className="py-3">
+                        <div className="h-4 w-10 rounded-lg bg-[#F2F2F7] animate-shimmer" />
                       </td>
-                      <td className="py-2.5">
-                        <div className="h-4 w-16 rounded-lg bg-slate-200/80 animate-shimmer" />
+                      <td className="py-3">
+                        <div className="h-4 w-16 rounded-lg bg-[#E5E5EA] animate-shimmer" />
                       </td>
-                      <td className="py-2.5">
-                        <div className="h-4 w-24 rounded-lg bg-slate-200/70 animate-shimmer" />
+                      <td className="py-3">
+                        <div className="h-4 w-24 rounded-lg bg-[#F2F2F7] animate-shimmer" />
                       </td>
-                      <td className="py-2.5 pr-4 text-right">
-                        <div className="ml-auto h-7 w-8 rounded-lg bg-slate-200/70 animate-shimmer" />
+                      <td className="py-3 pr-4 text-right">
+                        <div className="ml-auto h-7 w-12 rounded-full bg-[#F2F2F7] animate-shimmer" />
                       </td>
                     </tr>
                   ))
@@ -2455,40 +2445,40 @@ function CustomersView({
                     return (
                       <tr
                         key={customer.id}
-                        className="group transition-colors hover:bg-slate-50/80"
+                        className="group transition-colors hover:bg-[#F9F9FB]"
                       >
-                        <td className="px-4 py-2.5">
+                        <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">
-                            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-red-50 font-mono text-[11px] font-black text-[#D9232D] ring-1 ring-red-100">
+                            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#007AFF]/12 font-mono text-[11px] font-bold text-[#007AFF]">
                               {initials || 'CU'}
                             </span>
                             <div>
-                              <p className="text-xs font-extrabold text-slate-900">{customer.name}</p>
-                              <span className="inline-block text-[10px] font-bold text-slate-400">
+                              <p className="text-[13px] font-semibold text-[#1C1C1E]">{customer.name}</p>
+                              <span className="inline-block text-[11px] font-normal text-[#8E8E93]">
                                 {customer.status}
                               </span>
                             </div>
                           </div>
                         </td>
-                        <td className="py-2.5 text-[11.5px] font-medium text-slate-600">
+                        <td className="py-3 text-[12.5px] font-normal text-[#6E6E73]">
                           {customer.email || customer.phone || '—'}
                         </td>
-                        <td className="py-2.5 font-extrabold text-slate-800 tabular-nums">
+                        <td className="py-3 font-semibold text-[#1C1C1E] tabular-nums">
                           {customer.orderCount}
                         </td>
-                        <td className="py-2.5 font-black text-slate-900 tabular-nums">
+                        <td className="py-3 font-semibold text-[#1C1C1E] tabular-nums">
                           {money(customer.totalSpent)}
                         </td>
-                        <td className="py-2.5 text-[11px] font-medium text-slate-500">
+                        <td className="py-3 text-[12px] font-normal text-[#6E6E73]">
                           {dateLabel(customer.lastOrder)}
                         </td>
-                        <td className="py-2.5 pr-4 text-right">
+                        <td className="py-3 pr-4 text-right">
                           <button
                             type="button"
                             onClick={() => onSelect(customer)}
                             aria-label={`View ${customer.name} profile`}
                             title={`View ${customer.name} profile`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-extrabold text-slate-700 shadow-2xs transition hover:border-red-200 hover:bg-red-50 hover:text-[#D9232D]"
+                            className="inline-flex items-center gap-1 rounded-full bg-[#007AFF]/10 px-3 py-1 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/18"
                           >
                             <Eye className="h-3.5 w-3.5" />
                             <span>View</span>
@@ -2501,7 +2491,7 @@ function CustomersView({
           </table>
         </div>
         {!isLoading && !customers.length && (
-          <p className="p-10 text-center text-xs font-semibold text-slate-400">No customers found</p>
+          <p className="p-10 text-center text-[13px] font-normal text-[#8E8E93]">No customers found</p>
         )}
       </div>
     </>
@@ -2552,112 +2542,112 @@ function SettingsAdmin({
           <button
             disabled={saving}
             onClick={() => void save()}
-            className="banner-cta-shine inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-[#D9232D] px-4 py-2 text-[11px] font-extrabold text-white shadow-sm shadow-red-600/20 transition hover:bg-red-700 hover:shadow-md active:scale-[0.98] disabled:opacity-50"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-50"
           >
             {saving ? (
-              <LoaderCircle className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
             ) : (
-              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              <Check className="h-4 w-4" aria-hidden="true" />
             )}
             {saving ? 'Saving...' : 'Save changes'}
           </button>
         }
       />
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <section className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-2xs sm:p-5">
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-red-50 text-[#D9232D]">
-              <Store className="h-4 w-4" />
+        <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <div className="flex items-center gap-3">
+            <span className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[#007AFF] text-white">
+              <Store className="h-4.5 w-4.5" />
             </span>
             <div className="min-w-0">
-              <h3 className="font-display text-xs font-black text-slate-900 sm:text-sm">Store information</h3>
-              <p className="mt-0.5 text-[10.5px] font-medium text-slate-500">
+              <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Store information</h3>
+              <p className="mt-0.5 text-[12px] font-normal text-[#6E6E73]">
                 Store identity and catalog context for this workspace.
               </p>
             </div>
           </div>
-          <div className="mt-4 space-y-2.5 text-xs">
-            <p className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <span className="font-semibold text-slate-500">Store name</span>
-              <b className="font-extrabold text-slate-900">Rofik Godi Centre</b>
+          <div className="mt-4 divide-y divide-[#E5E5EA] text-[13.5px]">
+            <p className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+              <span className="font-normal text-[#6E6E73]">Store name</span>
+              <b className="font-semibold text-[#1C1C1E]">Rofik Godi Centre</b>
             </p>
-            <p className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <span className="font-semibold text-slate-500">Currency</span>
-              <b className="font-extrabold text-slate-900">INR · ₹</b>
+            <p className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+              <span className="font-normal text-[#6E6E73]">Currency</span>
+              <b className="font-semibold text-[#1C1C1E]">INR · ₹</b>
             </p>
-            <p className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-semibold text-slate-500">Active products</span>
-              <b className="font-extrabold text-slate-900 tabular-nums">{productCount}</b>
+            <p className="flex flex-wrap items-center justify-between gap-2 pt-2.5">
+              <span className="font-normal text-[#6E6E73]">Active products</span>
+              <b className="font-semibold text-[#1C1C1E] tabular-nums">{productCount}</b>
             </p>
           </div>
         </section>
 
-        <section className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-2xs sm:p-5">
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
-              <Wallet className="h-4 w-4" />
+        <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <div className="flex items-center gap-3">
+            <span className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[#34C759] text-white">
+              <Wallet className="h-4.5 w-4.5" />
             </span>
             <div className="min-w-0">
-              <h3 className="font-display text-xs font-black text-slate-900 sm:text-sm">Payment settings</h3>
-              <p className="mt-0.5 text-[10.5px] font-medium text-slate-500">
+              <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Payment settings</h3>
+              <p className="mt-0.5 text-[12px] font-normal text-[#6E6E73]">
                 Payment provider credentials remain in secure environment configuration.
               </p>
             </div>
           </div>
-          <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50/80 p-3 text-[11.5px]">
-            <b className="font-extrabold text-slate-900">Current checkout</b>
-            <p className="mt-1 leading-relaxed text-slate-500">
+          <div className="mt-4 rounded-xl bg-[#F2F2F7] p-3.5 text-[13px]">
+            <b className="font-semibold text-[#1C1C1E]">Current checkout</b>
+            <p className="mt-1 leading-relaxed text-[#6E6E73]">
               Payment status and verification are managed on each order. This admin panel never
               stores or displays secret payment keys.
             </p>
           </div>
         </section>
 
-        <section className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-2xs sm:p-5">
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-600">
-              <ShoppingBag className="h-4 w-4" />
+        <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <div className="flex items-center gap-3">
+            <span className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[#5856D6] text-white">
+              <ShoppingBag className="h-4.5 w-4.5" />
             </span>
             <div className="min-w-0">
-              <h3 className="font-display text-xs font-black text-slate-900 sm:text-sm">Delivery settings</h3>
-              <p className="mt-0.5 text-[10.5px] font-medium text-slate-500">
+              <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Delivery settings</h3>
+              <p className="mt-0.5 text-[12px] font-normal text-[#6E6E73]">
                 Fulfillment choices currently supported by the database.
               </p>
             </div>
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-blue-200/70 bg-blue-50/70 p-3 text-xs">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-[#007AFF]/8 p-3.5 text-[13px]">
             <span className="min-w-0">
-              <b className="block font-extrabold text-slate-900">Store pickup</b>
-              <small className="mt-0.5 block text-[11px] font-medium text-blue-700">
+              <b className="block font-semibold text-[#1C1C1E]">Store pickup</b>
+              <small className="mt-0.5 block text-[12px] font-normal text-[#007AFF]">
                 Pickup-only orders are enabled.
               </small>
             </span>
-            <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-blue-700 shadow-2xs">
+            <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#34C759] ring-1 ring-black/[0.05]">
               Active
             </span>
           </div>
-          <p className="mt-2.5 text-[10px] leading-relaxed text-slate-400">
+          <p className="mt-2.5 text-[11.5px] leading-relaxed text-[#8E8E93]">
             Shipping address and courier delivery are not part of the current order schema.
           </p>
         </section>
 
-        <section className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-2xs sm:p-5">
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet-50 text-violet-600">
-              <Bell className="h-4 w-4" />
+        <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <div className="flex items-center gap-3">
+            <span className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[#FF3B30] text-white">
+              <Bell className="h-4.5 w-4.5" />
             </span>
             <div className="min-w-0">
-              <h3 className="font-display text-xs font-black text-slate-900 sm:text-sm">Notifications</h3>
-              <p className="mt-0.5 text-[10.5px] font-medium text-slate-500">
+              <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Notifications</h3>
+              <p className="mt-0.5 text-[12px] font-normal text-[#6E6E73]">
                 Configure real-time alerts and storefront operational toggles.
               </p>
             </div>
           </div>
-          <div className="mt-3 divide-y divide-slate-100">
+          <div className="mt-3 divide-y divide-[#E5E5EA]">
             {Object.entries(settings).map(([key, value]) => (
               <label
                 key={key}
-                className="flex min-h-9 cursor-pointer items-center justify-between gap-4 py-2 text-xs font-extrabold text-slate-800"
+                className="flex min-h-11 cursor-pointer items-center justify-between gap-4 py-2 text-[13.5px] font-medium text-[#1C1C1E]"
               >
                 <span>
                   {key === 'lowStock'
@@ -2672,42 +2662,44 @@ function SettingsAdmin({
                   type="checkbox"
                   checked={value}
                   onChange={() => setSettings((current) => ({ ...current, [key]: !value }))}
-                  className="h-4 w-4 shrink-0 rounded accent-[#D9232D]"
+                  className="h-4 w-4 shrink-0 rounded accent-[#007AFF]"
                 />
               </label>
             ))}
           </div>
         </section>
 
-        <section className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-4 shadow-2xs sm:p-5">
-          <h3 className="font-display text-xs font-black text-slate-900 sm:text-sm">Admin profile</h3>
-          <p className="mt-0.5 text-[10.5px] font-medium text-slate-500">
+        <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Admin profile</h3>
+          <p className="mt-0.5 text-[12px] font-normal text-[#6E6E73]">
             Signed-in Supabase administrator.
           </p>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F2F2F7] p-3.5">
             <div className="min-w-0 flex-1">
-              <b className="block break-all text-xs font-extrabold text-slate-900">
+              <b className="block break-all text-[13.5px] font-semibold text-[#1C1C1E]">
                 {adminEmail || 'Loading account…'}
               </b>
-              <small className="mt-0.5 block text-[10px] font-medium text-slate-400">
+              <small className="mt-0.5 block text-[11.5px] font-normal text-[#8E8E93]">
                 Access is verified through the admin_users role.
               </small>
             </div>
             <button
               onClick={onSignOut}
-              className="min-h-9 shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700 shadow-2xs transition hover:border-red-200 hover:bg-red-50 hover:text-[#D9232D]"
+              className="min-h-9 shrink-0 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#FF3B30] ring-1 ring-black/[0.08] transition hover:bg-[#FF3B30]/8"
             >
               Logout
             </button>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-amber-200/90 bg-gradient-to-br from-amber-50/90 to-white p-4 shadow-2xs sm:p-5">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-amber-700" />
-            <h3 className="font-display text-xs font-black text-amber-950 sm:text-sm">Security</h3>
+        <section className="rounded-2xl bg-white p-4 ring-1 ring-[#FF9500]/30 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <div className="flex items-center gap-2.5">
+            <span className="ios-icon-tile grid h-8 w-8 place-items-center rounded-[8px] bg-[#FF9500] text-white">
+              <ShieldCheck className="h-4 w-4" />
+            </span>
+            <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Security</h3>
           </div>
-          <p className="mt-2 text-[11px] font-medium leading-relaxed text-amber-900">
+          <p className="mt-2.5 text-[13px] font-normal leading-relaxed text-[#6E6E73]">
             Use a unique admin email, keep email confirmation enabled, and require MFA for
             administrator accounts in Supabase Auth settings. Never place a Supabase secret key in
             browser code.

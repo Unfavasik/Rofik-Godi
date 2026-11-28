@@ -238,47 +238,26 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
         aria-label={`Slide ${currentIndex + 1} of ${activeSlides.length}${hasTitle ? `: ${slide.title}` : ''}`}
         className="group relative focus:outline-none"
       >
-        {/* Gradient + Classic Glass Effect Card */}
-        <div className="classic-glass relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/95 via-rose-50/45 to-slate-100/90 shadow-[0_18px_40px_-14px_rgba(9,8,8,0.34),0_6px_16px_-6px_rgba(15,23,42,0.14)] ring-1 ring-white/25 transition-all duration-500 hover:shadow-[0_22px_46px_-14px_rgba(9,8,8,0.4)]">
-          {/* Specular Inner Frosted Glass Rim */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-30 rounded-2xl ring-1 ring-inset ring-white/80"
-          />
-
-          {/* Top Stage: Smart Uncropped Image Showcase with Gradient & Ambient Glass Aura */}
-          <div className="relative aspect-[16/8] max-h-[240px] w-full overflow-hidden bg-gradient-to-b from-white via-[#FAFBFD] to-rose-50/40 sm:aspect-[16/5.5]">
-            {/* Ambient Gradient Orbs */}
-            <div
-              aria-hidden="true"
-              className="banner-ambient-pulse pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-rose-400/15 blur-3xl"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-amber-300/15 blur-3xl"
-            />
-
+        {/* Clean Apple iOS Hero Card */}
+        <div className="classic-glass relative overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-[0_6px_18px_rgba(0,0,0,0.07)]">
+          {/* Top Stage: Crisp Uncropped Image Showcase */}
+          <div className="relative aspect-[16/8] max-h-[240px] w-full overflow-hidden bg-[#F2F2F7] sm:aspect-[16/5.5]">
             {/* Shimmer Skeleton Backdrop while the active banner image is downloading */}
             {isImageLoading && (
               <div
                 aria-hidden="true"
                 data-testid="hero-banner-image-shimmer"
-                className="skeleton-shimmer pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-slate-100 via-rose-50/50 to-slate-200/70"
+                className="skeleton-shimmer pointer-events-none absolute inset-0 z-10 bg-[#E5E5EA]"
               />
             )}
 
-            {/* Poster / Product Artwork or Classic Glass Gradient Fallback */}
+            {/* Poster / Product Artwork or Clean Light Fallback */}
             {!hasImage ? (
               <div
                 onClick={handleActivateSlideLink}
                 role="presentation"
-                className="absolute inset-0 flex cursor-pointer flex-col justify-end bg-gradient-to-br from-rose-100/80 via-white to-amber-50/70 p-4 sm:p-6"
-              >
-                <div
-                  aria-hidden="true"
-                  className="banner-ambient-pulse pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#D9232D]/15 blur-3xl"
-                />
-              </div>
+                className="absolute inset-0 flex cursor-pointer flex-col justify-end bg-[#F2F2F7] p-4 sm:p-6"
+              />
             ) : (
               <AnimatePresence mode="wait">
                 <motion.div
@@ -373,10 +352,10 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     e.stopPropagation();
                     handleActivateSlideLink();
                   }}
-                  className="banner-cta-shine pointer-events-auto group/cta font-accent shrink-0 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#D9232D] via-[#E11D48] to-[#B91C1C] pl-3.5 pr-1.5 py-1.5 text-[11px] font-bold tracking-[-0.01em] text-white shadow-[0_8px_20px_-4px_rgba(217,35,45,0.45)] ring-1 ring-white/40 backdrop-blur-md transition-all active:scale-95 sm:pl-4 sm:pr-1.5 sm:py-1.5 sm:text-[12px]"
+                  className="banner-cta-shine pointer-events-auto group/cta font-accent shrink-0 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] pl-4 pr-1.5 py-1.5 text-[11.5px] font-semibold tracking-[-0.01em] text-white shadow-[0_6px_16px_-4px_rgba(0,122,255,0.5)] transition-all active:scale-95 sm:pl-4.5 sm:text-[12.5px]"
                 >
                   <span>{slide.buttonLabel || 'Shop now'}</span>
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/30 transition-transform duration-200 group-hover/cta:translate-x-0.5">
+                  <span className="grid h-5 w-5 place-items-center rounded-full bg-white/20 text-white transition-transform duration-200 group-hover/cta:translate-x-0.5">
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                   </span>
                 </motion.button>
@@ -431,28 +410,13 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
             </div>
           </div>
 
-          {/* Bottom Stage: Gradient + Classic Glass Effect Editorial Panel (Full Title & Subtitle + Shimmer CTA) */}
+          {/* Bottom Stage: Crisp Pure White Apple iOS Panel */}
           {hasCopy && (
             <div
               onClick={handleActivateSlideLink}
               role="presentation"
-              className="relative z-20 flex cursor-pointer flex-col gap-2 border-t border-white/90 bg-gradient-to-br from-white/92 via-rose-50/65 to-slate-100/90 px-3.5 py-2.5 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:gap-3.5 sm:px-4 sm:py-3"
+              className="relative z-20 flex cursor-pointer flex-col gap-2 border-t border-[#E5E5EA] bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3.5"
             >
-              {/* Delicate Classic Glass Gradient Shimmer Line */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#D9232D]/35 to-transparent"
-              />
-              {/* Soft Frosted Glass Ambient Glow Orbs */}
-              <div
-                aria-hidden="true"
-                className="banner-ambient-pulse pointer-events-none absolute -left-8 -top-4 h-24 w-44 rounded-full bg-rose-400/15 blur-2xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-6 bottom-0 h-20 w-36 rounded-full bg-amber-300/15 blur-2xl"
-              />
-
               <AnimatePresence mode="wait">
                 <motion.div
                   key={slide.id}
@@ -467,11 +431,11 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                       initial={{ opacity: 0, x: -4 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.24, delay: 0.04 }}
-                      className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-rose-500/12 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-[#D9232D] ring-1 ring-rose-500/25 backdrop-blur-xs"
+                      className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-[#FF3B30]/10 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#FF3B30]"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#D9232D] animate-pulse" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#FF3B30] animate-pulse" />
                       <span>Limited Offer</span>
-                      <span aria-hidden="true" className="text-rose-400">
+                      <span aria-hidden="true" className="opacity-60">
                         ·
                       </span>
                       <span>{promoEndLabel}</span>
@@ -482,7 +446,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                       initial={{ opacity: 0, y: 5 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.28, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-                      className={`break-words text-balance text-slate-900 ${titleFontClass} ${titleSizeClass}`}
+                      className={`break-words text-balance text-[#1C1C1E] ${titleFontClass} ${titleSizeClass}`}
                     >
                       {slide.title}
                     </motion.h2>
@@ -492,7 +456,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                       initial={{ opacity: 0, y: 5 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                      className="font-banner-subtitle mt-0.5 break-words text-[11.5px] font-medium leading-[1.38] text-slate-600 sm:text-[12.5px]"
+                      className="font-banner-subtitle mt-0.5 break-words text-[12px] font-normal leading-[1.38] text-[#6E6E73] sm:text-[13px]"
                     >
                       {slide.subtitle}
                     </motion.p>
@@ -503,16 +467,16 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
               <div className="relative flex items-center justify-end sm:shrink-0">
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.03 }}
+                  whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={(e) => {
                     e.stopPropagation();
                     handleActivateSlideLink();
                   }}
-                  className="banner-cta-shine group/cta relative font-accent shrink-0 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#D9232D] via-[#E11D48] to-[#B91C1C] pl-4 pr-1.5 py-1.5 text-[11.5px] font-bold tracking-[-0.01em] text-white shadow-[0_8px_20px_-4px_rgba(217,35,45,0.42)] ring-1 ring-white/40 transition-all hover:shadow-[0_10px_24px_-4px_rgba(217,35,45,0.55)] active:scale-95 sm:pl-4.5 sm:pr-1.5 sm:py-1.5 sm:text-[12.5px]"
+                  className="banner-cta-shine group/cta relative font-accent shrink-0 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] pl-4 pr-1.5 py-1.5 text-[12px] font-semibold tracking-[-0.01em] text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all active:scale-95 sm:pl-4.5 sm:text-[13px]"
                 >
                   <span>{slide.buttonLabel || 'Shop now'}</span>
-                  <span className="grid h-5 w-5 sm:h-5.5 sm:w-5.5 place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/35 backdrop-blur-xs transition-transform duration-200 group-hover/cta:translate-x-0.5">
+                  <span className="grid h-5 w-5 sm:h-5.5 sm:w-5.5 place-items-center rounded-full bg-white/20 text-white transition-transform duration-200 group-hover/cta:translate-x-0.5">
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                   </span>
                 </motion.button>

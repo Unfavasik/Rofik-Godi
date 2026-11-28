@@ -226,20 +226,22 @@ export const CustomerSupportRequestForm: React.FC<{
 
   if (!isAuthenticated) {
     return (
-      <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/40 p-4 shadow-[0_8px_22px_-14px_rgba(180,83,9,0.14)] backdrop-blur-md">
-        <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-amber-700 ring-1 ring-amber-200/80 shadow-2xs">
+      <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+        <div className="flex items-start gap-3.5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#FF9500] text-white shadow-2xs">
             <LockKeyhole className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <h4 className="text-[14.5px] font-black tracking-tight text-slate-900">Send a tracked support request</h4>
-            <p className="mt-1 text-xs leading-5 text-slate-600">
+            <h4 className="text-[16px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">
+              Send a tracked support request
+            </h4>
+            <p className="mt-1 text-[14px] leading-relaxed text-[#636366]">
               Sign in so our team can link your message to your account and orders.
             </p>
             <button
               type="button"
               onClick={onOpenLogin}
-              className="btn-squash-stretch banner-cta-shine group/cta mt-3 inline-flex min-h-10 items-center justify-center rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-4 py-2 text-xs font-extrabold text-white shadow-sm shadow-rose-600/20 transition-all hover:brightness-105 hover:shadow-md"
+              className="btn-squash-stretch banner-cta-shine group/cta mt-3.5 inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#007AFF] px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-colors hover:bg-[#0066D6]"
             >
               Sign in to continue
             </button>
@@ -252,29 +254,29 @@ export const CustomerSupportRequestForm: React.FC<{
   if (requestId) {
     return (
       <div
-        className="rounded-2xl border border-emerald-200/85 bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/50 p-4 shadow-[0_8px_24px_-14px_rgba(16,185,129,0.18)] backdrop-blur-md"
+        className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5"
         role="status"
       >
-        <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 ring-1 ring-emerald-200/80 shadow-2xs">
-            <Check className="h-5 w-5" />
+        <div className="flex items-start gap-3.5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#34C759] text-white shadow-2xs">
+            <Check className="h-5 w-5 stroke-[2.5]" />
           </span>
           <div className="min-w-0 flex-1">
-            <h4 className="text-[14.5px] font-black tracking-tight text-emerald-950">Request received</h4>
-            <p className="mt-1 text-xs leading-5 text-emerald-800">
-              Reference: <span className="font-mono font-bold">{requestId.slice(0, 8).toUpperCase()}</span>. Our team can now see your request in the support inbox.
+            <h4 className="text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">Request received</h4>
+            <p className="mt-1 text-[14px] leading-relaxed text-[#636366]">
+              Reference: <span className="font-mono font-semibold text-[#1C1C1E]">{requestId.slice(0, 8).toUpperCase()}</span>. Our team can now see your request in the support inbox.
             </p>
             {attachmentError && (
-              <p role="alert" className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-5 text-amber-900">
+              <p role="alert" className="mt-2.5 rounded-xl bg-[#FF9500]/12 px-3.5 py-2.5 text-[13px] leading-relaxed text-[#9A5200]">
                 Your request was saved, but an attachment could not be uploaded: {attachmentError}. Open the request to retry with a reply.
               </p>
             )}
-            <div className="mt-3 flex flex-wrap items-center gap-2.5">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               {onOpenSupportRequest && (
                 <button
                   type="button"
                   onClick={() => onOpenSupportRequest(requestId)}
-                  className="inline-flex min-h-9 items-center justify-center rounded-xl bg-emerald-700 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-emerald-800"
+                  className="inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#007AFF] px-4 py-2 text-[15px] font-semibold text-white transition-colors hover:bg-[#0066D6]"
                 >
                   Open request
                 </button>
@@ -282,7 +284,7 @@ export const CustomerSupportRequestForm: React.FC<{
               <button
                 type="button"
                 onClick={() => { setRequestId(''); setAttachmentError(''); }}
-                className="min-h-9 px-2 text-xs font-bold text-emerald-800 underline underline-offset-2 hover:text-emerald-950"
+                className="min-h-11 px-2 text-[15px] font-medium text-[#007AFF] hover:opacity-75"
               >
                 Send another request
               </button>
@@ -311,290 +313,319 @@ export const CustomerSupportRequestForm: React.FC<{
         }
       }}
       data-focus-staged={isFocusStaged ? 'true' : 'false'}
-      className={`min-w-0 max-w-full space-y-3 overflow-hidden rounded-2xl border bg-white/95 p-3.5 backdrop-blur-md transition-[box-shadow,border-color] duration-200 sm:p-4 ${
+      className={`min-w-0 max-w-full overflow-hidden rounded-2xl bg-white transition-[box-shadow,ring-color] duration-200 ${
         isFocusStaged
-          ? 'border-[#D9232D]/45 ring-2 ring-[#D9232D]/14 shadow-[0_18px_38px_-18px_rgba(217,35,45,0.24)]'
-          : 'border-slate-200/85 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.08)]'
+          ? 'ring-2 ring-[#007AFF]/25 shadow-[0_8px_28px_-14px_rgba(0,122,255,0.22)]'
+          : 'ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
       }`}
     >
       {!compact && (
-        <div className="border-b border-slate-100 pb-2.5">
-          <h4 className="text-[14.5px] font-black tracking-tight text-slate-900">Send a support request</h4>
-          <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500">
+        <div className="border-b border-[#E5E5EA] px-4 py-3.5 sm:px-5">
+          <h4 className="text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">
+            Send a support request
+          </h4>
+          <p className="mt-1 text-[13px] leading-relaxed text-[#636366]">
             A private message to the workshop team. Please do not include card or payment details. / আপনার অনুরোধটি শুধু আপনি ও ওয়ার্কশপ টিম দেখতে পারবেন। কার্ড বা পেমেন্টের তথ্য দেবেন না।
           </p>
         </div>
       )}
 
-      {/* Quick-Topic Selector Chips + Synchronized Accessible Select */}
-      <div className="space-y-1.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-extrabold tracking-wide text-slate-700">
-            {compact ? 'Subject' : 'Category'}
-          </span>
-          <span className="text-[10px] font-semibold text-slate-400">Tap a topic or select below</span>
-        </div>
+      <div className="divide-y divide-[#E5E5EA]">
+        {/* iOS Grouped Topic Section */}
+        <div className="space-y-3 p-4 sm:px-5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[14px] font-semibold text-[#1C1C1E]">
+              {compact ? 'Subject' : 'Category'}
+            </span>
+            <span className="text-[12px] font-medium text-[#6E6E73]">Choose a topic</span>
+          </div>
 
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick topic selection">
-          {categories.map((item) => {
-            const active = category === item;
-            const displayLabel = compact && item === 'Order issue' ? 'Order / Pickup' : item;
-            return (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setCategory(item)}
-                className={`btn-squash-stretch min-h-9 rounded-xl border px-2.5 py-1 text-[11px] font-bold transition-colors whitespace-nowrap shrink-0 ${
-                  active
-                    ? 'border-[#D9232D] bg-gradient-to-r from-[#D9232D] to-[#B91822] text-white shadow-2xs'
-                    : 'border-slate-200/85 bg-slate-50/90 text-slate-600 hover:border-rose-200 hover:bg-rose-50/50 hover:text-slate-900'
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Quick topic selection"
+          >
+            {categories.map((item) => {
+              const active = category === item;
+              const displayLabel = compact && item === 'Order issue' ? 'Order / Pickup' : item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setCategory(item)}
+                  className={`btn-squash-stretch min-h-9 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-all whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-[#007AFF] text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)]'
+                      : 'bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]'
+                  }`}
+                >
+                  {displayLabel}
+                </button>
+              );
+            })}
+          </div>
+
+          <label className="block">
+            <span className="sr-only">{compact ? 'Subject' : 'Category'}</span>
+            <span className="relative block">
+              {compact && (
+                <FileText className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8E93]" />
+              )}
+              <select
+                aria-label={compact ? 'Support subject' : 'Support category'}
+                value={category}
+                onChange={(event) => setCategory(event.target.value as SupportRequestCategory)}
+                className={`min-h-11 w-full appearance-none rounded-xl bg-[#F2F2F7]/85 py-2.5 text-[15px] font-medium text-[#1C1C1E] outline-none transition-all focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 ${
+                  compact ? 'pl-10 pr-9' : 'px-3.5 pr-9'
                 }`}
               >
-                {displayLabel}
-              </button>
-            );
-          })}
+                {categories.map((item) => (
+                  <option key={item} value={item}>
+                    {compact && item === 'Order issue' ? 'Order / Pickup' : item}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#8E8E93]" />
+            </span>
+          </label>
         </div>
 
-        <label className="block">
-          <span className="sr-only">{compact ? 'Subject' : 'Category'}</span>
-          <span className="relative block">
-            {compact && <FileText className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />}
-            <select
-              aria-label={compact ? 'Support subject' : 'Support category'}
-              value={category}
-              onChange={(event) => setCategory(event.target.value as SupportRequestCategory)}
-              className={`min-h-10 w-full appearance-none rounded-xl border border-slate-200/90 bg-slate-50/80 py-2 text-base font-semibold text-slate-900 outline-none transition-colors focus:border-[#D9232D] focus:bg-white ${compact ? 'pl-9 pr-8 sm:text-[12.5px]' : 'px-3 pr-8 sm:text-xs'}`}
+        {/* iOS Grouped Order Row */}
+        <div className="space-y-2.5 p-4 sm:px-5">
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="support-order-select" className="flex items-center gap-2.5 text-[14px] font-semibold text-[#1C1C1E]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[#FF9500] text-white">
+                <Package className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <span>{compact ? 'Order ID' : 'Link an order'}</span>
+              <span className="font-normal text-[#6E6E73]">(optional)</span>
+            </label>
+            {selectedOrder && (
+              <button
+                type="button"
+                onClick={() => setRelatedOrderId('')}
+                className="min-h-8 px-1 text-[13px] font-medium text-[#007AFF] hover:opacity-75"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          {ordersLoading ? (
+            <div
+              data-testid="support-order-picker-skeleton"
+              aria-busy="true"
+              className="space-y-1.5"
             >
-              {categories.map((item) => (
-                <option key={item} value={item}>
-                  {compact && item === 'Order issue' ? 'Order / Pickup' : item}
+              <div className="skeleton-shimmer h-11 w-full rounded-xl bg-[#E5E5EA]/70" />
+            </div>
+          ) : null}
+
+          <span className={`relative block ${ordersLoading ? 'sr-only' : ''}`}>
+            {compact && (
+              <FileText className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8E93]" />
+            )}
+            <select
+              id="support-order-select"
+              aria-label={compact ? 'Order ID' : 'Related order'}
+              value={relatedOrderId}
+              onChange={(event) => setRelatedOrderId(event.target.value)}
+              disabled={ordersLoading}
+              className={`min-h-11 w-full appearance-none rounded-xl bg-[#F2F2F7]/85 py-2.5 text-[15px] font-medium text-[#1C1C1E] outline-none transition-all focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 disabled:opacity-60 ${
+                compact ? 'pl-10 pr-9' : 'px-3.5 pr-9'
+              }`}
+            >
+              <option value="">
+                {ordersLoading ? 'Loading your orders…' : compact ? 'Choose an order (optional)' : 'No order selected'}
+              </option>
+              {orders.map((order) => (
+                <option key={order.id} value={order.id}>
+                  #{order.order_number} · {order.status.replaceAll('_', ' ')} · ₹{Number(order.total).toLocaleString('en-IN')}
                 </option>
               ))}
             </select>
-            <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#8E8E93]" />
           </span>
-        </label>
-      </div>
 
-      {/* Upgraded Order Selector Card with Shimmer Loading State */}
-      <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <label htmlFor="support-order-select" className="flex items-center gap-1.5 text-[11px] font-extrabold text-slate-700">
-            <Package className="h-3.5 w-3.5 text-[#D9232D]" aria-hidden="true" />
-            <span>{compact ? 'Order ID' : 'Link an order'}</span>
-            <span className="font-normal text-slate-400">(optional)</span>
-          </label>
-          {selectedOrder && (
-            <button
-              type="button"
-              onClick={() => setRelatedOrderId('')}
-              className="text-[10.5px] font-bold text-[#D9232D] hover:underline"
-            >
-              Clear
-            </button>
+          {selectedOrder && !ordersLoading && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#007AFF]/[0.08] px-3.5 py-2 text-[13px]">
+              <span className="font-semibold text-[#1C1C1E]">
+                Linked Order #{selectedOrder.order_number}
+              </span>
+              <span className="font-semibold text-[#007AFF] tabular-nums">
+                {selectedOrder.status.replaceAll('_', ' ')} · ₹{Number(selectedOrder.total).toLocaleString('en-IN')}
+              </span>
+            </div>
           )}
         </div>
 
-        {ordersLoading ? (
-          <div
-            data-testid="support-order-picker-skeleton"
-            aria-busy="true"
-            className="space-y-1.5"
-          >
-            <div className="skeleton-shimmer h-10 w-full rounded-xl bg-slate-200/75" />
-          </div>
-        ) : null}
-
-        <span className={`relative block ${ordersLoading ? 'sr-only' : ''}`}>
-          {compact && <FileText className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />}
-          <select
-            id="support-order-select"
-            aria-label={compact ? 'Order ID' : 'Related order'}
-            value={relatedOrderId}
-            onChange={(event) => setRelatedOrderId(event.target.value)}
-            disabled={ordersLoading}
-            className={`min-h-10 w-full appearance-none rounded-xl border border-slate-200/90 bg-white py-2 text-base font-semibold text-slate-900 outline-none transition-colors focus:border-[#D9232D] disabled:opacity-60 ${compact ? 'pl-9 pr-8 sm:text-[12.5px]' : 'px-3 pr-8 sm:text-xs'}`}
-          >
-            <option value="">
-              {ordersLoading ? 'Loading your orders…' : compact ? 'Choose an order (optional)' : 'No order selected'}
-            </option>
-            {orders.map((order) => (
-              <option key={order.id} value={order.id}>
-                #{order.order_number} · {order.status.replaceAll('_', ' ')} · ₹{Number(order.total).toLocaleString('en-IN')}
-              </option>
-            ))}
-          </select>
-          <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-        </span>
-
-        {selectedOrder && !ordersLoading && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200/70 bg-rose-50/70 px-3 py-1.5 text-[11px]">
-            <span className="font-bold text-slate-800">
-              Linked Order #{selectedOrder.order_number}
-            </span>
-            <span className="font-semibold text-[#D9232D] tabular-nums">
-              {selectedOrder.status.replaceAll('_', ' ')} · ₹{Number(selectedOrder.total).toLocaleString('en-IN')}
-            </span>
+        {!compact && (
+          <div className="p-4 sm:px-5">
+            <label className="block space-y-2">
+              <span className="text-[14px] font-semibold text-[#1C1C1E]">Subject</span>
+              <input
+                aria-label="Support subject"
+                value={subject}
+                onChange={(event) => setSubject(event.target.value)}
+                minLength={3}
+                maxLength={120}
+                required
+                placeholder="What do you need help with?"
+                className="min-h-11 w-full rounded-xl bg-[#F2F2F7]/85 px-3.5 py-2.5 text-[15px] font-normal text-[#1C1C1E] outline-none transition-all placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35"
+              />
+            </label>
           </div>
         )}
-      </div>
 
-      {!compact && (
-        <label className="block space-y-1">
-          <span className="text-[11px] font-extrabold text-slate-700">Subject</span>
-          <input
-            aria-label="Support subject"
-            value={subject}
-            onChange={(event) => setSubject(event.target.value)}
-            minLength={3}
-            maxLength={120}
-            required
-            placeholder="What do you need help with?"
-            className="min-h-10 w-full rounded-xl border border-slate-200/90 bg-slate-50/80 px-3 py-2 text-base sm:text-xs font-medium text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-[#D9232D] focus:bg-white"
-          />
-        </label>
-      )}
-
-      <div className="space-y-1.5">
-        <label className="block space-y-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-extrabold text-slate-700">Message</span>
-            <span className="text-[10px] font-semibold text-slate-400 tabular-nums">
-              {message.length}/{messageLimit}
-            </span>
-          </div>
-          <textarea
-            aria-label="Support message"
-            value={message}
-            onChange={(event) => setMessage(event.target.value)}
-            minLength={10}
-            maxLength={messageLimit}
-            required
-            rows={3}
-            placeholder={compact ? 'Tell us how we can help…' : 'Describe the issue and any helpful order details…'}
-            className={`w-full resize-y rounded-xl border border-slate-200/90 bg-slate-50/80 px-3 py-2.5 text-base sm:text-[12.5px] leading-5 text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-[#D9232D] focus:bg-white ${compact ? 'min-h-24' : ''}`}
-          />
-        </label>
-
-        {quickPrompts.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-0.5">
-            {quickPrompts.map((prompt) => (
-              <button
-                key={prompt}
-                type="button"
-                onClick={() => applyQuickPrompt(prompt)}
-                className="btn-squash-stretch rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1 text-[10.5px] font-semibold text-slate-600 transition-colors hover:border-rose-200 hover:bg-rose-50/60 hover:text-[#D9232D]"
-              >
-                + {prompt}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {compact ? (
-        <CompactSupportAttachments
-          files={files}
-          onFiles={handleFiles}
-          onRemove={(index) => setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index))}
-        />
-      ) : (
-        <div className="space-y-1.5 rounded-xl border border-slate-200/80 bg-slate-50/60 p-2.5">
-          <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-2xs transition-colors hover:border-rose-200 hover:bg-rose-50/40 hover:text-[#D9232D]">
-            <Paperclip className="h-3.5 w-3.5" /> Add photos or PDF
-            <input
-              type="file"
-              className="sr-only"
-              accept="image/jpeg,image/png,image/webp,application/pdf"
-              multiple
-              onChange={(event) => handleFiles(event.target.files)}
-              aria-label="Attach photos or PDF"
+        {/* iOS Grouped Message Input */}
+        <div className="space-y-2.5 p-4 sm:px-5">
+          <label className="block space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[14px] font-semibold text-[#1C1C1E]">Message</span>
+              <span className="text-[12px] font-medium text-[#6E6E73] tabular-nums">
+                {message.length}/{messageLimit}
+              </span>
+            </div>
+            <textarea
+              aria-label="Support message"
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              minLength={10}
+              maxLength={messageLimit}
+              required
+              rows={3}
+              placeholder={compact ? 'Tell us how we can help…' : 'Describe the issue and any helpful order details…'}
+              className={`w-full resize-none rounded-xl bg-[#F2F2F7]/85 px-3.5 py-3 text-[15px] leading-[1.5] text-[#1C1C1E] outline-none transition-all placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 ${
+                compact ? 'min-h-28' : 'min-h-24'
+              }`}
             />
           </label>
-          <p className="text-[10px] text-slate-500">Up to 3 files · 5 MB each · JPEG, PNG, WebP or PDF</p>
-          {files.length > 0 && (
-            <ul className="space-y-1.5">
-              {files.map((file, index) => (
-                <li
-                  key={`${file.name}-${index}`}
-                  className="flex items-center gap-2 rounded-xl border border-slate-200/75 bg-white px-3 py-1.5 text-[11px] font-medium text-slate-700"
+
+          {quickPrompts.length > 0 && (
+            <div className="flex flex-wrap gap-2 pt-0.5">
+              {quickPrompts.map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  onClick={() => applyQuickPrompt(prompt)}
+                  className="btn-squash-stretch min-h-9 rounded-full bg-[#F2F2F7] px-3 py-1.5 text-left text-[12.5px] font-medium text-[#3A3A3C] transition-colors hover:bg-[#007AFF]/12 hover:text-[#007AFF]"
                 >
-                  <FileText className="h-3.5 w-3.5 shrink-0 text-[#D9232D]" />
-                  <span className="min-w-0 flex-1 truncate">{file.name}</span>
-                  <button
-                    type="button"
-                    aria-label={`Remove ${file.name}`}
-                    onClick={() => setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index))}
-                    className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-rose-50 hover:text-[#D9232D]"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                </li>
+                  {prompt}
+                </button>
               ))}
-            </ul>
+            </div>
           )}
         </div>
-      )}
 
-      {compact && (
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 px-3 py-2 text-[10px] leading-4 text-slate-500">
-          <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-          <span>Private message. Please don’t include payment details. / ব্যক্তিগত তথ্য বা কার্ডের বিবরণ দেবেন না।</span>
-        </p>
-      )}
+        {/* iOS Grouped Attachments */}
+        <div className="p-4 sm:px-5">
+          {compact ? (
+            <CompactSupportAttachments
+              files={files}
+              onFiles={handleFiles}
+              onRemove={(index) => setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index))}
+            />
+          ) : (
+            <div className="space-y-2">
+              <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-[14px] font-medium text-[#007AFF] transition-colors hover:bg-[#007AFF]/12">
+                <Paperclip className="h-4 w-4" /> Add photos or PDF
+                <input
+                  type="file"
+                  className="sr-only"
+                  accept="image/jpeg,image/png,image/webp,application/pdf"
+                  multiple
+                  onChange={(event) => handleFiles(event.target.files)}
+                  aria-label="Attach photos or PDF"
+                />
+              </label>
+              <p className="text-[12px] text-[#6E6E73]">Up to 3 files · 5 MB each · JPEG, PNG, WebP or PDF</p>
+              {files.length > 0 && (
+                <ul className="space-y-1.5 pt-1">
+                  {files.map((file, index) => (
+                    <li
+                      key={`${file.name}-${index}`}
+                      className="flex items-center gap-2.5 rounded-xl bg-[#F2F2F7]/80 px-3 py-2 text-[13px] font-medium text-[#1C1C1E]"
+                    >
+                      <FileText className="h-4 w-4 shrink-0 text-[#007AFF]" />
+                      <span className="min-w-0 flex-1 truncate">{file.name}</span>
+                      <button
+                        type="button"
+                        aria-label={`Remove ${file.name}`}
+                        onClick={() => setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index))}
+                        className="rounded-full p-1 text-[#6E6E73] transition-colors hover:bg-black/5 hover:text-[#FF3B30]"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
 
-      {error && (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
-          {error}
-        </p>
-      )}
+        {/* Submit & Privacy Footer */}
+        <div className="space-y-3 p-4 sm:px-5">
+          {compact && (
+            <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-[#6E6E73]">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#34C759]" aria-hidden="true" />
+              <span>Private message. Please don’t include payment details. / ব্যক্তিগত তথ্য বা কার্ডের বিবরণ দেবেন না।</span>
+            </p>
+          )}
 
-      <UploadProgressBar state={attachmentUploadProgress.state} compact />
+          {error && (
+            <p role="alert" className="rounded-xl bg-[#FF3B30]/10 px-3.5 py-2.5 text-[13px] font-medium text-[#D70015]">
+              {error}
+            </p>
+          )}
 
-      <motion.button
-        type="submit"
-        disabled={submitting || !canSubmit}
-        data-testid="support-send-button"
-        data-send-phase={sendPhase}
-        animate={anticipationTargets.button}
-        transition={anticipationTargets.buttonTransition}
-        whileHover={
-          prefersReducedMotion || submitting || !canSubmit
-            ? undefined
-            : { scaleX: 1.02, scaleY: 0.99 }
-        }
-        whileTap={
-          prefersReducedMotion || submitting || !canSubmit
-            ? undefined
-            : { scaleX: 0.95, scaleY: 0.96, x: -2 }
-        }
-        className={`banner-cta-shine group/cta inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D9232D] via-[#E11D48] to-[#B91822] px-4 py-2.5 font-extrabold text-white shadow-md shadow-rose-600/25 transition-[filter,box-shadow,opacity] hover:brightness-105 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 will-change-transform ${compact ? 'text-[13px]' : 'text-xs'}`}
-      >
-        {sendPhase === 'sending' ? (
-          <LoaderCircle className="h-4 w-4 animate-spin" />
-        ) : (
-          <motion.span
-            data-testid="support-send-icon"
-            animate={anticipationTargets.icon}
-            transition={anticipationTargets.iconTransition}
-            className="inline-flex items-center justify-center will-change-transform"
+          <UploadProgressBar state={attachmentUploadProgress.state} compact />
+
+          <motion.button
+            type="submit"
+            disabled={submitting || !canSubmit}
+            data-testid="support-send-button"
+            data-send-phase={sendPhase}
+            animate={anticipationTargets.button}
+            transition={anticipationTargets.buttonTransition}
+            whileHover={
+              prefersReducedMotion || submitting || !canSubmit
+                ? undefined
+                : { scaleX: 1.01, scaleY: 0.99 }
+            }
+            whileTap={
+              prefersReducedMotion || submitting || !canSubmit
+                ? undefined
+                : { scaleX: 0.96, scaleY: 0.96, x: -2 }
+            }
+            className="banner-cta-shine group/cta inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#007AFF] px-4 py-3 text-[16px] font-semibold tracking-[-0.01em] text-white shadow-[0_6px_18px_-6px_rgba(0,122,255,0.5)] transition-[background-color,box-shadow,opacity] hover:bg-[#0066D6] disabled:cursor-not-allowed disabled:opacity-45 will-change-transform"
           >
-            <Send className="h-4 w-4 transition-transform duration-150 group-active/cta:-translate-x-1 group-active/cta:translate-y-0.5 group-active/cta:-rotate-12 group-hover/cta:translate-x-0.5" />
-          </motion.span>
-        )}
-        <span>
-          {sendPhase === 'windup'
-            ? 'Preparing…'
-            : sendPhase === 'launch'
-              ? 'Launching…'
-              : submitting
-                ? 'Sending…'
-                : compact
-                  ? 'Send Message'
-                  : 'Submit request'}
-        </span>
-      </motion.button>
+            {sendPhase === 'sending' ? (
+              <LoaderCircle className="h-4.5 w-4.5 animate-spin" />
+            ) : (
+              <motion.span
+                data-testid="support-send-icon"
+                animate={anticipationTargets.icon}
+                transition={anticipationTargets.iconTransition}
+                className="inline-flex items-center justify-center will-change-transform"
+              >
+                <Send className="h-4.5 w-4.5 transition-transform duration-150 group-active/cta:-translate-x-1 group-active/cta:translate-y-0.5 group-active/cta:-rotate-12 group-hover/cta:translate-x-0.5" />
+              </motion.span>
+            )}
+            <span>
+              {sendPhase === 'windup'
+                ? 'Preparing…'
+                : sendPhase === 'launch'
+                  ? 'Launching…'
+                  : submitting
+                    ? 'Sending…'
+                    : compact
+                      ? 'Send Message'
+                      : 'Submit request'}
+            </span>
+          </motion.button>
+        </div>
+      </div>
     </form>
   );
 };
@@ -609,23 +640,23 @@ function CompactSupportAttachments({
   onRemove: (index: number) => void;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200/85 bg-slate-50/70 p-2.5">
-      <div className="flex items-center gap-2 text-slate-700">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#D9232D] border border-slate-200/80">
+    <div className="space-y-2.5">
+      <div className="flex items-center gap-2.5">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[#34C759] text-white">
           <ImagePlus className="h-3.5 w-3.5" />
         </span>
         <div>
-          <p className="text-[11px] font-extrabold text-slate-800">
-            Add photo or screenshot <span className="font-normal text-slate-400">(optional)</span>
+          <p className="text-[14px] font-semibold text-[#1C1C1E]">
+            Add photo or screenshot <span className="font-normal text-[#6E6E73]">(optional)</span>
           </p>
-          <p className="text-[9.5px] text-slate-500">JPG, PNG, WebP · up to 5 MB each</p>
+          <p className="text-[12px] text-[#6E6E73]">JPG, PNG, WebP · up to 5 MB each</p>
         </div>
       </div>
-      <div className="mt-2 flex max-w-full gap-2 overflow-x-auto pb-0.5">
+      <div className="flex max-w-full gap-2.5 overflow-x-auto pb-0.5">
         {files.length < 3 && (
-          <label className="flex h-16 w-16 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-rose-300 bg-white text-[#D9232D] transition-colors hover:bg-rose-50">
-            <Plus className="h-4 w-4" />
-            <span className="text-[9px] font-bold">Add Image</span>
+          <label className="flex h-[72px] w-[72px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-[#007AFF]/50 bg-[#007AFF]/[0.06] text-[#007AFF] transition-colors hover:bg-[#007AFF]/[0.12]">
+            <Plus className="h-5 w-5" />
+            <span className="text-[11px] font-semibold">Add Image</span>
             <input
               type="file"
               className="sr-only"
@@ -659,17 +690,17 @@ function SupportImagePreview({ file, onRemove }: { file: File; onRemove: () => v
     return () => URL.revokeObjectURL(url);
   }, [file]);
   return (
-    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100 shadow-2xs">
+    <div className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl bg-[#F2F2F7] ring-1 ring-black/[0.08]">
       {preview ? (
         <img src={preview} alt={file.name} className="h-full w-full object-cover" />
       ) : (
-        <ImagePlus className="m-auto h-6 w-6 text-slate-400" />
+        <ImagePlus className="m-auto h-6 w-6 text-[#8E8E93]" />
       )}
       <button
         type="button"
         onClick={onRemove}
         aria-label={`Remove ${file.name}`}
-        className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-sm hover:text-[#D9232D]"
+        className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-xs transition-colors hover:bg-[#FF3B30]"
       >
         <X className="h-3.5 w-3.5" />
       </button>

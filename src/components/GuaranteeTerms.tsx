@@ -92,32 +92,32 @@ export const GuaranteeTerms: React.FC<GuaranteeTermsProps> = ({
         aria-label="Product replacement guarantee terms"
         data-testid="product-guarantee-terms"
         data-variant="compact"
-        className={`overflow-hidden rounded-xl border border-emerald-200/85 bg-gradient-to-r from-emerald-50/70 via-white to-slate-50/80 px-3 py-2.5 shadow-2xs ${className}`}
+        className={`classic-glass overflow-hidden rounded-[22px] px-4 py-3 ${className}`}
       >
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-emerald-600 text-white shadow-2xs">
-              <ShieldCheck className="h-3.5 w-3.5" />
+        <div className="flex items-center justify-between gap-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="ios-icon-tile grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-[#34C759] text-white">
+              <ShieldCheck className="h-4 w-4" />
             </span>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                <h3 className="text-[11.5px] font-black tracking-tight text-slate-900">
+                <h3 className="text-[13.5px] font-semibold tracking-tight text-[#1C1C1E]">
                   Official Product Guarantee
                 </h3>
-                <span aria-hidden="true" className="text-slate-300">
+                <span aria-hidden="true" className="text-[#C7C7CC]">
                   ·
                 </span>
                 <span
-                  className={`text-[9.5px] font-extrabold ${
-                    guarantee.isActive ? 'text-emerald-700' : 'text-slate-500'
+                  className={`text-[11px] font-semibold ${
+                    guarantee.isActive ? 'text-[#1B7A37]' : 'text-[#8E8E93]'
                   }`}
                 >
                   {guarantee.isActive ? 'Active' : 'Expired'}
                 </span>
               </div>
-              <p className="mt-0.5 text-[10.5px] font-semibold text-slate-600 tabular-nums">
+              <p className="mt-0.5 text-[12px] font-medium text-[#6E6E73] tabular-nums">
                 Valid until{' '}
-                <strong className="font-extrabold text-emerald-800">
+                <strong className="font-semibold text-[#1B7A37]">
                   {guarantee.validUntilLabel}
                 </strong>
               </p>
@@ -129,35 +129,35 @@ export const GuaranteeTerms: React.FC<GuaranteeTermsProps> = ({
             data-testid="guarantee-terms-toggle"
             onClick={() => setExpanded((prev) => !prev)}
             aria-expanded={expanded}
-            className="inline-flex h-6.5 shrink-0 items-center gap-1 rounded-lg border border-emerald-200/90 bg-white px-2 text-[9.5px] font-extrabold text-emerald-800 transition hover:bg-emerald-50 active:scale-95"
+            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-xl bg-[#007AFF]/10 px-2.5 text-[11.5px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/16 active:scale-95"
           >
             <span>{expanded ? 'Hide' : 'Terms'}</span>
             <ChevronDown
-              className={`h-3 w-3 transition-transform ${expanded ? 'rotate-180' : ''}`}
+              className={`h-3.5 w-3.5 transition-transform ${expanded ? 'rotate-180' : ''}`}
             />
           </button>
         </div>
 
-        <p className="mt-1.5 border-t border-emerald-100/90 pt-1.5 text-[10px] leading-snug text-slate-600">
-          <strong className="font-bold text-emerald-800">Covered:</strong> Natural cracking, seam
+        <p className="mt-2 border-t border-black/[0.06] pt-2 text-[11.5px] leading-snug text-[#636366]">
+          <strong className="font-semibold text-[#1B7A37]">Covered:</strong> Natural cracking, seam
           tearing &amp; rexine peeling under normal use ·{' '}
-          <strong className="font-bold text-[#D9232D]">Void:</strong> Cat scratches, bilet/blade
+          <strong className="font-semibold text-[#FF3B30]">Void:</strong> Cat scratches, bilet/blade
           cuts, fire &amp; self-damage.
         </p>
 
         {expanded && (
           <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div className="rounded-xl border border-emerald-200/75 bg-white/95 p-2.5">
-              <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold text-emerald-800">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+            <div className="rounded-2xl border border-[#34C759]/25 bg-white/85 p-3">
+              <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1B7A37]">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#34C759]" />
                 <span>Covered (Normal Use)</span>
               </p>
-              <ul className="mt-1.5 space-y-1 text-[10px] leading-snug text-slate-600">
+              <ul className="mt-1.5 space-y-1 text-[11.5px] leading-snug text-[#636366]">
                 {COVERED_DEFECTS.map((item) => (
                   <li key={item} className="flex items-start gap-1.5">
                     <span
                       aria-hidden="true"
-                      className="mt-1 h-1 w-1 shrink-0 rounded-full bg-emerald-500"
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#34C759]"
                     />
                     <span>{item}</span>
                   </li>
@@ -165,17 +165,17 @@ export const GuaranteeTerms: React.FC<GuaranteeTermsProps> = ({
               </ul>
             </div>
 
-            <div className="rounded-xl border border-rose-200/75 bg-white/95 p-2.5">
-              <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold text-rose-800">
-                <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#D9232D]" />
+            <div className="rounded-2xl border border-[#FF3B30]/25 bg-white/85 p-3">
+              <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#C92A2A]">
+                <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#FF3B30]" />
                 <span>Guarantee Void (Not Covered)</span>
               </p>
-              <ul className="mt-1.5 space-y-1 text-[10px] leading-snug text-slate-600">
+              <ul className="mt-1.5 space-y-1 text-[11.5px] leading-snug text-[#636366]">
                 {VOID_EXCLUSIONS.map((item) => (
                   <li key={item} className="flex items-start gap-1.5">
                     <XCircle
                       aria-hidden="true"
-                      className="mt-0.5 h-3 w-3 shrink-0 text-[#D9232D]"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF3B30]"
                     />
                     <span>{item}</span>
                   </li>
@@ -192,34 +192,34 @@ export const GuaranteeTerms: React.FC<GuaranteeTermsProps> = ({
     <section
       aria-label="Product replacement guarantee terms"
       data-testid="product-guarantee-terms"
-      className={`classic-glass overflow-hidden rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/75 via-white/92 to-rose-50/45 p-3.5 shadow-[0_10px_28px_-20px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] sm:p-4 ${className}`}
+      className={`classic-glass overflow-hidden rounded-[24px] p-4 sm:p-5 ${className}`}
     >
       {/* Header & Admin Guarantee Expiry Date */}
       <div className="flex flex-wrap items-start justify-between gap-2.5">
-        <div className="flex min-w-0 items-start gap-2.5">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-600 text-white shadow-xs">
-            <ShieldCheck className="h-4.5 w-4.5" />
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-[#34C759] text-white">
+            <ShieldCheck className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
+            <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
               Workshop Replacement Protection
             </p>
-            <h3 className="mt-0.5 text-[13.5px] font-black tracking-tight text-slate-950 sm:text-[15px]">
+            <h3 className="mt-0.5 text-[16px] font-bold tracking-[-0.015em] text-[#1C1C1E]">
               Official Product Guarantee
             </h3>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-extrabold text-emerald-800 shadow-2xs tabular-nums">
-            <Calendar className="h-3 w-3 text-emerald-600" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#34C759]/12 px-2.5 py-1 text-[11.5px] font-semibold text-[#1B7A37] tabular-nums">
+            <Calendar className="h-3 w-3 text-[#34C759]" />
             <span>Valid until {guarantee.validUntilLabel}</span>
           </span>
           <span
-            className={`inline-flex items-center rounded-lg border px-2 py-1 text-[9.5px] font-extrabold uppercase tracking-wide ${
+            className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wide ${
               guarantee.isActive
-                ? 'border-emerald-200 bg-emerald-100/80 text-emerald-800'
-                : 'border-slate-200 bg-slate-100 text-slate-600'
+                ? 'bg-[#34C759]/15 text-[#1B7A37]'
+                : 'bg-[#F2F2F7] text-[#6E6E73]'
             }`}
           >
             {guarantee.isActive ? 'Active' : 'Expired'}
@@ -228,9 +228,9 @@ export const GuaranteeTerms: React.FC<GuaranteeTermsProps> = ({
       </div>
 
       {/* Polished Guarantee Summary */}
-      <p className="mt-2.5 text-[11.5px] leading-relaxed text-slate-600">
+      <p className="mt-2.5 text-[13px] leading-relaxed text-[#636366]">
         Protected by Rofik Godi Centre until{' '}
-        <strong className="font-extrabold text-slate-900">{guarantee.validUntilLabel}</strong>. If
+        <strong className="font-semibold text-[#1C1C1E]">{guarantee.validUntilLabel}</strong>. If
         this product develops natural material cracking, seam tearing, or rexine surface peeling
         during normal everyday use before the guarantee expiry date, we will replace it at our
         workshop.
@@ -238,17 +238,17 @@ export const GuaranteeTerms: React.FC<GuaranteeTermsProps> = ({
 
       {/* Covered vs. Excluded Breakdown */}
       <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        <div className="rounded-xl border border-emerald-200/80 bg-white/90 p-3">
-          <div className="flex items-center gap-1.5 text-[11.5px] font-extrabold text-emerald-800">
-            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+        <div className="rounded-2xl border border-[#34C759]/25 bg-white/85 p-3">
+          <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1B7A37]">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34C759]" />
             <span>Covered for Replacement (Normal Use)</span>
           </div>
-          <ul className="mt-1.5 space-y-1 text-[11px] leading-snug text-slate-700">
+          <ul className="mt-1.5 space-y-1 text-[12px] leading-snug text-[#636366]">
             {COVERED_DEFECTS.map((item) => (
               <li key={item} className="flex items-start gap-1.5">
                 <span
                   aria-hidden="true"
-                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"
+                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#34C759]"
                 />
                 <span>{item}</span>
               </li>
@@ -256,17 +256,17 @@ export const GuaranteeTerms: React.FC<GuaranteeTermsProps> = ({
           </ul>
         </div>
 
-        <div className="rounded-xl border border-rose-200/80 bg-white/90 p-3">
-          <div className="flex items-center gap-1.5 text-[11.5px] font-extrabold text-rose-800">
-            <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#D9232D]" />
+        <div className="rounded-2xl border border-[#FF3B30]/25 bg-white/85 p-3">
+          <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#C92A2A]">
+            <ShieldAlert className="h-4 w-4 shrink-0 text-[#FF3B30]" />
             <span>Guarantee Void (Not Covered)</span>
           </div>
-          <ul className="mt-1.5 space-y-1 text-[11px] leading-snug text-slate-700">
+          <ul className="mt-1.5 space-y-1 text-[12px] leading-snug text-[#636366]">
             {VOID_EXCLUSIONS.map((item) => (
               <li key={item} className="flex items-start gap-1.5">
                 <XCircle
                   aria-hidden="true"
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D9232D]"
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF3B30]"
                 />
                 <span>{item}</span>
               </li>

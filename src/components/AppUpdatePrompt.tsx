@@ -5,7 +5,6 @@ import { useAppUpdate } from '../hooks/useAppUpdate';
 import { useApkInstaller } from '../hooks/useApkInstaller';
 import { sanitizeUrl } from '../lib/security';
 import { getAppUpdateSheetMotion } from '../lib/appUpdateMotion';
-import { VignetteBarBackdrop } from './VignetteBarBackdrop';
 
 /** Bottom-sheet that tells Android users a new APK is available. Downloads & installs inside the app (APK 1.1.59+). */
 export const AppUpdatePrompt = () => {
@@ -76,16 +75,14 @@ export const AppUpdatePrompt = () => {
                 ? { type: 'spring', stiffness: 360, damping: 28, mass: 0.8 }
                 : { duration: 0 }
             }
-            className="w-full max-w-md overflow-hidden rounded-t-[28px] border border-slate-200/80 bg-white shadow-[0_24px_60px_-16px_rgba(9,8,8,0.55)] sm:rounded-[28px]"
+            className="ios-glass-sheet w-full max-w-md overflow-hidden rounded-t-[28px] sm:rounded-[28px] text-[#1C1C1E]"
           >
-            {/* Signature Dark Obsidian Header Band */}
-            <div className="relative isolate overflow-hidden bg-[#090808] px-5 pb-5 pt-3 text-white sm:pt-4">
-              <VignetteBarBackdrop variant="top" />
-
+            {/* Apple iOS Classic Glass Header Band */}
+            <div className="ios-glass-bar relative isolate overflow-hidden px-5 pb-5 pt-3 text-[#1C1C1E] sm:pt-4">
               {/* Mobile Drag Handle Affordance */}
               <div
                 aria-hidden="true"
-                className="relative z-10 mx-auto mb-3.5 h-1 w-10 rounded-full bg-white/25 sm:hidden"
+                className="relative z-10 mx-auto mb-3.5 h-1 w-10 rounded-full bg-[#C7C7CC] sm:hidden"
               />
 
               <div className="relative z-10 flex items-center gap-3.5">
@@ -99,7 +96,7 @@ export const AppUpdatePrompt = () => {
                         ? { duration: 2.8, repeat: Infinity, ease: 'easeInOut' }
                         : { duration: 0 }
                     }
-                    className="absolute inset-0 rounded-2xl bg-[#D9232D]/35 blur-[6px]"
+                    className="absolute inset-0 rounded-2xl bg-[#007AFF]/25 blur-[6px]"
                   />
                   <motion.div
                     animate={sheetMotion.emblemAnimate}
@@ -108,24 +105,24 @@ export const AppUpdatePrompt = () => {
                         ? { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
                         : { duration: 0 }
                     }
-                    className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-br from-[#D9232D] to-[#a6161f] text-white shadow-[0_10px_22px_-8px_rgba(217,35,45,0.75)]"
+                    className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#007AFF] to-[#5856D6] text-white shadow-[0_10px_22px_-8px_rgba(0,122,255,0.55)]"
                   >
                     <Rocket className="h-5 w-5" />
                   </motion.div>
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-semibold tracking-wide text-white/70 tabular-nums">
+                  <p className="text-[11px] font-semibold tracking-wide text-[#636366] tabular-nums">
                     Rofik Godi Center · version {update.versionName}
                   </p>
                   <h2
                     id="app-update-title"
-                    className="mt-0.5 font-display text-lg font-extrabold tracking-[-0.01em] text-white"
+                    className="mt-0.5 font-display text-lg font-extrabold tracking-[-0.01em] text-[#1C1C1E]"
                   >
                     {update.title || 'New update available'}
                   </h2>
                   {required && (
-                    <p className="mt-0.5 text-[11px] font-semibold text-rose-300">
+                    <p className="mt-0.5 text-[11px] font-semibold text-[#FF3B30]">
                       Required release · Install to continue
                     </p>
                   )}

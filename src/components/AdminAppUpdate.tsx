@@ -238,16 +238,16 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
   return (
     <section className="space-y-5">
       {/* Page Intro Header */}
-      <div className="rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:px-5 sm:py-4">
+      <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold tracking-[0.04em] text-[#D9232D]">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
               Android distribution
             </p>
-            <h2 className="mt-0.5 font-display text-lg font-extrabold tracking-tight text-slate-950 md:text-xl">
+            <h2 className="mt-0.5 text-[24px] font-bold tracking-[-0.025em] text-[#1C1C1E] sm:text-[28px]">
               App Update Manager
             </h2>
-            <p className="mt-1 max-w-2xl text-xs font-medium leading-relaxed text-slate-500">
+            <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-[#6E6E73]">
               Drop a signed APK to auto-fill version metadata, monitor upload progress, and ship an over-the-air update prompt to installed Android devices.
             </p>
           </div>
@@ -255,7 +255,7 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
             type="button"
             onClick={() => void loadLiveRelease(true)}
             disabled={loadingLive || busy}
-            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:opacity-50 sm:self-auto whitespace-nowrap"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-[#007AFF]/10 px-4 py-2 text-[13px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15 disabled:opacity-50 sm:self-auto whitespace-nowrap"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loadingLive ? 'animate-spin' : ''}`} />
             Refresh live status
@@ -265,17 +265,17 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
         {/* Primary Column: Release Composer & Upload Pipeline */}
-        <div className="rounded-2xl border border-slate-200/85 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] lg:col-span-7">
-          <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+        <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] lg:col-span-7">
+          <div className="flex items-center justify-between gap-3 border-b border-[#E5E5EA] pb-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-red-50 text-[#D9232D]">
+              <div className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center bg-[#007AFF] text-white">
                 <Rocket className="h-4 w-4" />
               </div>
               <div>
-                <h3 className="font-display text-base font-extrabold text-slate-950">
+                <h3 className="text-[16px] font-bold text-[#1C1C1E]">
                   Publish new Android update
                 </h3>
-                <p className="text-[11px] font-medium text-slate-500">
+                <p className="text-[12px] text-[#6E6E73]">
                   Version name and code populate automatically when an APK is chosen.
                 </p>
               </div>
@@ -296,7 +296,7 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                   <button
                     type="button"
                     onClick={clearSelectedFile}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 transition hover:text-[#D9232D]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF3B30] transition hover:opacity-80"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Clear file
@@ -317,12 +317,12 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                   const dropped = e.dataTransfer.files?.[0];
                   void handleApkSelection(dropped);
                 }}
-                className={`relative rounded-xl border-2 border-dashed transition-colors ${
+                className={`relative rounded-2xl border-2 border-dashed transition-colors ${
                   dragActive
-                    ? 'border-[#D9232D] bg-red-50/70'
+                    ? 'border-[#007AFF] bg-[#007AFF]/10'
                     : file
-                      ? 'border-slate-200 bg-slate-50/80'
-                      : 'border-slate-300 bg-slate-50/60 hover:border-[#D9232D]/60 hover:bg-red-50/25'
+                      ? 'border-[#E5E5EA] bg-[#F2F2F7]/70'
+                      : 'border-[#007AFF]/35 bg-[#007AFF]/[0.03] hover:border-[#007AFF] hover:bg-[#007AFF]/[0.06]'
                 }`}
               >
                 <input
@@ -340,16 +340,16 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                     htmlFor="admin-apk-file-input"
                     className="flex cursor-pointer flex-col items-center justify-center px-4 py-5 text-center"
                   >
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-red-50 text-[#D9232D]">
+                    <span className="ios-icon-tile grid h-10 w-10 place-items-center bg-[#007AFF] text-white">
                       <UploadCloud className="h-5 w-5" />
                     </span>
-                    <span className="mt-2.5 text-sm font-bold text-slate-900">
+                    <span className="mt-2.5 text-[14px] font-semibold text-[#1C1C1E]">
                       Drop your signed APK here, or click to browse
                     </span>
-                    <span className="mt-0.5 text-xs font-medium text-slate-500">
+                    <span className="mt-0.5 text-[12px] text-[#6E6E73]">
                       .apk archive up to 50 MB · Auto-reads AndroidManifest.xml
                     </span>
-                    <span className="mt-3 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#D9232D] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#b91822]">
+                    <span className="mt-3 inline-flex min-h-10 items-center justify-center gap-2 rounded-[14px] bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6]">
                       <UploadCloud className="h-4 w-4" />
                       Choose APK file
                     </span>
@@ -358,7 +358,7 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                   <div className="p-4">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex min-w-0 items-center gap-3">
-                        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-[#D9232D] ring-1 ring-slate-200">
+                        <div className="ios-icon-tile grid h-10 w-10 shrink-0 place-items-center bg-[#007AFF] text-white">
                           {readingMetadata ? (
                             <Loader2 className="h-5 w-5 animate-spin" />
                           ) : (
@@ -366,15 +366,15 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                           )}
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-bold text-slate-900" title={file?.name}>
+                          <p className="truncate text-[14px] font-semibold text-[#1C1C1E]" title={file?.name}>
                             {file?.name || 'Inspecting APK…'}
                           </p>
-                          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs font-medium text-slate-500 tabular-nums">
+                          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12px] text-[#6E6E73] tabular-nums">
                             <span>{formatApkBytes(file?.size ?? 0)}</span>
                             {metadata?.packageName && (
                               <>
                                 <span aria-hidden="true">·</span>
-                                <span className="font-mono text-[11px] text-slate-600">{metadata.packageName}</span>
+                                <span className="font-mono text-[11px] text-[#6E6E73]">{metadata.packageName}</span>
                               </>
                             )}
                             {metadata?.targetSdkVersion && (
@@ -389,7 +389,7 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
 
                       <label
                         htmlFor="admin-apk-file-input"
-                        className={`inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 whitespace-nowrap ${
+                        className={`inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2 text-[12px] font-semibold text-[#007AFF] ring-1 ring-black/[0.08] transition hover:bg-[#F2F2F7] whitespace-nowrap ${
                           busy ? 'pointer-events-none opacity-50' : ''
                         }`}
                       >
@@ -399,14 +399,14 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
 
                     {/* Manifest Extraction Processing Bar */}
                     {readingMetadata && (
-                      <div className="mt-3 border-t border-slate-200/80 pt-3" role="status" aria-live="polite">
-                        <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600">
+                      <div className="mt-3 border-t border-[#E5E5EA] pt-3" role="status" aria-live="polite">
+                        <div className="flex items-center justify-between text-[11px] font-semibold text-[#6E6E73]">
                           <span>Reading AndroidManifest.xml &amp; extracting version…</span>
                           <span className="font-mono tabular-nums">{parseProgress}%</span>
                         </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E5EA]">
                           <div
-                            className="h-full rounded-full bg-[#D9232D] transition-[width] duration-150 ease-out"
+                            className="h-full rounded-full bg-[#007AFF] transition-[width] duration-150 ease-out"
                             style={{ width: `${parseProgress}%` }}
                           />
                         </div>
@@ -458,19 +458,19 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                   disabled={busy}
                   onChange={(e) => setVersionName(e.target.value)}
                   placeholder="1.1.59"
-                  className="mt-1.5 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 font-mono text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:border-[#D9232D] focus:outline-none focus:ring-2 focus:ring-[#D9232D]/15 read-only:bg-slate-50 read-only:text-slate-700"
+                  className="mt-1.5 min-h-11 w-full rounded-xl bg-[#F2F2F7] px-3.5 font-mono text-sm font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] placeholder:text-[#8E8E93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/35 read-only:opacity-80"
                 />
-                <p className="mt-1 text-[11px] font-medium text-slate-500">
+                <p className="mt-1 text-[11px] text-[#6E6E73]">
                   {fieldsLocked ? 'Auto-filled from APK manifest' : 'Matches android:versionName'}
                 </p>
               </div>
 
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <label htmlFor="apk-version-code" className="text-xs font-bold text-slate-700">
+                  <label htmlFor="apk-version-code" className="text-xs font-semibold text-[#1C1C1E]">
                     Version code (must be higher)
                   </label>
-                  <span className="text-[11px] font-medium text-slate-500 tabular-nums">
+                  <span className="text-[11px] font-medium text-[#6E6E73] tabular-nums">
                     Live: {liveVersionCode}
                   </span>
                 </div>
@@ -482,19 +482,19 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                   onChange={(e) => setVersionCode(e.target.value.replace(/\D/g, ''))}
                   inputMode="numeric"
                   placeholder={String(liveVersionCode + 1)}
-                  className={`mt-1.5 min-h-11 w-full rounded-xl border bg-white px-3.5 font-mono text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 read-only:bg-slate-50 ${
+                  className={`mt-1.5 min-h-11 w-full rounded-xl bg-[#F2F2F7] px-3.5 font-mono text-sm font-semibold tabular-nums focus:bg-white focus:outline-none focus:ring-2 read-only:opacity-80 ${
                     versionCode && !validation.isHigherThanLive
-                      ? 'border-rose-300 text-rose-700 focus:border-rose-500 focus:ring-rose-500/15'
-                      : 'border-slate-200 text-slate-900 focus:border-[#D9232D] focus:ring-[#D9232D]/15'
+                      ? 'text-[#D70015] ring-1 ring-[#FF3B30]/40 focus:ring-[#FF3B30]/35'
+                      : 'text-[#1C1C1E] ring-1 ring-black/[0.05] focus:ring-[#007AFF]/35'
                   }`}
                 />
                 <p
                   className={`mt-1 text-[11px] font-medium tabular-nums ${
                     versionCode && !validation.isHigherThanLive
-                      ? 'text-rose-600'
+                      ? 'text-[#FF3B30]'
                       : validation.isHigherThanLive
-                        ? 'text-emerald-700'
-                        : 'text-slate-500'
+                        ? 'text-[#248A3D]'
+                        : 'text-[#6E6E73]'
                   }`}
                 >
                   {versionCode
@@ -509,10 +509,10 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
             {/* Release Notes */}
             <div>
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor="apk-release-notes" className="text-xs font-bold text-slate-700">
+                <label htmlFor="apk-release-notes" className="text-xs font-semibold text-[#1C1C1E]">
                   What&apos;s new (one line each)
                 </label>
-                <span className="text-[11px] font-medium text-slate-500 tabular-nums">
+                <span className="text-[11px] font-medium text-[#6E6E73] tabular-nums">
                   {parsedNotes.length} {parsedNotes.length === 1 ? 'highlight' : 'highlights'}
                 </span>
               </div>
@@ -523,24 +523,24 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                 onChange={(e) => setNotes(e.target.value)}
                 rows={3}
                 placeholder={'Faster catalog & seat cover previews\nSmoother checkout and order tracking'}
-                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[#D9232D] focus:outline-none focus:ring-2 focus:ring-[#D9232D]/15"
+                className="mt-1.5 w-full rounded-xl bg-[#F2F2F7] p-3 text-sm leading-relaxed text-[#1C1C1E] ring-1 ring-black/[0.05] placeholder:text-[#8E8E93] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#007AFF]/35"
               />
             </div>
 
             {/* Force Update Toggle */}
-            <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border border-slate-200/90 bg-slate-50/70 p-3.5 transition hover:border-slate-300">
+            <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl bg-[#F2F2F7] p-3.5 transition hover:bg-[#E5E5EA]/70">
               <input
                 type="checkbox"
                 checked={force}
                 disabled={busy}
                 onChange={(e) => setForce(e.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#D9232D]"
+                className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#007AFF]"
               />
               <div className="min-w-0">
-                <span className="block text-sm font-bold text-slate-900">
+                <span className="block text-[14px] font-semibold text-[#1C1C1E]">
                   Force update (hide the &ldquo;Later&rdquo; button)
                 </span>
-                <span className="mt-0.5 block text-xs font-medium text-slate-500">
+                <span className="mt-0.5 block text-[12px] text-[#6E6E73]">
                   Enable for critical fixes so customers on older versions must install before continuing.
                 </span>
               </div>
@@ -551,23 +551,23 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
               <div
                 role="status"
                 aria-live="polite"
-                className="rounded-xl border border-slate-200 bg-slate-50/95 p-3.5"
+                className="rounded-2xl bg-[#F2F2F7] p-3.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
                     {uploadStage === 'done' ? (
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34C759]" />
                     ) : (
-                      <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#D9232D]" />
+                      <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#007AFF]" />
                     )}
-                    <span className="truncate text-xs font-bold text-slate-900">
+                    <span className="truncate text-xs font-semibold text-[#1C1C1E]">
                       {uploadStage === 'validating' && 'Preparing APK package…'}
                       {uploadStage === 'uploading' && 'Uploading APK to Supabase Storage…'}
                       {uploadStage === 'publishing' && 'Publishing release & cleaning old APKs…'}
                       {uploadStage === 'done' && 'Release published successfully'}
                     </span>
                   </div>
-                  <span className="shrink-0 font-mono text-xs font-bold text-slate-900 tabular-nums">
+                  <span className="shrink-0 font-mono text-xs font-semibold text-[#1C1C1E] tabular-nums">
                     {uploadProgress.percent}%
                   </span>
                 </div>
@@ -578,19 +578,19 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                   aria-valuemax={100}
                   aria-valuenow={uploadProgress.percent}
                   aria-label="APK upload progress"
-                  className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200"
+                  className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E5E5EA]"
                 >
                   <div
                     className={`h-full rounded-full transition-[width] duration-200 ease-out ${
                       uploadStage === 'done'
-                        ? 'bg-emerald-600'
-                        : 'bg-gradient-to-r from-[#D9232D] via-[#ef4444] to-[#f97316] skeleton-shimmer'
+                        ? 'bg-[#34C759]'
+                        : 'bg-[#007AFF] skeleton-shimmer'
                     }`}
                     style={{ width: `${uploadProgress.percent}%` }}
                   />
                 </div>
 
-                <div className="mt-2.5 grid grid-cols-3 gap-2 border-t border-slate-200/75 pt-2 text-[11px] font-medium tabular-nums">
+                <div className="mt-2.5 grid grid-cols-3 gap-2 border-t border-[#E5E5EA] pt-2 text-[11px] font-medium tabular-nums">
                   {[
                     { key: 'validating', label: '1. Validate APK', done: uploadStage !== 'validating', active: uploadStage === 'validating' },
                     { key: 'uploading', label: '2. Upload binary', done: uploadStage === 'publishing' || uploadStage === 'done', active: uploadStage === 'uploading' },
@@ -600,10 +600,10 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                       key={step.key}
                       className={`flex items-center gap-1 truncate ${
                         step.done
-                          ? 'font-semibold text-emerald-700'
+                          ? 'font-semibold text-[#248A3D]'
                           : step.active
-                            ? 'font-bold text-[#D9232D]'
-                            : 'text-slate-400'
+                            ? 'font-semibold text-[#007AFF]'
+                            : 'text-[#8E8E93]'
                       }`}
                     >
                       {step.done ? (
@@ -618,7 +618,7 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                   ))}
                 </div>
 
-                <p className="mt-1.5 text-[11px] font-medium text-slate-500 tabular-nums">
+                <p className="mt-1.5 text-[11px] text-[#6E6E73] tabular-nums">
                   {uploadProgress.total > 0
                     ? `${formatApkBytes(uploadProgress.loaded)} / ${formatApkBytes(uploadProgress.total)} transferred`
                     : 'Starting upload…'}
@@ -632,7 +632,7 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                 type="button"
                 disabled={!validation.valid || busy || readingMetadata}
                 onClick={() => void publish()}
-                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#D9232D] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#b91822] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[#007AFF] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {busy ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -766,39 +766,39 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
               </span>
             </div>
 
-            <div className="mt-3.5 rounded-2xl bg-slate-900/95 p-3.5">
-              <div className="overflow-hidden rounded-2xl bg-white shadow-lg">
-                <div className="bg-[#090808] px-4 py-3.5 text-white">
+            <div className="mt-3.5 rounded-2xl bg-[#F2F2F7] p-3.5 ring-1 ring-black/[0.05]">
+              <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
+                <div className="border-b border-[#E5E5EA] bg-[#F2F2F7]/80 px-4 py-3.5 text-[#1C1C1E]">
                   <div className="flex items-center gap-3">
-                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-gradient-to-br from-[#D9232D] to-[#a6161f] text-white">
+                    <div className="ios-icon-tile grid h-10 w-10 shrink-0 place-items-center bg-[#007AFF] text-white">
                       <Rocket className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[11px] font-semibold text-white/70 tabular-nums">
+                      <p className="text-[11px] font-medium text-[#6E6E73] tabular-nums">
                         Rofik Godi Center · version {previewVersion}
                       </p>
-                      <p className="text-sm font-extrabold text-white">New update available</p>
+                      <p className="text-[15px] font-bold text-[#1C1C1E]">New update available</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="p-3.5">
-                  <ul className="space-y-1.5 rounded-xl border border-slate-200/80 bg-slate-50/85 p-3 text-xs leading-snug text-slate-700">
+                  <ul className="space-y-1.5 rounded-xl bg-[#F2F2F7] p-3 text-xs leading-snug text-[#1C1C1E]">
                     {previewNotes.map((line, index) => (
                       <li key={`${line}-${index}`} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D9232D]" />
-                        <span className={parsedNotes.length === 0 ? 'text-slate-400' : ''}>{line}</span>
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#007AFF]" />
+                        <span className={parsedNotes.length === 0 ? 'text-[#8E8E93]' : ''}>{line}</span>
                       </li>
                     ))}
                   </ul>
 
                   <div className="mt-3 flex gap-2">
                     {!force && (
-                      <span className="flex min-h-10 flex-1 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-bold text-slate-700">
+                      <span className="flex min-h-10 flex-1 items-center justify-center rounded-[12px] bg-[#F2F2F7] text-xs font-semibold text-[#1C1C1E]">
                         Later
                       </span>
                     )}
-                    <span className="flex min-h-10 flex-[1.4] items-center justify-center gap-1.5 rounded-xl bg-[#D9232D] text-xs font-bold text-white">
+                    <span className="flex min-h-10 flex-[1.4] items-center justify-center gap-1.5 rounded-[12px] bg-[#007AFF] text-xs font-semibold text-white">
                       <Download className="h-3.5 w-3.5" />
                       Update now
                     </span>

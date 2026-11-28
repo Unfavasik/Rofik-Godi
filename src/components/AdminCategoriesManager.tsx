@@ -179,31 +179,30 @@ export function AdminCategoriesManager({ products, notify }: Props) {
 
   return (
     <section className="space-y-4">
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200/85 bg-gradient-to-br from-white via-white to-rose-50/35 p-3.5 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.08)] sm:p-4">
+      <div className="overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200/70 bg-red-50/80 px-2 py-0.5 text-[9.5px] font-black uppercase tracking-[0.14em] text-[#D9232D]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D9232D]" />
+            <p className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
               Catalog structure
-            </span>
-            <h2 className="mt-1.5 font-display text-lg font-black tracking-tight text-slate-900 md:text-xl">
+            </p>
+            <h2 className="mt-0.5 text-[24px] font-bold tracking-[-0.025em] text-[#1C1C1E] sm:text-[28px]">
               Categories
             </h2>
-            <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+            <p className="mt-1 text-[13px] text-[#6E6E73]">
               Create, organize, and customize storefront product categories and thumbnails.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700 shadow-2xs tabular-nums">
+            <span className="rounded-full bg-[#F2F2F7] px-3 py-1.5 text-[12px] font-semibold text-[#1C1C1E] tabular-nums">
               {categories.length} {categories.length === 1 ? 'category' : 'categories'}
             </span>
             <button
               type="button"
               onClick={() => void refresh()}
               aria-label="Refresh categories"
-              className="grid size-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:border-red-200 hover:bg-red-50/40 hover:text-[#D9232D]"
+              className="grid size-9 place-items-center rounded-full bg-[#F2F2F7] text-[#007AFF] transition hover:bg-[#E5E5EA]"
             >
-              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-[#D9232D]' : ''}`} />
+              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-[#007AFF]' : ''}`} />
             </button>
           </div>
         </div>
@@ -218,59 +217,59 @@ export function AdminCategoriesManager({ products, notify }: Props) {
       )}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr] lg:items-start">
-        <div className="min-w-0 rounded-2xl border border-slate-200/85 bg-white p-3.5 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)] sm:p-4">
-          <div className="mb-3 flex items-center gap-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#D9232D] to-[#991B1B] text-white shadow-sm shadow-red-500/20">
+        <div className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <div className="mb-3.5 flex items-center gap-2.5">
+            <span className="ios-icon-tile grid size-8 shrink-0 place-items-center bg-[#007AFF] text-white">
               <Plus className="h-4 w-4" />
             </span>
             <div>
-              <h3 className="font-display text-sm font-extrabold leading-tight text-slate-900">
+              <h3 className="text-[15px] font-bold leading-tight text-[#1C1C1E]">
                 Add a New Category
               </h3>
-              <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+              <p className="mt-0.5 text-[12px] text-[#6E6E73]">
                 Create a storefront category with name and image.
               </p>
             </div>
           </div>
           <div className="space-y-3">
             <label className="block">
-              <span className="mb-1 block text-[11px] font-bold text-slate-800">
-                Category Name <b className="text-[#D9232D]">*</b>
+              <span className="mb-1 block text-[12px] font-semibold text-[#1C1C1E]">
+                Category Name <b className="text-[#FF3B30]">*</b>
               </span>
               <input
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 placeholder="Category name"
                 maxLength={80}
-                className="min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-base font-semibold text-slate-800 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-[#D9232D] focus:bg-white focus:ring-2 focus:ring-red-100 sm:text-xs"
+                className="min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-base font-medium text-[#1C1C1E] outline-none ring-1 ring-black/[0.05] transition placeholder:font-normal placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px]"
               />
             </label>
             <label className="block">
-              <span className="mb-1 block text-[11px] font-bold text-slate-800">
-                Description <span className="font-normal text-slate-400">(Optional)</span>
+              <span className="mb-1 block text-[12px] font-semibold text-[#1C1C1E]">
+                Description <span className="font-normal text-[#8E8E93]">(Optional)</span>
               </span>
               <input
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder="Short description"
                 maxLength={140}
-                className="min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-base font-semibold text-slate-800 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-[#D9232D] focus:bg-white focus:ring-2 focus:ring-red-100 sm:text-xs"
+                className="min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-base font-medium text-[#1C1C1E] outline-none ring-1 ring-black/[0.05] transition placeholder:font-normal placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px]"
               />
             </label>
             <div>
-              <p className="mb-1 text-[11px] font-bold text-slate-800">
-                Category Image <span className="font-normal text-slate-400">(Optional)</span>
+              <p className="mb-1 text-[12px] font-semibold text-[#1C1C1E]">
+                Category Image <span className="font-normal text-[#8E8E93]">(Optional)</span>
               </p>
               <button
                 type="button"
                 onClick={() => createImageInputRef.current?.click()}
-                className="flex min-h-[72px] w-full flex-col items-center justify-center rounded-xl border border-dashed border-red-200 bg-red-50/20 px-3 py-2.5 text-center transition hover:border-[#D9232D] hover:bg-red-50/50"
+                className="flex min-h-[76px] w-full flex-col items-center justify-center rounded-xl border border-dashed border-[#007AFF]/40 bg-[#007AFF]/[0.04] px-3 py-3 text-center transition hover:border-[#007AFF] hover:bg-[#007AFF]/[0.08]"
               >
-                <ImagePlus className="h-5 w-5 text-[#D9232D]" />
-                <span className="mt-1 text-[11px] font-bold text-slate-700">
+                <ImagePlus className="h-5 w-5 text-[#007AFF]" />
+                <span className="mt-1 text-[12px] font-semibold text-[#1C1C1E]">
                   {imageFile?.name || 'Tap to upload image'}
                 </span>
-                <span className="text-[10px] font-medium text-slate-400">
+                <span className="text-[11px] text-[#8E8E93]">
                   JPG, PNG or WEBP (Max 5MB)
                 </span>
               </button>
@@ -291,9 +290,9 @@ export function AdminCategoriesManager({ products, notify }: Props) {
               type="button"
               onClick={() => void addCategory()}
               disabled={creating}
-              className="banner-cta-shine group/cta inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-[#D9232D] py-2 text-xs font-extrabold text-white shadow-sm shadow-red-600/20 transition hover:bg-red-700 hover:shadow-md active:scale-[0.98] disabled:cursor-wait disabled:opacity-60"
+              className="group/cta inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-[14px] bg-[#007AFF] py-2.5 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] disabled:cursor-wait disabled:opacity-60"
             >
-              {creating ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:scale-110" />}
+              {creating ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
               {creating ? 'Adding category…' : 'Add Category'}
             </button>
           </div>
@@ -332,27 +331,27 @@ export function AdminCategoriesManager({ products, notify }: Props) {
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100 overflow-visible rounded-2xl border border-slate-200/85 bg-white px-3.5 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)] sm:px-4">
+            <div className="divide-y divide-[#E5E5EA] overflow-visible rounded-2xl bg-white px-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               {categories.map((category) => {
                 const productCount = products.filter((product) => product.category === category.key).length;
                 const editing = editingId === category.id;
                 return (
                   <div
                     key={category.id}
-                    className={`py-2.5 transition-colors ${category.isActive ? '' : 'bg-rose-50/40'}`}
+                    className={`py-3 transition-colors ${category.isActive ? '' : 'opacity-70'}`}
                   >
                     {editing ? (
                       <div className="space-y-2.5">
                         <div className="flex items-center gap-2">
-                          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-red-50 text-[#D9232D]">
+                          <span className="ios-icon-tile grid size-7 shrink-0 place-items-center bg-[#007AFF] text-white">
                             <Pencil className="h-3.5 w-3.5" />
                           </span>
-                          <p className="flex-1 text-xs font-extrabold text-slate-900">Edit Category</p>
+                          <p className="flex-1 text-[13px] font-bold text-[#1C1C1E]">Edit Category</p>
                           <button
                             type="button"
                             onClick={() => setEditingId(null)}
                             aria-label="Cancel editing"
-                            className="grid size-8 place-items-center rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200"
+                            className="grid size-8 place-items-center rounded-full bg-[#F2F2F7] text-[#6E6E73] hover:bg-[#E5E5EA]"
                           >
                             <X className="h-3.5 w-3.5" />
                           </button>
@@ -362,7 +361,7 @@ export function AdminCategoriesManager({ products, notify }: Props) {
                           onChange={(event) => setEditName(event.target.value)}
                           maxLength={80}
                           aria-label="Category name"
-                          className="min-h-9 w-full rounded-xl border border-slate-200 px-3 py-1.5 text-base font-semibold text-slate-800 outline-none focus:border-[#D9232D] focus:ring-2 focus:ring-red-100 sm:text-xs"
+                          className="min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] outline-none ring-1 ring-black/[0.05] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px]"
                         />
                         <input
                           value={editDescription}
@@ -370,14 +369,14 @@ export function AdminCategoriesManager({ products, notify }: Props) {
                           maxLength={140}
                           placeholder="Short description (optional)"
                           aria-label="Category description"
-                          className="min-h-9 w-full rounded-xl border border-slate-200 px-3 py-1.5 text-base font-medium text-slate-800 outline-none placeholder:font-normal placeholder:text-slate-400 focus:border-[#D9232D] focus:ring-2 focus:ring-red-100 sm:text-xs"
+                          className="min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] outline-none ring-1 ring-black/[0.05] placeholder:font-normal placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px]"
                         />
                         <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
                           <button
                             type="button"
                             onClick={() => editImageInputRef.current?.click()}
                             disabled={uploadingId === category.id}
-                            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-red-50 px-3 py-1.5 text-xs font-extrabold text-[#D9232D] transition hover:bg-red-100 disabled:opacity-60"
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-[#007AFF]/10 px-3 py-1.5 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15 disabled:opacity-60"
                           >
                             {uploadingId === category.id ? (
                               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -390,7 +389,7 @@ export function AdminCategoriesManager({ products, notify }: Props) {
                             type="button"
                             onClick={() => void saveEdit(category)}
                             disabled={savingId === category.id}
-                            className="banner-cta-shine inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#D9232D] px-3 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-red-700 active:scale-[0.98] disabled:opacity-60"
+                            className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-[12px] bg-[#007AFF] px-3.5 py-1.5 text-[13px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-60"
                           >
                             {savingId === category.id ? (
                               <Loader2 className="h-3.5 w-3.5 animate-spin" />

@@ -1,42 +1,33 @@
 import React from 'react';
 
 // Keep this local and optimized so startup does not wait on a remote image.
-const WELCOME_IMAGE = '/images/rofiq-splash.webp';
 const APP_ICON = '/images/rofik-center-splash.webp';
 
 export const SplashScreen: React.FC = () => (
   <div
-    className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#D9232D] select-none"
+    className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#F2F2F7] text-[#1C1C1E] select-none font-sans antialiased"
     data-purpose="splash-screen"
     aria-label="Loading Rofik Godi Center"
     role="status"
     aria-live="polite"
   >
-    <img
-      src={WELCOME_IMAGE}
-      alt=""
-      loading="eager"
-      decoding="async"
-      fetchPriority="high"
-      className="absolute inset-0 h-full w-full scale-[1.18] object-cover object-top opacity-80"
-      draggable={false}
-    />
-    <div className="absolute inset-0 bg-[#6b0a1a]/45" aria-hidden="true" />
-    <div className="relative z-10 text-center text-white">
-      <img
-        src={APP_ICON}
-        alt=""
-        width={112}
-        height={112}
-        loading="eager"
-        decoding="async"
-        className="mx-auto mb-4 h-28 w-28 object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.28)]"
-        draggable={false}
-      />
-      <p className="text-sm font-semibold tracking-[0.18em]">ROFIK GODI CENTER</p>
-      <p className="mt-1 text-xs text-white/75">Loading your ride essentials</p>
+    <div className="relative z-10 flex flex-col items-center px-6 text-center">
+      <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-[24px] bg-white p-3 ring-1 ring-black/[0.06] shadow-[0_6px_20px_-8px_rgba(0,0,0,0.12)]">
+        <img
+          src={APP_ICON}
+          alt=""
+          width={80}
+          height={80}
+          loading="eager"
+          decoding="async"
+          className="h-full w-full object-contain"
+          draggable={false}
+        />
+      </div>
+      <p className="text-[17px] font-bold tracking-[-0.015em] text-[#1C1C1E]">Rofik Godi Centre</p>
+      <p className="mt-1 text-[13px] font-medium text-[#6E6E73]">Loading your ride essentials</p>
 
-      <div className="loader mx-auto mt-5" aria-hidden="true">
+      <div className="loader mx-auto mt-4" aria-hidden="true">
         <svg id="cloud" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
           <defs>
             <filter id="roundness">

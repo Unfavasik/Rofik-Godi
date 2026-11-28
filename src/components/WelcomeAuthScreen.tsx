@@ -40,12 +40,12 @@ export const WelcomeAuthScreen: React.FC<WelcomeAuthScreenProps> = ({
   ];
 
   return (
-    <div className="min-h-screen w-full bg-white flex flex-col justify-between p-5 max-w-[440px] mx-auto select-none font-sans animate-fade-in">
-      {/* Top Header Row with Skip Button (Matching Image 2) */}
+    <div className="min-h-screen w-full bg-[#F2F2F7] flex flex-col justify-between p-5 max-w-[440px] mx-auto select-none font-sans text-[#1C1C1E] antialiased animate-fade-in">
+      {/* Top Header Row with Skip Button */}
       <div className="flex justify-end items-center pt-2">
         <button
           onClick={onContinueGuest}
-          className="text-xs font-bold text-gray-500 hover:text-gray-900 px-3 py-1 rounded-full hover:bg-gray-100 transition-all active:scale-95"
+          className="text-[15px] font-normal text-[#007AFF] hover:opacity-75 px-3 py-1 rounded-full transition-all active:scale-95"
         >
           Skip
         </button>
@@ -53,43 +53,43 @@ export const WelcomeAuthScreen: React.FC<WelcomeAuthScreenProps> = ({
 
       {/* Main Hero Header */}
       <div className="space-y-1.5 mt-2">
-        <h1 className="text-[28px] sm:text-[32px] font-extrabold text-gray-950 tracking-tight leading-[1.15]">
+        <h1 className="text-[28px] sm:text-[32px] font-bold text-[#1C1C1E] tracking-[-0.025em] leading-[1.12]">
           Welcome to <br />
-          <span className="text-[#D9232D]">Rofik Godi</span> Centre
+          <span className="text-[#007AFF]">Rofik Godi</span> Centre
         </h1>
-        <p className="text-[13.5px] text-gray-500 font-normal leading-relaxed">
+        <p className="text-[14px] text-[#6E6E73] font-normal leading-relaxed">
           Premium seat covers for bike, toto and more.
         </p>
 
-        {/* 3 Value Proposition Badges (Matching Image 2) */}
+        {/* 3 Value Proposition Badges */}
         <div className="grid grid-cols-3 gap-2.5 pt-3">
-          <div className="bg-[#FAF9FB] border border-gray-100/90 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)]">
-            <div className="w-8 h-8 rounded-full bg-[#FEECEC] flex items-center justify-center text-[#EF4444] mb-1.5">
-              <Shield className="w-4 h-4 fill-[#EF4444]/20 stroke-[2.2]" />
+          <div className="bg-white ring-1 ring-black/[0.05] rounded-2xl p-3 flex flex-col items-center text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div className="ios-icon-tile w-8 h-8 rounded-[8px] bg-[#007AFF] flex items-center justify-center text-white mb-1.5">
+              <Shield className="w-4 h-4 stroke-[2.2]" />
             </div>
-            <span className="text-[11.5px] font-bold text-gray-900 leading-none">Durable</span>
-            <span className="text-[9.5px] text-gray-400 mt-0.5">Quality</span>
+            <span className="text-[12px] font-semibold text-[#1C1C1E] leading-none">Durable</span>
+            <span className="text-[10.5px] text-[#6E6E73] mt-0.5">Quality</span>
           </div>
 
-          <div className="bg-[#FAF9FB] border border-gray-100/90 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)]">
-            <div className="w-8 h-8 rounded-full bg-[#FEECEC] flex items-center justify-center text-[#EF4444] mb-1.5">
-              <Truck className="w-4 h-4 fill-[#EF4444]/20 stroke-[2.2]" />
+          <div className="bg-white ring-1 ring-black/[0.05] rounded-2xl p-3 flex flex-col items-center text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div className="ios-icon-tile w-8 h-8 rounded-[8px] bg-[#34C759] flex items-center justify-center text-white mb-1.5">
+              <Truck className="w-4 h-4 stroke-[2.2]" />
             </div>
-            <span className="text-[11.5px] font-bold text-gray-900 leading-none">Local</span>
-            <span className="text-[9.5px] text-gray-400 mt-0.5">Service</span>
+            <span className="text-[12px] font-semibold text-[#1C1C1E] leading-none">Local</span>
+            <span className="text-[10.5px] text-[#6E6E73] mt-0.5">Service</span>
           </div>
 
-          <div className="bg-[#FAF9FB] border border-gray-100/90 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)]">
-            <div className="w-8 h-8 rounded-full bg-[#FEECEC] flex items-center justify-center text-[#EF4444] mb-1.5">
-              <Star className="w-4 h-4 fill-[#EF4444]/20 stroke-[2.2]" />
+          <div className="bg-white ring-1 ring-black/[0.05] rounded-2xl p-3 flex flex-col items-center text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div className="ios-icon-tile w-8 h-8 rounded-[8px] bg-[#FF9500] flex items-center justify-center text-white mb-1.5">
+              <Star className="w-4 h-4 stroke-[2.2]" />
             </div>
-            <span className="text-[11.5px] font-bold text-gray-900 leading-none">Trusted</span>
-            <span className="text-[9.5px] text-gray-400 mt-0.5">Store</span>
+            <span className="text-[12px] font-semibold text-[#1C1C1E] leading-none">Trusted</span>
+            <span className="text-[10.5px] text-[#6E6E73] mt-0.5">Store</span>
           </div>
         </div>
       </div>
 
-      {/* Center Showcase Visual with Dual-Tone Seat Cover & Shadow (Matching Image 2) */}
+      {/* Center Showcase Visual */}
       <div className="py-2 flex flex-col items-center">
         <motion.div
           key={activeSlide}
@@ -98,36 +98,34 @@ export const WelcomeAuthScreen: React.FC<WelcomeAuthScreenProps> = ({
           transition={{ duration: 0.3 }}
           className="relative w-full max-w-[280px] aspect-[1.3/1] flex items-center justify-center"
         >
-          {/* Soft background oval backdrop */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-[#FDECE9]/70 via-[#FDF5F3]/50 to-transparent rounded-[40px] transform rotate-1 scale-95" />
+          <div className="absolute inset-0 bg-white ring-1 ring-black/[0.05] rounded-[32px] scale-95 shadow-[0_2px_10px_rgba(0,0,0,0.04)]" />
           <img
             src={showcaseSlides[activeSlide].image}
             alt={showcaseSlides[activeSlide].title}
-            className="w-[88%] h-auto object-contain drop-shadow-[0_16px_20px_rgba(0,0,0,0.18)] z-10 transform -rotate-3 transition-transform duration-500 hover:scale-105"
+            className="w-[82%] h-auto object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.12)] z-10 transition-transform duration-500 hover:scale-105"
           />
         </motion.div>
 
         {/* Carousel Pagination Dots */}
-        <div className="flex items-center space-x-1.5 mt-2">
+        <div className="flex items-center space-x-1.5 mt-3">
           {showcaseSlides.map((_, idx) => (
             <button
               key={idx}
               onClick={() => setActiveSlide(idx)}
               aria-label={`Slide ${idx + 1}`}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                activeSlide === idx ? 'w-5 bg-[#D9232D]' : 'w-1.5 bg-gray-200'
+                activeSlide === idx ? 'w-5 bg-[#007AFF]' : 'w-1.5 bg-[#C7C7CC]'
               }`}
             />
           ))}
         </div>
       </div>
 
-      {/* Auth Action Buttons (Matching Image 2) */}
+      {/* Auth Action Buttons */}
       <div className="space-y-2.5 pb-2">
-        {/* 1. Continue with Google */}
         <button
           onClick={onContinueGoogle}
-          className="banner-cta-shine group/cta w-full h-12 bg-gradient-to-r from-[#D9232D] via-[#E11D48] to-[#B91822] hover:brightness-105 hover:shadow-[0_8px_20px_rgba(217,35,45,0.38)] active:scale-[0.98] text-white rounded-2xl flex items-center justify-center space-x-3 shadow-[0_4px_14px_rgba(217,35,45,0.3)] transition-all font-semibold text-[14.5px]"
+          className="w-full h-12 bg-[#007AFF] hover:bg-[#0066D6] active:scale-[0.98] text-white rounded-[14px] flex items-center justify-center space-x-3 shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all font-semibold text-[15px]"
         >
           <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0">
             <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
@@ -152,56 +150,51 @@ export const WelcomeAuthScreen: React.FC<WelcomeAuthScreenProps> = ({
           <span>Continue with Google</span>
         </button>
 
-        {/* 2. Continue with Phone */}
         <button
           onClick={onContinuePhone}
-          className="w-full h-12 bg-white hover:bg-gray-50 active:scale-[0.98] text-gray-900 border border-gray-200 rounded-2xl flex items-center justify-center space-x-3 transition-all font-semibold text-[14.5px] shadow-xs"
+          className="w-full h-12 bg-white hover:bg-[#FAFAFC] active:scale-[0.98] text-[#1C1C1E] ring-1 ring-black/[0.06] rounded-[14px] flex items-center justify-center space-x-3 transition-all font-semibold text-[15px] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
         >
-          <Phone className="w-4 h-4 text-gray-700" />
+          <Phone className="w-4 h-4 text-[#007AFF]" />
           <span>Continue with Phone</span>
         </button>
 
-        {/* 3. Continue with Email */}
         <button
           onClick={onContinueEmail}
-          className="w-full h-12 bg-white hover:bg-gray-50 active:scale-[0.98] text-gray-900 border border-gray-200 rounded-2xl flex items-center justify-center space-x-3 transition-all font-semibold text-[14.5px] shadow-xs"
+          className="w-full h-12 bg-white hover:bg-[#FAFAFC] active:scale-[0.98] text-[#1C1C1E] ring-1 ring-black/[0.06] rounded-[14px] flex items-center justify-center space-x-3 transition-all font-semibold text-[15px] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
         >
-          <Mail className="w-4 h-4 text-gray-700" />
+          <Mail className="w-4 h-4 text-[#5856D6]" />
           <span>Continue with Email</span>
         </button>
 
-        {/* OR Divider */}
         <div className="flex items-center space-x-3 py-0.5">
-          <div className="flex-1 h-[1px] bg-gray-200" />
-          <span className="text-[11px] font-bold text-gray-400 tracking-wider">OR</span>
-          <div className="flex-1 h-[1px] bg-gray-200" />
+          <div className="flex-1 h-[1px] bg-[#E5E5EA]" />
+          <span className="text-[11px] font-semibold text-[#8E8E93] tracking-wider">OR</span>
+          <div className="flex-1 h-[1px] bg-[#E5E5EA]" />
         </div>
 
-        {/* 4. Continue as Guest (Matching Image 2) */}
         <button
           onClick={onContinueGuest}
-          className="w-full h-12 bg-[#FDECE9] hover:bg-[#FCD8CF] active:scale-[0.98] text-[#D9232D] rounded-2xl flex items-center justify-between px-5 transition-all font-bold text-[14px]"
+          className="w-full h-12 bg-[#007AFF]/10 hover:bg-[#007AFF]/16 active:scale-[0.98] text-[#007AFF] rounded-[14px] flex items-center justify-between px-5 transition-all font-semibold text-[15px]"
         >
           <div className="flex items-center space-x-2.5">
-            <User className="w-4 h-4 text-[#D9232D]" />
+            <User className="w-4 h-4 text-[#007AFF]" />
             <span>Continue as Guest</span>
           </div>
-          <ChevronRight className="w-4 h-4 text-[#D9232D]" />
+          <ChevronRight className="w-4 h-4 text-[#007AFF]" />
         </button>
 
-        {/* Terms and Privacy Footer Note */}
-        <p className="text-[11px] text-center text-gray-400 pt-1 leading-normal">
+        <p className="text-[11.5px] text-center text-[#8E8E93] pt-1 leading-normal">
           By continuing, you agree to our{' '}
           <button
             onClick={onOpenTerms}
-            className="text-[#D9232D] hover:underline font-medium"
+            className="text-[#007AFF] hover:underline font-medium"
           >
             Terms &amp; Conditions
           </button>{' '}
           and{' '}
           <button
             onClick={onOpenPrivacy}
-            className="text-[#D9232D] hover:underline font-medium"
+            className="text-[#007AFF] hover:underline font-medium"
           >
             Privacy Policy
           </button>

@@ -23,7 +23,7 @@ import {
 import type { Product } from '../types';
 import { InvoiceTemplate } from './InvoiceTemplate';
 import { AdminCustomerAvatar } from './AdminCustomerAvatar';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignettePageCurtain } from './VignetteBarBackdrop';
 import {
   completePickupOrderManually,
   getAdminOrderTimelineEvents,
@@ -252,7 +252,7 @@ export function AdminOrderDetails({
             <p className="mt-0.5 text-[11px] text-slate-500">Items saved with this order</p>
           </div>
           {order.items.length > 0 && (
-            <button type="button" onClick={() => setActiveTab('products')} className="inline-flex min-h-9 items-center gap-1 text-xs font-extrabold text-[#D9232D]">
+            <button type="button" onClick={() => setActiveTab('products')} className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[#007AFF]">
               View all <ChevronRight className="h-3.5 w-3.5" />
             </button>
           )}
@@ -362,37 +362,36 @@ export function AdminOrderDetails({
           initial={isDesktopLayout && !prefersReducedMotion ? { x: 24, opacity: 0.92 } : false}
           animate={{ x: 0, opacity: 1 }}
           transition={isDesktopLayout && !prefersReducedMotion ? { duration: 0.2, ease: 'easeOut' } : { duration: 0 }}
-          className="relative z-10 flex h-[100dvh] w-full max-w-[540px] flex-col overflow-hidden border-l border-slate-200 bg-[#F6F8FB] shadow-2xl max-sm:border-l-0 max-sm:shadow-none"
+          className="ios-glass-canvas relative z-10 flex h-[100dvh] w-full max-w-[540px] flex-col overflow-hidden border-l border-white/75 shadow-2xl max-sm:border-l-0 max-sm:shadow-none text-[#1C1C1E]"
         >
-          <header className="relative isolate shrink-0 overflow-hidden bg-[#090808] px-4 pt-[max(0.65rem,env(safe-area-inset-top))] pb-2.5 text-white sm:px-5">
-            <VignetteBarBackdrop variant="top" />
+          <header className="ios-glass-bar relative isolate shrink-0 overflow-hidden px-4 pt-[max(0.65rem,env(safe-area-inset-top))] pb-2.5 text-[#1C1C1E] sm:px-5">
             <div className="relative z-10 flex items-center gap-2.5">
-              <button type="button" onClick={onClose} aria-label="Back to orders" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition hover:bg-white/22 active:scale-95">
+              <button type="button" onClick={onClose} aria-label="Back to orders" className="ios-glass-pill grid h-9 w-9 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition hover:bg-white/95 active:scale-95">
                 <ArrowLeft className="h-4 w-4" />
               </button>
               <div className="min-w-0 flex-1">
-                <h2 id="admin-order-details-title" className="truncate text-sm font-black tracking-tight text-white sm:text-base">Order Details</h2>
-                <p className="mt-0.5 flex min-w-0 items-center gap-1 text-[10px] text-white/70"><span className="shrink-0 font-semibold">Order ID</span><span className="truncate font-mono font-bold text-white">#{order.orderNumber}</span></p>
+                <h2 id="admin-order-details-title" className="truncate text-sm font-extrabold tracking-tight text-[#1C1C1E] sm:text-base">Order Details</h2>
+                <p className="mt-0.5 flex min-w-0 items-center gap-1 text-[10px] text-[#636366]"><span className="shrink-0 font-semibold">Order ID</span><span className="truncate font-mono font-bold text-[#1C1C1E]">#{order.orderNumber}</span></p>
               </div>
               <StatusBadge status={order.status} />
               <details className="relative shrink-0">
-                <summary aria-label="Order actions" className="grid h-9 w-9 cursor-pointer list-none place-items-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md hover:bg-white/22 [&::-webkit-details-marker]:hidden"><MoreHorizontal className="h-4 w-4" /></summary>
-                <div className="absolute right-0 top-full z-30 mt-1.5 w-48 overflow-hidden rounded-xl border border-slate-200 bg-white p-1 text-slate-900 shadow-xl">
-                  <button type="button" onClick={() => void copyOrderNumber()} className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 text-left text-xs font-bold text-slate-700 hover:bg-slate-50"><Copy className="h-3.5 w-3.5 text-slate-400" />Copy order number</button>
-                  {order.status === 'READY_FOR_PICKUP' && <button type="button" onClick={() => void completeWithoutQr()} disabled={busyAction !== null} className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 text-left text-xs font-bold text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"><Check className="h-3.5 w-3.5" />Complete without QR</button>}
-                  {pendingPayment && <button type="button" onClick={() => void verifyPayment()} disabled={busyAction !== null} className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 text-left text-xs font-bold text-emerald-700 hover:bg-emerald-50"><CreditCard className="h-3.5 w-3.5" />Verify payment</button>}
-                  {hasInvoice && <button type="button" onClick={() => setShowInvoice(true)} className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 text-left text-xs font-bold text-emerald-700 hover:bg-emerald-50"><Printer className="h-3.5 w-3.5" />Open invoice</button>}
+                <summary aria-label="Order actions" className="ios-glass-pill grid h-9 w-9 cursor-pointer list-none place-items-center rounded-full text-[#1C1C1E] hover:bg-white/95 [&::-webkit-details-marker]:hidden"><MoreHorizontal className="h-4 w-4" /></summary>
+                <div className="absolute right-0 top-full z-30 mt-1.5 w-48 overflow-hidden rounded-2xl border border-black/[0.08] bg-white/95 p-1 text-[#1C1C1E] shadow-xl backdrop-blur-xl">
+                  <button type="button" onClick={() => void copyOrderNumber()} className="flex min-h-9 w-full items-center gap-2 rounded-xl px-2.5 text-left text-xs font-bold text-slate-700 hover:bg-slate-50"><Copy className="h-3.5 w-3.5 text-slate-400" />Copy order number</button>
+                  {order.status === 'READY_FOR_PICKUP' && <button type="button" onClick={() => void completeWithoutQr()} disabled={busyAction !== null} className="flex min-h-9 w-full items-center gap-2 rounded-xl px-2.5 text-left text-xs font-bold text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"><Check className="h-3.5 w-3.5" />Complete without QR</button>}
+                  {pendingPayment && <button type="button" onClick={() => void verifyPayment()} disabled={busyAction !== null} className="flex min-h-9 w-full items-center gap-2 rounded-xl px-2.5 text-left text-xs font-bold text-emerald-700 hover:bg-emerald-50"><CreditCard className="h-3.5 w-3.5" />Verify payment</button>}
+                  {hasInvoice && <button type="button" onClick={() => setShowInvoice(true)} className="flex min-h-9 w-full items-center gap-2 rounded-xl px-2.5 text-left text-xs font-bold text-emerald-700 hover:bg-emerald-50"><Printer className="h-3.5 w-3.5" />Open invoice</button>}
                 </div>
               </details>
             </div>
           </header>
 
-          <nav className="shrink-0 overflow-x-auto border-b border-slate-200 bg-white px-4 sm:px-5" role="tablist" aria-label="Order details sections">
+          <nav className="shrink-0 overflow-x-auto border-b border-black/[0.08] bg-white px-4 sm:px-5" role="tablist" aria-label="Order details sections">
             <div className="flex min-w-max gap-4">
               {tabs.map((tab) => (
-                <button key={tab.id} type="button" role="tab" aria-selected={activeTab === tab.id} aria-controls={`order-tab-${tab.id}`} onClick={() => setActiveTab(tab.id)} className={`relative min-h-10 px-0.5 text-xs font-extrabold transition-colors ${activeTab === tab.id ? 'text-[#D9232D]' : 'text-slate-500 hover:text-slate-800'}`}>
+                <button key={tab.id} type="button" role="tab" aria-selected={activeTab === tab.id} aria-controls={`order-tab-${tab.id}`} onClick={() => setActiveTab(tab.id)} className={`relative min-h-10 px-0.5 text-xs font-semibold transition-colors ${activeTab === tab.id ? 'text-[#007AFF]' : 'text-[#8E8E93] hover:text-[#1C1C1E]'}`}>
                   {tab.label}
-                  {activeTab === tab.id && <motion.span layoutId={prefersReducedMotion ? undefined : 'admin-order-tab-underline'} className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#D9232D]" />}
+                  {activeTab === tab.id && <motion.span layoutId={prefersReducedMotion ? undefined : 'admin-order-tab-underline'} className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#007AFF]" />}
                 </button>
               ))}
             </div>
@@ -422,7 +421,7 @@ export function AdminOrderDetails({
               ) : order.status === 'CANCELLED' ? (
                 <span className="text-xs font-bold text-slate-400">No further fulfillment</span>
               ) : nextStatus ? (
-                <button type="button" onClick={() => void updateStatus()} disabled={busyAction !== null} className="inline-flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-3 text-center text-xs font-black text-white transition hover:bg-slate-800 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 sm:px-3.5">
+                <button type="button" onClick={() => void updateStatus()} disabled={busyAction !== null} className="inline-flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-[12px] bg-[#007AFF] px-3 text-center text-xs font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 sm:px-3.5">
                   {busyAction === 'status' ? <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : <ChevronRight className="h-3.5 w-3.5" />}
                   {busyAction === 'status' ? 'Updating…' : `Mark ${getOrderStatusLabel(nextStatus)}`}
                 </button>
@@ -488,8 +487,8 @@ function CustomerInformationCard({ order }: { order: AdminOrderRecord }) {
           name={order.customer || 'Customer'}
           initials={order.initials || 'RG'}
           avatarUrl={order.customerAvatarUrl}
-          className="h-8 w-8 rounded-lg bg-gradient-to-br from-slate-900 to-slate-700 text-white shadow-2xs ring-1 ring-slate-200/80"
-          textClassName="font-mono text-[10px] font-black"
+          className="h-8 w-8 rounded-lg bg-[#007AFF] text-white shadow-2xs ring-1 ring-black/[0.06]"
+          textClassName="font-mono text-[10px] font-bold"
         />
         <p className="min-w-0 break-words text-xs font-bold leading-snug text-slate-800">
           {order.customer || '—'}

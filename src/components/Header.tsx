@@ -9,7 +9,6 @@ import { saveRecentSearchTerm } from '../lib/voiceSearch';
 import { VoiceSearchBanner } from './VoiceSearchBanner';
 import { VoiceSearchHint } from './VoiceSearchHint';
 import { CartBadge } from './CartBadge';
-import { VignetteBarBackdrop } from './VignetteBarBackdrop';
 import { useCartLandingStage } from '../hooks/useCartLandingStage';
 
 interface HeaderProps {
@@ -93,11 +92,9 @@ export const Header: React.FC<HeaderProps> = ({
   const showVoiceHint = !voiceSearch.isListening && !voiceSearch.error && !voiceSearch.isHintDismissed;
 
   return (
-    <header className="relative isolate w-full flex flex-col overflow-hidden bg-[#090808] pt-[env(safe-area-inset-top)] sticky top-0 z-40 transition-all">
-      <VignetteBarBackdrop variant="top" />
-
+    <header className="ios-glass-bar sticky top-0 z-40 relative isolate w-full flex flex-col pt-[env(safe-area-inset-top)] transition-all">
       {/* Top Main Bar */}
-      <div className="relative z-10 flex min-w-0 items-center justify-between gap-2 px-3.5 pt-3 pb-2 sm:px-5">
+      <div className="relative z-10 flex min-w-0 items-center justify-between gap-2 px-3.5 pt-2.5 pb-2 sm:px-5">
         {/* Left: User Avatar & Welcome greeting */}
         <button
           type="button"
@@ -105,7 +102,7 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label={`Open account profile for ${currentUser?.name || 'Rider'}`}
           className="flex min-h-10 min-w-0 max-w-[calc(100%-6rem)] items-center gap-2.5 cursor-pointer group select-none"
         >
-          <div className="w-9 h-9 shrink-0 rounded-full bg-white/95 border border-white/45 shadow-[0_2px_10px_rgba(0,0,0,0.3)] flex items-center justify-center text-slate-900 group-hover:border-white transition-colors overflow-hidden relative">
+          <div className="w-9.5 h-9.5 shrink-0 rounded-full bg-white/90 border border-white shadow-[0_2px_10px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] ring-1 ring-black/[0.06] flex items-center justify-center text-[#1C1C1E] group-hover:ring-[#007AFF]/40 transition-all overflow-hidden relative">
             {currentUser?.avatar ? (
               <img
                 src={currentUser.avatar}
@@ -113,36 +110,36 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <span aria-hidden="true" className="text-[11px] font-extrabold text-[#D9232D]">
+              <span aria-hidden="true" className="text-[11.5px] font-extrabold text-[#007AFF]">
                 {getInitials(currentUser?.name || '')}
               </span>
             )}
           </div>
           <div className="min-w-0 flex flex-col text-left">
-            <span className="text-[11px] font-medium text-white/70 leading-none tracking-[0.01em]">
+            <span className="text-[11px] font-medium text-[#636366] leading-none tracking-[0.01em]">
               {greeting}
             </span>
-            <h1 className="truncate text-[14.5px] font-bold tracking-tight flex items-center leading-tight mt-0.5 text-white group-hover:text-rose-200 transition-colors">
+            <h1 className="truncate text-[15px] font-bold tracking-[-0.015em] flex items-center leading-tight mt-0.5 text-[#1C1C1E] group-hover:text-[#007AFF] transition-colors">
               {currentUser?.isGuest ? 'Guest' : currentUser?.name?.trim() || 'Rider'}
             </h1>
           </div>
         </button>
 
-        {/* Right: Frosted Glass Actions (Notifications & Cart) */}
+        {/* Right: iOS Classic Glass Circular Actions (Notifications & Cart) */}
         <div className="flex shrink-0 items-center gap-2">
           <div className="relative">
             <button
               type="button"
               onClick={onOpenNotifications}
               aria-label="Notifications"
-              className="btn-squash-stretch relative w-9.5 h-9.5 rounded-full bg-white/14 hover:bg-white/22 border border-white/18 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center justify-center text-white transition-colors cursor-pointer"
+              className="ios-glass-pill btn-squash-stretch relative w-10 h-10 rounded-full flex items-center justify-center text-[#1C1C1E] hover:text-[#007AFF] transition-colors cursor-pointer"
               title="Notifications"
             >
-              <Bell className="w-4 h-4 text-white" />
+              <Bell className="w-[18px] h-[18px]" strokeWidth={2} />
               {notificationCount > 0 && (
                 <span
                   aria-label={`${notificationCount} unread notifications`}
-                  className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-0.5 bg-[#D9232D] text-white text-[9px] font-bold rounded-full flex items-center justify-center border-2 border-[#181412] tabular-nums"
+                  className="absolute -top-0.5 -right-0.5 min-w-4.5 h-4.5 px-1 bg-[#FF3B30] text-white text-[9.5px] font-bold rounded-full flex items-center justify-center ring-2 ring-white tabular-nums shadow-xs"
                 >
                   {notificationCount > 9 ? '9+' : notificationCount}
                 </span>
@@ -156,10 +153,10 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label="Cart"
             data-cart-target="true"
             data-cart-staged={isCartStaged ? 'true' : 'false'}
-            className={`btn-squash-stretch relative w-9.5 h-9.5 rounded-full bg-white/14 hover:bg-white/22 border backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center justify-center text-white transition-colors cursor-pointer ${
+            className={`ios-glass-pill btn-squash-stretch relative w-10 h-10 rounded-full flex items-center justify-center text-[#1C1C1E] hover:text-[#007AFF] transition-colors cursor-pointer ${
               isCartStaged
-                ? 'border-rose-300/90 bg-white/26 ring-2 ring-[#FF4D58]/70 shadow-[0_0_24px_rgba(255,77,88,0.55)]'
-                : 'border-white/18'
+                ? 'ring-2 ring-[#007AFF]/70 bg-white shadow-[0_0_24px_rgba(0,122,255,0.28)]'
+                : ''
             }`}
             title="Shopping Cart"
           >
@@ -167,26 +164,26 @@ export const Header: React.FC<HeaderProps> = ({
               <span
                 key={`header-cart-stage-${cartStagePulse}`}
                 aria-hidden="true"
-                className="staging-focus-spotlight pointer-events-none absolute -inset-1.5 rounded-full border-2 border-[#FF4D58]/80 bg-[#FF4D58]/20"
+                className="staging-focus-spotlight pointer-events-none absolute -inset-1.5 rounded-full border-2 border-[#007AFF]/70 bg-[#007AFF]/15"
               />
             )}
             <span
               key={`header-cart-catch-${cartStagePulse}`}
               className={cartStagePulse > 0 && isCartStaged ? 'cart-target-catch inline-flex' : 'inline-flex'}
             >
-              <ShoppingBag className="w-4 h-4 text-white" />
+              <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={2} />
             </span>
             <CartBadge
               count={cartCount}
-              className="absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-[#D9232D] text-white text-[9px] font-bold rounded-full flex items-center justify-center border-2 border-[#181412] shadow-xs tabular-nums"
+              className="absolute -top-0.5 -right-0.5 min-w-4.5 h-4.5 px-1 bg-[#FF3B30] text-white text-[9.5px] font-bold rounded-full flex items-center justify-center ring-2 ring-white shadow-xs tabular-nums"
             />
           </button>
         </div>
       </div>
 
-      {/* Interactive Home Search Trigger with Smooth Vertical-Roll Product Prompt */}
+      {/* Interactive Clean Apple iOS Search Field */}
       {setSearchQuery && !hideSearchInput && (
-        <div className="relative z-10 px-3.5 pb-3 sm:px-5">
+        <div className="relative z-10 px-3.5 pb-2.5 sm:px-5">
           <div className="relative flex min-w-0 items-center">
             <button
               type="button"
@@ -196,18 +193,18 @@ export const Header: React.FC<HeaderProps> = ({
                   ? `Search products, current query ${searchQuery}`
                   : `Search products, try ${activePrompt}`
               }
-              className={`min-h-10 w-full bg-white/14 hover:bg-white/20 border border-white/20 hover:border-white/30 focus-visible:border-white/60 focus-visible:ring-2 focus-visible:ring-white/25 backdrop-blur-md rounded-full pl-3.5 ${
+              className={`min-h-10.5 w-full bg-white hover:bg-[#FAFAFC] ring-1 ring-black/[0.06] focus-visible:ring-2 focus-visible:ring-[#007AFF]/45 rounded-xl pl-3.5 ${
                 hasSearchQuery ? 'pr-20' : 'pr-11'
-              } py-1.5 flex items-center gap-2 text-left transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] cursor-pointer focus-visible:outline-hidden`}
+              } py-1.5 flex items-center gap-2 text-left transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)] cursor-pointer focus-visible:outline-hidden`}
             >
-              <Search className="w-3.5 h-3.5 text-white/75 shrink-0" />
+              <Search className="w-4 h-4 text-[#8E8E93] shrink-0" />
               {hasSearchQuery ? (
-                <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-white">
+                <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-[#1C1C1E]">
                   {searchQuery}
                 </span>
               ) : (
-                <div className="min-w-0 flex-1 flex items-center gap-1.5 text-[12.5px] leading-5">
-                  <span className="text-white/70 font-medium shrink-0">Search</span>
+                <div className="min-w-0 flex-1 flex items-center gap-1.5 text-[13px] leading-5">
+                  <span className="text-[#8E8E93] font-medium shrink-0">Search</span>
                   <div
                     aria-live="off"
                     className="relative h-5 min-w-0 flex-1 overflow-hidden"
@@ -219,7 +216,7 @@ export const Header: React.FC<HeaderProps> = ({
                         animate={{ y: 0, opacity: 1 }}
                         exit={isReducedMotion ? { opacity: 0 } : { y: -12, opacity: 0 }}
                         transition={{ duration: isReducedMotion ? 0.01 : 0.24, ease: [0.16, 1, 0.3, 1] }}
-                        className="block truncate font-semibold text-white"
+                        className="block truncate font-semibold text-[#1C1C1E]"
                       >
                         &ldquo;{activePrompt}&rdquo;
                       </motion.span>
@@ -238,7 +235,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 aria-label="Clear search"
                 title="Clear search"
-                className="absolute right-9.5 flex h-8 w-8 items-center justify-center text-white/75 hover:text-white rounded-full hover:bg-white/15 transition-all cursor-pointer"
+                className="absolute right-9.5 flex h-8 w-8 items-center justify-center text-[#8E8E93] hover:text-[#1C1C1E] rounded-full hover:bg-black/[0.05] transition-all cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -262,11 +259,11 @@ export const Header: React.FC<HeaderProps> = ({
               }
               className={`absolute right-1.5 flex h-8 w-8 items-center justify-center rounded-full transition-all cursor-pointer ${
                 voiceSearch.isListening
-                  ? 'voice-mic-pulse bg-[#D9232D] text-white shadow-xs'
-                  : 'text-white/80 hover:text-white hover:bg-white/15'
+                  ? 'voice-mic-pulse bg-[#FF3B30] text-white shadow-xs'
+                  : 'text-[#636366] hover:text-[#007AFF] hover:bg-[#007AFF]/10'
               }`}
             >
-              <Mic className="w-3.5 h-3.5" />
+              <Mic className="w-4 h-4" />
             </button>
           </div>
 
@@ -274,7 +271,7 @@ export const Header: React.FC<HeaderProps> = ({
             id={voiceHintId}
             visible={showVoiceHint}
             onDismiss={voiceSearch.dismissHint}
-            tone="dark"
+            tone="light"
           />
 
           <VoiceSearchBanner
