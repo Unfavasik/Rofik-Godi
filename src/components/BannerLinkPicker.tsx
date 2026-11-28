@@ -4,48 +4,70 @@ import type { Product } from '../types';
 import { getPathForProduct } from '../lib/appRoutes';
 import { loadAdminProducts } from '../lib/supabaseProducts';
 
-type LinkMode = 'shop' | 'product' | 'external';
+export type BannerLinkMode = 'shop' | 'product' | 'external';
 
 const PRODUCT_PATH_PATTERN = /^\/(?:shop\/products|products|product)\/(.+)$/i;
 
-function detectMode(linkUrl: string): LinkMode {
+export function detectBannerLinkMode(linkUrl: string): BannerLinkMode {
   const value = linkUrl.trim();
   if (PRODUCT_PATH_PATTERN.test(value)) return 'product';
   if (/^https?:\/\//i.test(value)) return 'external';
   return 'shop';
 }
 
-function productKeyFromLink(linkUrl: string): string | null {
+export function productKeyFromBannerLink(linkUrl: string): string | null {
   // Colour deep links look like /shop/products/<id>?color=Red — the key is the
   // path portion only.
   const match = linkUrl.trim().split('?')[0].match(PRODUCT_PATH_PATTERN);
   return match ? decodeURIComponent(match[1]) : null;
 }
 
-function colorNameFromLink(linkUrl: string): string | null {
+export function colorNameFromBannerLink(linkUrl: string): string | null {
   const search = linkUrl.trim().split('?')[1];
   return search ? new URLSearchParams(search).get('color') : null;
 }
 
-const MODE_OPTIONS: Array<{ id: LinkMode; label: string; icon: React.ReactNode }> = [
+export function validateDestinationLinkUrl(linkUrl: string): string | null {
+  const trimmed = linkUrl.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return null;
+  if (/^https?:\/\//i.test(trimmed)) {
+    try {
+      const parsed = new URL(trimmed);
+      if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.hostname) {
+        return null;
+      }
+    } catch {
+      // Fall through to error message below.
+    }
+    return 'Enter a complete website URL starting with https://, or pick Shop page / Product.';
+  }
+  return 'Use an internal path beginning with / or a complete http(s) link.';
+}
+
+const MODE_OPTIONS: Array<{ id: BannerLinkMode; label: string; icon: React.ReactNode }> = [
   { id: 'shop', label: 'Shop page', icon: <Store className="h-3.5 w-3.5" /> },
   { id: 'product', label: 'Product', icon: <Search className="h-3.5 w-3.5" /> },
   { id: 'external', label: 'External link', icon: <ExternalLink className="h-3.5 w-3.5" /> },
 ];
 
 /**
- * Structured banner link editor. Internal product links are always built from the
- * product's immutable id via getPathForProduct — the admin picks a product, never types a path.
+ * Structured destination link editor shared by Banners and Notification Campaigns.
+ * Internal product links are always built from the product's immutable id via
+ * getPathForProduct — the admin picks a product, never types a path.
  */
 export const BannerLinkPicker: React.FC<{
   value: string;
   onChange: (linkUrl: string) => void;
-}> = ({ value, onChange }) => {
+  context?: 'banner' | 'campaign';
+  allowClear?: boolean;
+}> = ({ value, onChange, context = 'banner', allowClear = false }) => {
+  const isCampaign = context === 'campaign';
   // Mode is held in state: clearing a product link sets the value to '', which
-  // detectMode() would classify as "shop" and snap the tab back mid-edit.
-  const [mode, setMode] = useState<LinkMode>(() => detectMode(value));
+  // detectBannerLinkMode() would classify as "shop" and snap the tab back mid-edit.
+  const [mode, setMode] = useState<BannerLinkMode>(() => detectBannerLinkMode(value));
   useEffect(() => {
-    const next = detectMode(value);
+    const next = detectBannerLinkMode(value);
     // Only follow the value when it clearly points at another mode; an empty
     // value stays in the current mode so the product search remains visible.
     if (value.trim() && next !== mode) setMode(next);
@@ -55,7 +77,7 @@ export const BannerLinkPicker: React.FC<{
   const [loadFailed, setLoadFailed] = useState(false);
   const [query, setQuery] = useState('');
   // Product awaiting a colour choice: products with several colours get a
-  // second step where the admin picks which colour the banner opens.
+  // second step where the admin picks which colour the link opens.
   const [pendingProduct, setPendingProduct] = useState<Product | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
 
@@ -75,7 +97,7 @@ export const BannerLinkPicker: React.FC<{
     };
   }, [mode, products, loadFailed]);
 
-  const selectedKey = mode === 'product' ? productKeyFromLink(value) : null;
+  const selectedKey = mode === 'product' ? productKeyFromBannerLink(value) : null;
   const selectedProduct = useMemo(
     () => (products && selectedKey
       ? products.find((item) => item.id === selectedKey || item.slug === selectedKey) || null
@@ -95,8 +117,11 @@ export const BannerLinkPicker: React.FC<{
     );
   }, [products, query]);
 
-  const switchMode = (next: LinkMode) => {
-    if (next === mode) return;
+  const switchMode = (next: BannerLinkMode) => {
+    if (next === mode) {
+      if (next === 'shop' && !value.trim()) onChange('/shop');
+      return;
+    }
     setMode(next);
     setPendingProduct(null);
     if (next === 'shop') onChange('/shop');
@@ -117,12 +142,16 @@ export const BannerLinkPicker: React.FC<{
     onChange(`${getPathForProduct(product.id)}?color=${encodeURIComponent(colorName)}`);
   };
 
-  const selectedColorName = mode === 'product' ? colorNameFromLink(value) : null;
+  const selectedColorName = mode === 'product' ? colorNameFromBannerLink(value) : null;
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-3">
       {/* Mode switcher */}
-      <div className="flex flex-wrap sm:flex-nowrap gap-1 rounded-xl bg-white p-1 ring-1 ring-slate-200" role="tablist" aria-label="Banner link destination">
+      <div
+        className="flex flex-wrap sm:flex-nowrap gap-1 rounded-xl bg-white p-1 ring-1 ring-slate-200"
+        role="tablist"
+        aria-label={isCampaign ? 'Campaign action link destination' : 'Banner link destination'}
+      >
         {MODE_OPTIONS.map((option) => (
           <button
             key={option.id}
@@ -130,10 +159,10 @@ export const BannerLinkPicker: React.FC<{
             role="tab"
             aria-selected={mode === option.id}
             onClick={() => switchMode(option.id)}
-            className={`flex min-h-10 min-w-[90px] flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-bold transition-colors ${
+            className={`flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[11px] font-bold transition-colors ${
               mode === option.id
                 ? 'bg-[#D9232D] text-white shadow-sm'
-                : 'text-slate-500 hover:bg-slate-100 hover:text-slate-700'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-800'
             }`}
           >
             {option.icon}
@@ -144,22 +173,24 @@ export const BannerLinkPicker: React.FC<{
 
       <div className="mt-3">
         {mode === 'shop' && (
-          <p className="text-[10.5px] leading-relaxed text-slate-500">
-            The banner button opens the shop tab with the full catalog.
+          <p className="text-[11px] leading-relaxed text-slate-600">
+            {isCampaign
+              ? 'The campaign link opens the shop tab with the full catalog.'
+              : 'The banner button opens the shop tab with the full catalog.'}
           </p>
         )}
 
         {mode === 'external' && (
-          <label className="block text-[10.5px] font-bold text-slate-600">
+          <label className="block text-[11px] font-bold text-slate-700">
             Website URL
             <input
               type="url"
               value={value}
               onChange={(event) => onChange(event.target.value)}
               placeholder="https://example.com/page"
-              className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-base sm:text-xs font-normal"
+              className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-base sm:text-xs font-normal text-slate-900 outline-none focus:border-[#D9232D]"
             />
-            <span className="mt-1 block text-[10px] font-normal text-slate-400">
+            <span className="mt-1 block text-[10.5px] font-normal text-slate-500">
               Opens in a new tab. Must start with https://
             </span>
           </label>
@@ -175,7 +206,7 @@ export const BannerLinkPicker: React.FC<{
                     type="button"
                     onClick={() => setPendingProduct(null)}
                     aria-label="Back to product list"
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -186,7 +217,9 @@ export const BannerLinkPicker: React.FC<{
                   />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[11px] font-bold text-slate-800">{pendingProduct.title}</p>
-                    <p className="text-[10px] font-normal text-slate-400">Choose a colour for the banner link</p>
+                    <p className="text-[10.5px] font-normal text-slate-500">
+                      {isCampaign ? 'Choose a colour for the campaign link' : 'Choose a colour for the banner link'}
+                    </p>
                   </div>
                 </div>
                 <div className="mt-2 max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-white">
@@ -209,8 +242,10 @@ export const BannerLinkPicker: React.FC<{
                     </button>
                   ))}
                 </div>
-                <p className="mt-1.5 text-[10px] font-normal text-slate-400">
-                  The banner opens this product with the chosen colour preselected.
+                <p className="mt-1.5 text-[10.5px] font-normal text-slate-500">
+                  {isCampaign
+                    ? 'The campaign opens this product with the chosen colour preselected.'
+                    : 'The banner opens this product with the chosen colour preselected.'}
                 </p>
               </div>
             ) : selectedProduct ? (
@@ -223,11 +258,11 @@ export const BannerLinkPicker: React.FC<{
                 />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[11.5px] font-bold text-slate-800">{selectedProduct.title}</p>
-                  <p className="truncate font-mono text-[10px] text-slate-500">
+                  <p className="truncate font-mono text-[10px] text-slate-600">
                     {getPathForProduct(selectedProduct.id)}
                   </p>
                   {selectedColorName && (
-                    <p className="mt-0.5 flex items-center gap-1.5 text-[10px] font-bold text-slate-600">
+                    <p className="mt-0.5 flex items-center gap-1.5 text-[10.5px] font-bold text-slate-700">
                       <span
                         className="h-2.5 w-2.5 rounded-full ring-1 ring-slate-300"
                         style={{
@@ -253,7 +288,7 @@ export const BannerLinkPicker: React.FC<{
                   type="button"
                   onClick={() => onChange('')}
                   aria-label="Clear selected product"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-white hover:text-slate-600"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-white hover:text-slate-700"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -261,34 +296,34 @@ export const BannerLinkPicker: React.FC<{
             ) : (
               <>
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
                   <input
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Search products by name or category…"
-                    className="min-h-11 w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-base sm:text-xs font-normal"
+                    className="min-h-11 w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-base sm:text-xs font-normal text-slate-900 outline-none focus:border-[#D9232D]"
                     aria-label="Search products"
                   />
                 </div>
                 <div ref={listRef} className="mt-2 max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-white">
                   {loadFailed ? (
-                    <p className="p-3 text-[10.5px] text-slate-500">
+                    <p className="p-3 text-[11px] text-slate-600">
                       Could not load products. Check your connection and try again.
                     </p>
                   ) : products === null ? (
-                    <div className="flex items-center justify-center gap-2 p-4 text-[10.5px] font-bold text-slate-400">
+                    <div className="flex items-center justify-center gap-2 p-4 text-[11px] font-bold text-slate-500">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       Loading products…
                     </div>
                   ) : filteredProducts.length === 0 ? (
-                    <p className="p-3 text-[10.5px] text-slate-500">No products match “{query}”.</p>
+                    <p className="p-3 text-[11px] text-slate-600">No products match “{query}”.</p>
                   ) : (
                     filteredProducts.map((product) => (
                       <button
                         key={product.id}
                         type="button"
                         onClick={() => handleProductTap(product)}
-                        className="flex w-full items-center gap-2.5 border-b border-slate-100 p-2 text-left transition-colors last:border-b-0 hover:bg-red-50/60"
+                        className="flex min-h-11 w-full items-center gap-2.5 border-b border-slate-100 p-2 text-left transition-colors last:border-b-0 hover:bg-red-50/60"
                       >
                         <img
                           src={product.image}
@@ -296,10 +331,10 @@ export const BannerLinkPicker: React.FC<{
                           className="h-9 w-9 shrink-0 rounded-lg object-cover"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[11px] font-bold text-slate-800">
+                          <span className="block truncate text-[11.5px] font-bold text-slate-800">
                             {product.title}
                           </span>
-                          <span className="block truncate text-[10px] font-normal text-slate-400">
+                          <span className="block truncate text-[10.5px] font-normal text-slate-500">
                             {product.categoryLabel} · ₹{product.price.toLocaleString('en-IN')}
                           </span>
                         </span>
@@ -308,7 +343,7 @@ export const BannerLinkPicker: React.FC<{
                     ))
                   )}
                 </div>
-                <p className="mt-1.5 text-[10px] font-normal text-slate-400">
+                <p className="mt-1.5 text-[10.5px] font-normal text-slate-500">
                   Pick a product — products with several colours ask for a colour next.
                 </p>
               </>
@@ -319,11 +354,22 @@ export const BannerLinkPicker: React.FC<{
 
       {/* Resolved destination */}
       {mode !== 'product' && (
-        <div className="mt-2.5 flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 ring-1 ring-slate-200">
-          <span className="text-[9px] font-black uppercase tracking-wider text-slate-400">Opens</span>
-          <span className="truncate font-mono text-[10.5px] text-slate-600">
-            {value.trim() || '—'}
-          </span>
+        <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 ring-1 ring-slate-200">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <span className="text-[9.5px] font-black uppercase tracking-wider text-slate-500">Opens</span>
+            <span className="truncate font-mono text-[11px] text-slate-700">
+              {value.trim() || 'No link'}
+            </span>
+          </div>
+          {allowClear && value.trim() && (
+            <button
+              type="button"
+              onClick={() => onChange('')}
+              className="shrink-0 rounded-md px-2 py-0.5 text-[10.5px] font-bold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
+            >
+              Clear
+            </button>
+          )}
         </div>
       )}
     </div>

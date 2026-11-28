@@ -21,7 +21,7 @@ import { CustomerSupportRequestForm } from './CustomerSupportRequestForm';
 import { SupportConversation } from './SupportConversation';
 import { SupportTicketListSkeleton } from './AccountPageSkeleton';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
-import { VignetteBarBackdrop, VignettePageCurtain } from './VignetteBarBackdrop';
+import { VignetteBarBackdrop } from './VignetteBarBackdrop';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 
 type StatusFilter = 'all' | 'open' | 'in_progress' | 'resolved';
@@ -36,10 +36,16 @@ const STATUS_TABS: { id: StatusFilter; label: string }[] = [
 const statusLabel = (status: string) =>
   status.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 
-const statusToneClass = (status: string) => {
-  if (status === 'resolved') return 'bg-emerald-50 text-emerald-700 border-emerald-200/70';
-  if (status === 'in_progress') return 'bg-blue-50 text-blue-700 border-blue-200/70';
-  return 'bg-amber-50 text-amber-800 border-amber-200/70';
+const statusDotClass = (status: string) => {
+  if (status === 'resolved') return 'bg-emerald-600';
+  if (status === 'in_progress') return 'bg-blue-600';
+  return 'bg-amber-600';
+};
+
+const statusTextClass = (status: string) => {
+  if (status === 'resolved') return 'text-emerald-800';
+  if (status === 'in_progress') return 'text-blue-800';
+  return 'text-amber-900';
 };
 
 const formatDate = (value: string) => {
@@ -287,43 +293,83 @@ export const SupportCenter: React.FC<{
     );
   }
 
+  const isMobileSubView = Boolean(selectedId || showNewRequest);
+
+  const handleReturnToList = () => {
+    setShowNewRequest(false);
+    setSelectedId(null);
+    onSelectRequest('');
+  };
+
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-full flex-1 flex-col overflow-x-hidden bg-gradient-to-br from-[#F8FAFC] via-[#F4F6FB] to-[#FFF5F6] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      {/* Edge-to-Edge Vignette Top Header */}
-      <header className="sticky top-0 z-20 relative isolate overflow-hidden bg-[#090808] px-3 pt-[max(0.65rem,env(safe-area-inset-top))] pb-2.5 sm:px-5">
+    <main className="mx-auto flex min-h-dvh w-full max-w-full flex-1 flex-col overflow-x-hidden bg-[#F8FAFC] pb-[max(1rem,env(safe-area-inset-bottom))]">
+      {/* Compact Single-Row Edge-to-Edge Vignette Header */}
+      <header className="sticky top-0 z-20 relative isolate overflow-hidden border-b border-white/10 bg-[#090808] px-3 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:px-5">
         <VignetteBarBackdrop variant="top" />
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2.5">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onBack}
-              aria-label="Back to account"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/18 bg-white/14 text-white backdrop-blur-md transition-all hover:bg-white/22 active:scale-95"
-            >
-              <ArrowLeft className="h-4.5 w-4.5" />
-            </button>
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-2.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            {isMobileSubView ? (
+              <>
+                <button
+                  type="button"
+                  onClick={handleReturnToList}
+                  aria-label="Back to all support requests"
+                  className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/14 text-white backdrop-blur-md transition-all hover:bg-white/22 active:scale-95 lg:hidden"
+                >
+                  <ArrowLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onBack}
+                  aria-label="Back to account"
+                  className="hidden min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/14 text-white backdrop-blur-md transition-all hover:bg-white/22 active:scale-95 lg:flex"
+                >
+                  <ArrowLeft className="h-5 w-5" />
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={onBack}
+                aria-label="Back to account"
+                className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/14 text-white backdrop-blur-md transition-all hover:bg-white/22 active:scale-95"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </button>
+            )}
             <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/18 bg-white/14 text-[#FF4D58] backdrop-blur-md sm:flex">
               <Headphones className="h-4.5 w-4.5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[10.5px] font-bold text-rose-300">Customer care</p>
-              <h1 className="truncate text-lg font-black tracking-tight text-white sm:text-xl text-balance">
-                My support
+              <h1 className="truncate text-[17px] font-extrabold tracking-tight text-white sm:text-xl leading-tight">
+                {showNewRequest ? (
+                  <>
+                    <span className="lg:hidden">New request</span>
+                    <span className="hidden lg:inline">My support</span>
+                  </>
+                ) : selectedId ? (
+                  <>
+                    <span className="lg:hidden">Support chat</span>
+                    <span className="hidden lg:inline">My support</span>
+                  </>
+                ) : (
+                  'My support'
+                )}
               </h1>
-              <p className="truncate text-[11.5px] font-medium text-white/70">
+              <p className="hidden truncate text-[12px] font-medium text-white/75 sm:block">
                 Your requests, replies and order follow-up in one place.
               </p>
             </div>
           </div>
 
-          <div className="flex w-full gap-2 sm:w-auto">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => void refresh(true)}
               aria-label="Refresh support requests"
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-white/18 bg-white/14 px-3 text-xs font-extrabold text-white backdrop-blur-md transition-colors hover:bg-white/22 whitespace-nowrap shrink-0"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/14 px-2.5 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-white/22 active:scale-95 sm:px-3.5 whitespace-nowrap shrink-0"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
             </button>
             <button
@@ -332,32 +378,33 @@ export const SupportCenter: React.FC<{
                 setSelectedId(null);
                 setShowNewRequest((value) => !value);
               }}
-              className="banner-cta-shine group/cta inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#D9232D] via-[#E11D48] to-[#B91822] px-3.5 text-xs font-extrabold text-white shadow-sm shadow-rose-600/25 transition-all hover:brightness-105 hover:shadow-md active:scale-95 sm:flex-none whitespace-nowrap shrink-0"
+              className="banner-cta-shine group/cta inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#D9232D] to-[#B91822] px-3.5 text-[13px] font-bold text-white shadow-sm shadow-rose-950/30 transition-all hover:brightness-105 active:scale-95 whitespace-nowrap shrink-0"
             >
-              <Plus className="h-4 w-4 transition-transform duration-200 group-hover/cta:scale-110" /> New request
+              <Plus className="h-4 w-4 transition-transform duration-200 group-hover/cta:scale-110" />
+              <span className="sm:hidden">New</span>
+              <span className="hidden sm:inline">New request</span>
             </button>
           </div>
         </div>
       </header>
 
-      <div className="relative -mt-px flex flex-1 flex-col">
-        <VignettePageCurtain />
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col space-y-3 px-3 pt-3 sm:px-5">
+      <div className="flex flex-1 flex-col">
+        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col space-y-3 px-3 pt-3 sm:px-5 sm:pt-4">
         {error && (
           <div
             role="alert"
-            className="flex items-center justify-between gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700"
+            className="flex items-center justify-between gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[13px] font-semibold text-rose-800"
           >
             <span>{error}</span>
-            <button type="button" onClick={() => void refresh()} className="font-extrabold underline">
+            <button type="button" onClick={() => void refresh()} className="min-h-9 shrink-0 font-bold underline">
               Retry
             </button>
           </div>
         )}
 
-        {/* Status Filter Tabs */}
+        {/* Status Filter Tabs — visible on list view and desktop split view */}
         <div
-          className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"
+          className={`${isMobileSubView ? 'hidden lg:flex' : 'flex'} items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar`}
           role="tablist"
           aria-label="Filter support requests by status"
         >
@@ -371,14 +418,14 @@ export const SupportCenter: React.FC<{
                 role="tab"
                 aria-selected={active}
                 onClick={() => setStatusFilter(tab.id)}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-3.5 py-2 text-[13px] font-bold transition-all whitespace-nowrap shrink-0 ${
                   active
-                    ? 'border-[#D9232D] bg-gradient-to-r from-[#D9232D] to-[#B91822] text-white shadow-sm shadow-rose-600/15'
-                    : 'border-slate-200/85 bg-white/95 text-slate-600 hover:border-rose-200 hover:text-slate-900'
+                    ? 'border-[#C81E27] bg-[#C81E27] text-white shadow-xs'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-950'
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className={`tabular-nums text-[11px] ${active ? 'text-white/90' : 'text-slate-400'}`}>
+                <span className={`tabular-nums text-[12px] font-semibold ${active ? 'text-white/90' : 'text-slate-500'}`}>
                   {count}
                 </span>
               </button>
@@ -386,29 +433,29 @@ export const SupportCenter: React.FC<{
           })}
         </div>
 
-        <div className="grid grid-cols-1 min-h-0 lg:min-h-[65vh] flex-1 gap-3 lg:grid-cols-[310px_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 min-h-0 lg:min-h-[65vh] flex-1 gap-3 lg:grid-cols-[330px_minmax(0,1fr)]">
           {/* Left Ticket List Panel */}
           <aside
-            className={`${selectedId || showNewRequest ? 'hidden lg:flex' : 'flex'} min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-white/95 backdrop-blur-md shadow-[0_10px_28px_-16px_rgba(15,23,42,0.08)]`}
+            className={`${isMobileSubView ? 'hidden lg:flex' : 'flex'} min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_24px_-16px_rgba(15,23,42,0.08)]`}
           >
-            <div className="border-b border-slate-100 p-2.5">
-              <label className="flex min-h-10 items-center gap-2 rounded-xl border border-slate-200/90 bg-slate-50/90 px-3 py-1.5 focus-within:border-[#D9232D] focus-within:bg-white transition-colors">
-                <Search className="h-4 w-4 text-slate-400 shrink-0" />
+            <div className="border-b border-slate-100 p-3">
+              <label className="flex min-h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 focus-within:border-[#D9232D] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#D9232D]/10 transition-all">
+                <Search className="h-4 w-4 text-slate-500 shrink-0" />
                 <input
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   aria-label="Search support requests"
                   placeholder="Search requests, orders, topics…"
-                  className="min-w-0 flex-1 bg-transparent text-base sm:text-xs font-medium text-slate-800 outline-none placeholder:text-slate-400"
+                  className="min-w-0 flex-1 bg-transparent text-[15px] sm:text-[13px] font-medium text-slate-900 outline-none placeholder:text-slate-500"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Clear search"
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-slate-400 hover:text-slate-700"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-500 hover:bg-slate-200/60 hover:text-slate-800"
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <X className="h-4 w-4" />
                   </button>
                 )}
               </label>
@@ -418,7 +465,7 @@ export const SupportCenter: React.FC<{
               {loading && requests.length === 0 ? (
                 <SupportTicketListSkeleton />
               ) : visibleRequests.length ? (
-                <div className="space-y-1.5 p-2">
+                <div className="divide-y divide-slate-100 p-2">
                   {visibleRequests.map((request) => {
                     const selected = selectedId === request.id;
                     return (
@@ -426,43 +473,44 @@ export const SupportCenter: React.FC<{
                         key={request.id}
                         type="button"
                         onClick={() => openRequest(request.id)}
-                        className={`group w-full rounded-xl border p-3 text-left transition-all ${
+                        className={`group w-full rounded-xl p-3.5 text-left transition-colors ${
                           selected
-                            ? 'border-rose-200 bg-rose-50/80 shadow-2xs'
-                            : 'border-slate-100 bg-white hover:border-slate-200 hover:bg-slate-50/70'
+                            ? 'bg-rose-50/90 ring-1 ring-inset ring-rose-200'
+                            : 'bg-white hover:bg-slate-50'
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="line-clamp-1 text-[12.5px] font-extrabold text-slate-900">
+                        <div className="flex items-start justify-between gap-2.5">
+                          <span className="line-clamp-1 text-[15px] font-bold text-slate-950 leading-snug">
                             {request.subject}
                           </span>
                           <span
-                            className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[9.5px] font-bold ${statusToneClass(request.status)}`}
+                            className={`inline-flex shrink-0 items-center gap-1.5 text-[12px] font-bold ${statusTextClass(request.status)}`}
                           >
+                            <span className={`h-1.5 w-1.5 rounded-full ${statusDotClass(request.status)}`} aria-hidden="true" />
                             {statusLabel(request.status)}
                           </span>
                         </div>
-                        <p className="mt-1 text-[11px] font-medium text-slate-500">
+                        <p className="mt-1 text-[13px] font-medium text-slate-600">
                           {request.category}
                           {request.order_number ? ` · Order #${request.order_number}` : ''}
                         </p>
-                        <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-400 tabular-nums">
+                        <div className="mt-2 flex items-center justify-between text-[12px] font-medium text-slate-500 tabular-nums">
                           <span>Updated {formatDate(request.last_message_at)}</span>
-                          <ChevronRight className={`h-3.5 w-3.5 transition-transform ${selected ? 'text-[#D9232D] translate-x-0.5' : 'text-slate-300 group-hover:text-slate-500'}`} />
+                          <ChevronRight className={`h-4 w-4 transition-transform ${selected ? 'text-[#D9232D] translate-x-0.5' : 'text-slate-400 group-hover:text-slate-700'}`} />
                         </div>
                       </button>
                     );
                   })}
                 </div>
               ) : (
-                <div className="px-4 py-8 text-center">
-                  <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
+                <div className="px-5 py-10 text-center">
+                  <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
                     <CircleHelp className="h-5 w-5" />
                   </span>
-                  <p className="mt-2.5 text-xs font-extrabold text-slate-800">
+                  <p className="mt-3 text-[15px] font-bold text-slate-900">
                     {requests.length > 0 ? 'No matching requests' : 'No support requests yet'}
                   </p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
                     {requests.length > 0
                       ? 'Try clearing your search or switching status filters.'
                       : 'Create a request and we’ll keep the conversation here.'}
@@ -474,7 +522,7 @@ export const SupportCenter: React.FC<{
                         setQuery('');
                         setStatusFilter('all');
                       }}
-                      className="mt-3 min-h-10 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                      className="mt-4 min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2 text-[13px] font-bold text-slate-800 hover:bg-slate-50"
                     >
                       Reset filters
                     </button>
@@ -485,7 +533,7 @@ export const SupportCenter: React.FC<{
                         setSelectedId(null);
                         setShowNewRequest(true);
                       }}
-                      className="banner-cta-shine mt-3 min-h-10 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:brightness-105 active:scale-95"
+                      className="banner-cta-shine mt-4 min-h-11 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-4 py-2 text-[13px] font-bold text-white shadow-sm hover:brightness-105 active:scale-95"
                     >
                       New request
                     </button>
@@ -494,14 +542,14 @@ export const SupportCenter: React.FC<{
               )}
 
               {!loading && hasMore && (
-                <div className="p-2 pt-0">
+                <div className="p-3 pt-1">
                   <button
                     type="button"
                     onClick={() => void loadOlder()}
                     disabled={loadingOlder}
-                    className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200/80 bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-[13px] font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
                   >
-                    {loadingOlder && <LoaderCircle className="h-3.5 w-3.5 animate-spin text-[#D9232D]" aria-hidden="true" />}
+                    {loadingOlder && <LoaderCircle className="h-4 w-4 animate-spin text-[#D9232D]" aria-hidden="true" />}
                     {loadingOlder ? 'Loading…' : 'Load older requests'}
                   </button>
                 </div>
@@ -511,17 +559,10 @@ export const SupportCenter: React.FC<{
 
           {/* Right Conversation / New Request Pane */}
           <section
-            className={`${selectedId || showNewRequest ? 'flex' : 'hidden lg:flex'} min-h-0 lg:min-h-[65vh] min-w-0 flex-col`}
+            className={`${isMobileSubView ? 'flex' : 'hidden lg:flex'} min-h-0 lg:min-h-[65vh] min-w-0 flex-1 flex-col`}
           >
             {showNewRequest ? (
               <div className="mx-auto w-full max-w-2xl">
-                <button
-                  type="button"
-                  onClick={() => setShowNewRequest(false)}
-                  className="mb-2.5 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200/85 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 shadow-2xs lg:hidden"
-                >
-                  <ArrowLeft className="h-4 w-4" /> Requests
-                </button>
                 <CustomerSupportRequestForm
                   isAuthenticated
                   onOpenLogin={onOpenLogin}
@@ -530,48 +571,36 @@ export const SupportCenter: React.FC<{
                 />
               </div>
             ) : selectedId ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedId(null);
-                    onSelectRequest('');
-                  }}
-                  className="mb-2.5 inline-flex min-h-10 w-fit items-center gap-1.5 rounded-xl border border-slate-200/85 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 shadow-2xs lg:hidden"
+              selectedRequest ? (
+                <SupportConversation
+                  requestId={selectedRequest.id}
+                  currentUserId={currentUserId}
+                  customerName={customerName}
+                  onChanged={() => void refresh(true)}
+                />
+              ) : loading ? (
+                <SupportTicketListSkeleton />
+              ) : (
+                <div
+                  role="alert"
+                  className="rounded-2xl border border-slate-200 bg-white p-5 text-[14px] font-medium text-slate-700 shadow-2xs"
                 >
-                  <ArrowLeft className="h-4 w-4" /> All requests
-                </button>
-                {selectedRequest ? (
-                  <SupportConversation
-                    requestId={selectedRequest.id}
-                    currentUserId={currentUserId}
-                    customerName={customerName}
-                    onChanged={() => void refresh(true)}
-                  />
-                ) : loading ? (
-                  <SupportTicketListSkeleton />
-                ) : (
-                  <div
-                    role="alert"
-                    className="rounded-2xl border border-slate-200/85 bg-white/95 p-5 text-xs font-medium text-slate-600 shadow-2xs"
-                  >
-                    This support request is not in your account.
-                  </div>
-                )}
-              </>
+                  This support request is not in your account.
+                </div>
+              )
             ) : (
-              <div className="hidden flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300/90 bg-white/80 p-6 text-center backdrop-blur-md lg:flex">
+              <div className="hidden flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center lg:flex">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-50 text-[#D9232D]">
                   <CircleHelp className="h-6 w-6" />
                 </span>
-                <h2 className="mt-3 text-[15px] font-black tracking-tight text-slate-900">Choose a request</h2>
-                <p className="mt-1 max-w-sm text-xs leading-5 text-slate-500">
+                <h2 className="mt-3 text-base font-extrabold tracking-tight text-slate-900">Choose a request</h2>
+                <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-slate-600">
                   Select a request from the list to review messages and reply, or start a new support conversation.
                 </p>
                 <button
                   type="button"
                   onClick={() => setShowNewRequest(true)}
-                  className="banner-cta-shine group/cta mt-3.5 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-4 py-2 text-xs font-extrabold text-white shadow-sm shadow-rose-600/20 hover:brightness-105 hover:shadow-md active:scale-95"
+                  className="banner-cta-shine group/cta mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-4 py-2 text-[13px] font-bold text-white shadow-sm shadow-rose-600/20 hover:brightness-105 hover:shadow-md active:scale-95"
                 >
                   <Plus className="h-4 w-4 transition-transform duration-200 group-hover/cta:scale-110" /> Start new request
                 </button>

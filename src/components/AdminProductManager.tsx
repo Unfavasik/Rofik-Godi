@@ -1305,7 +1305,27 @@ const ProductEditor: React.FC<{
                   }}
                   className="flex min-h-9 w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left text-xs font-semibold hover:border-[#D9232D] hover:bg-white"
                 >
-                  <span className="min-w-0 truncate">{form.badge || 'No badge'}</span>
+                  <span className="flex min-w-0 items-center gap-2 truncate">
+                    {form.badge ? (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                            form.badgeColor === 'green'
+                              ? 'bg-emerald-500'
+                              : form.badgeColor === 'blue'
+                                ? 'bg-blue-500'
+                                : form.badgeColor === 'orange'
+                                  ? 'bg-orange-500'
+                                  : 'bg-[#D9232D]'
+                          }`}
+                        />
+                        <span className="truncate">{form.badge}</span>
+                      </>
+                    ) : (
+                      'No badge'
+                    )}
+                  </span>
                   <span className="shrink-0 text-[10px] font-bold text-[#D9232D]">Edit in sheet</span>
                 </button>
               </div>
@@ -1633,45 +1653,111 @@ const ProductEditor: React.FC<{
           title="Product badge"
           onClose={() => setBadgeSheetOpen(false)}
         >
-          <div className="space-y-3">
-            <p className="text-xs leading-relaxed text-slate-500">
-              Choose an optional badge shown on the product card. Leave the label empty to remove
-              it.
+          <div className="space-y-4">
+            <p className="text-[13px] leading-relaxed text-slate-600">
+              Choose an optional badge shown on the product card. Leave the label empty to remove it.
             </p>
-            <label className="block text-xs font-bold text-slate-700">
-              Badge label
+
+            <label className="block space-y-1.5">
+              <span className="block text-[13px] font-bold text-slate-800">Badge label</span>
               <Input
-                autoFocus
                 value={badgeDraft.label}
                 onChange={(event) =>
                   setBadgeDraft((current) => ({ ...current, label: event.target.value }))
                 }
                 placeholder="New, Hot, Bestseller"
+                className="min-h-11 bg-white text-[15px] font-semibold text-slate-900 placeholder:text-slate-400"
               />
             </label>
-            <label className="block text-xs font-bold text-slate-700">
-              Badge colour
-              <select
-                value={badgeDraft.color}
-                onChange={(event) =>
-                  setBadgeDraft((current) => ({
-                    ...current,
-                    color: event.target.value as NonNullable<ProductDraft['badgeColor']>,
-                  }))
-                }
-                className="mt-1 min-h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-base font-semibold sm:text-xs"
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span id="badge-colour-label" className="text-[13px] font-bold text-slate-800">
+                  Badge colour
+                </span>
+                {badgeDraft.label.trim() ? (
+                  <span
+                    data-testid="badge-colour-preview"
+                    className={`inline-flex items-center rounded-md px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-xs ${
+                      badgeDraft.color === 'green'
+                        ? 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-700'
+                        : badgeDraft.color === 'blue'
+                          ? 'bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600'
+                          : badgeDraft.color === 'orange'
+                            ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-600'
+                            : 'bg-gradient-to-r from-[#B91822] via-[#D9232D] to-[#E11D48]'
+                    }`}
+                  >
+                    {badgeDraft.label.trim()}
+                  </span>
+                ) : (
+                  <span className="text-[12px] font-medium text-slate-500">No badge active</span>
+                )}
+              </div>
+              <div
+                role="radiogroup"
+                aria-labelledby="badge-colour-label"
+                className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
               >
-                <option value="red">Red</option>
-                <option value="green">Green</option>
-                <option value="blue">Blue</option>
-                <option value="orange">Orange</option>
-              </select>
-            </label>
-            <div>
-              <p className="mb-1.5 text-[10px] font-black uppercase tracking-wide text-slate-400">
-                Quick badges
-              </p>
-              <div className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    {
+                      value: 'red',
+                      label: 'Red',
+                      dotClass: 'bg-[#D9232D]',
+                      activeClass: 'border-[#D9232D] bg-rose-50 text-[#9F1239] ring-1 ring-[#D9232D]/20',
+                    },
+                    {
+                      value: 'green',
+                      label: 'Green',
+                      dotClass: 'bg-emerald-600',
+                      activeClass: 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-600/20',
+                    },
+                    {
+                      value: 'blue',
+                      label: 'Blue',
+                      dotClass: 'bg-blue-600',
+                      activeClass: 'border-blue-600 bg-blue-50 text-blue-900 ring-1 ring-blue-600/20',
+                    },
+                    {
+                      value: 'orange',
+                      label: 'Orange',
+                      dotClass: 'bg-orange-500',
+                      activeClass: 'border-orange-500 bg-orange-50 text-orange-900 ring-1 ring-orange-500/20',
+                    },
+                  ] as const
+                ).map((option) => {
+                  const selected = badgeDraft.color === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      data-testid={`badge-color-option-${option.value}`}
+                      onClick={() =>
+                        setBadgeDraft((current) => ({ ...current, color: option.value }))
+                      }
+                      className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-[13px] font-bold transition active:scale-[0.97] ${
+                        selected
+                          ? `${option.activeClass} shadow-xs`
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`h-3 w-3 shrink-0 rounded-full ring-2 ring-white shadow-xs ${option.dotClass}`}
+                      />
+                      <span>{option.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-[12px] font-bold text-slate-600">Quick badges</p>
+              <div className="flex flex-wrap gap-2">
                 {[
                   'New',
                   'Hot',
@@ -1683,34 +1769,43 @@ const ProductEditor: React.FC<{
                   'Long Lasting',
                   'Easy Install',
                   'Custom Fit',
-                ].map((label) => (
-                  <button
-                    key={label}
-                    type="button"
-                    onClick={() => setBadgeDraft((current) => ({ ...current, label }))}
-                    className="min-h-8 rounded-full border border-slate-200 px-3 py-1 text-[11px] font-bold text-slate-600"
-                  >
-                    {label}
-                  </button>
-                ))}
+                ].map((label) => {
+                  const isActiveLabel = badgeDraft.label.trim().toLowerCase() === label.toLowerCase();
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => setBadgeDraft((current) => ({ ...current, label }))}
+                      className={`min-h-9 rounded-xl border px-3 py-1.5 text-[12.5px] font-semibold transition active:scale-[0.97] ${
+                        isActiveLabel
+                          ? 'border-[#D9232D] bg-rose-50 text-[#B91822] shadow-2xs'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
-            <div className="flex justify-end gap-2 pt-1.5">
+
+            <div className="flex items-center justify-end gap-2.5 border-t border-slate-200/80 pt-3.5">
               <button
                 type="button"
                 onClick={() => setBadgeSheetOpen(false)}
-                className="min-h-9 rounded-xl border border-slate-200 px-3.5 py-1.5 text-xs font-bold"
+                className="min-h-11 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[13.5px] font-bold text-slate-700 transition hover:bg-slate-50 active:scale-[0.98] sm:flex-none"
               >
                 Cancel
               </button>
               <button
                 type="button"
+                data-testid="save-badge-button"
                 onClick={() => {
                   set('badge', badgeDraft.label.trim() || undefined);
                   set('badgeColor', badgeDraft.label.trim() ? badgeDraft.color : undefined);
                   setBadgeSheetOpen(false);
                 }}
-                className="banner-cta-shine min-h-9 rounded-xl bg-[#D9232D] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#b91822] active:scale-[0.98]"
+                className="banner-cta-shine min-h-11 flex-1 rounded-xl bg-[#D9232D] px-5 py-2.5 text-[13.5px] font-extrabold text-white shadow-sm transition hover:bg-[#b91822] active:scale-[0.98] sm:flex-none"
               >
                 Save badge
               </button>

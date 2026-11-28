@@ -5,6 +5,7 @@ import {
   BellOff,
   CheckCheck,
   ChevronRight,
+  ExternalLink,
   MessageCircle,
   Package,
   RotateCcw,
@@ -55,7 +56,7 @@ import {
   writeCustomerNotificationCache,
   type CachedCustomerNotification,
 } from '../lib/localCache';
-import { getNotificationTargetPath } from '../lib/notificationTarget';
+import { getNotificationTargetPath, getSafeExternalNotificationUrl } from '../lib/notificationTarget';
 
 type NotificationItem = CachedCustomerNotification & {
   orderNumber?: string | null;
@@ -786,16 +787,32 @@ export function NotificationsView({
             <p className="mt-3 border-t border-slate-100 pt-3 text-[13px] leading-relaxed text-slate-600">
               {selectedNotification.body}
             </p>
-            {selectedNotification.action_url && (
-              <button
-                type="button"
-                onClick={() => onOpenActionUrl?.(getNotificationTargetPath(selectedNotification.action_url))}
-                className="banner-cta-shine group/cta mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D9232D] via-[#E51E35] to-[#B91822] px-5 text-xs font-extrabold text-white shadow-md hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
-              >
-                <span>View details</span>
-                <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
-              </button>
-            )}
+            {selectedNotification.action_url && (() => {
+              const externalUrl = getSafeExternalNotificationUrl(selectedNotification.action_url);
+              if (externalUrl) {
+                return (
+                  <a
+                    href={externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="banner-cta-shine group/cta mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D9232D] via-[#E51E35] to-[#B91822] px-5 text-xs font-extrabold text-white shadow-md hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
+                  >
+                    <span>Open link</span>
+                    <ExternalLink className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+                  </a>
+                );
+              }
+              return (
+                <button
+                  type="button"
+                  onClick={() => onOpenActionUrl?.(getNotificationTargetPath(selectedNotification.action_url))}
+                  className="banner-cta-shine group/cta mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D9232D] via-[#E51E35] to-[#B91822] px-5 text-xs font-extrabold text-white shadow-md hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
+                >
+                  <span>View details</span>
+                  <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+                </button>
+              );
+            })()}
           </section>
         </div>
         </div>

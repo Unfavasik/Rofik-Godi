@@ -49,10 +49,16 @@ const formatDate = (value: string) => {
 const statusLabel = (status: string) =>
   status.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 
+const statusDotClass = (status: string) => {
+  if (status === 'resolved') return 'bg-emerald-600';
+  if (status === 'in_progress') return 'bg-blue-600';
+  return 'bg-amber-600';
+};
+
 const statusToneClass = (status: string) => {
-  if (status === 'resolved') return 'bg-emerald-50 text-emerald-700 border-emerald-200/70';
-  if (status === 'in_progress') return 'bg-blue-50 text-blue-700 border-blue-200/70';
-  return 'bg-amber-50 text-amber-800 border-amber-200/70';
+  if (status === 'resolved') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+  if (status === 'in_progress') return 'bg-blue-50 text-blue-800 border-blue-200';
+  return 'bg-amber-50 text-amber-900 border-amber-200';
 };
 
 const mergeMessages = (current: SupportMessageRecord[], incoming: SupportMessageRecord[]) => {
@@ -327,29 +333,36 @@ export const SupportConversation: React.FC<{
     );
   }
 
+  const awaitingWorkshopReply =
+    !isAdmin &&
+    request.status !== 'resolved' &&
+    messages.length > 0 &&
+    messages.every((message) => message.sender_role === 'customer');
+
   return (
-    <section className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col overflow-hidden rounded-3xl border border-slate-200/85 bg-white/95 backdrop-blur-md shadow-[0_12px_32px_-16px_rgba(15,23,42,0.08)]">
-      <header className="border-b border-slate-100 bg-white/90 px-4 py-3.5 sm:px-5">
-        <div className="flex flex-wrap items-start justify-between gap-2">
+    <section className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_24px_-16px_rgba(15,23,42,0.08)] sm:rounded-3xl">
+      <header className="border-b border-slate-200/80 bg-white px-4 py-3.5 sm:px-5">
+        <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold text-[#D9232D]">
+            <h3 className="truncate text-[17px] font-extrabold tracking-tight text-slate-950 sm:text-lg leading-snug">
+              {request.subject}
+            </h3>
+            <p className="mt-1 text-[13px] font-medium text-slate-600 tabular-nums">
               {request.category} · Ref {request.id.slice(0, 8).toUpperCase()}
               {request.order_number ? ` · Order #${request.order_number}` : ''}
             </p>
-            <h3 className="mt-1 truncate text-[15px] font-black tracking-tight text-slate-900">
-              {request.subject}
-            </h3>
           </div>
           <span
-            className={`shrink-0 rounded-lg border px-2.5 py-1 text-[10.5px] font-bold ${statusToneClass(request.status)}`}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-bold ${statusToneClass(request.status)}`}
           >
+            <span className={`h-1.5 w-1.5 rounded-full ${statusDotClass(request.status)}`} aria-hidden="true" />
             {statusLabel(request.status)}
           </span>
         </div>
       </header>
 
       {error && (
-        <p role="alert" className="mx-4 mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 sm:mx-5">
+        <p role="alert" className="mx-4 mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[13px] font-semibold text-rose-800 sm:mx-5">
           {error}
         </p>
       )}
@@ -360,7 +373,7 @@ export const SupportConversation: React.FC<{
           const node = event.currentTarget;
           wasNearBottomRef.current = node.scrollHeight - node.scrollTop - node.clientHeight < 80;
         }}
-        className="min-h-56 flex-1 space-y-3 overflow-y-auto bg-gradient-to-b from-slate-50/80 to-rose-50/20 p-4 sm:p-5"
+        className="min-h-56 flex-1 space-y-4 overflow-y-auto bg-[#F8FAFC] px-3.5 py-4 sm:px-5 sm:py-5"
         aria-label="Support conversation"
       >
         {hasOlder && (
@@ -369,32 +382,32 @@ export const SupportConversation: React.FC<{
               type="button"
               onClick={() => void loadOlder()}
               disabled={loadingOlder}
-              className="inline-flex min-h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-[11px] font-bold text-slate-600 shadow-2xs transition-colors hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-[13px] font-bold text-slate-700 shadow-2xs transition-colors hover:bg-slate-50 disabled:opacity-50"
             >
-              {loadingOlder && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />}
+              {loadingOlder && <LoaderCircle className="h-4 w-4 animate-spin" />}
               {loadingOlder ? 'Loading older replies…' : 'Load older replies'}
             </button>
           </div>
         )}
         {messages.map((message) => {
           const mine = isAdmin ? message.sender_role === 'admin' : message.sender_role === 'customer';
+          const senderLabel = message.sender_role === 'admin' ? 'Workshop team' : customerName?.trim() || 'Customer';
           return (
-            <article key={message.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
+            <article key={message.id} className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}>
+              <span className="mb-1 px-1 text-[12px] font-semibold text-slate-600">
+                {senderLabel}
+              </span>
               <div
-                className={`max-w-[92%] rounded-2xl px-4 py-3 sm:max-w-[82%] ${
+                className={`max-w-[90%] rounded-2xl px-4 py-3 sm:max-w-[78%] ${
                   mine
-                    ? 'rounded-br-md bg-gradient-to-br from-[#D9232D] to-[#B91822] text-white shadow-sm shadow-rose-900/10'
-                    : 'rounded-bl-md border border-slate-200/90 bg-white text-slate-800 shadow-2xs'
+                    ? 'rounded-br-sm bg-gradient-to-br from-[#C81E27] to-[#B01620] text-white shadow-sm shadow-rose-950/10'
+                    : 'rounded-bl-sm border border-slate-200 bg-white text-slate-900 shadow-2xs'
                 }`}
               >
-                <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] font-bold opacity-80">
-                  <span>{message.sender_role === 'admin' ? 'Workshop team' : customerName?.trim() || 'Customer'}</span>
-                  <time dateTime={message.created_at} className="tabular-nums">
-                    {formatDate(message.created_at)}
-                  </time>
-                </div>
                 {message.message && (
-                  <p className="whitespace-pre-wrap break-words text-[12.5px] leading-5">{message.message}</p>
+                  <p className="whitespace-pre-wrap break-words text-[15px] leading-[1.55] font-normal">
+                    {message.message}
+                  </p>
                 )}
                 {message.attachments.length > 0 && (
                   <div className={`${message.message ? 'mt-2.5' : ''} space-y-2`}>
@@ -402,7 +415,7 @@ export const SupportConversation: React.FC<{
                       attachment.mime_type.startsWith('image/') ? (
                         <div
                           key={attachment.path}
-                          className={`overflow-hidden rounded-xl border ${mine ? 'border-white/20 bg-white/15' : 'border-slate-200/75 bg-slate-50'}`}
+                          className={`overflow-hidden rounded-xl border ${mine ? 'border-white/25 bg-white/15' : 'border-slate-200 bg-slate-50'}`}
                         >
                           {attachment.signed_url ? (
                             <button
@@ -418,15 +431,15 @@ export const SupportConversation: React.FC<{
                                 loading="lazy"
                               />
                               <span
-                                className={`flex items-center gap-2 px-2.5 py-2 text-[11px] font-semibold ${mine ? 'text-white' : 'text-slate-700'}`}
+                                className={`flex items-center gap-2 px-3 py-2 text-[12px] font-semibold ${mine ? 'text-white' : 'text-slate-800'}`}
                               >
                                 <ImageIcon className="h-4 w-4 shrink-0" />
                                 <span className="min-w-0 flex-1 truncate">{attachment.name}</span>
-                                <span className="shrink-0 opacity-75">Tap to view</span>
+                                <span className="shrink-0 opacity-85">Tap to view</span>
                               </span>
                             </button>
                           ) : (
-                            <span className="flex items-center gap-2 px-2.5 py-2 text-[11px] font-semibold opacity-60">
+                            <span className="flex items-center gap-2 px-3 py-2 text-[12px] font-semibold opacity-75">
                               <ImageIcon className="h-4 w-4 shrink-0" />
                               Image unavailable
                             </span>
@@ -438,11 +451,11 @@ export const SupportConversation: React.FC<{
                           href={attachment.signed_url || undefined}
                           target="_blank"
                           rel="noreferrer"
-                          className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-[11px] font-semibold ${mine ? 'bg-white/15 text-white' : 'bg-slate-50 text-slate-700'} ${attachment.signed_url ? 'hover:underline' : 'pointer-events-none opacity-60'}`}
+                          className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-[12.5px] font-semibold ${mine ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-800'} ${attachment.signed_url ? 'hover:underline' : 'pointer-events-none opacity-65'}`}
                         >
                           <FileText className="h-4 w-4 shrink-0" />
                           <span className="min-w-0 flex-1 truncate">{attachment.name}</span>
-                          <span className="shrink-0 opacity-70 tabular-nums">
+                          <span className="shrink-0 opacity-80 tabular-nums">
                             {(attachment.size / (1024 * 1024)).toFixed(1)} MB
                           </span>
                         </a>
@@ -450,26 +463,44 @@ export const SupportConversation: React.FC<{
                     )}
                   </div>
                 )}
+                <div className="mt-1.5 flex justify-end">
+                  <time
+                    dateTime={message.created_at}
+                    className={`text-[11.5px] font-medium tabular-nums ${mine ? 'text-rose-100/95' : 'text-slate-500'}`}
+                  >
+                    {formatDate(message.created_at)}
+                  </time>
+                </div>
               </div>
             </article>
           );
         })}
+
+        {awaitingWorkshopReply && (
+          <div className="mx-auto max-w-md rounded-2xl border border-slate-200/80 bg-white px-4 py-3 text-center text-[13px] leading-relaxed text-slate-600 shadow-2xs">
+            Sent to the workshop team. We’ll notify you here as soon as we reply.
+          </div>
+        )}
+
         <div aria-live="polite" className="sr-only">
           {messages.length} loaded messages
         </div>
       </div>
 
-      <form onSubmit={(event) => void handleSend(event)} className="border-t border-slate-100 bg-white p-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:p-4">
+      <form onSubmit={(event) => void handleSend(event)} className="border-t border-slate-200/80 bg-white px-3.5 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-4">
         {!customerReplyLocked && !isAdmin && (
-          <div className="mb-2.5 flex flex-wrap gap-1.5" aria-label="Quick reply suggestions">
+          <div
+            className="mb-2.5 flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar"
+            aria-label="Quick reply suggestions"
+          >
             {QUICK_REPLIES.map((chip) => (
               <button
                 key={chip}
                 type="button"
                 onClick={() => appendQuickReply(chip)}
-                className="min-h-9 rounded-lg border border-slate-200/85 bg-slate-50 px-2.5 py-1 text-[10.5px] font-semibold text-slate-600 transition-colors hover:border-rose-200 hover:bg-rose-50/70 hover:text-[#D9232D]"
+                className="min-h-10 shrink-0 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-[13px] font-semibold text-slate-700 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-[#B91822] active:scale-[0.98]"
               >
-                + {chip}
+                {chip}
               </button>
             ))}
           </div>
@@ -480,16 +511,16 @@ export const SupportConversation: React.FC<{
             {files.map((file, index) => (
               <span
                 key={`${file.name}-${index}`}
-                className="inline-flex max-w-full items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 py-1 pl-2.5 pr-1 text-[10.5px] font-semibold text-slate-700"
+                className="inline-flex max-w-full items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-3 pr-1.5 text-[12px] font-semibold text-slate-800"
               >
                 <span className="max-w-[160px] sm:max-w-48 truncate">{file.name}</span>
                 <button
                   type="button"
                   aria-label={`Remove ${file.name}`}
                   onClick={() => setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index))}
-                  className="rounded-lg p-1 text-slate-400 hover:bg-white hover:text-[#D9232D]"
+                  className="rounded-lg p-1 text-slate-500 hover:bg-white hover:text-[#D9232D]"
                 >
-                  <X className="h-3 w-3" />
+                  <X className="h-3.5 w-3.5" />
                 </button>
               </span>
             ))}
@@ -498,12 +529,12 @@ export const SupportConversation: React.FC<{
 
         <UploadProgressBar state={attachmentUploadProgress.state} compact className="mb-2" />
 
-        <div className="flex items-end gap-2">
+        <div className="flex items-end gap-2 rounded-2xl border border-slate-300/90 bg-slate-50/80 p-1.5 transition-all focus-within:border-[#D9232D] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#D9232D]/15">
           <label
-            className={`flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200/90 bg-slate-50/70 text-slate-600 transition-colors hover:border-rose-200 hover:bg-rose-50/50 hover:text-[#D9232D] ${customerReplyLocked || attachmentCount + files.length >= 3 ? 'pointer-events-none opacity-40' : ''}`}
+            className={`flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-slate-200/60 hover:text-[#D9232D] ${customerReplyLocked || attachmentCount + files.length >= 3 ? 'pointer-events-none opacity-40' : ''}`}
             title={customerReplyLocked ? 'This request is resolved' : 'Attach a file'}
           >
-            <Paperclip className="h-4 w-4" />
+            <Paperclip className="h-5 w-5" />
             <input
               ref={fileInputRef}
               type="file"
@@ -520,7 +551,7 @@ export const SupportConversation: React.FC<{
             onChange={(event) => setDraft(event.target.value)}
             disabled={customerReplyLocked}
             maxLength={2000}
-            rows={2}
+            rows={1}
             placeholder={
               customerReplyLocked
                 ? 'This request is resolved. You cannot reply.'
@@ -528,7 +559,7 @@ export const SupportConversation: React.FC<{
                   ? 'Write a reply to the customer…'
                   : 'Write a reply…'
             }
-            className="min-h-11 max-h-28 min-w-0 flex-1 resize-y rounded-xl border border-slate-200/90 bg-slate-50/70 px-3.5 py-2.5 text-base sm:text-xs leading-5 text-slate-900 outline-none transition-colors focus:border-[#D9232D] focus:bg-white disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+            className="min-h-11 max-h-28 min-w-0 flex-1 resize-none bg-transparent px-1.5 py-2.5 text-[15px] leading-6 text-slate-950 outline-none placeholder:text-slate-500 disabled:cursor-not-allowed disabled:text-slate-500"
             aria-label="Reply message"
           />
           {(() => {
@@ -553,18 +584,18 @@ export const SupportConversation: React.FC<{
                     ? undefined
                     : { scaleX: 0.94, scaleY: 0.96, x: -2 }
                 }
-                className="banner-cta-shine group/cta flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-4 text-xs font-extrabold text-white shadow-sm shadow-rose-600/20 transition-[filter,box-shadow,opacity] hover:brightness-105 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 will-change-transform"
+                className="banner-cta-shine group/cta flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-3.5 text-[13px] font-bold text-white shadow-sm shadow-rose-600/20 transition-[filter,box-shadow,opacity] hover:brightness-105 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-45 will-change-transform sm:px-4"
                 aria-label="Send reply"
               >
                 {sendPhase === 'sending' ? (
-                  <LoaderCircle className="h-4 w-4 animate-spin" />
+                  <LoaderCircle className="h-4.5 w-4.5 animate-spin" />
                 ) : (
                   <motion.span
                     animate={replyAnticipation.icon}
                     transition={replyAnticipation.iconTransition}
                     className="inline-flex items-center justify-center will-change-transform"
                   >
-                    <Send className="h-4 w-4 transition-transform duration-150 group-active/cta:-translate-x-1 group-active/cta:translate-y-0.5 group-active/cta:-rotate-12 group-hover/cta:translate-x-0.5" />
+                    <Send className="h-4.5 w-4.5 transition-transform duration-150 group-active/cta:-translate-x-1 group-active/cta:translate-y-0.5 group-active/cta:-rotate-12 group-hover/cta:translate-x-0.5" />
                   </motion.span>
                 )}
                 <span className="hidden sm:inline">
@@ -583,12 +614,12 @@ export const SupportConversation: React.FC<{
           })()}
         </div>
 
-        <p className="mt-2 flex items-center gap-1.5 text-[10.5px] font-medium text-slate-400">
-          <MessageCircle className="h-3.5 w-3.5" />
+        <p className="mt-2 flex items-center gap-1.5 text-[12px] font-medium text-slate-600">
+          <MessageCircle className="h-3.5 w-3.5 shrink-0 text-slate-500" />
           <span>
             {customerReplyLocked
               ? 'This conversation is closed by the workshop.'
-              : 'Private conversation · up to 3 files total, 5 MB each'}
+              : 'Private conversation · up to 3 files, 5 MB each'}
           </span>
         </p>
       </form>

@@ -12,6 +12,14 @@ const { supabaseMock } = vi.hoisted(() => ({
 vi.mock('../src/lib/supabase', () => ({ supabase: supabaseMock }));
 
 import { NotificationAudiencePicker } from '../src/components/NotificationAudiencePicker';
+import { AdminNotificationComposer } from '../src/components/AdminNotificationComposer';
+import {
+  colorNameFromBannerLink,
+  detectBannerLinkMode,
+  productKeyFromBannerLink,
+  validateDestinationLinkUrl,
+} from '../src/components/BannerLinkPicker';
+import { getSafeExternalNotificationUrl } from '../src/lib/notificationTarget';
 import {
   addAdminCustomerNoteAndNotify,
   deleteAdminNotificationCampaign,
@@ -142,5 +150,47 @@ describe('admin customer notifications', () => {
     expect(html).toContain('Amina Rider');
     expect(html).toContain('bikash@example.test');
     expect(html).toContain('1 selected');
+  });
+
+  it('renders the banner-identical Action link destination picker inside AdminNotificationComposer', () => {
+    const html = renderToStaticMarkup(
+      <AdminNotificationComposer
+        customers={customers}
+        onSent={() => undefined}
+        notify={() => undefined}
+      />,
+    );
+
+    expect(html).toContain('Action link');
+    expect(html).toContain('Campaign action link destination');
+    expect(html).toContain('Shop page');
+    expect(html).toContain('Product');
+    expect(html).toContain('External link');
+    expect(html).toContain('The campaign link opens the shop tab with the full catalog.');
+    expect(html).toContain('Opens');
+    expect(html).toContain('/home');
+  });
+
+  it('detects destination modes, parses product colour links, and validates campaign action URLs', () => {
+    expect(detectBannerLinkMode('/home')).toBe('shop');
+    expect(detectBannerLinkMode('/shop')).toBe('shop');
+    expect(detectBannerLinkMode('/shop/products/rg-prod-01?color=Crimson%20Red')).toBe('product');
+    expect(detectBannerLinkMode('https://example.com/offer')).toBe('external');
+
+    expect(productKeyFromBannerLink('/shop/products/rg-prod-01?color=Crimson%20Red')).toBe('rg-prod-01');
+    expect(colorNameFromBannerLink('/shop/products/rg-prod-01?color=Crimson%20Red')).toBe('Crimson Red');
+
+    expect(validateDestinationLinkUrl('')).toBeNull();
+    expect(validateDestinationLinkUrl('/home')).toBeNull();
+    expect(validateDestinationLinkUrl('/shop/products/rg-prod-01?color=Red')).toBeNull();
+    expect(validateDestinationLinkUrl('https://example.com/offer')).toBeNull();
+    expect(validateDestinationLinkUrl('https://')).toMatch(/complete website URL/i);
+    expect(validateDestinationLinkUrl('//evil.example')).toMatch(/internal path/i);
+    expect(validateDestinationLinkUrl('javascript:alert(1)')).toMatch(/internal path/i);
+
+    expect(getSafeExternalNotificationUrl('https://example.com/offer')).toBe('https://example.com/offer');
+    expect(getSafeExternalNotificationUrl('https://rofikgodicenter.pages.dev/shop')).toBeNull();
+    expect(getSafeExternalNotificationUrl('/shop/products/rg-prod-01')).toBeNull();
+    expect(getSafeExternalNotificationUrl('javascript:alert(1)')).toBeNull();
   });
 });

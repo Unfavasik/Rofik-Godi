@@ -58,3 +58,23 @@ export function getNotificationTargetPath(
     return '/notifications';
   }
 }
+
+/** Return a validated external http(s) URL when a notification targets an outside website. */
+export function getSafeExternalNotificationUrl(
+  actionUrl: unknown,
+  siteOrigin = SITE_ORIGIN,
+): string | null {
+  if (typeof actionUrl !== 'string') return null;
+  const trimmed = actionUrl.trim();
+  if (!/^https?:\/\//i.test(trimmed)) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if ((parsed.protocol !== 'http:' && parsed.protocol !== 'https:') || !parsed.hostname) {
+      return null;
+    }
+    if (parsed.origin === siteOrigin) return null;
+    return parsed.href;
+  } catch {
+    return null;
+  }
+}
