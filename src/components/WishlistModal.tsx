@@ -244,10 +244,10 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="mx-3.5 mt-2.5 flex items-center justify-between gap-2 rounded-2xl bg-[#34C759]/12 border border-[#34C759]/25 px-3 py-2 text-xs text-[#1C1C1E]"
+                className="ios-toast-glass mx-3.5 mt-2.5 flex items-center justify-between gap-2 rounded-[20px] ring-1 ring-[#34C759]/25 px-3 py-2 text-xs text-[#1C1C1E]"
               >
                 <span className="flex min-w-0 items-center gap-2 font-semibold">
-                  <span className="ios-icon-tile h-7 w-7 rounded-[7px] bg-[#34C759] text-white shrink-0">
+                  <span className="ios-icon-tile ios-toast-icon h-7 w-7 rounded-[8px] bg-[#34C759] text-white shrink-0">
                     <CheckCircle2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <span className="truncate">{transferNotice}</span>

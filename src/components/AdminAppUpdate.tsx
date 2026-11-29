@@ -22,6 +22,7 @@ import {
   type ParsedApkMetadata,
 } from '../lib/apkManifest';
 import {
+  announceRelease,
   fetchLatestRelease,
   publishRelease,
   uploadApk,
@@ -57,6 +58,7 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
   const [versionCode, setVersionCode] = useState('');
   const [notes, setNotes] = useState('');
   const [force, setForce] = useState(false);
+  const [push, setPush] = useState(true);
 
   const [uploadStage, setUploadStage] = useState<UploadStage>('idle');
   const [uploadProgress, setUploadProgress] = useState<ApkUploadProgress>({
@@ -207,7 +209,16 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
       clearSelectedFile();
       setNotes('');
       setForce(false);
-      notify('Update published. Installed apps will show it on next open.');
+      let message = 'Update published. Installed apps will show it on next open.';
+      if (push) {
+        try {
+          const sent = await announceRelease({ versionName: release.versionName, notes: release.notes });
+          message = `Update published and notification sent to ${sent} user(s).`;
+        } catch (pushError) {
+          message = `Update published, but the notification failed: ${pushError instanceof Error ? pushError.message : 'unknown error'}`;
+        }
+      }
+      notify(message);
 
       window.setTimeout(() => {
         setUploadStage('idle');
@@ -542,6 +553,25 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
                 </span>
                 <span className="mt-0.5 block text-[12px] text-[#6E6E73]">
                   Enable for critical fixes so customers on older versions must install before continuing.
+                </span>
+              </div>
+            </label>
+
+            {/* Push Notification Toggle (ON by default) */}
+            <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl bg-[#F2F2F7] p-3.5 transition hover:bg-[#E5E5EA]/70">
+              <input
+                type="checkbox"
+                checked={push}
+                disabled={busy}
+                onChange={(e) => setPush(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#007AFF]"
+              />
+              <div className="min-w-0">
+                <span className="block text-[14px] font-semibold text-[#1C1C1E]">
+                  Send a push notification with a Download button to all users
+                </span>
+                <span className="mt-0.5 block text-[12px] text-[#6E6E73]">
+                  Tapping Download opens the app directly into the in-app installer.
                 </span>
               </div>
             </label>

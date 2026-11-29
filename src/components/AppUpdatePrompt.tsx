@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Check, Download, Loader2, Rocket, ShieldCheck } from 'lucide-react';
 import { useAppUpdate } from '../hooks/useAppUpdate';
@@ -15,6 +15,22 @@ export const AppUpdatePrompt = () => {
 
   const safeApkUrl = update ? sanitizeUrl(update.apkUrl, { allowRelative: false }) : null;
   const isVisible = Boolean(update && safeApkUrl);
+
+  const autoStarted = useRef(false);
+  const startInstallRef = useRef<() => Promise<void>>(startInstall);
+  startInstallRef.current = startInstall;
+
+  // Opened from the "Download" notification button (/home?app_update=1): start downloading right away, once.
+  useEffect(() => {
+    if (!update || !safeApkUrl || autoStarted.current || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('app_update') !== '1') return;
+    autoStarted.current = true;
+    params.delete('app_update');
+    const query = params.toString();
+    window.history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : '') + window.location.hash);
+    if (hasInAppUpdater) void startInstallRef.current();
+  }, [update, safeApkUrl, hasInAppUpdater]);
 
   useEffect(() => {
     if (!isVisible) return;

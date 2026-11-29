@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import type { UserProfile } from '../types';
 import { supabase } from '../lib/supabase';
 import { getMyProfile } from '../lib/supabaseCustomer';
-import { clearSwrCache } from '../lib/swrCache';
+import { clearSwrCache, readSwrCache, writeSwrCache } from '../lib/swrCache';
+import { readCachedSessionUser, type CachedSessionUser } from '../lib/cachedSession';
 import { requestWelcomeEmailIfEligible, type WelcomeEmailSessionLike } from '../lib/welcomeEmail';
 
 export type AuthStatus = 'AUTH_LOADING' | 'AUTHENTICATED' | 'UNAUTHENTICATED';
@@ -38,10 +39,41 @@ const clearCachedAdminVerification = () => {
   try { localStorage.removeItem(ADMIN_VERIFICATION_KEY); } catch { /* best effort */ }
 };
 
+type CachedAuthProfile = {
+  full_name?: string;
+  phone?: string;
+  avatar_url?: string | null;
+  vehicle_model?: string | null;
+};
+
+const buildUserFromSession = (user: CachedSessionUser): UserProfile => {
+  const cachedProfile = readSwrCache<CachedAuthProfile>(`user:${user.id}:auth-profile`);
+  return {
+    id: user.id,
+    name: cachedProfile?.full_name?.trim() || String(user.user_metadata?.full_name || 'Rider'),
+    email: user.email || '',
+    phone: cachedProfile?.phone || String(user.user_metadata?.phone || ''),
+    avatar: cachedProfile?.avatar_url || undefined,
+    vehicle: cachedProfile?.vehicle_model || undefined,
+    isGuest: false,
+  };
+};
+
 export function useAuth() {
-  const [currentUser, setCurrentUser] = useState<UserProfile>(guestUser);
-  const [authStatus, setAuthStatus] = useState<AuthStatus>('AUTH_LOADING');
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [currentUser, setCurrentUser] = useState<UserProfile>(() => {
+    if (!supabase) return guestUser();
+    const cachedUser = readCachedSessionUser();
+    return cachedUser ? buildUserFromSession(cachedUser) : guestUser();
+  });
+  const [authStatus, setAuthStatus] = useState<AuthStatus>(() => {
+    if (!supabase) return 'UNAUTHENTICATED';
+    return readCachedSessionUser() ? 'AUTHENTICATED' : 'AUTH_LOADING';
+  });
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(() => {
+    if (!supabase) return false;
+    const cachedUser = readCachedSessionUser();
+    return cachedUser ? readCachedAdminVerification(cachedUser.id) : null;
+  });
 
   const checkIsAdmin = useCallback(async (): Promise<boolean> => {
     if (!supabase) return false;
@@ -72,17 +104,11 @@ export function useAuth() {
       clearSwrCache();
     };
 
-    const applySession = (user: { id: string; email?: string; user_metadata?: Record<string, unknown> }) => {
+    const applySession = (user: CachedSessionUser) => {
       const currentResolution = ++resolutionId;
       profileSyncId += 1;
       activeUserId = user.id;
-      setCurrentUser({
-        id: user.id,
-        name: String(user.user_metadata?.full_name || 'Rider'),
-        email: user.email || '',
-        phone: String(user.user_metadata?.phone || ''),
-        isGuest: false,
-      });
+      setCurrentUser(buildUserFromSession(user));
       setAuthStatus('AUTHENTICATED');
       const cachedAdmin = readCachedAdminVerification(user.id);
       setIsAdmin(cachedAdmin);
@@ -96,6 +122,12 @@ export function useAuth() {
         if (!active || resolutionId !== currentResolution || activeUserId !== user.id) return;
         setIsAdmin(admin);
         if (profile) {
+          writeSwrCache(`user:${user.id}:auth-profile`, {
+            full_name: profile.full_name,
+            phone: profile.phone,
+            avatar_url: profile.avatar_url,
+            vehicle_model: profile.vehicle_model,
+          });
           setCurrentUser((current) => current.id === user.id ? {
             ...current,
             name: profile.full_name?.trim() || current.name,
@@ -107,10 +139,18 @@ export function useAuth() {
       });
     };
 
-    const refreshProfileFromAuthEvent = (user: { id: string; email?: string; user_metadata?: Record<string, unknown> }) => {
+    const refreshProfileFromAuthEvent = (user: CachedSessionUser) => {
       const currentProfileSync = ++profileSyncId;
       void getMyProfile(user.id).catch(() => null).then((profile) => {
         if (!active || profileSyncId !== currentProfileSync || activeUserId !== user.id) return;
+        if (profile) {
+          writeSwrCache(`user:${user.id}:auth-profile`, {
+            full_name: profile.full_name,
+            phone: profile.phone,
+            avatar_url: profile.avatar_url,
+            vehicle_model: profile.vehicle_model,
+          });
+        }
         setCurrentUser((current) => current.id === user.id ? {
           ...current,
           name: profile?.full_name?.trim() || String(user.user_metadata?.full_name || current.name),
@@ -135,6 +175,11 @@ export function useAuth() {
       return () => { active = false; };
     }
 
+    // Open instantly from the session Supabase already saved on this device. Supabase still confirms it in the
+    // background; if it turns out to be invalid the INITIAL_SESSION handler below signs the user out cleanly.
+    const cachedUser = readCachedSessionUser();
+    if (cachedUser) applySession(cachedUser);
+
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (!active) return;
       if (event === 'INITIAL_SESSION') {
@@ -142,7 +187,7 @@ export function useAuth() {
         initialSessionResolved = true;
         if (session?.user) queueMicrotask(() => {
           if (!active) return;
-          applySession(session.user);
+          if (activeUserId !== session.user.id) applySession(session.user);
           requestWelcomeEmail(session);
         });
         else clearSession();
@@ -173,7 +218,7 @@ export function useAuth() {
       initialSessionResolved = true;
       if (error || !data.session?.user) clearSession();
       else {
-        applySession(data.session.user);
+        if (activeUserId !== data.session.user.id) applySession(data.session.user);
         requestWelcomeEmail(data.session);
       }
     });

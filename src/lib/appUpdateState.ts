@@ -95,11 +95,13 @@ export const resolveAppUpdateUiState = ({
   latest,
   installedVersionCode,
   snooze,
+  fromNotification = false,
   now = Date.now(),
 }: {
   latest: AppRelease | null;
   installedVersionCode: number;
   snooze: UpdateSnoozeRecord | null;
+  fromNotification?: boolean;
   now?: number;
 }): ResolvedAppUpdateUiState => {
   if (!latest || !Number.isFinite(installedVersionCode)) {
@@ -112,9 +114,8 @@ export const resolveAppUpdateUiState = ({
   }
 
   const required = latest.minVersionCode > installedVersionCode;
-  const isSnoozed =
-    !required &&
-    Boolean(snooze && snooze.code === latest.versionCode && snooze.until > now);
+  const activeSnooze = Boolean(snooze && snooze.code === latest.versionCode && snooze.until > now);
+  const isSnoozed = !required && !fromNotification && activeSnooze;
 
   return {
     promptUpdate: isSnoozed ? null : latest,

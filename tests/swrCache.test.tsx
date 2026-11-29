@@ -8,6 +8,7 @@ import {
   isImageLoaded,
   markImageLoaded,
   readSwrCache,
+  useCachedResource,
   writeSwrCache,
 } from '../src/lib/swrCache';
 import { AccountDeletionView } from '../src/components/AccountDeletionView';
@@ -194,5 +195,22 @@ describe('SWR cache utility and warm-cache screen hydration', () => {
     expect(warmHtml).not.toContain('Loading requests…');
     expect(warmHtml).not.toContain('support-ticket-list-skeleton');
     expect(warmHtml).toContain('Stitching check before pickup');
+  });
+
+  it('provides useCachedResource that renders saved localStorage data immediately without a loader', () => {
+    const local = createMemoryStorage();
+    local.setItem(
+      'rofik-godi:swr:v1:user:u-9:orders',
+      JSON.stringify({ savedAt: Date.now(), data: [{ id: 'ord-cached-9' }] }),
+    );
+    vi.stubGlobal('localStorage', local);
+
+    function OrdersProbe({ cacheKey }: { cacheKey: string | null }) {
+      const { data } = useCachedResource<{ id: string }[]>(cacheKey, async () => []);
+      return <div>{data ? data.map((row) => row.id).join(',') : 'empty'}</div>;
+    }
+
+    expect(renderToStaticMarkup(<OrdersProbe cacheKey="user:u-9:orders" />)).toContain('ord-cached-9');
+    expect(renderToStaticMarkup(<OrdersProbe cacheKey={null} />)).toContain('empty');
   });
 });

@@ -747,6 +747,7 @@ interface VehicleFitmentTriggerBarProps {
   matchingCount?: number;
   onOpen: () => void;
   onClear: () => void;
+  groupedRow?: boolean;
 }
 
 export const VehicleFitmentTriggerBar: React.FC<VehicleFitmentTriggerBarProps> = ({
@@ -755,6 +756,7 @@ export const VehicleFitmentTriggerBar: React.FC<VehicleFitmentTriggerBarProps> =
   matchingCount,
   onOpen,
   onClear,
+  groupedRow = false,
 }) => {
   const [failedThumb, setFailedThumb] = useState<string | null>(null);
   const resolvedActive = useMemo(() => {
@@ -765,75 +767,90 @@ export const VehicleFitmentTriggerBar: React.FC<VehicleFitmentTriggerBarProps> =
   const activeImage =
     resolvedActive?.image && failedThumb !== resolvedActive.image ? resolvedActive.image : null;
 
-  return (
-    <section className="mb-3.5 px-3.5 sm:px-5" data-purpose="vehicle-fitment-trigger">
-      <div
-        className={`flex min-h-[54px] items-center justify-between gap-2.5 rounded-2xl px-3 py-2 ring-1 transition-all ${
-          activeVehicleFilter
-            ? 'ring-[#34C759]/45 bg-[#34C759]/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
-            : 'bg-white ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-[#FAFAFC]'
-        }`}
+  const innerRow = (
+    <div
+      className={`flex min-h-[58px] items-center justify-between gap-2.5 transition-all ${
+        groupedRow
+          ? activeVehicleFilter
+            ? 'bg-[#34C759]/[0.07] px-3.5 py-2.5'
+            : 'bg-white px-3.5 py-2.5 hover:bg-[#FAFAFC]'
+          : activeVehicleFilter
+            ? 'rounded-2xl bg-[#34C759]/[0.08] px-3.5 py-2.5 ring-1 ring-[#34C759]/45 shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
+            : 'rounded-2xl bg-white px-3.5 py-2.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-[#FAFAFC]'
+      }`}
+    >
+      <button
+        type="button"
+        onClick={onOpen}
+        className="flex min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40 rounded-xl py-0.5 cursor-pointer"
       >
+        {activeVehicleFilter ? (
+          activeImage ? (
+            <span className="flex h-9 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[9px] border border-[#34C759]/35 bg-white">
+              <img
+                src={activeImage}
+                alt={activeVehicleFilter}
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                onError={() => setFailedThumb(activeImage)}
+                className="h-full w-full object-contain p-0.5"
+              />
+            </span>
+          ) : (
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white shadow-2xs">
+              <CheckCircle2 className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+            </span>
+          )
+        ) : (
+          <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white shadow-2xs">
+            <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+          </span>
+        )}
+
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[14px] font-semibold leading-tight text-[#1C1C1E]">
+            {activeVehicleFilter ? `Fitted for ${activeVehicleFilter}` : 'Vehicle Fitment Finder'}
+          </p>
+          <p className="mt-0.5 truncate text-[12px] font-normal text-[#6E6E73]">
+            {activeVehicleFilter
+              ? matchingCount !== undefined
+                ? `${matchingCount} compatible ${matchingCount === 1 ? 'cover' : 'covers'} found`
+                : 'Showing compatible seat covers'
+              : savedVehicle?.trim()
+                ? `Saved ride: ${savedVehicle.trim()}`
+                : 'Find covers for your bike, scooter, or Toto'}
+          </p>
+        </div>
+
+        <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-[#007AFF] whitespace-nowrap">
+          <span>{activeVehicleFilter ? 'Change' : 'Select'}</span>
+          <ChevronRight className="h-4 w-4 text-[#C7C7CC]" aria-hidden="true" />
+        </span>
+      </button>
+
+      {activeVehicleFilter && (
         <button
           type="button"
-          onClick={onOpen}
-          className="flex min-w-0 flex-1 items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40 rounded-xl py-0.5 cursor-pointer"
+          onClick={onClear}
+          aria-label="Clear vehicle filter"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#6E6E73] transition-colors hover:bg-black/[0.05] hover:text-[#1C1C1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40 cursor-pointer"
         >
-          {activeVehicleFilter ? (
-            activeImage ? (
-              <span className="flex h-9 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#34C759]/35 bg-white">
-                <img
-                  src={activeImage}
-                  alt={activeVehicleFilter}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  onError={() => setFailedThumb(activeImage)}
-                  className="h-full w-full object-contain p-0.5"
-                />
-              </span>
-            ) : (
-              <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#34C759] text-white shadow-xs">
-                <CheckCircle2 className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-              </span>
-            )
-          ) : (
-            <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white shadow-xs">
-              <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-            </span>
-          )}
-
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-bold leading-tight text-[#1C1C1E]">
-              {activeVehicleFilter ? `Fitted for ${activeVehicleFilter}` : 'Vehicle Fitment Finder'}
-            </p>
-            <p className="mt-0.5 truncate text-[11px] font-medium text-[#636366]">
-              {activeVehicleFilter
-                ? matchingCount !== undefined
-                  ? `${matchingCount} compatible ${matchingCount === 1 ? 'cover' : 'covers'} found`
-                  : 'Showing compatible seat covers'
-                : savedVehicle?.trim()
-                  ? `Saved ride: ${savedVehicle.trim()}`
-                  : 'Bike, Scooter & Toto fitment'}
-            </p>
-          </div>
-
-          <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-[#007AFF] whitespace-nowrap">
-            <span>{activeVehicleFilter ? 'Change' : 'Select ride'}</span>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </span>
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
+      )}
+    </div>
+  );
 
-        {activeVehicleFilter && (
-          <button
-            type="button"
-            onClick={onClear}
-            aria-label="Clear vehicle filter"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#636366] transition-colors hover:bg-white/90 hover:text-[#1C1C1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        )}
-      </div>
+  if (groupedRow) {
+    return <div data-purpose="vehicle-fitment-trigger">{innerRow}</div>;
+  }
+
+  return (
+    <section
+      className="mb-4 px-3.5 sm:px-5"
+      data-purpose="vehicle-fitment-trigger"
+    >
+      {innerRow}
     </section>
   );
 };

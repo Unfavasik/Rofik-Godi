@@ -219,7 +219,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
 
   return (
     <section
-      className="relative mb-2 px-3.5 pt-3.5 pb-4 sm:px-5 sm:pt-4 sm:pb-5"
+      className="relative px-3.5 pt-2.5 pb-4 sm:px-5 sm:pt-3 sm:pb-5"
       data-purpose="promotional-banner"
       aria-roledescription="carousel"
       aria-label="Featured promotions"
@@ -414,7 +414,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
             <div
               onClick={handleActivateSlideLink}
               role="presentation"
-              className={`relative z-20 flex cursor-pointer flex-col gap-2 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3.5 ${
+              className={`relative z-20 flex cursor-pointer flex-col gap-2.5 bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:px-5 sm:py-4 ${
                 hasImage ? 'border-t border-[#E5E5EA]' : ''
               }`}
             >
@@ -474,7 +474,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     e.stopPropagation();
                     handleActivateSlideLink();
                   }}
-                  className="banner-cta-shine group/cta relative font-accent shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-4 py-1.5 text-[12px] font-semibold tracking-[-0.01em] text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all active:scale-95 sm:text-[13px]"
+                  className="banner-cta-shine group/cta relative font-accent shrink-0 inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-4 py-1.5 text-[12.5px] font-semibold tracking-[-0.01em] text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all active:scale-95 sm:min-h-10 sm:px-5 sm:text-[13px]"
                 >
                   <span>{slide.buttonLabel || 'Shop now'}</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" aria-hidden="true" />

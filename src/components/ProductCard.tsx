@@ -286,10 +286,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             disabled={!sellable && !isInCart && (!onNotifyMe || notifySubmitting)}
             aria-label={isInCart ? t('product.goToCart') : sellable ? t('product.addToCart') : t('product.notifyMe')}
             title={isInCart ? t('product.goToCart') : sellable ? t('product.addToCart') : t('product.notifyMe')}
-            className={`btn-squash-stretch pointer-events-auto ${!sellable && !isInCart ? 'min-h-9 min-w-[72px] px-2 text-[9.5px] font-bold' : 'h-9 w-9'} rounded-xl flex items-center justify-center transition-colors shadow-xs ${
+            className={`banner-cta-shine btn-squash-stretch pointer-events-auto ${!sellable && !isInCart ? 'min-h-9 min-w-[72px] px-2 text-[9.5px] font-bold' : 'h-9 w-9'} rounded-xl flex items-center justify-center transition-colors shadow-xs cursor-pointer ${
               isInCart
                 ? 'bg-[#34C759] text-white hover:bg-[#2DB34E]'
-                : 'banner-cta-shine bg-[#007AFF] text-white hover:bg-[#0066D6]'
+                : 'bg-[#007AFF] text-white hover:bg-[#0066D6]'
             }`}
           >
             {isInCart ? (
@@ -313,7 +313,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       whileHover={shouldReduceMotion ? undefined : 'hover'}
       data-staging-focus={isStagingCartFocus ? 'true' : 'false'}
       className={`${
-        layoutMode === 'shelf' ? 'flex-shrink-0 w-[148px] sm:w-[162px]' : 'w-full'
+        layoutMode === 'shelf' ? 'flex-shrink-0 w-[152px] sm:w-[172px]' : 'w-full'
       } rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-2.5 md:hover:-translate-y-0.5 md:hover:shadow-[0_10px_24px_-12px_rgba(0,0,0,0.14)] flex flex-col justify-between relative overflow-hidden group cursor-pointer transition-all duration-200 ease-out will-change-transform select-none ${
         isStagingCartFocus ? 'staging-focus-card ring-2 ring-[#007AFF]/45' : ''
       }`}
@@ -391,10 +391,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           disabled={!sellable && !isInCart && (!onNotifyMe || notifySubmitting)}
           aria-label={isInCart ? t('product.goToCart') : sellable ? t('product.addToCart') : t('product.notifyMe')}
           title={isInCart ? t('product.goToCart') : sellable ? t('product.addToCart') : t('product.notifyMe')}
-          className={`btn-squash-stretch pointer-events-auto ${!sellable && !isInCart ? 'min-h-9 min-w-[74px] px-2 text-[9.5px] font-bold' : 'h-9 w-9'} rounded-xl flex items-center justify-center transition-colors shadow-xs ${
+          className={`banner-cta-shine btn-squash-stretch pointer-events-auto ${!sellable && !isInCart ? 'min-h-9 min-w-[74px] px-2 text-[9.5px] font-bold' : 'h-9 w-9'} rounded-xl flex items-center justify-center transition-colors shadow-xs cursor-pointer ${
             isInCart
               ? 'bg-[#34C759] text-white hover:bg-[#2DB34E]'
-              : 'banner-cta-shine bg-[#007AFF] text-white hover:bg-[#0066D6]'
+              : 'bg-[#007AFF] text-white hover:bg-[#0066D6]'
           }`}
         >
           {isInCart ? (

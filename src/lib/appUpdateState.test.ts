@@ -106,6 +106,16 @@ test('resolveAppUpdateUiState re-prompts when snooze expires or a higher version
   assert.equal(forcedUpdate.required, true);
   assert.equal(forcedUpdate.promptUpdate?.versionCode, 61);
   assert.equal(forcedUpdate.showDeferredDot, false);
+
+  const notificationBypass = resolveAppUpdateUiState({
+    latest: v61,
+    installedVersionCode: 60,
+    snooze: { code: 61, until: now + 10_000 },
+    fromNotification: true,
+    now,
+  });
+  assert.equal(notificationBypass.promptUpdate?.versionCode, 61);
+  assert.equal(notificationBypass.showDeferredDot, false);
 });
 
 test('snooze storage helpers read and write safely', () => {

@@ -35,12 +35,27 @@ let sharedSnapshot: Snapshot = {
   installedVersionCode: NaN,
 };
 
+let latchedNotificationBypass = false;
+
+const hasNotificationUpdateParam = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  try {
+    return new URLSearchParams(window.location.search).get('app_update') === '1';
+  } catch {
+    return false;
+  }
+};
+
 const readCurrentUiState = () => {
   const storage = typeof window !== 'undefined' ? window.localStorage : null;
+  if (hasNotificationUpdateParam()) {
+    latchedNotificationBypass = true;
+  }
   return resolveAppUpdateUiState({
     latest: sharedSnapshot.latest,
     installedVersionCode: sharedSnapshot.installedVersionCode,
     snooze: readAppUpdateSnooze(storage),
+    fromNotification: latchedNotificationBypass,
   });
 };
 
@@ -104,6 +119,7 @@ export const useAppUpdate = (): AppUpdateState => {
   }, [check, syncFromSnapshot]);
 
   const dismiss = useCallback(() => {
+    latchedNotificationBypass = false;
     const activeRelease = uiState.promptUpdate ?? uiState.pendingUpdate;
     if (activeRelease && typeof window !== 'undefined') {
       writeAppUpdateSnooze(window.localStorage, activeRelease.versionCode);

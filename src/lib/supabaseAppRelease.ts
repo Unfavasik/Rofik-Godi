@@ -183,3 +183,21 @@ export async function publishRelease(release: Omit<AppRelease, 'updatedAt'>): Pr
   if (error) throw new Error(error.message);
   await removeOldApks(safeApkUrl);
 }
+
+/**
+ * Admin only: sends a push notification to every user. The Android app shows it with a "Download" button;
+ * tapping it opens the app at /home?app_update=1, which starts the in-app download automatically.
+ */
+export async function announceRelease(release: { versionName: string; notes: string[] }): Promise<number> {
+  if (!supabase) throw new Error('Supabase is not configured');
+  const { data, error } = await supabase.rpc('admin_send_notification', {
+    p_title: 'New app update available',
+    p_body: release.notes[0] ? `Version ${release.versionName}: ${release.notes[0]}` : `Version ${release.versionName} is ready. Tap Download to update.`,
+    p_kind: 'update',
+    p_action_url: '/home?app_update=1',
+    p_image_url: null,
+    p_user_ids: null,
+  });
+  if (error) throw new Error(error.message);
+  return Number(data || 0);
+}

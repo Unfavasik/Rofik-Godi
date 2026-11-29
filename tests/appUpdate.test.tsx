@@ -43,6 +43,8 @@ const mockFrom = vi.hoisted(() =>
   })),
 );
 
+const mockRpc = vi.hoisted(() => vi.fn().mockResolvedValue({ data: 42, error: null }));
+
 vi.mock('../src/lib/supabase', () => ({
   supabase: {
     auth: {
@@ -53,6 +55,7 @@ vi.mock('../src/lib/supabase', () => ({
     },
     storage: { from: mockStorageFrom },
     from: mockFrom,
+    rpc: mockRpc,
   },
 }));
 
@@ -66,10 +69,10 @@ import { BottomNav } from '../src/components/BottomNav';
 import { AccountView } from '../src/components/AccountView';
 import { SettingsView } from '../src/components/SettingsView';
 import { I18nProvider } from '../src/lib/i18n';
-import { publishRelease, uploadApk } from '../src/lib/supabaseAppRelease';
+import { announceRelease, publishRelease, uploadApk } from '../src/lib/supabaseAppRelease';
 
 describe('Android App Update integration', () => {
-  it('renders AdminAppUpdate form with APK file input, version fields, Force update toggle, and live preview', () => {
+  it('renders AdminAppUpdate form with APK file input, version fields, Force update toggle, push notification checkbox ON by default, and live preview', () => {
     const html = renderToStaticMarkup(<AdminAppUpdate notify={() => undefined} />);
     expect(html).toContain('App Update Manager');
     expect(html).toContain('Publish new Android update');
@@ -77,6 +80,9 @@ describe('Android App Update integration', () => {
     expect(html).toContain('Version name');
     expect(html).toContain('Version code (must be higher)');
     expect(html).toContain('Force update');
+    expect(html).toContain('Send a push notification with a Download button to all users');
+    expect(html).toMatch(/Send a push notification with a Download button to all users[\s\S]*$/);
+    expect(html).toContain('checked=""');
     expect(html).toContain('Upload and publish');
     expect(html).toContain('Live production build');
     expect(html).toContain('Android prompt preview');
@@ -132,7 +138,7 @@ describe('Android App Update integration', () => {
     expect(renderToStaticMarkup(<AppUpdatePrompt />)).toBe('');
   });
 
-  it('validates APK extension, 50 MB size limit, version name, and publishRelease URL safety', async () => {
+  it('validates APK extension, 50 MB size limit, version name, publishRelease URL safety, and announceRelease RPC', async () => {
     const badExt = new File(['abc'], 'app.zip', { type: 'application/zip' });
     await expect(uploadApk(badExt, '1.1.59')).rejects.toThrow('Please choose an .apk file');
 
@@ -170,6 +176,17 @@ describe('Android App Update integration', () => {
         notes: ['Notes'],
       }),
     ).resolves.toBeUndefined();
+
+    const sent = await announceRelease({ versionName: '1.1.59', notes: ['Smoother scrolling'] });
+    expect(sent).toBe(42);
+    expect(mockRpc).toHaveBeenCalledWith('admin_send_notification', {
+      p_title: 'New app update available',
+      p_body: 'Version 1.1.59: Smoother scrolling',
+      p_kind: 'update',
+      p_action_url: '/home?app_update=1',
+      p_image_url: null,
+      p_user_ids: null,
+    });
   });
 
   it('renders deferred update red dots on BottomNav and AccountView Settings and top update card inside SettingsView', () => {

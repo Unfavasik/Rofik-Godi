@@ -53,11 +53,11 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
   if (!reviews.length) return null;
 
   return (
-    <section className="mb-5 px-3.5 sm:px-5" data-purpose="customer-reviews-section">
-      <div className="mb-2.5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <section className="mb-6 px-3.5 sm:px-5" data-purpose="customer-reviews-section">
+      <div className="mb-3 flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h3 className="text-[15.5px] sm:text-base font-bold tracking-[-0.015em] text-[#1C1C1E]">Recent Rider Reviews</h3>
-          <p className="text-[11.5px] font-medium text-[#6E6E73]">Reviews shared by our customers</p>
+          <h2 className="text-base sm:text-lg font-bold tracking-[-0.02em] text-[#1C1C1E]">Recent Rider Reviews</h2>
+          <p className="mt-0.5 text-[11.5px] font-medium text-[#6E6E73]">Reviews shared by our customers</p>
         </div>
 
         {/* Review Filter & Sort Controls */}
@@ -65,7 +65,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
           <div
             role="group"
             aria-label="Filter and sort customer reviews"
-            className="flex min-w-0 items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
+            className="flex min-w-0 items-center gap-1.5 overflow-x-auto no-scrollbar"
           >
             {REVIEW_FILTER_OPTIONS.map((option) => {
               const isSelected = activeFilter === option.id;
@@ -75,15 +75,17 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActiveFilter(option.id)}
-                  className={`inline-flex min-h-8 shrink-0 items-center gap-1 rounded-xl border px-2.5 text-[11px] font-semibold transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] ${
+                  className={`btn-squash-stretch inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full px-3 text-[11.5px] font-semibold transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] cursor-pointer ${
                     isSelected
-                      ? 'border-[#007AFF] bg-[#007AFF] text-white shadow-2xs'
-                      : 'border-[#E5E5EA] bg-white text-[#1C1C1E] hover:bg-[#F2F2F7]'
+                      ? 'bg-[#007AFF] text-white shadow-[0_4px_12px_-4px_rgba(0,122,255,0.45)]'
+                      : 'ios-glass-pill text-[#1C1C1E] hover:bg-white'
                   }`}
                 >
-                  {option.id === 'verified-only' && <BadgeCheck className="h-3.5 w-3.5 shrink-0" />}
+                  {option.id === 'verified-only' && (
+                    <BadgeCheck className={`h-3.5 w-3.5 shrink-0 ${isSelected ? 'text-white' : 'text-[#34C759]'}`} />
+                  )}
                   {option.id === 'highest-rating' && (
-                    <Star className="h-3 w-3 shrink-0 fill-current" />
+                    <Star className={`h-3 w-3 shrink-0 ${isSelected ? 'fill-white text-white' : 'fill-[#FF9500] text-[#FF9500]'}`} />
                   )}
                   <span>{option.label}</span>
                 </button>

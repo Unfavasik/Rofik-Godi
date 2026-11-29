@@ -88,9 +88,8 @@ import {
   ArrowUpDown,
   Bell,
   Truck,
-  X,
-  ChevronRight,
 } from 'lucide-react';
+import { IosToast } from './components/IosToast';
 import { supabase } from './lib/supabase';
 import { NATIVE_AUTH_CALLBACK_URL } from './lib/oauthRedirect';
 import { getPathForCustomerOrder, getPathForNotificationsSettings, getPathForOrderHelp, getPathForPhase, getPathForProduct, getPathForSettingsSection, getPathForStoreNavigation, getPathForTab, isAdminPath, requiresCustomerAuthentication, resolveAppRoute, shouldRedirectAdminToWorkspace, type RouteTab } from './lib/appRoutes';
@@ -255,11 +254,12 @@ export default function App() {
   useEffect(() => {
     if (restoredRouteRef.current || authStatus === 'AUTH_LOADING' || !['/', '/home'].includes(launchPathRef.current)) return;
     restoredRouteRef.current = true;
+    if (new URLSearchParams(location.search).get('app_update') === '1') return;
     try {
       const saved = JSON.parse(localStorage.getItem(LAST_ROUTE_KEY) || 'null') as { path?: string; at?: number } | null;
       if (saved?.path && saved.at && Date.now() - saved.at < 24 * 60 * 60 * 1000 && saved.path !== '/home') navigate(saved.path, { replace: true });
     } catch { /* malformed storage is ignored */ }
-  }, [authStatus, navigate]);
+  }, [authStatus, location.search, navigate]);
   useEffect(() => {
     // The route-level restore effect below owns scroll restoration; the
     // browser's native history restoration fires later with clamped values
@@ -1939,18 +1939,18 @@ export default function App() {
   const gateRouteKind = resolveAppRoute(location.pathname).kind;
   const isPublicInfoRoute = gateRouteKind === 'privacy' || gateRouteKind === 'terms' || gateRouteKind === 'store' || gateRouteKind === 'store-navigation' || gateRouteKind === 'personal-data';
   if (authStatus === 'UNAUTHENTICATED' && appPhase === 'main' && !guestWelcomeComplete && !isPublicInfoRoute) {
-    return <Suspense fallback={<SplashScreen />}><Onboarding onFinish={finishWelcomeOnboarding} /></Suspense>;
+    return <Suspense fallback={null}><Onboarding onFinish={finishWelcomeOnboarding} /></Suspense>;
   }
   if (authStatus === 'AUTHENTICATED' && appPhase !== 'main') {
     return <SplashScreen />;
   }
   if (appPhase === 'onboarding') {
-    return <Suspense fallback={<SplashScreen />}><Onboarding onFinish={finishWelcomeOnboarding} /></Suspense>;
+    return <Suspense fallback={null}><Onboarding onFinish={finishWelcomeOnboarding} /></Suspense>;
   }
 
   // Account creation starts with the dedicated Rofik welcome flow.
   if (appPhase === 'account-onboarding') {
-    return <Suspense fallback={<SplashScreen />}><RofikOnboarding onFinish={() => goToPhase('auth')} /></Suspense>;
+    return <Suspense fallback={null}><RofikOnboarding onFinish={() => goToPhase('auth')} /></Suspense>;
   }
 
   // Keep the legacy loading phase available for existing links, but the signup onboarding now opens /signup directly.
@@ -1961,7 +1961,7 @@ export default function App() {
   // Login / Signup Screen
   if (appPhase === 'auth') {
     return (
-      <Suspense fallback={<SplashScreen />}>
+      <Suspense fallback={null}>
       <div className="min-h-screen bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">
         <AuthScreen
           initialMode={authInitialMode}
@@ -1992,58 +1992,42 @@ export default function App() {
         hapticsEnabled={prefersHapticFeedback(currentUser.id)}
       />
 
-      {/* Live in-app notification toast banner */}
-      {liveNotificationToast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-[95] flex justify-center px-3 pointer-events-none"
-        >
-          <div className="pointer-events-auto flex w-full max-w-md items-start gap-2.5 rounded-2xl bg-white/95 p-3 ring-1 ring-black/[0.06] shadow-[0_14px_34px_-12px_rgba(0,0,0,0.18)] backdrop-blur-xl">
-            <button
-              type="button"
-              onClick={() => {
+      {/* Live in-app Apple iOS notification toast banner */}
+      <IosToast
+        open={Boolean(liveNotificationToast)}
+        variant="banner"
+        placement="top"
+        zIndexClass="z-[95]"
+        showGrabber
+        timestamp="now"
+        testId="live-notification-toast"
+        tone={
+          liveNotificationToast?.kind.toLowerCase().includes('order')
+            ? 'order'
+            : 'notification'
+        }
+        title={liveNotificationToast?.title}
+        message={liveNotificationToast?.body}
+        icon={
+          liveNotificationToast?.kind.toLowerCase().includes('order') ? (
+            <Truck className="h-[18px] w-[18px]" strokeWidth={2.1} aria-hidden="true" />
+          ) : (
+            <Bell className="h-[18px] w-[18px]" strokeWidth={2.1} aria-hidden="true" />
+          )
+        }
+        onClick={
+          liveNotificationToast
+            ? () => {
                 const target = getNotificationTargetPath(liveNotificationToast.actionUrl);
                 setLiveNotificationToast(null);
                 setIsCheckoutOpen(false);
                 navigate(target || '/notifications');
-              }}
-              className="flex min-w-0 flex-1 items-start gap-2.5 text-left"
-            >
-              <span
-                className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white shadow-2xs ${
-                  liveNotificationToast.kind.toLowerCase().includes('order')
-                    ? 'bg-[#007AFF]'
-                    : 'bg-[#5856D6]'
-                }`}
-              >
-                {liveNotificationToast.kind.toLowerCase().includes('order') ? (
-                  <Truck className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-                ) : (
-                  <Bell className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-                )}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13.5px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
-                  {liveNotificationToast.title}
-                </span>
-                <span className="mt-0.5 line-clamp-2 block text-[12px] leading-snug text-[#6E6E73]">
-                  {liveNotificationToast.body}
-                </span>
-              </span>
-              <ChevronRight className="mt-2.5 h-4 w-4 shrink-0 text-[#C7C7CC]" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setLiveNotificationToast(null)}
-              aria-label="Dismiss notification"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#8E8E93] transition-colors hover:bg-black/[0.05] hover:text-[#1C1C1E]"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      )}
+              }
+            : undefined
+        }
+        onDismiss={() => setLiveNotificationToast(null)}
+        dismissLabel="Dismiss notification"
+      />
 
       {/* App Container (Edge-to-Edge Full Width or Mobile Frame toggle) */}
       <div
@@ -3064,19 +3048,23 @@ export default function App() {
             goToPhase(nextMode === 'signup' ? 'account-onboarding' : 'auth');
           }}
         /></Suspense>}
-        {stockAlertFeedback && <div className="pointer-events-none fixed inset-x-3 top-3 z-[90] flex justify-center pt-[env(safe-area-inset-top)]">
-          <div role={stockAlertFeedback.tone === 'error' ? 'alert' : 'status'} aria-live={stockAlertFeedback.tone === 'error' ? 'assertive' : 'polite'} className={`pointer-events-auto flex w-full max-w-[440px] items-center gap-3 rounded-2xl bg-white/95 backdrop-blur-xl px-4 py-3 text-[13px] font-medium text-[#1C1C1E] ring-1 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.18)] ${stockAlertFeedback.tone === 'error' ? 'ring-[#FF3B30]/30' : 'ring-[#34C759]/30'}`}>
-            <span className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-white ${stockAlertFeedback.tone === 'error' ? 'bg-[#FF3B30]' : 'bg-[#34C759]'}`} aria-hidden="true">
-              <Bell className="h-[18px] w-[18px]" strokeWidth={2} />
-            </span>
-            <p className="min-w-0 flex-1 leading-relaxed">{stockAlertFeedback.message}</p>
-            <button type="button" aria-label="Dismiss restock alert message" onClick={() => {
-              if (stockAlertFeedbackTimerRef.current !== null) window.clearTimeout(stockAlertFeedbackTimerRef.current);
-              stockAlertFeedbackTimerRef.current = null;
-              setStockAlertFeedback(null);
-            }} className="min-h-10 shrink-0 rounded-xl px-2.5 text-[12px] font-semibold text-[#007AFF] hover:bg-[#007AFF]/10">Dismiss</button>
-          </div>
-        </div>}
+        <IosToast
+          open={Boolean(stockAlertFeedback)}
+          variant="banner"
+          placement="top"
+          zIndexClass="z-[90]"
+          testId="stock-alert-toast"
+          tone={stockAlertFeedback?.tone === 'error' ? 'error' : 'success'}
+          message={stockAlertFeedback?.message}
+          icon={<Bell className="h-[18px] w-[18px]" strokeWidth={2.1} aria-hidden="true" />}
+          actionLabel="Dismiss"
+          onAction={() => {
+            if (stockAlertFeedbackTimerRef.current !== null) window.clearTimeout(stockAlertFeedbackTimerRef.current);
+            stockAlertFeedbackTimerRef.current = null;
+            setStockAlertFeedback(null);
+          }}
+          dismissLabel="Dismiss restock alert message"
+        />
         <CartArcOverlay flights={cartArcFlights} onFlightComplete={handleCartArcComplete} />
         <AppUpdatePrompt />
         <Outlet />

@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
 import { ArrowRight, ChevronLeft, Eye, EyeOff, LoaderCircle, Lock, Mail, User } from 'lucide-react';
 import { UserProfile } from '../types';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { getAuthCallbackUrl } from '../lib/oauthRedirect';
+import { IosToast } from './IosToast';
 import signupAvatar from '../assets/onboarding/signup.webp';
 import loginAvatar from '../assets/onboarding/singing.webp';
 
@@ -38,12 +39,19 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   const [error, setError] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+  }, []);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
-    setTimeout(() => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
       setToastMessage((prev) => (prev === msg ? null : prev));
-    }, 2000);
+      toastTimerRef.current = null;
+    }, 2400);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -390,14 +398,22 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           </div>
         </div>
 
-        {/* Toast Component */}
-        <div
-          className={`fixed left-1/2 top-[calc(env(safe-area-inset-top,0px)+14px)] z-50 -translate-x-1/2 rounded-full bg-[#1C1C1E] px-4 py-2 text-[13px] font-medium text-white shadow-xl transition-all duration-300 ${
-            toastMessage ? 'translate-y-0 opacity-100' : '-translate-y-20 opacity-0 pointer-events-none'
-          }`}
-        >
-          {toastMessage}
-        </div>
+        {/* Apple iOS Toast HUD */}
+        <IosToast
+          open={Boolean(toastMessage)}
+          message={toastMessage ?? undefined}
+          variant="hud"
+          placement="top"
+          zIndexClass="z-50"
+          onDismiss={() => {
+            if (toastTimerRef.current !== null) {
+              window.clearTimeout(toastTimerRef.current);
+              toastTimerRef.current = null;
+            }
+            setToastMessage(null);
+          }}
+          testId="auth-toast"
+        />
       </div>
     </div>
   );

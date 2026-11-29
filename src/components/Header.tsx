@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ShoppingBag, Search, X, Bell, Mic } from 'lucide-react';
+import { ShoppingBag, Search, X, Bell, Mic, MapPin } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { UserProfile } from '../types';
 import { getInitials } from '../lib/profileValidation';
@@ -42,6 +42,7 @@ export const Header: React.FC<HeaderProps> = ({
   cartCount,
   notificationCount = 0,
   onOpenCart,
+  onOpenStoreInfo,
   onOpenAccount,
   onOpenSearch,
   onOpenNotifications,
@@ -52,9 +53,6 @@ export const Header: React.FC<HeaderProps> = ({
   language = 'en',
   hideSearchInput = false,
 }) => {
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-
   const promptTerms = searchPromptTerms.length > 0 ? searchPromptTerms : DEFAULT_PROMPT_TERMS;
   const [promptIndex, setPromptIndex] = useState(0);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
@@ -92,54 +90,66 @@ export const Header: React.FC<HeaderProps> = ({
   const showVoiceHint = !voiceSearch.isListening && !voiceSearch.error && !voiceSearch.isHintDismissed;
 
   return (
-    <header className="ios-glass-bar sticky top-0 z-40 relative isolate w-full flex flex-col pt-[env(safe-area-inset-top)] transition-all">
-      {/* Top Main Bar */}
-      <div className="relative z-10 flex min-w-0 items-center justify-between gap-2 px-3.5 pt-2.5 pb-2 sm:px-5">
-        {/* Left: User Avatar & Welcome greeting */}
+    <header className="ios-glass-bar sticky top-0 z-40 isolate w-full pt-[env(safe-area-inset-top)] transition-all">
+      <div className="px-3.5 sm:px-5 pt-2.5 pb-2 flex items-center justify-between gap-2">
+        {/* Left: User Avatar & Brand / Greeting */}
         <button
           type="button"
           onClick={onOpenAccount}
           aria-label={`Open account profile for ${currentUser?.name || 'Rider'}`}
-          className="flex min-h-10 min-w-0 max-w-[calc(100%-6rem)] items-center gap-2.5 cursor-pointer group select-none"
+          className="flex min-h-10 min-w-0 max-w-[calc(100%-8.5rem)] items-center gap-2.5 cursor-pointer group select-none text-left"
         >
-          <div className="w-9.5 h-9.5 shrink-0 rounded-full bg-white/90 border border-white shadow-[0_2px_10px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] ring-1 ring-black/[0.06] flex items-center justify-center text-[#1C1C1E] group-hover:ring-[#007AFF]/40 transition-all overflow-hidden relative">
+          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white bg-white/95 text-[#1C1C1E] ring-1 ring-black/[0.06] shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition-all group-hover:ring-[#007AFF]/45">
             {currentUser?.avatar ? (
               <img
                 src={currentUser.avatar}
                 alt={`${currentUser.name || 'Rider'} profile photo`}
-                className="w-full h-full object-cover"
+                className="h-full w-full object-cover"
               />
             ) : (
-              <span aria-hidden="true" className="text-[11.5px] font-extrabold text-[#007AFF]">
+              <span aria-hidden="true" className="text-[11.5px] font-bold text-[#007AFF]">
                 {getInitials(currentUser?.name || '')}
               </span>
             )}
           </div>
-          <div className="min-w-0 flex flex-col text-left">
-            <span className="text-[11px] font-medium text-[#636366] leading-none tracking-[0.01em]">
-              {greeting}
+          <div className="min-w-0 flex flex-col">
+            <span className="text-[10.5px] font-semibold uppercase tracking-[0.04em] leading-none text-[#6E6E73]">
+              Rofik Godi Centre
             </span>
-            <h1 className="truncate text-[15px] font-bold tracking-[-0.015em] flex items-center leading-tight mt-0.5 text-[#1C1C1E] group-hover:text-[#007AFF] transition-colors">
-              {currentUser?.isGuest ? 'Guest' : currentUser?.name?.trim() || 'Rider'}
+            <h1 className="mt-0.5 truncate text-[15px] sm:text-[16px] font-bold tracking-[-0.02em] leading-tight text-[#1C1C1E] transition-colors group-hover:text-[#007AFF]">
+              {currentUser?.isGuest ? 'Guest Rider' : currentUser?.name?.trim() || 'Rider'}
             </h1>
           </div>
         </button>
 
-        {/* Right: iOS Classic Glass Circular Actions (Notifications & Cart) */}
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Right: Store Location, Notifications & Cart */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {onOpenStoreInfo && (
+            <button
+              type="button"
+              onClick={onOpenStoreInfo}
+              aria-label="Store Location"
+              title="Store Location"
+              className="ios-glass-pill btn-squash-stretch relative flex h-10 w-10 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-full text-[#1C1C1E] transition-colors hover:text-[#007AFF] cursor-pointer"
+            >
+              <MapPin className="h-[17px] w-[17px] text-[#FF3B30]" strokeWidth={2.1} aria-hidden="true" />
+              <span className="hidden sm:inline text-[12px] font-semibold">Store Map</span>
+            </button>
+          )}
+
           <div className="relative">
             <button
               type="button"
               onClick={onOpenNotifications}
               aria-label="Notifications"
-              className="ios-glass-pill btn-squash-stretch relative w-10 h-10 rounded-full flex items-center justify-center text-[#1C1C1E] hover:text-[#007AFF] transition-colors cursor-pointer"
+              className="ios-glass-pill btn-squash-stretch relative flex h-10 w-10 items-center justify-center rounded-full text-[#1C1C1E] transition-colors hover:text-[#007AFF] cursor-pointer"
               title="Notifications"
             >
-              <Bell className="w-[18px] h-[18px]" strokeWidth={2} />
+              <Bell className="h-[18px] w-[18px]" strokeWidth={2} />
               {notificationCount > 0 && (
                 <span
                   aria-label={`${notificationCount} unread notifications`}
-                  className="absolute -top-0.5 -right-0.5 min-w-4.5 h-4.5 px-1 bg-[#FF3B30] text-white text-[9.5px] font-bold rounded-full flex items-center justify-center ring-2 ring-white tabular-nums shadow-xs"
+                  className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[9.5px] font-bold text-white ring-2 ring-white tabular-nums shadow-xs"
                 >
                   {notificationCount > 9 ? '9+' : notificationCount}
                 </span>
@@ -153,7 +163,7 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label="Cart"
             data-cart-target="true"
             data-cart-staged={isCartStaged ? 'true' : 'false'}
-            className={`ios-glass-pill btn-squash-stretch relative w-10 h-10 rounded-full flex items-center justify-center text-[#1C1C1E] hover:text-[#007AFF] transition-colors cursor-pointer ${
+            className={`ios-glass-pill btn-squash-stretch relative flex h-10 w-10 items-center justify-center rounded-full text-[#1C1C1E] transition-colors hover:text-[#007AFF] cursor-pointer ${
               isCartStaged
                 ? 'ring-2 ring-[#007AFF]/70 bg-white shadow-[0_0_24px_rgba(0,122,255,0.28)]'
                 : ''
@@ -171,19 +181,19 @@ export const Header: React.FC<HeaderProps> = ({
               key={`header-cart-catch-${cartStagePulse}`}
               className={cartStagePulse > 0 && isCartStaged ? 'cart-target-catch inline-flex' : 'inline-flex'}
             >
-              <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={2} />
+              <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={2} />
             </span>
             <CartBadge
               count={cartCount}
-              className="absolute -top-0.5 -right-0.5 min-w-4.5 h-4.5 px-1 bg-[#FF3B30] text-white text-[9.5px] font-bold rounded-full flex items-center justify-center ring-2 ring-white shadow-xs tabular-nums"
+              className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[9.5px] font-bold text-white ring-2 ring-white tabular-nums shadow-xs"
             />
           </button>
         </div>
       </div>
 
-      {/* Interactive Clean Apple iOS Search Field */}
+      {/* Integrated Sticky Search Bar */}
       {setSearchQuery && !hideSearchInput && (
-        <div className="relative z-10 px-3.5 pb-2.5 sm:px-5">
+        <div className="px-3.5 sm:px-5 pb-2.5">
           <div className="relative flex min-w-0 items-center">
             <button
               type="button"
@@ -193,9 +203,9 @@ export const Header: React.FC<HeaderProps> = ({
                   ? `Search products, current query ${searchQuery}`
                   : `Search products, try ${activePrompt}`
               }
-              className={`min-h-10.5 w-full bg-white hover:bg-[#FAFAFC] ring-1 ring-black/[0.06] focus-visible:ring-2 focus-visible:ring-[#007AFF]/45 rounded-xl pl-3.5 ${
+              className={`min-h-10 w-full bg-white hover:bg-[#FAFAFC] ring-1 ring-black/[0.06] focus-visible:ring-2 focus-visible:ring-[#007AFF]/45 rounded-xl pl-3.5 ${
                 hasSearchQuery ? 'pr-20' : 'pr-11'
-              } py-1.5 flex items-center gap-2 text-left transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)] cursor-pointer focus-visible:outline-hidden`}
+              } py-2 flex items-center gap-2.5 text-left transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)] cursor-pointer focus-visible:outline-hidden`}
             >
               <Search className="w-4 h-4 text-[#8E8E93] shrink-0" />
               {hasSearchQuery ? (
@@ -203,8 +213,8 @@ export const Header: React.FC<HeaderProps> = ({
                   {searchQuery}
                 </span>
               ) : (
-                <div className="min-w-0 flex-1 flex items-center gap-1.5 text-[13px] leading-5">
-                  <span className="text-[#8E8E93] font-medium shrink-0">Search</span>
+                <div className="min-w-0 flex-1 flex items-center gap-1.5 text-[13.5px] leading-5">
+                  <span className="text-[#8E8E93] font-normal shrink-0">Search</span>
                   <div
                     aria-live="off"
                     className="relative h-5 min-w-0 flex-1 overflow-hidden"
@@ -235,7 +245,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 aria-label="Clear search"
                 title="Clear search"
-                className="absolute right-9.5 flex h-8 w-8 items-center justify-center text-[#8E8E93] hover:text-[#1C1C1E] rounded-full hover:bg-black/[0.05] transition-all cursor-pointer"
+                className="absolute right-10 flex h-8 w-8 items-center justify-center text-[#8E8E93] hover:text-[#1C1C1E] rounded-full hover:bg-black/[0.05] transition-all cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

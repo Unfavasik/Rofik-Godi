@@ -19,6 +19,7 @@ import { useAppUpdate, type AppUpdateInfo } from '../hooks/useAppUpdate';
 import { useApkInstaller } from '../hooks/useApkInstaller';
 import { getSettingsUpdateCardMotion } from '../lib/appUpdateMotion';
 import { sanitizeUrl } from '../lib/security';
+import { IosToast } from './IosToast';
 
 interface SettingsViewProps {
   onBack: () => void;
@@ -224,11 +225,33 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [language, setLanguage] = useState<PreferredLanguage>(() => readCustomerAppPreferences(preferenceOwnerId).language);
   const [hapticFeedback, setHapticFeedback] = useState(() => readCustomerAppPreferences(preferenceOwnerId).hapticFeedback);
   const [settingsNotice, setSettingsNotice] = useState('');
+  const settingsNoticeTimerRef = useRef<number | null>(null);
   const [logoutConfirmed, setLogoutConfirmed] = useState(false);
   const [logoutError, setLogoutError] = useState('');
   const [copyError, setCopyError] = useState('');
   const [faqQuery, setFaqQuery] = useState('');
   const [openFaq, setOpenFaq] = useState<string | null>(null);
+
+  useEffect(() => () => {
+    if (settingsNoticeTimerRef.current !== null) window.clearTimeout(settingsNoticeTimerRef.current);
+  }, []);
+
+  const showSettingsNotice = (message: string) => {
+    setSettingsNotice(message);
+    if (settingsNoticeTimerRef.current !== null) window.clearTimeout(settingsNoticeTimerRef.current);
+    settingsNoticeTimerRef.current = window.setTimeout(() => {
+      setSettingsNotice('');
+      settingsNoticeTimerRef.current = null;
+    }, 3200);
+  };
+
+  const dismissSettingsNotice = () => {
+    if (settingsNoticeTimerRef.current !== null) {
+      window.clearTimeout(settingsNoticeTimerRef.current);
+      settingsNoticeTimerRef.current = null;
+    }
+    setSettingsNotice('');
+  };
 
   useEffect(() => {
     const syncPreferences = () => {
@@ -322,14 +345,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const saveNotifications = () => {
     const saved = saveCustomerAppPreferences(preferenceOwnerId, { notifications: notificationState });
     setNotificationState(saved.notifications);
-    setSettingsNotice('Notification preferences saved on this device. They control which categories appear in your in-app inbox.');
+    showSettingsNotice('Notification preferences saved on this device.');
   };
 
   const saveAppPreferences = () => {
     const saved = saveCustomerAppPreferences(preferenceOwnerId, { language, hapticFeedback });
     setLanguage(saved.language);
     setHapticFeedback(saved.hapticFeedback);
-    setSettingsNotice(translate(saved.language, saved.language === 'hi' ? 'settings.hindiHint' : 'settings.banglaHint'));
+    showSettingsNotice(translate(saved.language, saved.language === 'hi' ? 'settings.hindiHint' : 'settings.banglaHint'));
   };
 
   const handleShareApp = async () => {
@@ -340,7 +363,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         return;
       }
       await navigator.clipboard.writeText(shareUrl);
-      setSettingsNotice('App link copied. Share it with your friends!');
+      showSettingsNotice('App link copied. Share it with your friends!');
     } catch {
       // User closed the share sheet or the clipboard is unavailable; nothing to show.
     }
@@ -368,7 +391,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   if (section === 'notifications') {
     return (
       <SectionPage title={t('settings.notifications')} subtitle="Choose what appears in your in-app inbox" eyebrow="Inbox & Alerts" onBack={closeSection}>
-        {settingsNotice && <p role="status" className="rounded-xl border border-[#34C759]/25 bg-[#34C759]/10 px-3.5 py-2.5 text-[12px] font-semibold leading-relaxed text-[#1F7A38]">{settingsNotice}</p>}
+        <IosToast
+          open={Boolean(settingsNotice)}
+          message={settingsNotice}
+          variant="hud"
+          placement="top"
+          zIndexClass="z-[95]"
+          onDismiss={dismissSettingsNotice}
+          testId="settings-toast"
+        />
         <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
           {[
             { key: 'offers', label: 'Festival Discounts & Coupons', desc: 'Alerts about seasonal flash sales & discounts', icon: <Tag className="h-[18px] w-[18px]" strokeWidth={2} />, tone: 'bg-[#AF52DE]' },
@@ -421,7 +452,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   if (section === 'app') {
     return (
       <SectionPage title={t('settings.appPreferences')} subtitle={t('settings.appSettingsHint')} eyebrow="Language & Haptics" onBack={closeSection}>
-        {settingsNotice && <p role="status" className="rounded-xl border border-[#34C759]/25 bg-[#34C759]/10 px-3.5 py-2.5 text-[12px] font-semibold leading-relaxed text-[#1F7A38]">{settingsNotice}</p>}
+        <IosToast
+          open={Boolean(settingsNotice)}
+          message={settingsNotice}
+          variant="hud"
+          placement="top"
+          zIndexClass="z-[95]"
+          onDismiss={dismissSettingsNotice}
+          testId="settings-toast"
+        />
 
         <div className="p-4 bg-white rounded-2xl ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3">
           <label className="text-[14px] font-semibold text-[#1C1C1E] flex items-center gap-2.5">
@@ -1251,7 +1290,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
       <p className="relative z-10 pb-5 text-center text-[11px] font-medium text-[#8E8E93]">Rofik Godi Centre • App version 1.0.0</p>
 
-      {settingsNotice && <p role="status" className="relative z-10 mx-auto w-full max-w-3xl px-3.5 mb-4 rounded-xl bg-[#34C759]/12 px-3 py-2 text-[12px] font-medium leading-relaxed text-[#1F7A38]">{settingsNotice}</p>}
+      <IosToast
+        open={Boolean(settingsNotice)}
+        message={settingsNotice}
+        variant="hud"
+        placement="top"
+        zIndexClass="z-[95]"
+        onDismiss={dismissSettingsNotice}
+        testId="settings-toast"
+      />
       </div>
 
       {/* --- DIALOGS (logout confirmation + offline privacy/terms fallback) --- */}

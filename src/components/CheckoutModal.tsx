@@ -48,6 +48,7 @@ import {
 } from '../lib/checkoutCoupon';
 import { CheckoutCouponValidator } from './CheckoutCouponValidator';
 import { CheckoutPageSkeleton } from './AccountPageSkeleton';
+import { IosToast } from './IosToast';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 
 interface CheckoutModalProps {
@@ -1337,14 +1338,23 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </footer>
         </motion.div>
 
-        {toastMessage && (
-          <div
-            role="alert"
-            className="fixed left-1/2 top-[max(1rem,env(safe-area-inset-top))] z-[100] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 rounded-2xl bg-[#1C1C1E] px-4 py-3 text-center text-sm font-semibold text-white shadow-2xl ring-1 ring-white/15"
-          >
-            {toastMessage}
-          </div>
-        )}
+        <IosToast
+          open={Boolean(toastMessage)}
+          message={toastMessage}
+          tone="error"
+          variant="banner"
+          placement="top"
+          zIndexClass="z-[100]"
+          dismissLabel="Dismiss checkout alert"
+          onDismiss={() => {
+            if (toastTimerRef.current !== null) {
+              window.clearTimeout(toastTimerRef.current);
+              toastTimerRef.current = null;
+            }
+            setToastMessage('');
+          }}
+          testId="checkout-toast"
+        />
       </div>
     </AnimatePresence>
   );

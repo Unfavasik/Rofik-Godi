@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -53,6 +53,7 @@ import { AdminAppUpdate } from './AdminAppUpdate';
 import { AdminCategoriesManager } from './AdminCategoriesManager';
 import { AdminCustomerProfile } from './AdminCustomerProfile';
 import { AdminCustomerAvatar } from './AdminCustomerAvatar';
+import { IosToast } from './IosToast';
 import {
   loadAdminOrderById,
   loadAdminOrders,
@@ -280,7 +281,11 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
   const [focusProductId, setFocusProductId] = useState<string | null>(null);
   const [focusCouponId, setFocusCouponId] = useState<string | null>(null);
   const [focusCampaignId, setFocusCampaignId] = useState<string | null>(null);
-  const [toast, setToast] = useState('');
+  const [toast, setToast] = useState<{
+    message: string;
+    tone?: 'success' | 'error' | 'info' | 'warning';
+  } | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const [error, setError] = useState('');
   const [selectedOrder, setSelectedOrder] = useState<AdminOrderRecord | null>(null);
   const [invoiceOrder, setInvoiceOrder] = useState<AdminOrderRecord | null>(null);
@@ -290,9 +295,16 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
     ? customers.find((customer) => customer.id === selectedCustomerId) || null
     : null;
   const vehicleEditModelId = getAdminVehicleModelIdFromPath(location.pathname);
-  const notify = useCallback((message: string) => {
-    setToast(message);
-    window.setTimeout(() => setToast(''), 2600);
+  useEffect(() => () => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+  }, []);
+  const notify = useCallback((message: string, tone?: 'success' | 'error' | 'info') => {
+    setToast({ message, tone });
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
+    }, 2800);
   }, []);
   const refresh = useCallback(async () => {
     if (!supabase) {
@@ -1306,14 +1318,22 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
           />
         </div>
       )}
-      {toast && (
-        <div className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08] shadow-[0_8px_28px_-6px_rgba(0,0,0,0.18)]">
-          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#34C759] text-white">
-            <Check className="h-3 w-3 stroke-[2.75]" />
-          </span>
-          <span className="min-w-0 break-words">{toast}</span>
-        </div>
-      )}
+      <IosToast
+        open={Boolean(toast)}
+        message={toast?.message}
+        tone={toast?.tone}
+        variant="hud"
+        placement="bottom"
+        zIndexClass="z-50"
+        onDismiss={() => {
+          if (toastTimerRef.current !== null) {
+            window.clearTimeout(toastTimerRef.current);
+            toastTimerRef.current = null;
+          }
+          setToast(null);
+        }}
+        testId="admin-toast"
+      />
     </div>
   );
 };
