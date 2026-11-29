@@ -300,7 +300,7 @@ describe('Storefront & Checkout mobile-first responsive markup', () => {
       />,
     );
     expect(searchHtml).toContain('overflow-x-hidden');
-    expect(searchHtml).toContain('text-base');
+    expect(searchHtml).toContain('text-[15px]');
 
     const accountHtml = renderToStaticMarkup(
       <AccountView
@@ -328,7 +328,7 @@ describe('Storefront & Checkout mobile-first responsive markup', () => {
     );
     expect(productMgrHtml).toContain('max-w-full overflow-x-hidden');
     expect(productMgrHtml).toContain('grid-cols-1 gap-3 sm:grid-cols-3');
-    expect(productMgrHtml).toContain('text-base');
+    expect(productMgrHtml).toContain('text-[14px]');
 
     const couponMgrHtml = renderToStaticMarkup(
       <CouponManagement notify={() => undefined} />,
@@ -337,7 +337,7 @@ describe('Storefront & Checkout mobile-first responsive markup', () => {
 
     const bannersHtml = renderToStaticMarkup(<BannersView notify={() => undefined} />);
     expect(bannersHtml).toContain('overflow-x-hidden');
-    expect(bannersHtml).toContain('min-h-11');
+    expect(bannersHtml).toContain('min-h-10');
 
     const notificationsHtml = renderToStaticMarkup(
       <NotificationsView
@@ -411,8 +411,57 @@ describe('Storefront & Checkout mobile-first responsive markup', () => {
     expect(html).toContain('h-9.5');
     expect(html).toContain('h-8');
     expect(html).toContain('text-[12.5px]');
-    expect(html).toContain('text-[10.5px]');
+    expect(html).toContain('text-[11px]');
     expect(html).toContain('h-15 w-15');
+  });
+
+  it('renders the animated primitives Avatar fallback with per-user non-repeating 360-degree gaze movement when a user has no profile avatar', async () => {
+    const { getUserAvatarPersonality, getAvatarGazeStep } = await import(
+      '../src/components/ui/components-primitives-avatar'
+    );
+
+    const html = renderToStaticMarkup(
+      <AccountView
+        currentUser={{
+          id: 'user-no-avatar',
+          name: 'Rider Without Photo',
+          email: 'rider@example.com',
+          phone: '+919434851618',
+          vehicle: 'Bike · Honda · Honda CB350C',
+          avatar: '',
+          isGuest: false,
+        }}
+        onOpenWishlist={() => undefined}
+        onOpenShop={() => undefined}
+      />,
+    );
+
+    expect(html).toContain('aria-label="Avatar"');
+    expect(html).toContain('role="img"');
+    expect(html).toContain('data-avatar-seed="user-no-avatar"');
+    expect(html).toContain('@keyframes av-blink');
+
+    // Verify different users get distinct movement personalities & initial gaze vectors
+    const userA = getUserAvatarPersonality('asik-ikbal-1');
+    const userB = getUserAvatarPersonality('rofik-rider-2');
+    expect(userA.seedHash).not.toBe(userB.seedHash);
+    expect(userA.baseAngleRad).not.toBe(userB.baseAngleRad);
+
+    const stepsA = Array.from({ length: 16 }, (_, step) => getAvatarGazeStep(userA, step, step * 0.137));
+    const stepsB = Array.from({ length: 16 }, (_, step) => getAvatarGazeStep(userB, step, step * 0.137));
+
+    // User A and User B have distinct movement trajectories
+    expect(stepsA[0]).not.toEqual(stepsB[0]);
+
+    // Looks around in all 4 directions (left, right, up, down)
+    expect(stepsA.some((s) => s.nx < -0.25)).toBe(true);
+    expect(stepsA.some((s) => s.nx > 0.25)).toBe(true);
+    expect(stepsA.some((s) => s.ny < -0.25)).toBe(true);
+    expect(stepsA.some((s) => s.ny > 0.25)).toBe(true);
+
+    // Movements do not repeat in a fixed loop
+    const uniqueCoordinates = new Set(stepsA.map((s) => `${s.nx},${s.ny}`));
+    expect(uniqueCoordinates.size).toBeGreaterThanOrEqual(14);
   });
 });
 

@@ -6,14 +6,17 @@ import {
   CalendarDays,
   Check,
   CheckCircle2,
+  ChevronLeft,
   ChevronRight,
   Clock3,
   Copy,
   CreditCard,
   LoaderCircle,
+  Mail,
   MapPin,
   Minus,
   Pencil,
+  Phone,
   Plus,
   ShieldCheck,
   ShoppingBag,
@@ -544,119 +547,148 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const renderSummary = () => (
     <section
-      className="min-w-0 max-w-full rounded-2xl bg-white p-3.5 sm:p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+      className="min-w-0 max-w-full"
       aria-label={t('checkout.orderSummary')}
     >
-      <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#E5E5EA] pb-2.5">
-        <h3 className="flex min-w-0 items-center gap-2.5 text-[14px] font-semibold tracking-tight text-[#1C1C1E]">
-          <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
-            <ShoppingBag className="h-[18px] w-[18px] stroke-[2]" />
-          </span>
-          <span className="truncate">{t('checkout.orderSummary')}</span>
+      <div className="mb-2 flex items-center justify-between gap-2 px-4">
+        <h3 className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+          {t('checkout.orderSummary')}
         </h3>
-        <span className="shrink-0 whitespace-nowrap text-[11.5px] font-medium text-[#6E6E73] tabular-nums">
+        <span className="shrink-0 whitespace-nowrap text-[12px] font-medium tracking-[0.04em] text-[#6B7280] tabular-nums">
           {items.length} {items.length === 1 ? 'item' : 'items'}
         </span>
       </div>
 
-      <div className="max-h-56 space-y-2 overflow-y-auto overflow-x-hidden pr-0.5 no-scrollbar">
-        {items.map((item) => (
-          <div
-            key={item.cartItemId}
-            className="flex min-w-0 items-start gap-2.5 rounded-xl bg-[#F2F2F7] p-2 sm:items-center"
-          >
-            <img
-              src={item.selectedColor?.images?.[0] ?? item.product.image}
-              alt=""
-              className="h-11 w-11 shrink-0 rounded-lg bg-white object-cover ring-1 ring-black/[0.06] sm:h-12 sm:w-12"
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-start justify-between gap-2">
-                <p className="min-w-0 flex-1 break-words text-xs font-semibold leading-snug text-[#1C1C1E] sm:truncate">
-                  {item.product.title}
-                </p>
-                <b className="shrink-0 whitespace-nowrap text-xs font-bold text-[#1C1C1E] tabular-nums">
-                  {indianMoney(item.unitPrice * item.quantity)}
-                </b>
-              </div>
-              <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-                <span className="min-w-0 truncate text-[10.5px] font-medium text-[#6E6E73]">
-                  {item.selectedColor?.name || 'Standard'}
-                </span>
-                <div
-                  role="group"
-                  aria-label={t('cart.quantityFor', { title: item.product.title })}
-                  className="flex shrink-0 items-center rounded-lg bg-white p-0.5 ring-1 ring-black/[0.06] shadow-2xs"
-                >
-                  <button
-                    type="button"
-                    onClick={() => onUpdateQuantity(item.cartItemId, item.quantity - 1)}
-                    disabled={item.quantity <= 1}
-                    aria-label={t('cart.decreaseQuantity', { title: item.product.title })}
-                    className="grid h-8 w-8 place-items-center rounded-md text-[#1C1C1E] transition-colors hover:bg-[#007AFF]/10 hover:text-[#007AFF] disabled:opacity-40"
-                  >
-                    <Minus className="h-3.5 w-3.5" />
-                  </button>
-                  <span className="w-6 text-center text-xs font-extrabold text-[#1C1C1E] tabular-nums">
-                    {item.quantity}
+      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
+        {/* Card Header Row */}
+        <div className="flex items-center justify-between gap-3 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#007AFF]">
+              <ShoppingBag className="h-[18px] w-[18px] stroke-[2]" />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                {t('checkout.orderSummary')}
+              </p>
+              <p className="truncate text-[13px] font-normal leading-[1.45] text-[#6B7280]">
+                {WORKSHOP_INFO.name} · {t('checkout.freePickup')}
+              </p>
+            </div>
+          </div>
+          <span className="shrink-0 rounded-full bg-[#007AFF]/10 px-2.5 py-0.5 text-[12px] font-medium tracking-normal text-[#007AFF] tabular-nums">
+            {items.reduce((sum, item) => sum + item.quantity, 0)} qty
+          </span>
+        </div>
+
+        {/* Cart Items Inset List */}
+        <div className="max-h-64 divide-y divide-[#E5E5EA] overflow-y-auto overflow-x-hidden no-scrollbar">
+          {items.map((item) => (
+            <div
+              key={item.cartItemId}
+              className="flex min-w-0 items-center gap-3 px-4 py-3"
+            >
+              <img
+                src={item.selectedColor?.images?.[0] ?? item.product.image}
+                alt=""
+                className="h-13 w-13 shrink-0 rounded-[12px] bg-[#F2F2F7] object-cover ring-1 ring-black/[0.06]"
+              />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="min-w-0 flex-1 break-words text-[15px] font-semibold tracking-[-0.01em] leading-snug text-[#1C1C1E] sm:truncate">
+                    {item.product.title}
+                  </p>
+                  <b className="shrink-0 whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] tabular-nums">
+                    {indianMoney(item.unitPrice * item.quantity)}
+                  </b>
+                </div>
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                  <span className="min-w-0 truncate text-[13px] font-normal leading-[1.45] text-[#6B7280]">
+                    {item.selectedColor?.name || 'Standard'}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => onUpdateQuantity(item.cartItemId, item.quantity + 1)}
-                    disabled={!item.product.inStock || item.quantity >= MAX_ORDER_ITEM_QUANTITY}
-                    aria-label={
-                      item.quantity >= MAX_ORDER_ITEM_QUANTITY
-                        ? t('cart.maxQuantity', { title: item.product.title })
-                        : t('cart.increaseQuantity', { title: item.product.title })
-                    }
-                    className="grid h-8 w-8 place-items-center rounded-md text-[#1C1C1E] transition-colors hover:bg-[#007AFF]/10 hover:text-[#007AFF] disabled:opacity-40"
+                  <div
+                    role="group"
+                    aria-label={t('cart.quantityFor', { title: item.product.title })}
+                    className="flex shrink-0 items-center rounded-[10px] bg-[#F2F2F7] p-0.5 ring-1 ring-black/[0.04]"
                   >
-                    <Plus className="h-3.5 w-3.5" />
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => onUpdateQuantity(item.cartItemId, item.quantity - 1)}
+                      disabled={item.quantity <= 1}
+                      aria-label={t('cart.decreaseQuantity', { title: item.product.title })}
+                      className="grid h-7 w-7 place-items-center rounded-[8px] bg-white text-[#1C1C1E] shadow-2xs transition-colors hover:text-[#007AFF] disabled:bg-transparent disabled:shadow-none disabled:opacity-35"
+                    >
+                      <Minus className="h-3.5 w-3.5" />
+                    </button>
+                    <span className="w-7 text-center text-[14px] font-semibold tracking-normal text-[#1C1C1E] tabular-nums">
+                      {item.quantity}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onUpdateQuantity(item.cartItemId, item.quantity + 1)}
+                      disabled={!item.product.inStock || item.quantity >= MAX_ORDER_ITEM_QUANTITY}
+                      aria-label={
+                        item.quantity >= MAX_ORDER_ITEM_QUANTITY
+                          ? t('cart.maxQuantity', { title: item.product.title })
+                          : t('cart.increaseQuantity', { title: item.product.title })
+                      }
+                      className="grid h-7 w-7 place-items-center rounded-[8px] bg-white text-[#1C1C1E] shadow-2xs transition-colors hover:text-[#007AFF] disabled:bg-transparent disabled:shadow-none disabled:opacity-35"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
-
-      <CheckoutCouponValidator
-        couponInput={couponInput}
-        onCouponInputChange={(value) => {
-          setCouponInput(value);
-          if (couponError) setCouponError('');
-        }}
-        appliedCoupon={appliedCoupon}
-        errorMessage={couponError}
-        isValidating={isValidatingCoupon}
-        eligibleOffers={couponOffers}
-        onApply={(code) => void handleApplyCheckoutCoupon(code)}
-        onRemove={handleRemoveCheckoutCoupon}
-      />
-
-      <div className="mt-4 space-y-2 border-t border-dashed border-[#E5E5EA] pt-3.5 text-xs">
-        <div className="flex justify-between gap-2 text-[#6E6E73]">
-          <span>{t('cart.subtotal')}</span>
-          <span className="font-semibold text-[#1C1C1E] tabular-nums">{indianMoney(subtotal)}</span>
+          ))}
         </div>
-        {effectiveDiscount > 0 && (
-          <div className="flex justify-between gap-2 font-semibold text-[#248A3D]">
-            <span className="min-w-0 truncate">
-              {t('checkout.discount')}
-              {activeCouponCode ? ` · ${activeCouponCode}` : ''}
+
+        {/* Inline Coupon Validator */}
+        <div className="p-3.5 sm:p-4">
+          <CheckoutCouponValidator
+            couponInput={couponInput}
+            onCouponInputChange={(value) => {
+              setCouponInput(value);
+              if (couponError) setCouponError('');
+            }}
+            appliedCoupon={appliedCoupon}
+            errorMessage={couponError}
+            isValidating={isValidatingCoupon}
+            eligibleOffers={couponOffers}
+            onApply={(code) => void handleApplyCheckoutCoupon(code)}
+            onRemove={handleRemoveCheckoutCoupon}
+          />
+        </div>
+
+        {/* Bill Summary Rows */}
+        <div className="space-y-2.5 px-4 py-3.5">
+          <div className="flex justify-between gap-2 text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
+            <span>{t('cart.subtotal')}</span>
+            <span className="font-semibold text-[#1C1C1E] tabular-nums">{indianMoney(subtotal)}</span>
+          </div>
+          {effectiveDiscount > 0 && (
+            <div className="flex justify-between gap-2 text-[14px] font-medium text-[#248A3D]">
+              <span className="min-w-0 truncate">
+                {t('checkout.discount')}
+                {activeCouponCode ? ` · ${activeCouponCode}` : ''}
+              </span>
+              <span className="shrink-0 font-semibold tabular-nums">−{indianMoney(effectiveDiscount)}</span>
+            </div>
+          )}
+          <div className="flex justify-between gap-2 text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
+            <span>{t('cart.storePickup')}</span>
+            <span className="font-semibold text-[#248A3D]">{t('cart.free')}</span>
+          </div>
+          <div className="flex items-center justify-between gap-2 border-t border-[#E5E5EA] pt-3">
+            <span className="text-[16px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+              {t('checkout.totalPayable')}
             </span>
-            <span className="shrink-0 tabular-nums">−{indianMoney(effectiveDiscount)}</span>
+            <span
+              className="shrink-0 whitespace-nowrap text-[18px] font-bold tracking-[-0.02em] text-[#007AFF] tabular-nums"
+              data-testid="checkout-summary-total"
+            >
+              {indianMoney(total)}
+            </span>
           </div>
-        )}
-        <div className="flex justify-between gap-2 text-[#6E6E73]">
-          <span>{t('cart.storePickup')}</span>
-          <span className="font-bold text-[#248A3D]">{t('cart.free')}</span>
-        </div>
-        <div className="flex items-center justify-between gap-2 border-t border-[#E5E5EA] pt-2.5 text-sm font-bold text-[#1C1C1E]">
-          <span>{t('checkout.totalPayable')}</span>
-          <span className="shrink-0 whitespace-nowrap text-base font-extrabold text-[#007AFF] tabular-nums" data-testid="checkout-summary-total">
-            {indianMoney(total)}
-          </span>
         </div>
       </div>
     </section>
@@ -665,7 +697,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   return (
     <AnimatePresence>
       <div
-        className="fixed inset-0 z-[70] flex items-end justify-center overflow-x-hidden bg-black/50 p-0 backdrop-blur-[3px] sm:items-center sm:p-4"
+        className="fixed inset-0 z-[70] flex items-end justify-center overflow-x-hidden bg-black/45 p-0 backdrop-blur-[4px] sm:items-center sm:p-4"
         role="dialog"
         aria-modal="true"
         aria-label={t('checkout.title')}
@@ -675,601 +707,842 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 14 }}
           transition={{ duration: 0.2 }}
-          className="ios-glass-canvas relative flex h-full sm:h-auto max-h-dvh sm:max-h-[92vh] w-full max-w-full flex-col overflow-hidden rounded-none text-[#1C1C1E] shadow-2xl sm:max-w-[960px] sm:rounded-[28px] sm:border sm:border-black/[0.08]"
+          className="relative flex h-full max-h-dvh w-full max-w-full flex-col overflow-hidden rounded-none bg-[#F2F2F7] font-sans text-[#1C1C1E] antialiased shadow-2xl sm:h-auto sm:max-h-[92vh] sm:max-w-[960px] sm:rounded-[28px] sm:border sm:border-black/[0.08]"
         >
-          {/* Apple iOS Classic Glass Header & Step Progress */}
-          <header className="ios-glass-bar relative isolate shrink-0 overflow-hidden pt-[env(safe-area-inset-top)]">
-            <div className="relative z-10 flex min-w-0 items-center justify-between gap-2.5 px-4 py-2.5 sm:px-5">
-              <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                <div className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#007AFF]">
-                  <Store className="h-[18px] w-[18px] stroke-[2]" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-[#007AFF]">Rofik Godi Centre</p>
-                  <h2 className="truncate text-[16px] font-bold tracking-tight text-[#1C1C1E]">
-                    {step === 3 ? t('checkout.placedTitle') : t('checkout.title')}
-                  </h2>
-                </div>
+          {/* Clean Apple iOS Frosted Navigation Bar */}
+          <header className="sticky top-0 z-20 shrink-0 border-b border-black/[0.08] bg-[#F2F2F7]/88 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+            <div className="grid min-h-[48px] w-full grid-cols-[1fr_auto_1fr] items-center px-2.5 pb-1.5 pt-1 sm:px-5">
+              <div className="flex items-center justify-start">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (step === 2) {
+                      setPendingOnlineOrder(null);
+                      setStep(1);
+                      setSubmissionError('');
+                    } else {
+                      onClose();
+                    }
+                  }}
+                  className="btn-squash-stretch inline-flex min-h-11 items-center gap-0.5 rounded-full px-1.5 text-[15px] font-medium tracking-normal text-[#007AFF] transition-opacity hover:opacity-75 active:opacity-50"
+                >
+                  <ChevronLeft className="h-6 w-6 -ml-1 stroke-[2.25]" />
+                  <span>{step === 2 ? t('checkout.back') : 'Back'}</span>
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label={t('common.close')}
-                className="ios-glass-pill flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
-              >
-                <X className="h-4 w-4" />
-              </button>
+
+              <h2 className="truncate px-2 text-center text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                {step === 3 ? t('checkout.placedTitle') : t('checkout.title')}
+              </h2>
+
+              <div className="flex items-center justify-end">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label={t('common.close')}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/[0.06] text-[#3C3C43] transition-colors hover:bg-black/[0.1] active:scale-95"
+                >
+                  <X className="h-4 w-4 stroke-[2.2]" />
+                </button>
+              </div>
             </div>
 
+            {/* Native iOS Segmented Step Control */}
             {step < 3 && (
-              <div className="relative z-10 flex min-w-0 items-center gap-2.5 border-t border-black/[0.06] px-4 py-2 sm:px-5">
-                <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-black/[0.08]">
-                  <i
-                    className={`block h-full rounded-full bg-[#007AFF] transition-all duration-300 ${
-                      step === 1 ? 'w-1/2' : 'w-full'
+              <div className="border-t border-black/[0.06] px-4 py-2 sm:px-5">
+                <div className="ios-segmented-track grid grid-cols-2 gap-1 p-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (step === 2) {
+                        setPendingOnlineOrder(null);
+                        setStep(1);
+                        setSubmissionError('');
+                      }
+                    }}
+                    className={`flex min-h-[34px] items-center justify-center gap-1.5 rounded-[8px] px-2.5 text-[14px] font-medium tracking-normal transition-all ${
+                      step === 1
+                        ? 'ios-segmented-pill-active font-semibold text-[#1C1C1E]'
+                        : 'text-[#3C3C43] hover:text-[#1C1C1E]'
                     }`}
-                  />
-                </span>
-                <span className="shrink-0 whitespace-nowrap text-[10.5px] font-bold text-[#636366] tabular-nums">
-                  {step === 1 ? t('checkout.progressPickup') : t('checkout.progressPayment')} · {step}/2
-                </span>
+                  >
+                    <span
+                      className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
+                        step === 1
+                          ? 'bg-[#007AFF] text-white'
+                          : 'bg-[#34C759] text-white'
+                      }`}
+                    >
+                      {step > 1 ? <Check className="h-3 w-3 stroke-[2.5]" /> : '1'}
+                    </span>
+                    <span className="truncate">{t('checkout.progressPickup')}</span>
+                  </button>
+
+                  <div
+                    className={`flex min-h-[34px] items-center justify-center gap-1.5 rounded-[8px] px-2.5 text-[14px] font-medium tracking-normal transition-all ${
+                      step === 2
+                        ? 'ios-segmented-pill-active font-semibold text-[#1C1C1E]'
+                        : 'text-[#6B7280]'
+                    }`}
+                  >
+                    <span
+                      className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
+                        step === 2
+                          ? 'bg-[#007AFF] text-white'
+                          : 'bg-black/[0.08] text-[#6B7280]'
+                      }`}
+                    >
+                      2
+                    </span>
+                    <span className="truncate">{t('checkout.progressPayment')}</span>
+                  </div>
+                </div>
               </div>
             )}
           </header>
 
-          {/* Scrollable Body */}
-          <main className="no-scrollbar ios-glass-canvas relative -mt-px min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
-            <div className="relative z-10 px-3.5 py-3 sm:px-5 sm:py-4">
-            {profileLoad === 'loading' && step < 3 && (
-              <CheckoutPageSkeleton label={t('checkout.loading')} />
-            )}
+          {/* Scrollable iOS Canvas Body */}
+          <main className="no-scrollbar relative min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain bg-[#F2F2F7]">
+            <div className="mx-auto w-full max-w-4xl px-4 py-4 sm:px-6 sm:py-5">
+              {/* iOS Large Title Block (Steps 1 & 2) */}
+              {step < 3 && (
+                <section className="mb-5">
+                  <div className="mb-1.5 flex items-center gap-2">
+                    <span className="ios-icon-tile h-6 w-6 rounded-[6px] bg-[#007AFF]">
+                      <Store className="h-3.5 w-3.5 stroke-[2]" />
+                    </span>
+                    <span className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                      Rofik Godi Centre · {t('checkout.freePickup')}
+                    </span>
+                  </div>
+                  <h1 className="text-[26px] font-bold tracking-[-0.02em] text-[#111827] leading-[1.15] sm:text-[28px]">
+                    {step === 1 ? t('checkout.title') : t('checkout.paymentMethod')}
+                  </h1>
+                  <p className="mt-1 text-[14px] font-normal leading-[1.45] text-[#3C3C43] sm:text-[15px]">
+                    {step === 1 ? t('checkout.slotHint') : t('checkout.cashOrUpi')}
+                  </p>
+                </section>
+              )}
 
-            {profileError && step < 3 && (
-              <div
-                role="alert"
-                className="rounded-xl border border-amber-200 bg-amber-50/95 p-3.5 text-xs font-medium leading-relaxed text-amber-900 shadow-2xs"
-              >
-                {profileError}
-                <button type="button" onClick={onClose} className="ml-2 font-black underline">
-                  {t('checkout.closeRetry')}
-                </button>
-              </div>
-            )}
+              {profileLoad === 'loading' && step < 3 && (
+                <CheckoutPageSkeleton label={t('checkout.loading')} />
+              )}
 
-            {step === 1 && profileLoad === 'ready' && (
-              <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.95fr)] lg:items-start">
-                <div className="min-w-0 space-y-3">
-                  {/* 1. Customer Details Card */}
-                  <section className="min-w-0 max-w-full rounded-2xl bg-white p-3.5 sm:p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="flex min-w-0 items-center gap-2.5 text-[14px] font-semibold tracking-tight text-[#1C1C1E]">
-                        <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
-                          <UserRound className="h-[18px] w-[18px] stroke-[2]" />
+              {profileError && step < 3 && (
+                <div
+                  role="alert"
+                  className="mb-4 rounded-2xl border border-[#FF9500]/30 bg-[#FF9500]/10 p-4 text-[14px] font-normal leading-[1.45] text-[#1C1C1E]"
+                >
+                  {profileError}
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="ml-2 font-semibold text-[#007AFF] underline"
+                  >
+                    {t('checkout.closeRetry')}
+                  </button>
+                </div>
+              )}
+
+              {step === 1 && profileLoad === 'ready' && (
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.32fr)_minmax(0,0.95fr)] lg:items-start">
+                  <div className="min-w-0 space-y-5">
+                    {/* 1. Rider & Contact Details Inset-Grouped Card */}
+                    <section className="min-w-0 max-w-full">
+                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-4">
+                        <h3 className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                          {t('checkout.details')}
+                        </h3>
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#34C759]/12 px-2.5 py-0.5 text-[12px] font-medium tracking-normal text-[#248A3D]">
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                          {t('checkout.account')}
                         </span>
-                        <span className="truncate">{t('checkout.details')}</span>
-                      </h3>
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#34C759]/12 px-2 py-0.5 text-[10.5px] font-semibold text-[#248A3D]">
-                        <ShieldCheck className="h-3 w-3" />
-                        {t('checkout.account')}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                      <div className="min-w-0 rounded-xl bg-[#F2F2F7] px-3 py-2.5">
-                        <p className="text-[10.5px] font-medium text-[#6E6E73]">{t('checkout.name')}</p>
-                        <p className="mt-0.5 break-words text-sm font-semibold text-[#1C1C1E] sm:text-xs">
-                          {customerName || t('checkout.nameMissing')}
-                        </p>
                       </div>
-                      <div className="min-w-0 rounded-xl bg-[#F2F2F7] px-3 py-2.5">
-                        <p className="text-[10.5px] font-medium text-[#6E6E73]">{t('checkout.email')}</p>
-                        <p className="mt-0.5 break-all text-sm font-medium text-[#1C1C1E] sm:text-xs">{email}</p>
-                      </div>
-                    </div>
 
-                    <div className="mt-2.5 min-w-0 rounded-xl bg-[#F2F2F7] p-3">
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[10.5px] font-medium text-[#6E6E73]">{t('checkout.mobile')}</p>
-                          <p className="mt-0.5 break-words text-sm font-semibold text-[#1C1C1E] tabular-nums sm:text-xs">
-                            {phone && !editingPhone ? phone : t('checkout.addMobile')}
-                          </p>
-                          {savedPhone && !editingPhone && (
-                            <p className="mt-0.5 text-[11px] text-[#636366]">{t('checkout.changeNumber')}</p>
+                      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
+                        {/* Full Name Row */}
+                        <div className="flex min-h-[58px] items-center gap-3 px-4 py-3">
+                          <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#007AFF]">
+                            <UserRound className="h-[18px] w-[18px] stroke-[2]" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                              {t('checkout.name')}
+                            </p>
+                            <p className="mt-0.5 break-words text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                              {customerName || t('checkout.nameMissing')}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Email Address Row */}
+                        <div className="flex min-h-[58px] items-center gap-3 px-4 py-3">
+                          <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#5856D6]">
+                            <Mail className="h-[18px] w-[18px] stroke-[2]" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                              {t('checkout.email')}
+                            </p>
+                            <p className="mt-0.5 break-all text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
+                              {email}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Mobile Number Row */}
+                        <div className="px-4 py-3">
+                          <div className="flex min-h-[42px] items-center justify-between gap-3">
+                            <div className="flex min-w-0 flex-1 items-center gap-3">
+                              <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#34C759]">
+                                <Phone className="h-[18px] w-[18px] stroke-[2]" />
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                                  {t('checkout.mobile')}
+                                </p>
+                                <p className="mt-0.5 break-words text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] tabular-nums">
+                                  {phone && !editingPhone ? phone : t('checkout.addMobile')}
+                                </p>
+                                {savedPhone && !editingPhone && (
+                                  <p className="mt-0.5 text-[13px] font-normal leading-[1.45] text-[#6B7280]">
+                                    {t('checkout.changeNumber')}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                            {savedPhone && !editingPhone && (
+                              <button
+                                type="button"
+                                onClick={() => setEditingPhone(true)}
+                                className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-xl bg-[#007AFF]/10 px-3 py-1.5 text-[14px] font-medium tracking-normal text-[#007AFF] transition-colors hover:bg-[#007AFF]/15"
+                              >
+                                <Pencil className="h-3.5 w-3.5" />
+                                <span>Edit</span>
+                              </button>
+                            )}
+                          </div>
+
+                          {editingPhone && (
+                            <div className="mt-3 min-w-0 border-t border-[#E5E5EA] pt-3">
+                              <PhoneNumberField
+                                id="checkout-phone"
+                                label={t('checkout.mobile')}
+                                value={phone}
+                                country={phoneCountry}
+                                onChange={(value) => {
+                                  setPhone(value);
+                                  setPhoneError('');
+                                  setPhoneTouched(false);
+                                }}
+                                onCountryChange={(country) => {
+                                  setPhoneCountry(country);
+                                  setPhoneError('');
+                                  setPhoneTouched(false);
+                                }}
+                                onBlur={() => {
+                                  setPhoneTouched(true);
+                                  setPhoneError(validatePhoneNumber(phone, phoneCountry).message || '');
+                                }}
+                                error={visiblePhoneError}
+                                placeholder={t('checkout.mobile')}
+                                className="border-[#E5E5EA] bg-[#F2F2F7]"
+                              />
+                            </div>
                           )}
                         </div>
-                        {savedPhone && !editingPhone && (
+                      </div>
+                    </section>
+
+                    {/* 2. Vehicle Fitment Inset-Grouped Card */}
+                    <section className="min-w-0 max-w-full">
+                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-4">
+                        <h3 className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                          {t('checkout.vehicle')}
+                        </h3>
+                        {hasSavedVehicle && !editingVehicle && (
                           <button
                             type="button"
-                            onClick={() => setEditingPhone(true)}
-                            className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-xl border border-black/[0.08] bg-white px-2.5 py-1 text-xs font-semibold text-[#007AFF] hover:bg-[#007AFF]/[0.06]"
+                            onClick={() => setEditingVehicle(true)}
+                            className="text-[14px] font-medium tracking-normal text-[#007AFF] transition-opacity hover:opacity-75"
                           >
-                            <Pencil className="h-3 w-3" /> Edit
+                            {t('checkout.changeModel')}
                           </button>
                         )}
                       </div>
-                      {editingPhone && (
-                        <div className="mt-2.5 min-w-0">
-                          <PhoneNumberField
-                            id="checkout-phone"
-                            label={t('checkout.mobile')}
-                            value={phone}
-                            country={phoneCountry}
-                            onChange={(value) => {
-                              setPhone(value);
-                              setPhoneError('');
-                              setPhoneTouched(false);
-                            }}
-                            onCountryChange={(country) => {
-                              setPhoneCountry(country);
-                              setPhoneError('');
-                              setPhoneTouched(false);
-                            }}
-                            onBlur={() => {
-                              setPhoneTouched(true);
-                              setPhoneError(validatePhoneNumber(phone, phoneCountry).message || '');
-                            }}
-                            error={visiblePhoneError}
-                            placeholder={t('checkout.mobile')}
-                            className="border-[#E5E5EA] bg-white"
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </section>
 
-                  {/* 2. Vehicle Fitment Card with Quick Category Pills */}
-                  <section className="min-w-0 max-w-full rounded-2xl bg-white p-3.5 sm:p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                    <div className="flex flex-wrap items-center justify-between gap-2.5">
-                      <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                        <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#5856D6]">
-                          <Truck className="h-[18px] w-[18px] stroke-[2]" />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <h3 className="text-[14px] font-semibold tracking-tight text-[#1C1C1E]">{t('checkout.vehicle')}</h3>
-                          <p className="mt-0.5 break-words text-[11px] font-normal text-[#6E6E73]">
-                            {t('checkout.vehicleCompany')} → {t('checkout.vehicleModel')}
-                          </p>
+                      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
+                        {/* Section Title Row */}
+                        <div className="flex items-center justify-between gap-3 px-4 py-3">
+                          <div className="flex min-w-0 flex-1 items-center gap-3">
+                            <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#5856D6]">
+                              <Truck className="h-[18px] w-[18px] stroke-[2]" />
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                                {t('checkout.vehicle')}
+                              </p>
+                              <p className="mt-0.5 break-words text-[14px] font-normal leading-[1.45] text-[#6B7280]">
+                                {t('checkout.vehicleCompany')} → {t('checkout.vehicleModel')}
+                              </p>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                      {hasSavedVehicle && !editingVehicle && (
-                        <button
-                          type="button"
-                          onClick={() => setEditingVehicle(true)}
-                          className="min-h-9 shrink-0 rounded-xl bg-[#007AFF]/10 px-2.5 text-xs font-semibold text-[#007AFF] transition-colors hover:bg-[#007AFF]/15"
-                        >
-                          {t('checkout.changeModel')}
-                        </button>
-                      )}
-                    </div>
 
-                    {!editingVehicle && hasSavedVehicle ? (
-                      <div className="mt-3 flex min-w-0 items-center gap-3 rounded-xl bg-[#F2F2F7] p-2.5 sm:p-3">
-                        {selectedFitment?.image ? (
-                          <div className="h-14 w-20 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.06] sm:h-16 sm:w-24">
-                            <img src={selectedFitment.image} alt={selectedFitment.name} className="h-full w-full object-contain p-1 sm:scale-110 sm:p-0" />
+                        {!editingVehicle && hasSavedVehicle ? (
+                          <div className="flex min-w-0 items-center justify-between gap-3 px-4 py-3.5">
+                            <div className="flex min-w-0 flex-1 items-center gap-3.5">
+                              {selectedFitment?.image ? (
+                                <div className="h-14 w-20 shrink-0 overflow-hidden rounded-xl bg-[#F2F2F7] ring-1 ring-black/[0.06] sm:h-16 sm:w-24">
+                                  <img
+                                    src={selectedFitment.image}
+                                    alt={selectedFitment.name}
+                                    className="h-full w-full object-contain p-1"
+                                  />
+                                </div>
+                              ) : (
+                                <div className="ios-icon-tile h-11 w-11 shrink-0 rounded-[10px] bg-[#5856D6]">
+                                  <Truck className="h-5 w-5 stroke-[2]" />
+                                </div>
+                              )}
+                              <div className="min-w-0 flex-1">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-[#34C759]/12 px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.04em] text-[#248A3D]">
+                                  <Check className="h-3 w-3" />
+                                  {t('checkout.savedVehicle')}
+                                </span>
+                                <p className="mt-1 truncate text-[13px] font-normal leading-[1.45] text-[#6B7280]">
+                                  {vehicleCompany || vehicleType}
+                                </p>
+                                <p className="break-words text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                                  {vehicleModel || t('checkout.exampleVehicle')}
+                                </p>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setEditingVehicle(true)}
+                              className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-xl bg-[#007AFF]/10 px-3 py-1.5 text-[14px] font-medium tracking-normal text-[#007AFF] transition-colors hover:bg-[#007AFF]/15"
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                              <span>{t('checkout.changeModel')}</span>
+                            </button>
                           </div>
                         ) : (
-                          <div className="ios-icon-tile h-11 w-11 rounded-[10px] bg-[#5856D6]">
-                            <Truck className="h-5 w-5 stroke-[2]" />
-                          </div>
-                        )}
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[10.5px] font-medium text-[#6E6E73]">{t('checkout.savedVehicle')}</p>
-                          <p className="mt-0.5 truncate text-[11px] font-medium text-[#636366]">
-                            {vehicleCompany || vehicleType}
-                          </p>
-                          <p className="mt-0.5 break-words text-xs font-bold text-[#1C1C1E] sm:text-sm">
-                            {vehicleModel || t('checkout.exampleVehicle')}
-                          </p>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="mt-3 min-w-0 space-y-3">
-                        {/* Quick Vehicle Category Pills */}
-                        <div className="flex flex-wrap gap-1.5 sm:grid sm:grid-cols-5" role="group" aria-label="Quick vehicle category">
-                          {vehicleTypes.map((type) => {
-                            const active = vehicleType === type;
-                            const shortName = type === 'Toto / E-rickshaw' ? 'Toto' : vehicleTypeLabel(type);
-                            return (
-                              <button
-                                key={type}
-                                type="button"
-                                onClick={() => {
-                                  if (vehicleType === type) return;
-                                  setVehicleType(type);
+                          <div className="min-w-0 space-y-3.5 p-4">
+                            {/* Quick Vehicle Category Pills */}
+                            <div
+                              className="flex flex-wrap gap-1.5 sm:grid sm:grid-cols-5"
+                              role="group"
+                              aria-label="Quick vehicle category"
+                            >
+                              {vehicleTypes.map((type) => {
+                                const active = vehicleType === type;
+                                const shortName = type === 'Toto / E-rickshaw' ? 'Toto' : vehicleTypeLabel(type);
+                                return (
+                                  <button
+                                    key={type}
+                                    type="button"
+                                    onClick={() => {
+                                      if (vehicleType === type) return;
+                                      setVehicleType(type);
+                                      setVehicleCompany('');
+                                      setVehicleModel('');
+                                    }}
+                                    className={`min-h-10 min-w-[calc(33%-4px)] flex-1 truncate whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-[14px] font-medium tracking-normal transition-all sm:min-w-0 ${
+                                      active
+                                        ? 'border-[#007AFF] bg-[#007AFF] font-semibold text-white shadow-2xs'
+                                        : 'border-transparent bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]/70'
+                                    }`}
+                                  >
+                                    {shortName}
+                                  </button>
+                                );
+                              })}
+                            </div>
+
+                            <label className="block min-w-0 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                              {t('checkout.vehicleType')}
+                              <select
+                                value={vehicleType}
+                                onChange={(event) => {
+                                  setVehicleType(event.target.value as VehicleType);
                                   setVehicleCompany('');
                                   setVehicleModel('');
                                 }}
-                                className={`min-h-9.5 min-w-[calc(33%-4px)] flex-1 rounded-xl border px-2 py-1 text-xs font-semibold transition-all whitespace-nowrap truncate sm:min-w-0 sm:text-[11px] ${
-                                  active
-                                    ? 'border-[#007AFF] bg-[#007AFF] text-white shadow-2xs'
-                                    : 'border-transparent bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]/70'
-                                }`}
+                                className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3.5 text-base font-normal leading-[1.45] text-[#1C1C1E] outline-none transition focus:border-[#007AFF] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/20 sm:text-[15px]"
                               >
-                                {shortName}
-                              </button>
-                            );
-                          })}
-                        </div>
-
-                        <label className="block min-w-0 text-[11.5px] font-semibold text-[#636366]">
-                          {t('checkout.vehicleType')}
-                          <select
-                            value={vehicleType}
-                            onChange={(event) => {
-                              setVehicleType(event.target.value as VehicleType);
-                              setVehicleCompany('');
-                              setVehicleModel('');
-                            }}
-                            className="mt-1 min-h-10.5 w-full rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3 text-base font-semibold text-[#1C1C1E] outline-none transition focus:border-[#007AFF] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/20 sm:text-sm"
-                          >
-                            {vehicleTypes.map((type) => (
-                              <option key={type} value={type}>
-                                {vehicleTypeLabel(type)}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-
-                        {vehicleCompanies.length > 0 ? (
-                          <div className="grid grid-cols-1 gap-2.5">
-                            <label className="block min-w-0 text-[11.5px] font-semibold text-[#636366]">
-                              {t('checkout.vehicleCompany')}
-                              <select
-                                value={vehicleCompany}
-                                onChange={(event) => {
-                                  setVehicleCompany(event.target.value);
-                                  setVehicleModel('');
-                                }}
-                                className="mt-1 min-h-10.5 w-full rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3 text-base font-semibold text-[#1C1C1E] outline-none transition focus:border-[#007AFF] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/20 sm:text-sm"
-                              >
-                                <option value="">{t('checkout.chooseCompany')}</option>
-                                {vehicleCompanies.map((company) => (
-                                  <option key={company} value={company}>
-                                    {company}
+                                {vehicleTypes.map((type) => (
+                                  <option key={type} value={type}>
+                                    {vehicleTypeLabel(type)}
                                   </option>
                                 ))}
                               </select>
                             </label>
-                            <div className="block min-w-0 text-[11.5px] font-semibold text-[#6E6E73]">
-                              <span>{t('checkout.vehicleModel')}</span>
-                              {!vehicleCompany ? (
-                                <p className="mt-1 rounded-xl border border-dashed border-[#C7C7CC] bg-[#F2F2F7] px-3 py-3 text-xs font-medium text-[#8E8E93]">
-                                  {t('checkout.chooseCompany')}
-                                </p>
-                              ) : (
-                                <VehicleModelPicker
-                                  models={vehicleModelOptions}
-                                  selectedModel={vehicleModel}
-                                  onSelect={setVehicleModel}
-                                  selectedLabel={t('checkout.selectedVehicle')}
-                                  changeLabel={t('checkout.changeModel')}
-                                  ariaLabel={t('checkout.vehicleModel')}
-                                />
-                              )}
+
+                            {vehicleCompanies.length > 0 ? (
+                              <div className="grid grid-cols-1 gap-3">
+                                <label className="block min-w-0 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                                  {t('checkout.vehicleCompany')}
+                                  <select
+                                    value={vehicleCompany}
+                                    onChange={(event) => {
+                                      setVehicleCompany(event.target.value);
+                                      setVehicleModel('');
+                                    }}
+                                    className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3.5 text-base font-normal leading-[1.45] text-[#1C1C1E] outline-none transition focus:border-[#007AFF] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/20 sm:text-[15px]"
+                                  >
+                                    <option value="">{t('checkout.chooseCompany')}</option>
+                                    {vehicleCompanies.map((company) => (
+                                      <option key={company} value={company}>
+                                        {company}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </label>
+                                <div className="block min-w-0">
+                                  <span className="block text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                                    {t('checkout.vehicleModel')}
+                                  </span>
+                                  {!vehicleCompany ? (
+                                    <p className="mt-1.5 rounded-xl border border-dashed border-[#C7C7CC] bg-[#F2F2F7] px-3.5 py-3 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
+                                      {t('checkout.chooseCompany')}
+                                    </p>
+                                  ) : (
+                                    <VehicleModelPicker
+                                      models={vehicleModelOptions}
+                                      selectedModel={vehicleModel}
+                                      onSelect={setVehicleModel}
+                                      selectedLabel={t('checkout.selectedVehicle')}
+                                      changeLabel={t('checkout.changeModel')}
+                                      ariaLabel={t('checkout.vehicleModel')}
+                                    />
+                                  )}
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label className="block min-w-0 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                                  {t('checkout.vehicleCompany')}
+                                  <input
+                                    value={vehicleCompany}
+                                    onChange={(event) => setVehicleCompany(event.target.value)}
+                                    maxLength={40}
+                                    placeholder={t('checkout.exampleCompany')}
+                                    className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3.5 text-base font-normal leading-[1.45] text-[#1C1C1E] outline-none transition placeholder:text-[#6B7280] focus:border-[#007AFF] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/20 sm:text-[15px]"
+                                  />
+                                </label>
+                                <label className="block min-w-0 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                                  {t('checkout.vehicleModel')}
+                                  <input
+                                    value={vehicleModel}
+                                    onChange={(event) => setVehicleModel(event.target.value)}
+                                    maxLength={60}
+                                    placeholder={t('checkout.exampleModel')}
+                                    className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3.5 text-base font-normal leading-[1.45] text-[#1C1C1E] outline-none transition placeholder:text-[#6B7280] focus:border-[#007AFF] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/20 sm:text-[15px]"
+                                  />
+                                </label>
+                              </div>
+                            )}
+
+                            {hasSavedVehicle && (
+                              <button
+                                type="button"
+                                onClick={() => setEditingVehicle(false)}
+                                className="min-h-9 text-[14px] font-medium tracking-normal text-[#007AFF] hover:opacity-75"
+                              >
+                                {t('checkout.keepVehicle')}
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </section>
+
+                    {/* 3. Pickup Date & Time Slots Inset-Grouped Card */}
+                    <section className="min-w-0 max-w-full">
+                      <h3 className="mb-2 px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                        {t('checkout.chooseTime')}
+                      </h3>
+
+                      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
+                        <div className="flex min-w-0 items-center gap-3 px-4 py-3">
+                          <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#FF9500]">
+                            <CalendarDays className="h-[18px] w-[18px] stroke-[2]" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                              {t('checkout.chooseTime')}
+                            </p>
+                            <p className="mt-0.5 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
+                              {t('checkout.slotHint')}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3.5 p-4">
+                          {/* Horizontal iOS Date Carousel */}
+                          <div className="no-scrollbar flex w-full max-w-full snap-x snap-mandatory gap-2 overflow-x-auto pb-1">
+                            {pickupDates.map((date) => {
+                              const value = isoDate(date);
+                              const selected = pickupDate === value;
+                              return (
+                                <button
+                                  key={value}
+                                  type="button"
+                                  onClick={() => setPickupDate(value)}
+                                  aria-pressed={selected}
+                                  className={`min-h-[58px] w-[78px] shrink-0 snap-start rounded-[14px] border px-3 py-2 text-left transition-all sm:w-auto sm:min-w-[84px] ${
+                                    selected
+                                      ? 'border-[#007AFF] bg-[#007AFF] text-white shadow-[0_6px_16px_-4px_rgba(0,122,255,0.45)]'
+                                      : 'border-transparent bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]/70'
+                                  }`}
+                                >
+                                  <span
+                                    className={`block text-[12px] font-medium uppercase tracking-[0.04em] ${
+                                      selected ? 'text-white/85' : 'text-[#6B7280]'
+                                    }`}
+                                  >
+                                    {date.toLocaleDateString(locale, { weekday: 'short' })}
+                                  </span>
+                                  <span className="mt-0.5 block text-[15px] font-semibold tracking-[-0.01em] tabular-nums">
+                                    {date.getDate()} {date.toLocaleDateString(locale, { month: 'short' })}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {/* 2x2 iOS Time Slot Pills */}
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            {timeSlots.map((slot) => {
+                              const selected = pickupTime === slot;
+                              return (
+                                <button
+                                  key={slot}
+                                  type="button"
+                                  onClick={() => setPickupTime(slot)}
+                                  aria-pressed={selected}
+                                  className={`flex min-h-[46px] min-w-0 items-center gap-2.5 rounded-[12px] border px-3.5 text-left text-[14px] font-medium tracking-normal transition-all tabular-nums ${
+                                    selected
+                                      ? 'border-[#007AFF] bg-[#007AFF]/10 font-semibold text-[#007AFF] ring-1 ring-[#007AFF]/20'
+                                      : 'border-transparent bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]/70'
+                                  }`}
+                                >
+                                  <Clock3 className={`h-4 w-4 shrink-0 ${selected ? 'text-[#007AFF]' : 'text-[#6B7280]'}`} />
+                                  <span className="min-w-0 truncate">{slot}</span>
+                                  {selected && <Check className="ml-auto h-4 w-4 shrink-0 text-[#007AFF]" />}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    {/* 4. Workshop Pickup Location & Optional Note Inset-Grouped Card */}
+                    <section className="min-w-0 max-w-full">
+                      <h3 className="mb-2 px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                        {t('checkout.pickupDetails')}
+                      </h3>
+
+                      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
+                        {/* Workshop Address Row */}
+                        <div className="flex min-w-0 items-start gap-3 px-4 py-3.5">
+                          <div className="ios-icon-tile mt-0.5 h-8 w-8 shrink-0 rounded-[8px] bg-[#FF3B30]">
+                            <MapPin className="h-[18px] w-[18px] stroke-[2]" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <h4 className="break-words text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                                {t('checkout.pickupAt', { store: WORKSHOP_INFO.name })}
+                              </h4>
+                              <span className="rounded-full bg-[#34C759]/12 px-2.5 py-0.5 text-[12px] font-medium tracking-normal text-[#248A3D]">
+                                {t('checkout.freePickup')}
+                              </span>
                             </div>
+                            <p className="mt-1 break-words text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
+                              {WORKSHOP_INFO.address}
+                            </p>
+                            <p className="mt-1 break-words text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">
+                              {WORKSHOP_INFO.workingHours}
+                            </p>
+                            <a
+                              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${WORKSHOP_INFO.name}, ${WORKSHOP_INFO.address}`)}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="mt-2.5 inline-flex min-h-9 items-center gap-1 rounded-xl bg-[#007AFF]/10 px-3 py-1.5 text-[14px] font-medium tracking-normal text-[#007AFF] transition-colors hover:bg-[#007AFF]/15"
+                            >
+                              <span>{t('checkout.openMaps')}</span>
+                              <ChevronRight className="h-4 w-4" />
+                            </a>
                           </div>
-                        ) : (
-                          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                            <label className="block min-w-0 text-[11.5px] font-semibold text-[#6E6E73]">
-                              {t('checkout.vehicleCompany')}
-                              <input
-                                value={vehicleCompany}
-                                onChange={(event) => setVehicleCompany(event.target.value)}
-                                maxLength={40}
-                                placeholder={t('checkout.exampleCompany')}
-                                className="mt-1 min-h-10.5 w-full rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3 text-base font-semibold text-[#1C1C1E] outline-none transition placeholder:font-normal placeholder:text-[#8E8E93] focus:border-[#007AFF] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/20 sm:text-sm"
-                              />
-                            </label>
-                            <label className="block min-w-0 text-[11.5px] font-semibold text-[#636366]">
-                              {t('checkout.vehicleModel')}
-                              <input
-                                value={vehicleModel}
-                                onChange={(event) => setVehicleModel(event.target.value)}
-                                maxLength={60}
-                                placeholder={t('checkout.exampleModel')}
-                                className="mt-1 min-h-10.5 w-full rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3 text-base font-semibold text-[#1C1C1E] outline-none transition placeholder:font-normal placeholder:text-[#8E8E93] focus:border-[#007AFF] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/20 sm:text-sm"
-                              />
-                            </label>
+                        </div>
+
+                        {/* Optional Pickup Note Row */}
+                        <label className="block min-w-0 px-4 py-3.5">
+                          <span className="flex items-center gap-3">
+                            <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#30B0C7]">
+                              <Pencil className="h-[18px] w-[18px] stroke-[2]" />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                                {t('checkout.note')}{' '}
+                                <span className="text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">
+                                  {t('checkout.optional')}
+                                </span>
+                              </span>
+                            </span>
+                          </span>
+                          <textarea
+                            value={note}
+                            onChange={(event) => setNote(event.target.value)}
+                            maxLength={240}
+                            rows={2}
+                            placeholder={t('checkout.noteHint')}
+                            className="mt-2.5 w-full resize-none rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-3 text-base font-normal leading-[1.45] text-[#1C1C1E] outline-none transition-colors placeholder:text-[#6B7280] focus:border-[#007AFF] focus:bg-white sm:text-[15px]"
+                          />
+                        </label>
+                      </div>
+                    </section>
+                  </div>
+
+                  {/* Right Sticky Summary Column on Desktop */}
+                  <div className="min-w-0 lg:sticky lg:top-4">{renderSummary()}</div>
+                </div>
+              )}
+
+              {step === 2 && (
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.32fr)_minmax(0,0.95fr)] lg:items-start">
+                  <div className="min-w-0 space-y-5">
+                    {/* Payment Method Inset-Grouped Section */}
+                    <section className="min-w-0 max-w-full">
+                      <h3 className="mb-2 px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                        {t('checkout.paymentMethod')}
+                      </h3>
+
+                      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPendingOnlineOrder(null);
+                            setPaymentMethod('pay_at_store');
+                          }}
+                          aria-pressed={paymentMethod === 'pay_at_store'}
+                          className={`flex min-h-[68px] w-full min-w-0 items-center gap-3.5 px-4 py-3.5 text-left transition-colors ${
+                            paymentMethod === 'pay_at_store'
+                              ? 'bg-[#007AFF]/[0.05]'
+                              : 'bg-white hover:bg-[#F2F2F7]/60'
+                          }`}
+                        >
+                          <span className="ios-icon-tile h-9 w-9 shrink-0 rounded-[9px] bg-[#34C759]">
+                            <Banknote className="h-[18px] w-[18px] stroke-[2]" />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <b className="block break-words text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                              {t('checkout.payAtWorkshop')}
+                            </b>
+                            <small className="mt-0.5 block break-words text-[14px] font-normal leading-[1.45] text-[#6B7280]">
+                              {t('checkout.cashOrUpi')}
+                            </small>
+                          </span>
+                          {paymentMethod === 'pay_at_store' ? (
+                            <CheckCircle2 className="h-5 w-5 shrink-0 text-[#007AFF]" />
+                          ) : (
+                            <span className="h-5 w-5 shrink-0 rounded-full border-2 border-[#C7C7CC]" aria-hidden="true" />
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPendingOnlineOrder(null);
+                            setPaymentMethod('pay_online');
+                          }}
+                          aria-pressed={paymentMethod === 'pay_online'}
+                          className={`flex min-h-[68px] w-full min-w-0 items-center gap-3.5 px-4 py-3.5 text-left transition-colors ${
+                            paymentMethod === 'pay_online'
+                              ? 'bg-[#007AFF]/[0.05]'
+                              : 'bg-white hover:bg-[#F2F2F7]/60'
+                          }`}
+                        >
+                          <span className="ios-icon-tile h-9 w-9 shrink-0 rounded-[9px] bg-[#007AFF]">
+                            <CreditCard className="h-[18px] w-[18px] stroke-[2]" />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <b className="block break-words text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                              {t('checkout.onlinePayment')}
+                            </b>
+                            <small className="mt-0.5 block break-words text-[14px] font-normal leading-[1.45] text-[#6B7280]">
+                              {t('checkout.onlinePaymentMethods')}
+                            </small>
+                          </span>
+                          {paymentMethod === 'pay_online' ? (
+                            <CheckCircle2 className="h-5 w-5 shrink-0 text-[#007AFF]" />
+                          ) : (
+                            <span className="h-5 w-5 shrink-0 rounded-full border-2 border-[#C7C7CC]" aria-hidden="true" />
+                          )}
+                        </button>
+
+                        {paymentMethod === 'pay_online' && (
+                          <div className="bg-[#007AFF]/[0.04] px-4 py-3.5">
+                            <p className="text-[14px] font-semibold tracking-[-0.01em] text-[#007AFF]">
+                              {t('checkout.razorpayPaymentInfo')}
+                            </p>
+                            <p className="mt-1 text-[13px] font-normal leading-[1.45] text-[#3C3C43]">
+                              {t('checkout.paymentPending')}
+                            </p>
                           </div>
                         )}
-                        {hasSavedVehicle && (
-                          <button
-                            type="button"
-                            onClick={() => setEditingVehicle(false)}
-                            className="min-h-9 text-xs font-semibold text-[#007AFF] underline underline-offset-4 hover:opacity-75"
-                          >
-                            {t('checkout.keepVehicle')}
-                          </button>
-                        )}
                       </div>
-                    )}
-                  </section>
+                    </section>
 
-                  {/* 3. Pickup Date & Time Slots Card */}
-                  <section className="min-w-0 max-w-full overflow-hidden rounded-2xl bg-white p-3.5 sm:p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF9500]">
-                        <CalendarDays className="h-[18px] w-[18px] stroke-[2]" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="text-[14px] font-semibold tracking-tight text-[#1C1C1E]">{t('checkout.chooseTime')}</h3>
-                        <p className="mt-0.5 text-[11px] text-[#6E6E73]">{t('checkout.slotHint')}</p>
-                      </div>
-                    </div>
-
-                    <div className="no-scrollbar mt-3 flex w-full max-w-full snap-x snap-mandatory gap-1.5 overflow-x-auto pb-1">
-                      {pickupDates.map((date) => {
-                        const value = isoDate(date);
-                        const selected = pickupDate === value;
-                        return (
-                          <button
-                            key={value}
-                            type="button"
-                            onClick={() => setPickupDate(value)}
-                            aria-pressed={selected}
-                            className={`min-h-12 w-[72px] shrink-0 snap-start rounded-xl border px-2.5 py-1.5 text-left transition-all sm:w-auto sm:min-w-[78px] ${
-                              selected
-                                ? 'border-[#007AFF] bg-[#007AFF]/10 text-[#007AFF] shadow-2xs ring-1 ring-[#007AFF]/20'
-                                : 'border-[#E5E5EA] bg-[#F2F2F7]/70 text-[#636366] hover:border-[#007AFF]/30 hover:bg-white'
-                            }`}
-                          >
-                            <span className="block text-[9.5px] font-bold uppercase opacity-75">
-                              {date.toLocaleDateString(locale, { weekday: 'short' })}
-                            </span>
-                            <span className="mt-0.5 block text-xs font-bold tabular-nums">
-                              {date.getDate()} {date.toLocaleDateString(locale, { month: 'short' })}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                      {timeSlots.map((slot) => {
-                        const selected = pickupTime === slot;
-                        return (
-                          <button
-                            key={slot}
-                            type="button"
-                            onClick={() => setPickupTime(slot)}
-                            aria-pressed={selected}
-                            className={`flex min-h-10 min-w-0 items-center gap-2 rounded-xl border px-3 text-left text-xs font-semibold transition-all tabular-nums ${
-                              selected
-                                ? 'border-[#007AFF] bg-[#007AFF]/10 text-[#007AFF] shadow-2xs'
-                                : 'border-[#E5E5EA] bg-[#F2F2F7]/70 text-[#1C1C1E] hover:border-[#007AFF]/30 hover:bg-white'
-                            }`}
-                          >
-                            <Clock3 className="h-3.5 w-3.5 shrink-0" />
-                            <span className="min-w-0 truncate">{slot}</span>
-                            {selected && <Check className="ml-auto h-3.5 w-3.5 shrink-0" />}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </section>
-
-                  {/* 4. Workshop Pickup Location Card */}
-                  <section className="flex min-w-0 max-w-full items-start gap-3 rounded-2xl bg-white p-3.5 sm:p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                    <div className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#FF3B30]">
-                      <MapPin className="h-[18px] w-[18px] stroke-[2]" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="break-words text-[13px] font-semibold text-[#1C1C1E]">
-                          {t('checkout.pickupAt', { store: WORKSHOP_INFO.name })}
+                    {/* Pickup Recap Inset-Grouped Section */}
+                    <section className="min-w-0 max-w-full">
+                      <div className="mb-2 flex items-center justify-between gap-2 px-4">
+                        <h3 className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                          {t('checkout.pickupDetails')}
                         </h3>
-                        <span className="rounded-lg bg-[#34C759]/12 px-2 py-0.5 text-[10.5px] font-semibold text-[#248A3D]">
-                          {t('checkout.freePickup')}
-                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPendingOnlineOrder(null);
+                            setStep(1);
+                            setSubmissionError('');
+                          }}
+                          className="text-[14px] font-medium tracking-normal text-[#007AFF] hover:opacity-75"
+                        >
+                          Edit
+                        </button>
                       </div>
-                      <p className="mt-1 break-words text-[12px] leading-relaxed text-[#636366]">{WORKSHOP_INFO.address}</p>
-                      <p className="mt-0.5 break-words text-[11px] font-medium text-[#6E6E73]">{WORKSHOP_INFO.workingHours}</p>
-                      <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${WORKSHOP_INFO.name}, ${WORKSHOP_INFO.address}`)}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-2 inline-flex min-h-9 items-center gap-1 rounded-xl bg-[#007AFF]/10 px-3 py-1.5 text-xs font-semibold text-[#007AFF] transition-colors hover:bg-[#007AFF]/15"
-                      >
-                        {t('checkout.openMaps')}
-                      </a>
-                    </div>
-                  </section>
 
-                  {/* 5. Optional Pickup Note */}
-                  <label className="block min-w-0 max-w-full rounded-2xl bg-white p-3.5 sm:p-4 text-xs font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                    {t('checkout.note')} <span className="font-normal text-[#8E8E93]">{t('checkout.optional')}</span>
-                    <textarea
-                      value={note}
-                      onChange={(event) => setNote(event.target.value)}
-                      maxLength={240}
-                      rows={2}
-                      placeholder={t('checkout.noteHint')}
-                      className="mt-1.5 w-full resize-none rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] p-2.5 text-base font-medium text-[#1C1C1E] outline-none transition-colors focus:border-[#007AFF] focus:bg-white sm:text-sm"
-                    />
-                  </label>
+                      <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
+                        <div className="flex items-center gap-3 px-4 py-3.5">
+                          <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#FF9500]">
+                            <CalendarDays className="h-[18px] w-[18px] stroke-[2]" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                              {t('checkout.pickup')}
+                            </p>
+                            <p className="mt-0.5 break-words text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                              {pickupDate &&
+                                new Date(`${pickupDate}T00:00:00`).toLocaleDateString(locale, {
+                                  weekday: 'long',
+                                  day: 'numeric',
+                                  month: 'long',
+                                })}{' '}
+                              · {pickupTime}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-3 px-4 py-3.5">
+                          <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#5856D6]">
+                            <Truck className="h-[18px] w-[18px] stroke-[2]" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
+                              {t('checkout.details')}
+                            </p>
+                            <p className="mt-0.5 break-words text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
+                              {customerName} · {phone} · {vehicleValue || vehicleType}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+
+                  {/* Sticky Order Summary on Desktop */}
+                  <div className="min-w-0 lg:sticky lg:top-4">{renderSummary()}</div>
                 </div>
+              )}
 
-                {/* Right Sticky Summary Column on Desktop */}
-                <div className="min-w-0 lg:sticky lg:top-0">{renderSummary()}</div>
-              </div>
-            )}
+              {step === 3 && placedOrder && (
+                <div className="mx-auto w-full min-w-0 max-w-md space-y-5 py-3 text-center sm:py-5">
+                  <div className="ios-icon-tile mx-auto h-16 w-16 rounded-[18px] bg-[#34C759] shadow-[0_10px_24px_-6px_rgba(52,199,89,0.5)]">
+                    <CheckCircle2 className="h-8 w-8 stroke-[2.2]" />
+                  </div>
+                  <div>
+                    <h1 className="text-[26px] font-bold tracking-[-0.02em] text-[#111827] leading-[1.15] sm:text-[28px]">
+                      {t('checkout.orderReceived')}
+                    </h1>
+                    <p className="mt-1.5 text-[14px] font-normal leading-[1.45] text-[#3C3C43] sm:text-[15px]">
+                      {t('checkout.orderSaved')}
+                    </p>
+                  </div>
 
-            {step === 2 && (
-              <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.95fr)] lg:items-start">
-                <div className="min-w-0 space-y-3">
-                  {/* Payment Method Cards */}
-                  <section className="min-w-0 max-w-full rounded-2xl bg-white p-3.5 sm:p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                    <h3 className="mb-3 flex items-center gap-2.5 text-[14px] font-semibold tracking-tight text-[#1C1C1E]">
-                      <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
-                        <CreditCard className="h-[18px] w-[18px] stroke-[2]" />
+                  <div className="overflow-hidden rounded-2xl bg-white text-left ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5">
+                      <span className="text-[14px] font-normal leading-[1.45] text-[#6B7280]">
+                        {t('checkout.orderId')}
                       </span>
-                      <span className="truncate">{t('checkout.paymentMethod')}</span>
-                    </h3>
-
-                    <div className="space-y-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPendingOnlineOrder(null);
-                          setPaymentMethod('pay_at_store');
-                        }}
-                        aria-pressed={paymentMethod === 'pay_at_store'}
-                        className={`flex min-h-[60px] w-full min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition-all ${
-                          paymentMethod === 'pay_at_store'
-                            ? 'border-[#007AFF] bg-[#007AFF]/[0.06] shadow-2xs ring-1 ring-[#007AFF]/20'
-                            : 'border-[#E5E5EA] bg-[#F2F2F7]/60 hover:border-[#007AFF]/30 hover:bg-white'
-                        }`}
-                      >
-                        <span className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#34C759]">
-                          <Banknote className="h-[18px] w-[18px] stroke-[2]" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <b className="block break-words text-[13px] font-semibold text-[#1C1C1E]">{t('checkout.payAtWorkshop')}</b>
-                          <small className="mt-0.5 block break-words text-[11px] font-normal text-[#636366]">
-                            {t('checkout.cashOrUpi')}
-                          </small>
-                        </span>
-                        {paymentMethod === 'pay_at_store' && <CheckCircle2 className="h-5 w-5 shrink-0 text-[#007AFF]" />}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPendingOnlineOrder(null);
-                          setPaymentMethod('pay_online');
-                        }}
-                        aria-pressed={paymentMethod === 'pay_online'}
-                        className={`flex min-h-[60px] w-full min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition-all ${
-                          paymentMethod === 'pay_online'
-                            ? 'border-[#007AFF] bg-[#007AFF]/[0.06] shadow-2xs ring-1 ring-[#007AFF]/20'
-                            : 'border-[#E5E5EA] bg-[#F2F2F7]/60 hover:border-[#007AFF]/30 hover:bg-white'
-                        }`}
-                      >
-                        <span className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#007AFF]">
-                          <CreditCard className="h-[18px] w-[18px] stroke-[2]" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <b className="block break-words text-[13px] font-semibold text-[#1C1C1E]">{t('checkout.onlinePayment')}</b>
-                          <small className="mt-0.5 block break-words text-[11px] font-normal text-[#636366]">
-                            {t('checkout.onlinePaymentMethods')}
-                          </small>
-                        </span>
-                        {paymentMethod === 'pay_online' && <CheckCircle2 className="h-5 w-5 shrink-0 text-[#007AFF]" />}
-                      </button>
-                    </div>
-
-                    {paymentMethod === 'pay_online' && (
-                      <div className="mt-3 rounded-xl border border-[#007AFF]/20 bg-[#007AFF]/[0.07] p-3 text-xs text-[#1C1C1E]">
-                        <p className="font-semibold text-[#007AFF]">{t('checkout.razorpayPaymentInfo')}</p>
-                        <p className="mt-1 text-[11px] leading-relaxed text-[#636366]">{t('checkout.paymentPending')}</p>
+                      <div className="flex items-center gap-2">
+                        <b className="font-mono text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                          #{placedOrder.orderId}
+                        </b>
+                        <button
+                          type="button"
+                          onClick={() => void handleCopyPlacedOrderId()}
+                          aria-label={copiedOrderId ? 'Order ID copied' : 'Copy Order ID'}
+                          className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2F2F7] text-[#3C3C43] transition-colors hover:bg-[#007AFF]/10 hover:text-[#007AFF]"
+                        >
+                          {copiedOrderId ? (
+                            <Check className="h-4 w-4 text-[#34C759]" />
+                          ) : (
+                            <Copy className="h-4 w-4" />
+                          )}
+                        </button>
                       </div>
-                    )}
-                  </section>
-
-                  {/* Pickup Recap Card */}
-                  <div className="min-w-0 max-w-full rounded-2xl bg-white p-3.5 sm:p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                    <div className="flex items-center justify-between gap-2 border-b border-[#E5E5EA] pb-2">
-                      <h3 className="min-w-0 truncate text-xs font-semibold tracking-tight text-[#1C1C1E]">{t('checkout.pickupDetails')}</h3>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPendingOnlineOrder(null);
-                          setStep(1);
-                          setSubmissionError('');
-                        }}
-                        className="min-h-8 shrink-0 px-2 text-xs font-semibold text-[#007AFF] hover:underline"
-                      >
-                        Edit
-                      </button>
                     </div>
-                    <p className="mt-2.5 break-words text-xs font-semibold text-[#1C1C1E]">
-                      {pickupDate &&
-                        new Date(`${pickupDate}T00:00:00`).toLocaleDateString(locale, {
-                          weekday: 'long',
-                          day: 'numeric',
-                          month: 'long',
-                        })}{' '}
-                      · {pickupTime}
-                    </p>
-                    <p className="mt-0.5 break-words text-[11px] font-normal text-[#636366]">
-                      {customerName} · {phone} · {vehicleValue || vehicleType}
-                    </p>
-                  </div>
-                </div>
 
-                {/* Sticky Order Summary on Desktop */}
-                <div className="min-w-0 lg:sticky lg:top-0">{renderSummary()}</div>
-              </div>
-            )}
+                    <div className="flex flex-wrap justify-between gap-2 px-4 py-3 text-[14px]">
+                      <span className="font-normal leading-[1.45] text-[#6B7280]">{t('checkout.pickup')}</span>
+                      <b className="break-words text-right font-semibold tracking-[-0.01em] text-[#1C1C1E] tabular-nums">
+                        {pickupDate} · {pickupTime}
+                      </b>
+                    </div>
 
-            {step === 3 && placedOrder && (
-              <div className="mx-auto w-full min-w-0 max-w-md space-y-4 py-2 text-center sm:py-3">
-                <div className="ios-icon-tile mx-auto h-14 w-14 rounded-2xl bg-[#34C759] shadow-sm">
-                  <CheckCircle2 className="h-8 w-8 stroke-[2]" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold tracking-tight text-[#1C1C1E]">{t('checkout.orderReceived')}</h3>
-                  <p className="mt-1 text-xs font-normal text-[#636366]">{t('checkout.orderSaved')}</p>
-                </div>
+                    <div className="flex flex-wrap justify-between gap-2 px-4 py-3 text-[14px]">
+                      <span className="font-normal leading-[1.45] text-[#6B7280]">{t('checkout.payment')}</span>
+                      <b className="text-right font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                        {placedOrder.paymentMethod === 'pay_at_store'
+                          ? t('checkout.payOnPickup')
+                          : placedOrder.paymentStatus === 'paid'
+                            ? t('checkout.paymentPaid')
+                            : t('checkout.upiPending')}
+                      </b>
+                    </div>
 
-                <div className="rounded-2xl bg-white p-3.5 text-left ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5EA] pb-3">
-                    <span className="text-xs font-medium text-[#636366]">{t('checkout.orderId')}</span>
-                    <div className="flex items-center gap-2">
-                      <b className="font-mono text-sm font-bold text-[#1C1C1E]">#{placedOrder.orderId}</b>
-                      <button
-                        type="button"
-                        onClick={() => void handleCopyPlacedOrderId()}
-                        aria-label={copiedOrderId ? 'Order ID copied' : 'Copy Order ID'}
-                        className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2F2F7] text-[#636366] hover:bg-[#007AFF]/10 hover:text-[#007AFF]"
-                      >
-                        {copiedOrderId ? <Check className="h-3.5 w-3.5 text-[#34C759]" /> : <Copy className="h-3.5 w-3.5" />}
-                      </button>
+                    <div className="flex items-center justify-between gap-2 px-4 py-3.5">
+                      <span className="text-[16px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+                        {t('orders.total')}
+                      </span>
+                      <b className="shrink-0 whitespace-nowrap text-[18px] font-bold tracking-[-0.02em] text-[#007AFF] tabular-nums">
+                        {indianMoney(placedOrder.total)}
+                      </b>
                     </div>
                   </div>
-                  <div className="mt-3 flex flex-wrap justify-between gap-2 text-xs">
-                    <span className="text-[#636366]">{t('checkout.pickup')}</span>
-                    <b className="break-words text-right font-semibold text-[#1C1C1E] tabular-nums">
-                      {pickupDate} · {pickupTime}
-                    </b>
-                  </div>
-                  <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs">
-                    <span className="text-[#636366]">{t('checkout.payment')}</span>
-                    <b className="text-right font-semibold text-[#1C1C1E]">
-                      {placedOrder.paymentMethod === 'pay_at_store'
-                        ? t('checkout.payOnPickup')
-                        : placedOrder.paymentStatus === 'paid'
-                          ? t('checkout.paymentPaid')
-                          : t('checkout.upiPending')}
-                    </b>
-                  </div>
-                  <div className="mt-2.5 flex justify-between gap-2 border-t border-[#E5E5EA] pt-2.5 text-sm">
-                    <span className="font-semibold text-[#1C1C1E]">{t('orders.total')}</span>
-                    <b className="shrink-0 whitespace-nowrap font-bold text-[#007AFF] tabular-nums">{indianMoney(placedOrder.total)}</b>
-                  </div>
+
+                  <p className="text-[13px] font-medium tracking-[0.04em] text-[#6B7280]">
+                    {t('checkout.trackOrder')}
+                  </p>
                 </div>
+              )}
 
-                <p className="text-[11px] font-medium text-[#6E6E73]">{t('checkout.trackOrder')}</p>
-              </div>
-            )}
-
-            {submissionError && step < 3 && (
-              <p
-                role="alert"
-                className="mt-3 rounded-xl border border-[#FF3B30]/25 bg-[#FF3B30]/10 px-3.5 py-2.5 text-xs font-semibold text-[#D70015]"
-              >
-                {submissionError}
-              </p>
-            )}
+              {submissionError && step < 3 && (
+                <p
+                  role="alert"
+                  className="mt-4 rounded-2xl border border-[#FF3B30]/25 bg-[#FF3B30]/10 px-4 py-3 text-[14px] font-medium leading-[1.45] text-[#D70015]"
+                >
+                  {submissionError}
+                </p>
+              )}
             </div>
           </main>
 
-          {/* Compact Sticky Action Footer */}
-          <footer
-            className="w-full shrink-0 border-t border-[#E5E5EA] bg-[#F2F2F7]/92 px-3.5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:px-5"
-          >
+          {/* Frosted Apple iOS Sticky Action Footer */}
+          <footer className="w-full shrink-0 border-t border-black/[0.08] bg-[#F2F2F7]/92 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:px-6">
             {step === 3 ? (
               <button
                 type="button"
@@ -1278,19 +1551,21 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   setPlacedOrder(null);
                   onClose();
                 }}
-                className="banner-cta-shine group/cta min-h-11 w-full rounded-xl bg-[#007AFF] text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#0066D6] active:scale-[0.98] sm:text-sm"
+                className="banner-cta-shine group/cta min-h-[48px] w-full rounded-[14px] bg-[#007AFF] text-[15px] font-semibold tracking-normal text-white shadow-[0_8px_20px_-6px_rgba(0,122,255,0.45)] transition-all hover:bg-[#0066D6] active:scale-[0.98]"
               >
                 {t('checkout.continueShopping')}
               </button>
             ) : (
-              <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-2.5 sm:flex-nowrap sm:gap-3">
+              <div className="mx-auto flex w-full max-w-4xl min-w-0 flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
                 <div className="min-w-0 shrink-0">
-                  <span className="block text-[10px] font-medium uppercase tracking-wider text-[#6E6E73]">
+                  <span className="block text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
                     {t('checkout.payable')}
                   </span>
-                  <b className="whitespace-nowrap text-base font-bold text-[#1C1C1E] tabular-nums sm:text-lg">{indianMoney(total)}</b>
+                  <b className="whitespace-nowrap text-[18px] font-bold tracking-[-0.02em] text-[#111827] tabular-nums sm:text-[20px]">
+                    {indianMoney(total)}
+                  </b>
                 </div>
-                <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+                <div className="flex min-w-0 flex-1 items-center justify-end gap-2.5">
                   {step === 2 && (
                     <button
                       type="button"
@@ -1299,7 +1574,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         setStep(1);
                         setSubmissionError('');
                       }}
-                      className="min-h-11 shrink-0 whitespace-nowrap rounded-xl border border-black/[0.08] bg-white px-3 text-xs font-semibold text-[#1C1C1E] transition-colors hover:bg-[#F2F2F7] active:scale-[0.98] sm:px-4"
+                      className="min-h-[48px] shrink-0 whitespace-nowrap rounded-[14px] border border-black/[0.08] bg-white px-4 text-[15px] font-medium tracking-normal text-[#1C1C1E] transition-colors hover:bg-[#E5E5EA]/60 active:scale-[0.98]"
                     >
                       {t('checkout.back')}
                     </button>
@@ -1308,27 +1583,29 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     type="button"
                     disabled={isProcessing || profileLoad !== 'ready'}
                     onClick={() => (step === 1 ? continueToPayment() : void handlePlaceOrder())}
-                    className="banner-cta-shine group/cta flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#007AFF] px-4 text-xs font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,122,255,0.42)] transition-all hover:bg-[#0066D6] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none sm:flex-initial sm:min-w-[210px] sm:px-5 sm:text-[13px]"
+                    className="banner-cta-shine group/cta flex min-h-[48px] min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[14px] bg-[#007AFF] px-5 text-[15px] font-semibold tracking-normal text-white shadow-[0_8px_20px_-6px_rgba(0,122,255,0.45)] transition-all hover:bg-[#0066D6] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none sm:flex-initial sm:min-w-[220px]"
                   >
                     {isProcessing ? (
                       <>
-                        <LoaderCircle className="h-4 w-4 shrink-0 animate-spin" />
-                        <span className="truncate">{paymentMethod === 'pay_online' ? t('checkout.preparingPayment') : t('checkout.saving')}</span>
+                        <LoaderCircle className="h-4.5 w-4.5 shrink-0 animate-spin" />
+                        <span className="truncate">
+                          {paymentMethod === 'pay_online' ? t('checkout.preparingPayment') : t('checkout.saving')}
+                        </span>
                       </>
                     ) : step === 1 ? (
                       <>
                         <span className="truncate">{t('checkout.continueToPayment')}</span>
-                        <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+                        <ChevronRight className="h-4.5 w-4.5 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
                       </>
                     ) : paymentMethod === 'pay_online' ? (
                       <>
                         <span className="truncate">{t('checkout.payWithRazorpay')}</span>
-                        <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+                        <ChevronRight className="h-4.5 w-4.5 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
                       </>
                     ) : (
                       <>
                         <span className="truncate">{t('checkout.confirmPickup')}</span>
-                        <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+                        <ChevronRight className="h-4.5 w-4.5 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
                       </>
                     )}
                   </button>

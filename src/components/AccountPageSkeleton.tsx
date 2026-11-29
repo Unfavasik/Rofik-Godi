@@ -498,80 +498,111 @@ export const CheckoutPageSkeleton: React.FC<{ label?: string }> = ({
       role="status"
       data-testid="checkout-page-skeleton"
       aria-busy="true"
-      className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.95fr)] lg:items-start"
+      className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.32fr)_minmax(0,0.95fr)] lg:items-start"
     >
       <span className="sr-only">{label}</span>
 
-      <div className="min-w-0 space-y-4">
-        <div className="rounded-2xl bg-white ring-1 ring-black/[0.05] p-4 space-y-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-          <div className="flex items-center justify-between gap-2">
-            <div className="skeleton-shimmer h-4 w-32 rounded bg-black/[0.09]" />
-            <div className="skeleton-shimmer h-5 w-22 shrink-0 rounded-full bg-[#34C759]/18" />
+      <div className="min-w-0 space-y-5">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between px-4">
+            <div className="skeleton-shimmer h-3 w-28 rounded bg-black/[0.08]" />
+            <div className="skeleton-shimmer h-5 w-24 shrink-0 rounded-full bg-[#34C759]/18" />
           </div>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <div className="rounded-xl bg-[#F2F2F7] p-3 space-y-1.5">
-              <div className="skeleton-shimmer h-2.5 w-16 rounded bg-black/[0.06]" />
-              <div className="skeleton-shimmer h-3.5 w-32 max-w-full rounded bg-black/[0.09]" />
-            </div>
-            <div className="rounded-xl bg-[#F2F2F7] p-3 space-y-1.5">
-              <div className="skeleton-shimmer h-2.5 w-16 rounded bg-black/[0.06]" />
-              <div className="skeleton-shimmer h-3.5 w-36 max-w-full rounded bg-black/[0.09]" />
-            </div>
+          <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] divide-y divide-[#E5E5EA] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            {[0, 1, 2].map((row) => (
+              <div key={row} className="flex items-center gap-3 px-4 py-3">
+                <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-[8px] bg-[#007AFF]/18" />
+                <div className="flex-1 space-y-1.5">
+                  <div className="skeleton-shimmer h-2.5 w-16 rounded bg-black/[0.06]" />
+                  <div className="skeleton-shimmer h-4 w-40 max-w-full rounded bg-black/[0.09]" />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white ring-1 ring-black/[0.05] p-4 space-y-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-          <div className="skeleton-shimmer h-4 w-36 rounded bg-black/[0.09]" />
-          <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
-            {[0, 1, 2, 3, 4].map((pill) => (
-              <div key={pill} className="skeleton-shimmer h-9 rounded-xl bg-[#F2F2F7]" />
-            ))}
+        <div className="space-y-2">
+          <div className="skeleton-shimmer ml-4 h-3 w-32 rounded bg-black/[0.08]" />
+          <div className="rounded-2xl bg-white ring-1 ring-black/[0.05] p-4 space-y-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div className="flex items-center gap-3">
+              <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-[8px] bg-[#5856D6]/18" />
+              <div className="space-y-1.5 flex-1">
+                <div className="skeleton-shimmer h-4 w-36 rounded bg-black/[0.09]" />
+                <div className="skeleton-shimmer h-3 w-48 max-w-full rounded bg-black/[0.05]" />
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
+              {[0, 1, 2, 3, 4].map((pill) => (
+                <div key={pill} className="skeleton-shimmer h-10 rounded-xl bg-[#F2F2F7]" />
+              ))}
+            </div>
+            <div className="skeleton-shimmer h-11 w-full rounded-xl bg-[#F2F2F7]" />
           </div>
-          <div className="skeleton-shimmer h-11 w-full rounded-xl bg-[#F2F2F7]" />
         </div>
 
-        <div className="rounded-2xl bg-white ring-1 ring-black/[0.05] p-4 space-y-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-          <div className="skeleton-shimmer h-4 w-36 rounded bg-black/[0.09]" />
-          <div className="flex max-w-full gap-2 overflow-hidden">
-            {[0, 1, 2, 3, 4].map((day) => (
-              <div key={day} className="skeleton-shimmer h-12 w-18 shrink-0 rounded-xl bg-[#F2F2F7]" />
-            ))}
-          </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {[0, 1, 2, 3].map((slot) => (
-              <div key={slot} className="skeleton-shimmer h-10 rounded-xl bg-[#F2F2F7]" />
-            ))}
+        <div className="space-y-2">
+          <div className="skeleton-shimmer ml-4 h-3 w-32 rounded bg-black/[0.08]" />
+          <div className="rounded-2xl bg-white ring-1 ring-black/[0.05] p-4 space-y-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div className="flex items-center gap-3">
+              <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-[8px] bg-[#FF9500]/20" />
+              <div className="space-y-1.5 flex-1">
+                <div className="skeleton-shimmer h-4 w-36 rounded bg-black/[0.09]" />
+                <div className="skeleton-shimmer h-3 w-44 max-w-full rounded bg-black/[0.05]" />
+              </div>
+            </div>
+            <div className="flex max-w-full gap-2 overflow-hidden">
+              {[0, 1, 2, 3, 4].map((day) => (
+                <div key={day} className="skeleton-shimmer h-14 w-19 shrink-0 rounded-[14px] bg-[#F2F2F7]" />
+              ))}
+            </div>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {[0, 1, 2, 3].map((slot) => (
+                <div key={slot} className="skeleton-shimmer h-11 rounded-[12px] bg-[#F2F2F7]" />
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="min-w-0 rounded-2xl bg-white ring-1 ring-black/[0.05] p-4 space-y-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-        <div className="flex items-center justify-between">
-          <div className="skeleton-shimmer h-4 w-32 rounded bg-black/[0.09]" />
-          <div className="skeleton-shimmer h-3.5 w-14 rounded bg-black/[0.05]" />
+      <div className="min-w-0 space-y-2">
+        <div className="flex items-center justify-between px-4">
+          <div className="skeleton-shimmer h-3 w-28 rounded bg-black/[0.08]" />
+          <div className="skeleton-shimmer h-3 w-14 rounded bg-black/[0.06]" />
         </div>
-        {[0, 1].map((item) => (
-          <div key={item} className="flex items-center gap-3">
-            <div className="skeleton-shimmer h-14 w-14 shrink-0 rounded-xl bg-[#F2F2F7]" />
-            <div className="flex-1 space-y-1.5">
-              <div className="skeleton-shimmer h-3.5 w-36 rounded bg-black/[0.09]" />
-              <div className="skeleton-shimmer h-3 w-20 rounded bg-black/[0.05]" />
+        <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] divide-y divide-[#E5E5EA] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="flex items-center justify-between px-4 py-3">
+            <div className="flex items-center gap-3">
+              <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-[8px] bg-[#007AFF]/18" />
+              <div className="space-y-1.5">
+                <div className="skeleton-shimmer h-4 w-32 rounded bg-black/[0.09]" />
+                <div className="skeleton-shimmer h-3 w-40 rounded bg-black/[0.05]" />
+              </div>
             </div>
-            <div className="skeleton-shimmer h-4 w-14 rounded bg-black/[0.08]" />
+            <div className="skeleton-shimmer h-5 w-14 rounded-full bg-[#007AFF]/12" />
           </div>
-        ))}
-        <div className="border-t border-[#E5E5EA] pt-3 space-y-2">
-          <div className="flex justify-between">
-            <div className="skeleton-shimmer h-3 w-20 rounded bg-black/[0.05]" />
-            <div className="skeleton-shimmer h-3 w-16 rounded bg-black/[0.07]" />
-          </div>
-          <div className="flex justify-between">
-            <div className="skeleton-shimmer h-3 w-24 rounded bg-black/[0.05]" />
-            <div className="skeleton-shimmer h-3 w-12 rounded bg-[#34C759]/20" />
-          </div>
-          <div className="flex justify-between pt-2 border-t border-[#E5E5EA]">
-            <div className="skeleton-shimmer h-4 w-28 rounded bg-black/[0.09]" />
-            <div className="skeleton-shimmer h-5 w-20 rounded bg-[#007AFF]/20" />
+          {[0, 1].map((item) => (
+            <div key={item} className="flex items-center gap-3 px-4 py-3">
+              <div className="skeleton-shimmer h-13 w-13 shrink-0 rounded-[12px] bg-[#F2F2F7]" />
+              <div className="flex-1 space-y-1.5">
+                <div className="skeleton-shimmer h-4 w-36 rounded bg-black/[0.09]" />
+                <div className="skeleton-shimmer h-3 w-20 rounded bg-black/[0.05]" />
+              </div>
+              <div className="skeleton-shimmer h-4 w-14 rounded bg-black/[0.08]" />
+            </div>
+          ))}
+          <div className="px-4 py-3.5 space-y-2.5">
+            <div className="flex justify-between">
+              <div className="skeleton-shimmer h-3.5 w-20 rounded bg-black/[0.05]" />
+              <div className="skeleton-shimmer h-3.5 w-16 rounded bg-black/[0.07]" />
+            </div>
+            <div className="flex justify-between">
+              <div className="skeleton-shimmer h-3.5 w-24 rounded bg-black/[0.05]" />
+              <div className="skeleton-shimmer h-3.5 w-12 rounded bg-[#34C759]/20" />
+            </div>
+            <div className="flex justify-between pt-3 border-t border-[#E5E5EA]">
+              <div className="skeleton-shimmer h-4 w-28 rounded bg-black/[0.09]" />
+              <div className="skeleton-shimmer h-5 w-20 rounded bg-[#007AFF]/20" />
+            </div>
           </div>
         </div>
       </div>

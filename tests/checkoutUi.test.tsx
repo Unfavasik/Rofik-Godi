@@ -60,6 +60,9 @@ describe('CheckoutModal UI & skeleton', () => {
     );
 
     expect(html).toContain('Rofik Godi Centre');
+    expect(html).toContain('ios-segmented-track');
+    expect(html).toContain('ios-icon-tile');
+    expect(html).toContain('tracking-[-0.02em]');
     expect(html).toContain('data-testid="checkout-page-skeleton"');
     expect(html).toContain('₹799');
   });

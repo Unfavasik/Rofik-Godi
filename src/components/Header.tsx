@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ShoppingBag, Search, X, Bell, Mic, MapPin } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { UserProfile } from '../types';
-import { getInitials } from '../lib/profileValidation';
+import { Avatar } from './ui/components-primitives-avatar';
 import type { PreferredLanguage } from '../lib/customerPreferences';
 import { useVoiceSearch } from '../hooks/useVoiceSearch';
 import { saveRecentSearchTerm } from '../lib/voiceSearch';
@@ -107,9 +107,13 @@ export const Header: React.FC<HeaderProps> = ({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <span aria-hidden="true" className="text-[11.5px] font-bold text-[#007AFF]">
-                {getInitials(currentUser?.name || '')}
-              </span>
+              <Avatar
+                blinking
+                size="sm"
+                shape="circle"
+                seed={currentUser?.id || currentUser?.email || currentUser?.name || 'guest-header'}
+                className="!size-full"
+              />
             )}
           </div>
           <div className="min-w-0 flex flex-col">

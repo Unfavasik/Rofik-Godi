@@ -59,10 +59,11 @@ import {
   type VehicleCatalogModel,
 } from '../lib/supabaseVehicleCatalog';
 import { deleteMyAvatar, getMyAuthEmail, getMyProfile, saveMyProfile, uploadMyAvatar } from '../lib/supabaseCustomer';
-import { getInitials, validateProfileFields } from '../lib/profileValidation';
+import { validateProfileFields } from '../lib/profileValidation';
 import { ConfirmDialog } from './ConfirmDialog';
 import { PhoneNumberField } from './PhoneNumberField';
 import { VehicleModelPicker } from './VehicleModelPicker';
+import { Avatar } from './ui/components-primitives-avatar';
 import { UploadProgressBar } from './UploadProgressBar';
 import { useUploadProgress } from '../lib/useUploadProgress';
 import { getPhoneCountry, validatePhoneNumber, type CountryCode } from '../utils/phoneValidation';
@@ -915,12 +916,13 @@ export const AccountView: React.FC<AccountViewProps> = ({
                         />
                       </>
                     ) : (
-                      <span
-                        aria-hidden="true"
-                        className="text-xl font-bold tracking-tight text-[#007AFF]"
-                      >
-                        {getInitials(currentUser?.name || '')}
-                      </span>
+                      <Avatar
+                        blinking
+                        size="lg"
+                        shape="circle"
+                        seed={currentUser?.id || currentUser?.email || currentUser?.name || 'guest-hero'}
+                        className="!size-full"
+                      />
                     )}
                   </div>
                 </div>
@@ -1780,9 +1782,13 @@ export const AccountView: React.FC<AccountViewProps> = ({
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <span aria-label={`${getInitials(profileName)} initials`}>
-                            {getInitials(profileName)}
-                          </span>
+                          <Avatar
+                            blinking
+                            size="lg"
+                            shape="circle"
+                            seed={currentUser?.id || profileEmail || profileName || 'guest-editor'}
+                            className="!size-full"
+                          />
                         )}
                         <span
                           aria-hidden="true"
