@@ -416,7 +416,7 @@ describe('Storefront & Checkout mobile-first responsive markup', () => {
   });
 
   it('renders the animated primitives Avatar fallback with per-user non-repeating 360-degree gaze movement when a user has no profile avatar', async () => {
-    const { getUserAvatarPersonality, getAvatarGazeStep } = await import(
+    const { getUserAvatarPersonality, getAvatarGazeStep, getRandomGazeTarget } = await import(
       '../src/components/ui/components-primitives-avatar'
     );
 
@@ -439,7 +439,16 @@ describe('Storefront & Checkout mobile-first responsive markup', () => {
     expect(html).toContain('aria-label="Avatar"');
     expect(html).toContain('role="img"');
     expect(html).toContain('data-avatar-seed="user-no-avatar"');
+    expect(html).toContain('data-testid="avatar-eye-gaze"');
+    expect(html).toContain('transform:translate(');
     expect(html).toContain('@keyframes av-blink');
+
+    // Verify random gaze target intervals are strictly between 2 and 5 seconds (2000ms - 5000ms)
+    for (let i = 0; i < 10; i++) {
+      const target = getRandomGazeTarget(8, 6);
+      expect(target.delayMs).toBeGreaterThanOrEqual(2000);
+      expect(target.delayMs).toBeLessThanOrEqual(5000);
+    }
 
     // Verify different users get distinct movement personalities & initial gaze vectors
     const userA = getUserAvatarPersonality('asik-ikbal-1');
@@ -452,6 +461,10 @@ describe('Storefront & Checkout mobile-first responsive markup', () => {
 
     // User A and User B have distinct movement trajectories
     expect(stepsA[0]).not.toEqual(stepsB[0]);
+    for (const s of stepsA) {
+      expect(s.dwellMs).toBeGreaterThanOrEqual(2000);
+      expect(s.dwellMs).toBeLessThanOrEqual(5000);
+    }
 
     // Looks around in all 4 directions (left, right, up, down)
     expect(stepsA.some((s) => s.nx < -0.25)).toBe(true);

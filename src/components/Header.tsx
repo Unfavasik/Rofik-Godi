@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ShoppingBag, Search, X, Bell, Mic, MapPin } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { UserProfile } from '../types';
@@ -10,6 +10,7 @@ import { VoiceSearchBanner } from './VoiceSearchBanner';
 import { VoiceSearchHint } from './VoiceSearchHint';
 import { CartBadge } from './CartBadge';
 import { useCartLandingStage } from '../hooks/useCartLandingStage';
+import { buildRiderTimeGreeting, getOrCreateRiderSessionSeed } from '../lib/riderGreeting';
 
 interface HeaderProps {
   cartCount: number;
@@ -55,6 +56,9 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const promptTerms = searchPromptTerms.length > 0 ? searchPromptTerms : DEFAULT_PROMPT_TERMS;
   const [promptIndex, setPromptIndex] = useState(0);
+  const [nowTimestamp, setNowTimestamp] = useState<number>(() => Date.now());
+  const [sessionSeed] = useState<string>(() => getOrCreateRiderSessionSeed());
+  const [showDailyQuote, setShowDailyQuote] = useState(false);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
   const { stagePulse: cartStagePulse, isStaged: isCartStaged } = useCartLandingStage();
 
@@ -84,6 +88,26 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.clearInterval(timer);
   }, [promptTerms.length, searchQuery, isReducedMotion]);
 
+  useEffect(() => {
+    const clockTimer = window.setInterval(() => {
+      setNowTimestamp(Date.now());
+    }, 30000);
+    return () => window.clearInterval(clockTimer);
+  }, []);
+
+  useEffect(() => {
+    if (isReducedMotion) return;
+    const quoteToggleTimer = window.setInterval(() => {
+      setShowDailyQuote((prev) => !prev);
+    }, 5200);
+    return () => window.clearInterval(quoteToggleTimer);
+  }, [isReducedMotion]);
+
+  const riderGreeting = useMemo(
+    () => buildRiderTimeGreeting(currentUser, nowTimestamp, 0, sessionSeed),
+    [currentUser, nowTimestamp, sessionSeed],
+  );
+
   const activePrompt = promptTerms[promptIndex % promptTerms.length] ?? DEFAULT_PROMPT_TERMS[0]!;
   const hasSearchQuery = searchQuery.trim().length > 0;
   const voiceHintId = 'home-voice-search-hint';
@@ -92,14 +116,14 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="ios-glass-bar sticky top-0 z-40 isolate w-full pt-[env(safe-area-inset-top)] transition-all">
       <div className="px-3.5 sm:px-5 pt-2.5 pb-2 flex items-center justify-between gap-2">
-        {/* Left: User Avatar & Brand / Greeting */}
+        {/* Left: User Avatar & Time-Based Personalized Greeting */}
         <button
           type="button"
           onClick={onOpenAccount}
           aria-label={`Open account profile for ${currentUser?.name || 'Rider'}`}
-          className="flex min-h-10 min-w-0 max-w-[calc(100%-8.5rem)] items-center gap-2.5 cursor-pointer group select-none text-left"
+          className="flex min-h-10 flex-1 min-w-0 items-center gap-2.5 cursor-pointer group select-none text-left"
         >
-          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white bg-white/95 text-[#1C1C1E] ring-1 ring-black/[0.06] shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition-all group-hover:ring-[#007AFF]/45">
+          <div className="relative flex h-9.5 w-9.5 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white bg-white/95 text-[#1C1C1E] ring-1 ring-black/[0.06] shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition-all group-hover:ring-[#007AFF]/45">
             {currentUser?.avatar ? (
               <img
                 src={currentUser.avatar}
@@ -116,14 +140,83 @@ export const Header: React.FC<HeaderProps> = ({
               />
             )}
           </div>
-          <div className="min-w-0 flex flex-col">
-            <span className="text-[12px] font-medium uppercase tracking-[0.04em] leading-none text-[#6B7280]">
-              Rofik Godi Centre
-            </span>
-            <h1 className="mt-0.5 truncate text-[16px] sm:text-[17px] font-semibold tracking-[-0.01em] leading-tight text-[#1C1C1E] transition-colors group-hover:text-[#007AFF]">
-              {currentUser?.isGuest ? 'Guest Rider' : currentUser?.name?.trim() || 'Rider'}
-            </h1>
-          </div>
+          <motion.div
+            key={currentUser?.id || currentUser?.name || 'guest-greeting'}
+            initial={
+              isReducedMotion
+                ? false
+                : { opacity: 0, y: 5, scale: 0.98, filter: 'blur(5px)' }
+            }
+            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+            transition={{
+              type: 'spring',
+              stiffness: 360,
+              damping: 26,
+              mass: 0.75,
+            }}
+            className="min-w-0 flex-1 flex flex-col justify-center -translate-y-[1px] will-change-[transform,opacity,filter]"
+            data-testid="header-rider-greeting"
+            data-daily-quote={riderGreeting.dailyQuote}
+            data-session-seed={riderGreeting.sessionSeed}
+          >
+            {/* Top Line: Alternates smoothly between Time-of-Day Greeting and Daily 6-Word Rider Quote with identical iOS Spring + Blur */}
+            <div className="relative min-h-[14px] overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={
+                    showDailyQuote
+                      ? `quote-${riderGreeting.period}-${riderGreeting.dailyQuote}`
+                      : `greeting-${riderGreeting.period}-${riderGreeting.personaWord}`
+                  }
+                  data-testid={
+                    showDailyQuote
+                      ? 'header-daily-rider-quote'
+                      : 'header-greeting-period-label'
+                  }
+                  initial={
+                    isReducedMotion
+                      ? false
+                      : { opacity: 0, y: -3, filter: 'blur(4px)' }
+                  }
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={
+                    isReducedMotion
+                      ? undefined
+                      : { opacity: 0, y: 3, filter: 'blur(4px)' }
+                  }
+                  transition={{
+                    type: 'spring',
+                    stiffness: 380,
+                    damping: 26,
+                    mass: 0.65,
+                  }}
+                  className="block truncate text-[12px] sm:text-[12.5px] font-medium tracking-[-0.01em] leading-[1.1] text-[#6B7280]"
+                >
+                  {showDailyQuote ? riderGreeting.dailyQuote : riderGreeting.greetingLabel}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom Line: Dedicated Full-Width Rider Name lifted snugly under greeting */}
+            <motion.h1
+              initial={
+                isReducedMotion
+                  ? false
+                  : { opacity: 0, x: -3, filter: 'blur(4px)' }
+              }
+              animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              transition={{
+                type: 'spring',
+                stiffness: 380,
+                damping: 26,
+                mass: 0.7,
+                delay: 0.03,
+              }}
+              className="mt-[1px] truncate text-[16px] sm:text-[17px] font-bold tracking-[-0.02em] leading-[1.12] text-[#1C1C1E] transition-colors group-hover:text-[#007AFF]"
+            >
+              {riderGreeting.riderDisplayName}
+            </motion.h1>
+          </motion.div>
         </button>
 
         {/* Right: Store Location, Notifications & Cart */}
