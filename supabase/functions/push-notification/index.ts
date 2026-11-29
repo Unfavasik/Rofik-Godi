@@ -413,6 +413,20 @@ Deno.serve(async (request) => {
   }
 
   const supabase = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  // Admin order/support notifications must never reach a customer if a stale or
+  // malformed notification row has the wrong recipient. Verify the recipient
+  // server-side immediately before loading devices.
+  if (/^\/admin(?:\/|$)/i.test(notification.action_url || '')) {
+    const { data: adminRecipient, error: adminRecipientError } = await supabase
+      .from('admin_users')
+      .select('user_id')
+      .eq('user_id', notification.user_id)
+      .eq('role', 'admin')
+      .limit(1)
+      .maybeSingle();
+    if (adminRecipientError) return jsonResponse({ error: 'Could not verify notification recipient' }, 500);
+    if (!adminRecipient) return jsonResponse({ sent: 0, skipped: 'not_admin_recipient' });
+  }
   // Fail open on preference lookup errors so a transient failure never swallows an order push.
   const { data: userData, error: userError } = await supabase.auth.admin.getUserById(notification.user_id);
   if (!userError && userData?.user) {

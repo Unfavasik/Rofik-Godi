@@ -87,6 +87,7 @@ import { getOrderStatusLabel, isOrderComplete } from '../lib/orderPresentation';
 import { getAdminCouponIdFromPath, getAdminCustomerIdFromPath, getAdminOrderIdFromPath, getAdminProductIdFromPath, getAdminSectionFromPath, getAdminSupportRequestIdFromPath, getAdminVehicleModelIdFromPath, getPathForAdminCoupon, getPathForAdminCustomer, getPathForAdminOrder, getPathForAdminProduct, getPathForAdminSection, isAdminNotificationComposePath, type AdminSectionRoute } from '../lib/appRoutes';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
+import { signOutCurrentDevice } from '../lib/authLogout';
 
 type AdminWorkspaceCache = {
   orders: AdminOrderRecord[];
@@ -1106,7 +1107,7 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
               notify={notify}
               productCount={products.length}
               onSignOut={async () => {
-                await supabase?.auth.signOut();
+                await signOutCurrentDevice(supabase ? (options) => supabase.auth.signOut(options) : null);
                 onBackToStore?.();
               }}
             />
@@ -2738,4 +2739,3 @@ function SettingsAdmin({
     </>
   );
 }
-

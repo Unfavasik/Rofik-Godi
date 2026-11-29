@@ -112,14 +112,13 @@ export function usePushNotifications(userId: string | null, navigate: (path: str
         }
         listeners.push(await PushNotifications.addListener('registration', async ({ value }) => {
           if (!active || !supabase) return;
-          const { error } = await supabase.from('push_devices').upsert({
-            user_id: userId,
-            token: value,
-            platform: 'android',
-            app_version: appVersion || null,
-            updated_at: new Date().toISOString(),
-            last_seen_at: new Date().toISOString(),
-          }, { onConflict: 'token' });
+          // A token can move from an admin phone account to a customer account.
+          // The RPC performs that ownership transfer atomically; a direct upsert
+          // is blocked by RLS when another user still owns the token.
+          const { error } = await supabase.rpc('claim_push_device', {
+            p_token: value,
+            p_app_version: appVersion || null,
+          });
           if (error) {
             console.warn('Push device registration could not be saved.');
             return;
