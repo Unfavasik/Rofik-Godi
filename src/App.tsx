@@ -51,7 +51,6 @@ import {
 } from './components/AccountPageSkeleton';
 const CustomerReviews = lazyWithRetry(() => import('./components/CustomerReviews').then((module) => ({ default: module.CustomerReviews })));
 import { BottomNav } from './components/BottomNav';
-import { SplashScreen } from './components/SplashScreen';
 import Onboarding from './components/Onboarding';
 const RofikOnboarding = lazyWithRetry(() => import('./components/RofikOnboarding'));
 const AuthScreen = lazyWithRetry(() => import('./components/AuthScreen').then((module) => ({ default: module.AuthScreen })));
@@ -222,17 +221,15 @@ export default function App() {
   // Route flow: /Onboarding -> /home, and account creation opens at /signup.
   const phaseFromPath = (
     pathname: string,
-  ): 'onboarding' | 'main' | 'account-onboarding' | 'splash' | 'auth' => {
+  ): 'onboarding' | 'main' | 'account-onboarding' | 'auth' => {
     const route = pathname.replace(/\/$/, '') || '/';
-    if (route === '/') return 'splash';
     if (route === '/Onboarding' || route === '/onboarding') return 'onboarding';
     if (route === '/signup') return 'auth';
     if (route === '/signup/onboarding') return 'account-onboarding';
-    if (route === '/signup/loading') return 'splash';
     return 'main';
   };
   const [appPhase, setAppPhase] = useState<
-    'onboarding' | 'main' | 'account-onboarding' | 'splash' | 'auth'
+    'onboarding' | 'main' | 'account-onboarding' | 'auth'
   >(() => phaseFromPath(location.pathname));
   const {
     currentUser,
@@ -397,7 +394,7 @@ export default function App() {
     'signup',
   );
   const goToPhase = useCallback(
-    (phase: 'onboarding' | 'main' | 'account-onboarding' | 'splash' | 'auth') => {
+    (phase: 'onboarding' | 'main' | 'account-onboarding' | 'auth') => {
       setAppPhase(phase);
       const nextPath = getPathForPhase(phase, location.pathname);
       if (location.pathname !== nextPath) navigate(nextPath, { replace: true, state: { phase } });
@@ -761,12 +758,11 @@ export default function App() {
       '/onboarding',
       '/signup',
       '/signup/onboarding',
-      '/signup/loading',
     ].includes(route);
     const routeKind = resolveAppRoute(route).kind;
     const publicInfoPath = routeKind === 'privacy' || routeKind === 'terms' || routeKind === 'store' || routeKind === 'store-navigation' || routeKind === 'personal-data';
     if (authStatus === 'AUTHENTICATED' && isAdmin === null) {
-      if (appPhase === 'splash') goToPhase('main');
+      if (appPhase !== 'main' || route === '/' || route === '/signup/loading') goToPhase('main');
       return;
     }
     if (authStatus === 'AUTHENTICATED' && isAdmin !== null) {
@@ -787,13 +783,12 @@ export default function App() {
         else if (shouldRedirectAdminToWorkspace(route, adminStorefrontRequested.current)) {
           navigate('/admin', { replace: true });
         }
-      } else if (route !== '/admin' && appPhase !== 'main') {
+      } else if (route !== '/admin' && (appPhase !== 'main' || route === '/' || route === '/signup/loading')) {
         goToPhase('main');
       }
       return;
     }
-    // Legacy splash URLs have no timer now; route them as soon as auth has resolved.
-    if (authStatus === 'UNAUTHENTICATED' && appPhase === 'splash') {
+    if (authStatus === 'UNAUTHENTICATED' && (route === '/' || route === '/signup/loading')) {
       goToPhase(guestWelcomeComplete ? 'main' : 'onboarding');
       return;
     }
@@ -1930,10 +1925,6 @@ export default function App() {
     );
   }
 
-  // Never render a protected page while Supabase is still resolving the session.
-  if (authStatus === 'AUTH_LOADING') {
-    return <SplashScreen />;
-  }
   // Public info pages (privacy, terms, store, signup consent) must stay reachable
   // for unauthenticated deep links — the guest welcome funnel only gates app tabs.
   const gateRouteKind = resolveAppRoute(location.pathname).kind;
@@ -1941,25 +1932,17 @@ export default function App() {
   if (authStatus === 'UNAUTHENTICATED' && appPhase === 'main' && !guestWelcomeComplete && !isPublicInfoRoute) {
     return <Suspense fallback={null}><Onboarding onFinish={finishWelcomeOnboarding} /></Suspense>;
   }
-  if (authStatus === 'AUTHENTICATED' && appPhase !== 'main') {
-    return <SplashScreen />;
-  }
-  if (appPhase === 'onboarding') {
+  if (authStatus !== 'AUTHENTICATED' && appPhase === 'onboarding') {
     return <Suspense fallback={null}><Onboarding onFinish={finishWelcomeOnboarding} /></Suspense>;
   }
 
   // Account creation starts with the dedicated Rofik welcome flow.
-  if (appPhase === 'account-onboarding') {
+  if (authStatus !== 'AUTHENTICATED' && appPhase === 'account-onboarding') {
     return <Suspense fallback={null}><RofikOnboarding onFinish={() => goToPhase('auth')} /></Suspense>;
   }
 
-  // Keep the legacy loading phase available for existing links, but the signup onboarding now opens /signup directly.
-  if (appPhase === 'splash') {
-    return <SplashScreen />;
-  }
-
   // Login / Signup Screen
-  if (appPhase === 'auth') {
+  if (authStatus !== 'AUTHENTICATED' && appPhase === 'auth') {
     return (
       <Suspense fallback={null}>
       <div className="min-h-screen bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">

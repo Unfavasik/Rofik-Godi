@@ -59,6 +59,18 @@ const buildUserFromSession = (user: CachedSessionUser): UserProfile => {
   };
 };
 
+const hasPendingOAuthCallbackInUrl = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  const pathname = window.location?.pathname || '';
+  const search = window.location?.search || '';
+  const hash = window.location?.hash || '';
+  return (
+    pathname.startsWith('/auth/callback') ||
+    /[?&]code=/.test(search) ||
+    /access_token=/.test(hash)
+  );
+};
+
 export function useAuth() {
   const [currentUser, setCurrentUser] = useState<UserProfile>(() => {
     if (!supabase) return guestUser();
@@ -67,7 +79,8 @@ export function useAuth() {
   });
   const [authStatus, setAuthStatus] = useState<AuthStatus>(() => {
     if (!supabase) return 'UNAUTHENTICATED';
-    return readCachedSessionUser() ? 'AUTHENTICATED' : 'AUTH_LOADING';
+    if (readCachedSessionUser()) return 'AUTHENTICATED';
+    return hasPendingOAuthCallbackInUrl() ? 'AUTH_LOADING' : 'UNAUTHENTICATED';
   });
   const [isAdmin, setIsAdmin] = useState<boolean | null>(() => {
     if (!supabase) return false;

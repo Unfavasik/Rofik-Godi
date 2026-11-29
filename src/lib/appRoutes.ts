@@ -1,4 +1,4 @@
-export type AppPhase = 'onboarding' | 'main' | 'account-onboarding' | 'splash' | 'auth';
+export type AppPhase = 'onboarding' | 'main' | 'account-onboarding' | 'auth';
 export type RouteTab = 'home' | 'shop' | 'search' | 'custom' | 'wishlist' | 'account' | 'cart' | 'notifications';
 export type AdminSectionRoute = 'overview' | 'orders' | 'products' | 'vehicle' | 'categories' | 'customers' | 'reviews' | 'marketing' | 'banners' | 'notifications' | 'activity' | 'support' | 'reports' | 'app-update' | 'settings';
 export type SettingsSectionRoute = 'notifications' | 'app' | 'coupons' | 'reviews' | 'about' | 'help' | 'delete-account';
@@ -17,7 +17,7 @@ export const APP_ROUTE_PATHS = [
   '/personal-data', '/personal-data-processing',
   '/admin', '/admin/dashboard', '/admin/orders', '/admin/orders/:orderId', '/admin/products', '/admin/products/:productId', '/admin/Vehicle', '/admin/Vehicle/:modelId/edit', '/admin/categories', '/admin/customers',
   '/admin/customers/:customerId', '/admin/reviews', '/admin/coupons', '/admin/coupons/:couponId', '/admin/marketing', '/admin/banners', '/admin/notifications', '/admin/notifications/compose', '/admin/activity', '/admin/support', '/admin/support/:requestId',
-  '/admin/reports', '/admin/app-update', '/admin/settings', '/Onboarding', '/onboarding', '/signup', '/signup/onboarding', '/signup/loading',
+  '/admin/reports', '/admin/app-update', '/admin/settings', '/Onboarding', '/onboarding', '/signup', '/signup/onboarding',
   '/auth/callback', '/example/shop',
 ] as const;
 
@@ -337,7 +337,6 @@ export function getPathForPhase(phase: AppPhase, currentPath: string): string {
   if (phase === 'onboarding') return '/Onboarding';
   if (phase === 'auth') return '/signup';
   if (phase === 'account-onboarding') return '/signup/onboarding';
-  if (phase === 'splash') return '/signup/loading';
 
   const normalizedPath = trimPath(currentPath);
   if (normalizedPath === '/') return '/home';
