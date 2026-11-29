@@ -335,11 +335,11 @@ export const SupportCenter: React.FC<{
                 <ArrowLeft className="h-5 w-5" />
               </button>
             )}
-            <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white sm:flex">
+            <div className="ios-icon-tile hidden h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white sm:flex">
               <Headphones className="h-[18px] w-[18px]" strokeWidth={2} />
             </div>
             <div className="min-w-0">
-              <h1 className="truncate text-[18px] font-bold tracking-[-0.02em] text-[#1C1C1E] sm:text-xl leading-tight">
+              <h1 className="truncate text-[26px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#111827] leading-[1.12]">
                 {showNewRequest ? (
                   <>
                     <span className="lg:hidden">New request</span>
@@ -354,7 +354,7 @@ export const SupportCenter: React.FC<{
                   'My support'
                 )}
               </h1>
-              <p className="hidden truncate text-[12px] font-medium text-[#636366] sm:block">
+              <p className="hidden truncate text-[14px] font-normal leading-[1.45] text-[#6B7280] sm:block">
                 Your requests, replies and order follow-up in one place.
               </p>
             </div>
@@ -365,7 +365,7 @@ export const SupportCenter: React.FC<{
               type="button"
               onClick={() => void refresh(true)}
               aria-label="Refresh support requests"
-              className="ios-glass-pill inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-[#1C1C1E] hover:text-[#007AFF] transition-colors active:scale-95 sm:px-3.5 whitespace-nowrap shrink-0 cursor-pointer"
+              className="ios-glass-pill inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-full px-2.5 text-[14px] font-medium tracking-normal text-[#1C1C1E] hover:text-[#007AFF] transition-colors active:scale-95 sm:px-3.5 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
@@ -376,7 +376,7 @@ export const SupportCenter: React.FC<{
                 setSelectedId(null);
                 setShowNewRequest((value) => !value);
               }}
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-3.5 text-[13px] font-semibold text-white transition-all active:scale-95 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-3.5 text-[14px] font-semibold tracking-normal text-white transition-all active:scale-95 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span className="sm:hidden">New</span>
@@ -416,14 +416,14 @@ export const SupportCenter: React.FC<{
                 role="tab"
                 aria-selected={active}
                 onClick={() => setStatusFilter(tab.id)}
-                className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-all whitespace-nowrap shrink-0 ${
+                className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[14px] font-medium tracking-normal transition-all whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-[#007AFF] text-white shadow-xs'
-                    : 'bg-white text-[#636366] ring-1 ring-black/[0.06] hover:text-[#1C1C1E]'
+                    ? 'bg-[#007AFF] text-white font-semibold shadow-xs'
+                    : 'bg-white text-[#6B7280] ring-1 ring-black/[0.06] hover:text-[#1C1C1E]'
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className={`tabular-nums text-[12px] font-medium ${active ? 'text-white/90' : 'text-[#8E8E93]'}`}>
+                <span className={`tabular-nums text-[12px] font-medium ${active ? 'text-white/90' : 'text-[#6B7280]'}`}>
                   {count}
                 </span>
               </button>
@@ -444,7 +444,7 @@ export const SupportCenter: React.FC<{
                   onChange={(event) => setQuery(event.target.value)}
                   aria-label="Search support requests"
                   placeholder="Search requests, orders, topics…"
-                  className="min-w-0 flex-1 bg-transparent text-[15px] sm:text-[13px] font-medium text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]"
+                  className="min-w-0 flex-1 bg-transparent text-[15px] sm:text-[14px] font-normal leading-[1.45] text-[#1C1C1E] outline-none placeholder:text-[#6B7280]"
                 />
                 {query && (
                   <button
@@ -478,21 +478,21 @@ export const SupportCenter: React.FC<{
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2.5">
-                          <span className="line-clamp-1 text-[15px] font-semibold text-[#1C1C1E] leading-snug">
+                          <span className="line-clamp-1 text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-snug">
                             {request.subject}
                           </span>
                           <span
-                            className={`inline-flex shrink-0 items-center gap-1.5 text-[12px] font-semibold ${statusTextClass(request.status)}`}
+                            className={`inline-flex shrink-0 items-center gap-1.5 text-[12px] font-medium tracking-[0.04em] ${statusTextClass(request.status)}`}
                           >
                             <span className={`h-1.5 w-1.5 rounded-full ${statusDotClass(request.status)}`} aria-hidden="true" />
                             {statusLabel(request.status)}
                           </span>
                         </div>
-                        <p className="mt-1 text-[13px] font-normal text-[#636366]">
+                        <p className="mt-1 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
                           {request.category}
                           {request.order_number ? ` · Order #${request.order_number}` : ''}
                         </p>
-                        <div className="mt-2 flex items-center justify-between text-[12px] font-medium text-[#8E8E93] tabular-nums">
+                        <div className="mt-2 flex items-center justify-between text-[12px] font-medium tracking-[0.04em] text-[#6B7280] tabular-nums">
                           <span>Updated {formatDate(request.last_message_at)}</span>
                           <ChevronRight className={`h-4 w-4 transition-transform ${selected ? 'text-[#007AFF] translate-x-0.5' : 'text-[#C7C7CC] group-hover:text-[#007AFF]'}`} />
                         </div>

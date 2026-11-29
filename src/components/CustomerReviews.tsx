@@ -56,8 +56,8 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
     <section className="mb-6 px-3.5 sm:px-5" data-purpose="customer-reviews-section">
       <div className="mb-3 flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-base sm:text-lg font-bold tracking-[-0.02em] text-[#1C1C1E]">Recent Rider Reviews</h2>
-          <p className="mt-0.5 text-[11.5px] font-medium text-[#6E6E73]">Reviews shared by our customers</p>
+          <h2 className="text-[16px] sm:text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">Recent Rider Reviews</h2>
+          <p className="mt-0.5 text-[14px] font-normal leading-[1.45] text-[#6B7280]">Reviews shared by our customers</p>
         </div>
 
         {/* Review Filter & Sort Controls */}
@@ -75,9 +75,9 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActiveFilter(option.id)}
-                  className={`btn-squash-stretch inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full px-3 text-[11.5px] font-semibold transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] cursor-pointer ${
+                  className={`btn-squash-stretch inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full px-3 text-[14px] font-medium tracking-normal transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] cursor-pointer ${
                     isSelected
-                      ? 'bg-[#007AFF] text-white shadow-[0_4px_12px_-4px_rgba(0,122,255,0.45)]'
+                      ? 'bg-[#007AFF] font-semibold text-white shadow-[0_4px_12px_-4px_rgba(0,122,255,0.45)]'
                       : 'ios-glass-pill text-[#1C1C1E] hover:bg-white'
                   }`}
                 >
@@ -96,16 +96,16 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
           <div className="flex shrink-0 items-center gap-1.5">
             <label
               htmlFor={ratingSelectId}
-              className="text-[11px] font-semibold text-[#6E6E73] whitespace-nowrap"
+              className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280] whitespace-nowrap"
             >
               Filter by Rating
             </label>
             <div className="relative">
               <Star
                 aria-hidden="true"
-                className={`pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 ${
+                className={`pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 ${
                   ratingFilter === 'all'
-                    ? 'text-[#8E8E93]'
+                    ? 'text-[#6B7280]'
                     : 'fill-[#FF9500] text-[#FF9500]'
                 }`}
               />
@@ -117,7 +117,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
                   const raw = event.target.value;
                   setRatingFilter(raw === 'all' ? 'all' : (Number(raw) as ReviewRatingFilter));
                 }}
-                className={`min-h-8 appearance-none rounded-xl border pl-6.5 pr-6.5 text-base sm:text-[11px] font-semibold outline-none transition focus-visible:ring-2 focus-visible:ring-[#007AFF] ${
+                className={`min-h-8 appearance-none rounded-xl border pl-7 pr-7 text-[14px] font-medium tracking-normal outline-none transition focus-visible:ring-2 focus-visible:ring-[#007AFF] ${
                   ratingFilter === 'all'
                     ? 'border-[#E5E5EA] bg-white text-[#1C1C1E] hover:bg-[#F2F2F7]'
                     : 'border-[#007AFF]/40 bg-[#007AFF]/10 text-[#007AFF] shadow-2xs'
@@ -131,7 +131,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
               </select>
               <ChevronDown
                 aria-hidden="true"
-                className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8E8E93]"
+                className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]"
               />
             </div>
           </div>
@@ -145,12 +145,12 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
             return (
               <article
                 key={review.id}
-                className="flex flex-col justify-between space-y-1.5 rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-3.5"
+                className="flex flex-col justify-between space-y-2 rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-3.5"
               >
                 <div className="flex items-start justify-between gap-2.5">
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[12.5px] font-semibold text-[#1C1C1E]">
+                      <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
                         {review.author_name || 'Customer'}
                       </span>
                       {isVerified && (
@@ -163,15 +163,15 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
                             }
                           }}
                           aria-label="Verified Customer — View your order history"
-                          className="inline-flex items-center gap-1 rounded-full bg-[#34C759]/12 px-2 py-0.5 text-[9.5px] font-semibold text-[#1B7A37] transition hover:bg-[#34C759]/20"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#34C759]/12 px-2 py-0.5 text-[12px] font-medium text-[#1B7A37] transition hover:bg-[#34C759]/20"
                         >
-                          <BadgeCheck className="h-2.5 w-2.5 shrink-0 text-[#34C759]" />
+                          <BadgeCheck className="h-3 w-3 shrink-0 text-[#34C759]" />
                           <span>Verified Customer</span>
-                          <ChevronRight className="h-2.5 w-2.5 shrink-0 opacity-75" />
+                          <ChevronRight className="h-3 w-3 shrink-0 opacity-75" />
                         </a>
                       )}
                     </div>
-                    <p className="mt-0.5 text-[10.5px] text-[#8E8E93]">
+                    <p className="mt-0.5 text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">
                       {review.product_name || 'Rofik Godi Centre product'}
                     </p>
                   </div>
@@ -179,17 +179,17 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
                     {[1, 2, 3, 4, 5].map((value) => (
                       <Star
                         key={value}
-                        className={`h-3 w-3 ${value <= review.rating ? 'fill-[#FF9500] text-[#FF9500]' : 'text-[#E5E5EA]'}`}
+                        className={`h-3.5 w-3.5 ${value <= review.rating ? 'fill-[#FF9500] text-[#FF9500]' : 'text-[#E5E5EA]'}`}
                       />
                     ))}
                   </div>
                 </div>
                 {review.review_text && (
-                  <p className="whitespace-pre-wrap text-[11.5px] leading-relaxed text-[#636366]">
+                  <p className="whitespace-pre-wrap text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
                     “{review.review_text}”
                   </p>
                 )}
-                <div className="border-t border-[#E5E5EA] pt-1.5 text-[10px] text-[#8E8E93]">
+                <div className="border-t border-[#E5E5EA] pt-1.5 text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">
                   {new Date(review.created_at).toLocaleDateString('en-IN', {
                     day: '2-digit',
                     month: 'short',
@@ -202,7 +202,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-[#C7C7CC] bg-white px-4 py-5 text-center">
-          <p className="text-xs text-[#6E6E73]">
+          <p className="text-[14px] font-normal leading-[1.45] text-[#6B7280]">
             {ratingFilter === 'all'
               ? 'No reviews match the selected filter yet.'
               : `No ${ratingFilter}-star reviews match the selected filter yet.`}
@@ -211,7 +211,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
             <button
               type="button"
               onClick={() => setRatingFilter('all')}
-              className="mt-2 inline-flex min-h-8 items-center rounded-xl bg-[#007AFF]/12 px-3 text-[11px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/20"
+              className="mt-2 inline-flex min-h-8 items-center rounded-xl bg-[#007AFF]/12 px-3 text-[14px] font-medium tracking-normal text-[#007AFF] transition hover:bg-[#007AFF]/20"
             >
               Show all ratings
             </button>

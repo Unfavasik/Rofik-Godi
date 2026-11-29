@@ -301,11 +301,11 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
                 <ArrowLeft className="h-4.5 w-4.5 stroke-[2.2]" />
               </button>
               <div className="min-w-0">
-                <h1 className="truncate text-[16px] font-extrabold tracking-tight text-[#1C1C1E] sm:text-[17px]">
+                <h1 className="truncate text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
                   {documentTitle}
                 </h1>
-                <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] font-semibold text-[#636366]">
-                  <span className="font-bold text-[#007AFF]">{WORKSHOP_INFO.name}</span>
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">
+                  <span className="font-semibold text-[#007AFF]">{WORKSHOP_INFO.name}</span>
                   <span aria-hidden="true">·</span>
                   <span className="truncate">{documentSubtitle}</span>
                 </p>
@@ -397,10 +397,10 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
               <span>{estimatedMinutes} min read</span>
             </div>
 
-            <h2 className="max-w-2xl text-[19px] font-black leading-[1.25] tracking-tight text-[#1C1C1E] [text-wrap:balance] sm:text-[22px]">
+            <h2 className="max-w-2xl text-[26px] sm:text-[28px] font-bold leading-[1.12] tracking-[-0.02em] text-[#111827] [text-wrap:balance]">
               {heroTitle}
             </h2>
-            <p className="max-w-2xl text-[13px] leading-relaxed text-[#636366] sm:text-[13.5px]">
+            <p className="max-w-2xl text-[14px] font-normal leading-[1.45] text-[#6B7280] sm:text-[15px]">
               {heroDescription}
             </p>
           </div>
@@ -412,14 +412,14 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
                 idx % 3 === 0 ? 'bg-[#007AFF]' : idx % 3 === 1 ? 'bg-[#34C759]' : 'bg-[#5856D6]';
               return (
                 <div key={item.title} className="flex items-start gap-2.5">
-                  <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white shadow-xs ${squircleBg}`}>
+                  <span className={`ios-icon-tile h-9 w-9 shrink-0 rounded-[9px] text-white shadow-xs ${squircleBg}`}>
                     <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[12.5px] font-extrabold leading-snug text-[#1C1C1E]">
+                    <p className="text-[15px] font-semibold tracking-[-0.01em] leading-snug text-[#1C1C1E]">
                       {item.title}
                     </p>
-                    <p className="mt-0.5 text-[11.5px] leading-relaxed text-[#636366]">
+                    <p className="mt-0.5 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
                       {item.description}
                     </p>
                   </div>
@@ -524,7 +524,7 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
                   >
                     <div className="flex min-w-0 items-start gap-3">
                       <span
-                        className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white shadow-xs transition-colors ${
+                        className={`ios-icon-tile mt-0.5 h-9 w-9 shrink-0 rounded-[9px] text-white shadow-xs transition-colors ${
                           isExpanded ? 'bg-[#007AFF]' : badgeColor
                         }`}
                       >
@@ -532,14 +532,14 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
                       </span>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-baseline gap-x-1.5">
-                          <span className="text-[12px] font-black text-[#007AFF] tabular-nums">
+                          <span className="text-[13px] font-semibold text-[#007AFF] tabular-nums">
                             {section.number}.
                           </span>
-                          <h3 className="text-[14px] font-extrabold leading-snug text-[#1C1C1E] sm:text-[15px]">
+                          <h3 className="text-[15px] sm:text-[16px] font-semibold tracking-[-0.01em] leading-snug text-[#1C1C1E]">
                             {section.title}
                           </h3>
                         </div>
-                        <p className="mt-1 text-[12px] leading-relaxed text-[#636366] sm:text-[12.5px]">
+                        <p className="mt-1 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
                           {section.summary}
                         </p>
                       </div>
@@ -566,10 +566,10 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
                       >
                         {section.details.map((item) => (
                           <div key={item.label} className="py-3 first:pt-2 last:pb-2">
-                            <h4 className="text-[12.5px] font-bold text-[#1C1C1E] sm:text-[13px]">
+                            <h4 className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
                               {item.label}
                             </h4>
-                            <p className="mt-1 text-[12.5px] leading-[1.65] text-[#636366] sm:text-[13px]">
+                            <p className="mt-1 text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
                               {item.text}
                             </p>
                           </div>

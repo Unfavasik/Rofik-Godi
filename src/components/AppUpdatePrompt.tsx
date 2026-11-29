@@ -128,17 +128,17 @@ export const AppUpdatePrompt = () => {
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-semibold tracking-wide text-[#636366] tabular-nums">
+                  <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280] tabular-nums">
                     Rofik Godi Center · version {update.versionName}
                   </p>
                   <h2
                     id="app-update-title"
-                    className="mt-0.5 font-display text-lg font-extrabold tracking-[-0.01em] text-[#1C1C1E]"
+                    className="mt-0.5 text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E]"
                   >
                     {update.title || 'New update available'}
                   </h2>
                   {required && (
-                    <p className="mt-0.5 text-[11px] font-semibold text-[#FF3B30]">
+                    <p className="mt-0.5 text-[12px] font-medium tracking-[0.04em] text-[#FF3B30]">
                       Required release · Install to continue
                     </p>
                   )}
@@ -150,7 +150,7 @@ export const AppUpdatePrompt = () => {
             <div className="px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:pb-5">
               {!!update.notes?.length && (
                 <div className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05]">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[#6E6E73]">
+                  <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
                     What&apos;s new in this update
                   </p>
                   <ul className="mt-2 space-y-2">
@@ -164,7 +164,7 @@ export const AppUpdatePrompt = () => {
                           duration: 0.24,
                           ease: [0.16, 1, 0.3, 1],
                         }}
-                        className="flex items-start gap-2.5 text-[13px] font-medium leading-snug text-[#1C1C1E]"
+                        className="flex items-start gap-2.5 text-[14px] font-normal leading-[1.45] text-[#3C3C43]"
                       >
                         <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] bg-[#007AFF] text-white">
                           <Check className="h-3 w-3 stroke-[2.5]" />

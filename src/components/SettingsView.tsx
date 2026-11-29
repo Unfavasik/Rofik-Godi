@@ -81,14 +81,14 @@ const SettingsRow: React.FC<SettingsRowProps> = ({ icon, iconBg, title, subtitle
       <div className={`ios-icon-tile h-8 w-8 rounded-[8px] flex items-center justify-center flex-shrink-0 ${iconBg}`}>{icon}</div>
       <div className="min-w-0">
         <div className="flex items-center gap-2">
-          <h2 className={`text-[15px] font-medium leading-snug truncate ${danger ? 'text-[#FF3B30]' : 'text-[#1C1C1E]'}`}>{title}</h2>
+          <h2 className={`text-[15px] font-semibold tracking-[-0.01em] leading-snug truncate ${danger ? 'text-[#FF3B30]' : 'text-[#1C1C1E]'}`}>{title}</h2>
           {badge && (
-            <span className="shrink-0 rounded-full bg-black/[0.06] px-2 py-0.5 text-[11px] font-medium text-[#636366] tabular-nums">
+            <span className="shrink-0 rounded-full bg-black/[0.06] px-2 py-0.5 text-[12px] font-medium tracking-[0.04em] text-[#6B7280] tabular-nums">
               {badge}
             </span>
           )}
         </div>
-        <p className="text-[12.5px] text-[#6E6E73] font-normal truncate mt-0.5">{subtitle}</p>
+        <p className="text-[14px] text-[#6B7280] font-normal leading-[1.45] truncate mt-0.5">{subtitle}</p>
       </div>
     </div>
     <ChevronRight />
@@ -97,7 +97,7 @@ const SettingsRow: React.FC<SettingsRowProps> = ({ icon, iconBg, title, subtitle
 
 const SettingsGroup: React.FC<{ label: string; children: React.ReactNode; lightLabel?: boolean }> = ({ label, children }) => (
   <section className="space-y-2">
-    <h2 className="px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">{label}</h2>
+    <h2 className="px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">{label}</h2>
     <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">{children}</div>
   </section>
 );
@@ -124,13 +124,13 @@ const SectionPage: React.FC<SectionPageProps> = ({ title, subtitle, eyebrow = 'S
           <BackArrow />
         </button>
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#636366]">
+          <p className="flex items-center gap-1.5 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
             <span className="font-semibold text-[#007AFF]">Settings</span>
             <span aria-hidden="true">·</span>
             <span className="truncate">{eyebrow}</span>
           </p>
-          <h1 className="mt-0.5 text-[18px] sm:text-[19px] font-bold text-[#1C1C1E] tracking-tight leading-tight truncate">{title}</h1>
-          <p className="text-[11.5px] text-[#636366] font-normal truncate">{subtitle}</p>
+          <h1 className="mt-0.5 text-[26px] sm:text-[28px] font-bold text-[#111827] tracking-[-0.02em] leading-[1.12] truncate">{title}</h1>
+          <p className="text-[14px] text-[#6B7280] font-normal leading-[1.45] truncate">{subtitle}</p>
         </div>
       </div>
     </section>
@@ -414,12 +414,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <div className={`ios-icon-tile h-8 w-8 rounded-[8px] ${item.tone}`}>{item.icon}</div>
                   <div className="min-w-0 pr-2">
                     <div className="flex items-center gap-2">
-                      <div className="text-[14px] font-medium text-[#1C1C1E] truncate">{item.label}</div>
-                      <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase ${checked ? 'bg-[#34C759]/12 text-[#1F7A38]' : 'bg-[#F2F2F7] text-[#8E8E93]'}`}>
+                      <div className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] truncate">{item.label}</div>
+                      <span className={`rounded-md px-1.5 py-0.5 text-[12px] font-medium uppercase tracking-[0.04em] ${checked ? 'bg-[#34C759]/12 text-[#1F7A38]' : 'bg-[#F2F2F7] text-[#6B7280]'}`}>
                         {checked ? 'Active' : 'Muted'}
                       </span>
                     </div>
-                    <div className="text-[12px] text-[#6E6E73] mt-0.5">{item.desc}</div>
+                    <div className="text-[14px] font-normal leading-[1.45] text-[#6B7280] mt-0.5">{item.desc}</div>
                   </div>
                 </div>
                 <button
@@ -437,11 +437,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           })}
         </div>
 
-        <p className="text-[11.5px] leading-relaxed text-[#6E6E73] px-1">These preferences filter your in-app inbox, unread badge, and push notifications. WhatsApp delivery is not affected.</p>
+        <p className="text-[14px] font-normal leading-[1.45] text-[#6B7280] px-1">These preferences filter your in-app inbox, unread badge, and push notifications. WhatsApp delivery is not affected.</p>
 
         <button
           onClick={saveNotifications}
-          className="w-full min-h-11 py-2.5 bg-[#007AFF] hover:bg-[#0066D6] text-white text-[14px] font-semibold rounded-xl active:scale-[0.99] transition-colors"
+          className="w-full min-h-11 py-2.5 bg-[#007AFF] hover:bg-[#0066D6] text-white text-[14px] font-semibold tracking-normal rounded-xl active:scale-[0.99] transition-colors"
         >
           Save Preferences
         </button>
@@ -463,7 +463,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         />
 
         <div className="p-4 bg-white rounded-2xl ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3">
-          <label className="text-[14px] font-semibold text-[#1C1C1E] flex items-center gap-2.5">
+          <label className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] flex items-center gap-2.5">
             <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
               <Globe className="h-[18px] w-[18px]" strokeWidth={2} />
             </span>
@@ -478,7 +478,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <button
                 key={l.id}
                 onClick={() => setLanguage(l.id as PreferredLanguage)}
-                className={`min-h-10 min-w-[88px] flex-1 py-2 px-3 rounded-xl text-[13px] font-semibold transition-all flex items-center justify-center gap-1.5 ${
+                className={`min-h-10 min-w-[88px] flex-1 py-2 px-3 rounded-xl text-[14px] font-semibold tracking-normal transition-all flex items-center justify-center gap-1.5 ${
                   language === l.id
                     ? 'bg-[#007AFF] text-white shadow-xs'
                     : 'bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]'
@@ -489,13 +489,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </button>
             ))}
           </div>
-          <p className="text-[11.5px] leading-relaxed text-[#6E6E73]">{language === 'hi' ? t('settings.hindiHint') : t('settings.banglaHint')}</p>
+          <p className="text-[14px] font-normal leading-[1.45] text-[#6B7280]">{language === 'hi' ? t('settings.hindiHint') : t('settings.banglaHint')}</p>
         </div>
 
-        <label className="flex items-center justify-between p-4 bg-white rounded-2xl ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[14px] font-medium text-[#1C1C1E] cursor-pointer">
+        <label className="flex items-center justify-between p-4 bg-white rounded-2xl ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] cursor-pointer">
           <span className="pr-3">
-            <span className="block text-[14px] font-medium text-[#1C1C1E]">{t('settings.haptic')}</span>
-            <span className="mt-0.5 block text-[12px] font-normal text-[#6E6E73]">{t('settings.hapticHint')}</span>
+            <span className="block text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">{t('settings.haptic')}</span>
+            <span className="mt-0.5 block text-[14px] font-normal leading-[1.45] text-[#6B7280]">{t('settings.hapticHint')}</span>
           </span>
           <input
             type="checkbox"
@@ -509,7 +509,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         <button
           onClick={saveAppPreferences}
-          className="w-full min-h-11 py-2.5 bg-[#007AFF] hover:bg-[#0066D6] text-white text-[14px] font-semibold rounded-xl active:scale-[0.99] transition-colors"
+          className="w-full min-h-11 py-2.5 bg-[#007AFF] hover:bg-[#0066D6] text-white text-[14px] font-semibold tracking-normal rounded-xl active:scale-[0.99] transition-colors"
         >
           {t('settings.savePreferences')}
         </button>
@@ -960,14 +960,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <BackArrow />
             </button>
             <div className="min-w-0">
-              <h1 className="text-[18px] sm:text-[19px] font-bold text-[#1C1C1E] tracking-tight leading-tight truncate">{t('settings.title')}</h1>
-              <p className="text-[11.5px] text-[#636366] font-normal truncate">
+              <h1 className="text-[26px] sm:text-[28px] font-bold text-[#111827] tracking-[-0.02em] leading-[1.12] truncate">{t('settings.title')}</h1>
+              <p className="text-[14px] text-[#6B7280] font-normal leading-[1.45] truncate">
                 {t('settings.subtitle')}
               </p>
             </div>
           </div>
           <div className="hidden xs:flex flex-col items-end gap-1 shrink-0">
-            <span className="ios-glass-pill rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#1C1C1E]">
+            <span className="ios-glass-pill rounded-full px-3 py-1 text-[14px] font-medium tracking-normal text-[#1C1C1E]">
               {languageLabel}
             </span>
           </div>

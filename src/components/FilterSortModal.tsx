@@ -117,10 +117,10 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
                       <ArrowUpDown className="h-[18px] w-[18px] stroke-[2]" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-[14px] font-extrabold text-[#1C1C1E] leading-tight truncate">
+                      <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-tight truncate">
                         Sort Products
                       </h3>
-                      <p className="text-[10.5px] text-[#636366] font-medium truncate">
+                      <p className="text-[14px] text-[#6B7280] font-normal leading-[1.45] truncate">
                         Select how you want to order results
                       </p>
                     </div>
@@ -158,15 +158,15 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
                       }`}
                     >
                       <div className="pr-3">
-                        <div className="text-[14px] font-semibold leading-snug flex items-center gap-1.5">
+                        <div className="text-[15px] font-semibold tracking-[-0.01em] leading-snug flex items-center gap-1.5">
                           <span>{item.label}</span>
                           {opt === 'popular' && (
-                            <span className="text-[10px] font-bold bg-[#FF9500]/15 text-[#C93400] px-1.5 py-0.5 rounded-md uppercase">
+                            <span className="text-[11px] font-semibold tracking-[0.04em] bg-[#FF9500]/15 text-[#C93400] px-1.5 py-0.5 rounded-md uppercase">
                               HOT
                             </span>
                           )}
                         </div>
-                        <div className="text-[12px] text-[#636366] mt-0.5">{item.desc}</div>
+                        <div className="text-[14px] font-normal leading-[1.45] text-[#6B7280] mt-0.5">{item.desc}</div>
                       </div>
                       <div
                         className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all flex-shrink-0 ${
@@ -217,10 +217,10 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
                       <SlidersHorizontal className="h-[18px] w-[18px] stroke-[2]" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-[14px] font-extrabold text-[#1C1C1E] leading-tight truncate">
+                      <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-tight truncate">
                         Filter Products
                       </h3>
-                      <p className="text-[10.5px] text-[#636366] font-medium truncate">
+                      <p className="text-[14px] text-[#6B7280] font-normal leading-[1.45] truncate">
                         Refine by vehicle, price, features & rating
                       </p>
                     </div>
@@ -252,7 +252,7 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
                 <div className="relative z-10 space-y-3.5">
                 {/* 1. Category Selection */}
                 <div className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                  <label className="block text-[12px] font-semibold text-[#6E6E73] uppercase tracking-[0.04em] mb-2">
+                  <label className="block text-[12px] font-medium text-[#6B7280] uppercase tracking-[0.04em] mb-2">
                     Vehicle Category
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -291,7 +291,7 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
                 {/* 2. Quick Price Ranges */}
                 <div className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                   <div className="flex justify-between items-center mb-2.5">
-                    <label className="text-[12px] font-semibold text-[#6E6E73] uppercase tracking-[0.04em]">
+                    <label className="text-[12px] font-medium text-[#6B7280] uppercase tracking-[0.04em]">
                       Price Range
                     </label>
                     <span className="text-[12px] font-semibold text-[#007AFF]">
@@ -365,7 +365,7 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
 
                 {/* 3. Special Feature Highlights */}
                 <div>
-                  <label className="block px-4 text-[12px] font-medium text-[#6E6E73] uppercase tracking-[0.04em] mb-2">
+                  <label className="block px-4 text-[12px] font-medium text-[#6B7280] uppercase tracking-[0.04em] mb-2">
                     Features & Assurance
                   </label>
                   <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
@@ -570,14 +570,14 @@ export const FilterSortModal: React.FC<FilterSortModalProps> = ({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="min-h-11 flex-1 py-2 px-3 rounded-xl bg-white hover:bg-[#F2F2F7] border border-black/[0.08] text-[#1C1C1E] font-semibold text-[13px] transition-all cursor-pointer text-center whitespace-nowrap"
+                  className="min-h-11 flex-1 py-2 px-3 rounded-xl bg-white hover:bg-[#F2F2F7] border border-black/[0.08] text-[#1C1C1E] font-semibold text-[14px] tracking-normal transition-all cursor-pointer text-center whitespace-nowrap"
                 >
                   Reset All
                 </button>
                 <button
                   type="button"
                   onClick={handleApply}
-                  className="min-h-11 flex-[2] py-2 px-4 rounded-xl bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold text-[13px] transition-colors active:scale-98 cursor-pointer text-center flex items-center justify-center gap-1.5 whitespace-nowrap tabular-nums shadow-xs"
+                  className="min-h-11 flex-[2] py-2 px-4 rounded-xl bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold text-[14px] tracking-normal transition-colors active:scale-98 cursor-pointer text-center flex items-center justify-center gap-1.5 whitespace-nowrap tabular-nums shadow-xs"
                 >
                   <span>
                     Show {draftMatchingCount} {draftMatchingCount === 1 ? 'Result' : 'Results'}

@@ -360,10 +360,10 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
               <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-[15.5px] font-bold tracking-[-0.015em] text-[#1C1C1E] sm:text-base [text-wrap:balance]">
+              <h3 className="text-[16px] sm:text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E] [text-wrap:balance]">
                 Vehicle Fitment Finder
               </h3>
-              <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] font-medium text-[#6E6E73]">
+              <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
                 <span className="font-semibold text-[#1B7A37]">100% Fit Guarantee</span>
                 <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
                 <span>Select your ride for exact workshop-fitted covers</span>
@@ -416,8 +416,8 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleTypeChange(tab.id)}
-                className={`relative flex min-h-10 items-center justify-center gap-1.5 rounded-[9px] px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] whitespace-nowrap ${
-                  active ? 'text-[#1C1C1E]' : 'text-[#6E6E73] hover:text-[#1C1C1E]'
+                className={`relative flex min-h-10 items-center justify-center gap-1.5 rounded-[9px] px-2 py-2 text-[14px] font-semibold tracking-normal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] whitespace-nowrap ${
+                  active ? 'text-[#1C1C1E]' : 'text-[#6B7280] hover:text-[#1C1C1E]'
                 }`}
               >
                 {active && (
@@ -711,7 +711,7 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
             whileTap={selectedBrand && !prefersReducedMotion ? { scale: 0.97 } : undefined}
             disabled={!selectedBrand}
             onClick={handleApplyFilter}
-            className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2 whitespace-nowrap ${
+            className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-[14px] font-semibold tracking-normal transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2 whitespace-nowrap ${
               selectedBrand
                 ? 'banner-cta-shine cursor-pointer bg-[#007AFF] hover:bg-[#0066D6] text-white shadow-[0_8px_20px_-6px_rgba(0,122,255,0.48)]'
                 : 'cursor-not-allowed bg-[#E5E5EA] text-[#8E8E93]'
@@ -808,10 +808,10 @@ export const VehicleFitmentTriggerBar: React.FC<VehicleFitmentTriggerBarProps> =
         )}
 
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[14px] font-semibold leading-tight text-[#1C1C1E]">
+          <p className="truncate text-[15px] font-semibold tracking-[-0.01em] leading-tight text-[#1C1C1E]">
             {activeVehicleFilter ? `Fitted for ${activeVehicleFilter}` : 'Vehicle Fitment Finder'}
           </p>
-          <p className="mt-0.5 truncate text-[12px] font-normal text-[#6E6E73]">
+          <p className="mt-0.5 truncate text-[14px] font-normal leading-[1.45] text-[#6B7280]">
             {activeVehicleFilter
               ? matchingCount !== undefined
                 ? `${matchingCount} compatible ${matchingCount === 1 ? 'cover' : 'covers'} found`
@@ -822,7 +822,7 @@ export const VehicleFitmentTriggerBar: React.FC<VehicleFitmentTriggerBarProps> =
           </p>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-[#007AFF] whitespace-nowrap">
+        <span className="inline-flex shrink-0 items-center gap-1 text-[14px] font-medium tracking-normal text-[#007AFF] whitespace-nowrap">
           <span>{activeVehicleFilter ? 'Change' : 'Select'}</span>
           <ChevronRight className="h-4 w-4 text-[#C7C7CC]" aria-hidden="true" />
         </span>

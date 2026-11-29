@@ -143,12 +143,12 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             type="button"
             aria-label="Back"
             onClick={onBack}
-            className="inline-flex min-h-9 items-center gap-0.5 rounded-full px-1.5 text-[16px] font-normal text-[#007AFF] transition-opacity hover:opacity-75 active:opacity-60"
+            className="inline-flex min-h-9 items-center gap-0.5 rounded-full px-1.5 text-[15px] font-medium tracking-normal text-[#007AFF] transition-opacity hover:opacity-75 active:opacity-60"
           >
             <ChevronLeft className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
             <span>Back</span>
           </button>
-          <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">
+          <span className="text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
             {mode === 'signup' ? 'Create Account' : 'Sign In'}
           </span>
           <span className="w-14" aria-hidden="true" />
@@ -165,7 +165,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             fetchPriority="high"
             className="pointer-events-none absolute right-2 top-2 h-32 w-32 rounded-3xl object-cover opacity-20 sm:opacity-30"
           />
-          <h1 className="relative z-10 text-[30px] font-bold tracking-[-0.025em] leading-[1.12] text-[#1C1C1E]">
+          <h1 className="relative z-10 text-[28px] sm:text-[30px] font-bold tracking-[-0.02em] leading-[1.12] text-[#111827]">
             {mode === 'signup' ? (
               <>
                 Get <span className="text-[#007AFF]">Started</span>
@@ -176,7 +176,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               </>
             )}
           </h1>
-          <p className="relative z-10 mt-1.5 max-w-[260px] text-[14px] font-normal leading-[1.45] text-[#6E6E73]">
+          <p className="relative z-10 mt-1.5 max-w-[260px] text-[14px] font-normal leading-[1.45] text-[#6B7280]">
             {mode === 'signup'
               ? 'Create your account to explore Rofik Godi Centre.'
               : 'Sign in to continue to Rofik Godi Centre.'}
@@ -190,11 +190,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               {/* Full Name Input (Signup only) */}
               {mode === 'signup' && (
                 <label className="flex min-h-[54px] items-center gap-3 px-4 py-2 transition-colors focus-within:bg-[#007AFF]/[0.03]">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                  <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#007AFF] text-white">
                     <User className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-medium text-[#6E6E73]">Enter Full Name</span>
+                    <span className="block text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">Enter Full Name</span>
                     <input
                       id="n"
                       type="text"
@@ -202,7 +202,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Full Name"
                       autoComplete="name"
-                      className="w-full min-w-0 border-0 bg-transparent text-[15px] font-medium text-[#1C1C1E] placeholder:text-[#8E8E93] focus:outline-none"
+                      className="w-full min-w-0 border-0 bg-transparent text-[15px] font-normal leading-[1.45] text-[#1C1C1E] placeholder:text-[#6B7280] focus:outline-none"
                     />
                   </div>
                 </label>
@@ -210,11 +210,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
               {/* Email Input */}
               <label className="flex min-h-[54px] items-center gap-3 px-4 py-2 transition-colors focus-within:bg-[#007AFF]/[0.03]">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white">
+                <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#5856D6] text-white">
                   <Mail className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <span className="block text-[11px] font-medium text-[#6E6E73]">Enter Email</span>
+                  <span className="block text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">Enter Email</span>
                   <input
                     id="e"
                     type="email"
@@ -222,18 +222,18 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Email"
                     autoComplete="email"
-                    className="w-full min-w-0 border-0 bg-transparent text-[15px] font-medium text-[#1C1C1E] placeholder:text-[#8E8E93] focus:outline-none"
+                    className="w-full min-w-0 border-0 bg-transparent text-[15px] font-normal leading-[1.45] text-[#1C1C1E] placeholder:text-[#6B7280] focus:outline-none"
                   />
                 </div>
               </label>
 
               {/* Password Input */}
               <div className="flex min-h-[54px] items-center gap-3 px-4 py-2 transition-colors focus-within:bg-[#007AFF]/[0.03]">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
+                <span className="ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] bg-[#FF9500] text-white">
                   <Lock className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                 </span>
                 <label className="min-w-0 flex-1">
-                  <span className="block text-[11px] font-medium text-[#6E6E73]">Enter Password</span>
+                  <span className="block text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">Enter Password</span>
                   <input
                     id="p"
                     type={showPassword ? 'text' : 'password'}
@@ -241,7 +241,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Password"
                     autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                    className="w-full min-w-0 border-0 bg-transparent text-[15px] font-medium text-[#1C1C1E] placeholder:text-[#8E8E93] focus:outline-none"
+                    className="w-full min-w-0 border-0 bg-transparent text-[15px] font-normal leading-[1.45] text-[#1C1C1E] placeholder:text-[#6B7280] focus:outline-none"
                   />
                 </label>
                 <button
@@ -317,7 +317,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               type="submit"
               id="go"
               disabled={isSubmitting}
-              className="banner-cta-shine group/cta flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[14px] border-0 bg-[#007AFF] text-[16px] font-semibold text-white shadow-[0_6px_18px_-6px_rgba(0,122,255,0.5)] transition-all hover:bg-[#0066D6] active:scale-[0.985] disabled:cursor-wait disabled:opacity-65"
+              className="banner-cta-shine group/cta flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[14px] border-0 bg-[#007AFF] text-[15px] font-semibold tracking-normal text-white shadow-[0_6px_18px_-6px_rgba(0,122,255,0.5)] transition-all hover:bg-[#0066D6] active:scale-[0.985] disabled:cursor-wait disabled:opacity-65"
             >
               {isSubmitting && <LoaderCircle className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />}
               <span>{isSubmitting ? 'Connecting…' : mode === 'signup' ? 'Sign up' : 'Sign in'}</span>
@@ -328,7 +328,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           </form>
 
           {/* Social Divider */}
-          <div className="my-5 flex items-center gap-3 text-[12px] font-medium text-[#8E8E93]">
+          <div className="my-5 flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
             <div className="h-[1px] flex-1 bg-[#E5E5EA]" />
             <span>{mode === 'signup' ? 'Or sign up with' : 'Or sign in with'}</span>
             <div className="h-[1px] flex-1 bg-[#E5E5EA]" />

@@ -228,20 +228,20 @@ export const CustomerSupportRequestForm: React.FC<{
     return (
       <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         <div className="flex items-start gap-3.5">
-          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#FF9500] text-white shadow-2xs">
+          <span className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#FF9500]">
             <LockKeyhole className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <h4 className="text-[16px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">
+            <h4 className="text-[16px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
               Send a tracked support request
             </h4>
-            <p className="mt-1 text-[14px] leading-relaxed text-[#636366]">
+            <p className="mt-1 text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
               Sign in so our team can link your message to your account and orders.
             </p>
             <button
               type="button"
               onClick={onOpenLogin}
-              className="btn-squash-stretch banner-cta-shine group/cta mt-3.5 inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#007AFF] px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-colors hover:bg-[#0066D6]"
+              className="btn-squash-stretch banner-cta-shine group/cta mt-3.5 inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#007AFF] px-4 py-2.5 text-[15px] font-semibold tracking-normal text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-colors hover:bg-[#0066D6]"
             >
               Sign in to continue
             </button>
@@ -258,16 +258,16 @@ export const CustomerSupportRequestForm: React.FC<{
         role="status"
       >
         <div className="flex items-start gap-3.5">
-          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#34C759] text-white shadow-2xs">
+          <span className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#34C759]">
             <Check className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <h4 className="text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">Request received</h4>
-            <p className="mt-1 text-[14px] leading-relaxed text-[#636366]">
+            <h4 className="text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">Request received</h4>
+            <p className="mt-1 text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
               Reference: <span className="font-mono font-semibold text-[#1C1C1E]">{requestId.slice(0, 8).toUpperCase()}</span>. Our team can now see your request in the support inbox.
             </p>
             {attachmentError && (
-              <p role="alert" className="mt-2.5 rounded-xl bg-[#FF9500]/12 px-3.5 py-2.5 text-[13px] leading-relaxed text-[#9A5200]">
+              <p role="alert" className="mt-2.5 rounded-xl bg-[#FF9500]/12 px-3.5 py-2.5 text-[14px] font-normal leading-[1.45] text-[#9A5200]">
                 Your request was saved, but an attachment could not be uploaded: {attachmentError}. Open the request to retry with a reply.
               </p>
             )}
@@ -276,7 +276,7 @@ export const CustomerSupportRequestForm: React.FC<{
                 <button
                   type="button"
                   onClick={() => onOpenSupportRequest(requestId)}
-                  className="inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#007AFF] px-4 py-2 text-[15px] font-semibold text-white transition-colors hover:bg-[#0066D6]"
+                  className="inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#007AFF] px-4 py-2 text-[15px] font-semibold tracking-normal text-white transition-colors hover:bg-[#0066D6]"
                 >
                   Open request
                 </button>
@@ -284,7 +284,7 @@ export const CustomerSupportRequestForm: React.FC<{
               <button
                 type="button"
                 onClick={() => { setRequestId(''); setAttachmentError(''); }}
-                className="min-h-11 px-2 text-[15px] font-medium text-[#007AFF] hover:opacity-75"
+                className="min-h-11 px-2 text-[15px] font-medium tracking-normal text-[#007AFF] hover:opacity-75"
               >
                 Send another request
               </button>
@@ -321,10 +321,10 @@ export const CustomerSupportRequestForm: React.FC<{
     >
       {!compact && (
         <div className="border-b border-[#E5E5EA] px-4 py-3.5 sm:px-5">
-          <h4 className="text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">
+          <h4 className="text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
             Send a support request
           </h4>
-          <p className="mt-1 text-[13px] leading-relaxed text-[#636366]">
+          <p className="mt-1 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
             A private message to the workshop team. Please do not include card or payment details. / আপনার অনুরোধটি শুধু আপনি ও ওয়ার্কশপ টিম দেখতে পারবেন। কার্ড বা পেমেন্টের তথ্য দেবেন না।
           </p>
         </div>
@@ -334,10 +334,10 @@ export const CustomerSupportRequestForm: React.FC<{
         {/* iOS Grouped Topic Section */}
         <div className="space-y-3 p-4 sm:px-5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[14px] font-semibold text-[#1C1C1E]">
+            <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
               {compact ? 'Subject' : 'Category'}
             </span>
-            <span className="text-[12px] font-medium text-[#6E6E73]">Choose a topic</span>
+            <span className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">Choose a topic</span>
           </div>
 
           <div
@@ -353,9 +353,9 @@ export const CustomerSupportRequestForm: React.FC<{
                   key={item}
                   type="button"
                   onClick={() => setCategory(item)}
-                  className={`btn-squash-stretch min-h-9 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-all whitespace-nowrap shrink-0 ${
+                  className={`btn-squash-stretch min-h-9 rounded-full px-3.5 py-1.5 text-[14px] font-medium tracking-normal transition-all whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#007AFF] text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)]'
+                      ? 'bg-[#007AFF] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)]'
                       : 'bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]'
                   }`}
                 >
@@ -375,7 +375,7 @@ export const CustomerSupportRequestForm: React.FC<{
                 aria-label={compact ? 'Support subject' : 'Support category'}
                 value={category}
                 onChange={(event) => setCategory(event.target.value as SupportRequestCategory)}
-                className={`min-h-11 w-full appearance-none rounded-xl bg-[#F2F2F7]/85 py-2.5 text-[15px] font-medium text-[#1C1C1E] outline-none transition-all focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 ${
+                className={`min-h-11 w-full appearance-none rounded-xl bg-[#F2F2F7]/85 py-2.5 text-[15px] font-normal leading-[1.45] text-[#1C1C1E] outline-none transition-all focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 ${
                   compact ? 'pl-10 pr-9' : 'px-3.5 pr-9'
                 }`}
               >
@@ -393,18 +393,18 @@ export const CustomerSupportRequestForm: React.FC<{
         {/* iOS Grouped Order Row */}
         <div className="space-y-2.5 p-4 sm:px-5">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="support-order-select" className="flex items-center gap-2.5 text-[14px] font-semibold text-[#1C1C1E]">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white shadow-2xs">
+            <label htmlFor="support-order-select" className="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+              <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF9500]">
                 <Package className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
               </span>
               <span>{compact ? 'Order ID' : 'Link an order'}</span>
-              <span className="font-normal text-[#6E6E73]">(optional)</span>
+              <span className="text-[14px] font-normal text-[#6B7280]">(optional)</span>
             </label>
             {selectedOrder && (
               <button
                 type="button"
                 onClick={() => setRelatedOrderId('')}
-                className="min-h-8 px-1 text-[13px] font-medium text-[#007AFF] hover:opacity-75"
+                className="min-h-8 px-1 text-[14px] font-medium tracking-normal text-[#007AFF] hover:opacity-75"
               >
                 Clear
               </button>
@@ -431,7 +431,7 @@ export const CustomerSupportRequestForm: React.FC<{
               value={relatedOrderId}
               onChange={(event) => setRelatedOrderId(event.target.value)}
               disabled={ordersLoading}
-              className={`min-h-11 w-full appearance-none rounded-xl bg-[#F2F2F7]/85 py-2.5 text-[15px] font-medium text-[#1C1C1E] outline-none transition-all focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 disabled:opacity-60 ${
+              className={`min-h-11 w-full appearance-none rounded-xl bg-[#F2F2F7]/85 py-2.5 text-[15px] font-normal leading-[1.45] text-[#1C1C1E] outline-none transition-all focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 disabled:opacity-60 ${
                 compact ? 'pl-10 pr-9' : 'px-3.5 pr-9'
               }`}
             >
@@ -448,7 +448,7 @@ export const CustomerSupportRequestForm: React.FC<{
           </span>
 
           {selectedOrder && !ordersLoading && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#007AFF]/[0.08] px-3.5 py-2 text-[13px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#007AFF]/[0.08] px-3.5 py-2 text-[14px]">
               <span className="font-semibold text-[#1C1C1E]">
                 Linked Order #{selectedOrder.order_number}
               </span>
@@ -462,7 +462,7 @@ export const CustomerSupportRequestForm: React.FC<{
         {!compact && (
           <div className="p-4 sm:px-5">
             <label className="block space-y-2">
-              <span className="text-[14px] font-semibold text-[#1C1C1E]">Subject</span>
+              <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">Subject</span>
               <input
                 aria-label="Support subject"
                 value={subject}
@@ -471,7 +471,7 @@ export const CustomerSupportRequestForm: React.FC<{
                 maxLength={120}
                 required
                 placeholder="What do you need help with?"
-                className="min-h-11 w-full rounded-xl bg-[#F2F2F7]/85 px-3.5 py-2.5 text-[15px] font-normal text-[#1C1C1E] outline-none transition-all placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35"
+                className="min-h-11 w-full rounded-xl bg-[#F2F2F7]/85 px-3.5 py-2.5 text-[15px] font-normal leading-[1.45] text-[#1C1C1E] outline-none transition-all placeholder:text-[#6B7280] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35"
               />
             </label>
           </div>
@@ -481,8 +481,8 @@ export const CustomerSupportRequestForm: React.FC<{
         <div className="space-y-2.5 p-4 sm:px-5">
           <label className="block space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[14px] font-semibold text-[#1C1C1E]">Message</span>
-              <span className="text-[12px] font-medium text-[#6E6E73] tabular-nums">
+              <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">Message</span>
+              <span className="text-[12px] font-medium tracking-[0.04em] text-[#6B7280] tabular-nums">
                 {message.length}/{messageLimit}
               </span>
             </div>
@@ -495,7 +495,7 @@ export const CustomerSupportRequestForm: React.FC<{
               required
               rows={3}
               placeholder={compact ? 'Tell us how we can help…' : 'Describe the issue and any helpful order details…'}
-              className={`w-full resize-none rounded-xl bg-[#F2F2F7]/85 px-3.5 py-3 text-[15px] leading-[1.5] text-[#1C1C1E] outline-none transition-all placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 ${
+              className={`w-full resize-none rounded-xl bg-[#F2F2F7]/85 px-3.5 py-3 text-[15px] font-normal leading-[1.45] text-[#1C1C1E] outline-none transition-all placeholder:text-[#6B7280] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 ${
                 compact ? 'min-h-28' : 'min-h-24'
               }`}
             />
@@ -508,7 +508,7 @@ export const CustomerSupportRequestForm: React.FC<{
                   key={prompt}
                   type="button"
                   onClick={() => applyQuickPrompt(prompt)}
-                  className="btn-squash-stretch min-h-9 rounded-full bg-[#F2F2F7] px-3 py-1.5 text-left text-[12.5px] font-medium text-[#3A3A3C] transition-colors hover:bg-[#007AFF]/12 hover:text-[#007AFF]"
+                  className="btn-squash-stretch min-h-9 rounded-full bg-[#F2F2F7] px-3 py-1.5 text-left text-[14px] font-medium tracking-normal text-[#3C3C43] transition-colors hover:bg-[#007AFF]/12 hover:text-[#007AFF]"
                 >
                   {prompt}
                 </button>
@@ -527,7 +527,7 @@ export const CustomerSupportRequestForm: React.FC<{
             />
           ) : (
             <div className="space-y-2">
-              <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-[14px] font-medium text-[#007AFF] transition-colors hover:bg-[#007AFF]/12">
+              <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-[14px] font-medium tracking-normal text-[#007AFF] transition-colors hover:bg-[#007AFF]/12">
                 <Paperclip className="h-4 w-4" /> Add photos or PDF
                 <input
                   type="file"
@@ -538,15 +538,15 @@ export const CustomerSupportRequestForm: React.FC<{
                   aria-label="Attach photos or PDF"
                 />
               </label>
-              <p className="text-[12px] text-[#6E6E73]">Up to 3 files · 5 MB each · JPEG, PNG, WebP or PDF</p>
+              <p className="text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">Up to 3 files · 5 MB each · JPEG, PNG, WebP or PDF</p>
               {files.length > 0 && (
                 <ul className="space-y-1.5 pt-1">
                   {files.map((file, index) => (
                     <li
                       key={`${file.name}-${index}`}
-                      className="flex items-center gap-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] font-medium text-[#1C1C1E]"
+                      className="flex items-center gap-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2 text-[14px] font-medium text-[#1C1C1E]"
                     >
-                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                      <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
                         <FileText className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1 truncate">{file.name}</span>
@@ -554,7 +554,7 @@ export const CustomerSupportRequestForm: React.FC<{
                         type="button"
                         aria-label={`Remove ${file.name}`}
                         onClick={() => setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index))}
-                        className="rounded-full p-1 text-[#6E6E73] transition-colors hover:bg-black/5 hover:text-[#FF3B30]"
+                        className="rounded-full p-1 text-[#6B7280] transition-colors hover:bg-black/5 hover:text-[#FF3B30]"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -569,8 +569,8 @@ export const CustomerSupportRequestForm: React.FC<{
         {/* Submit & Privacy Footer */}
         <div className="space-y-3 p-4 sm:px-5">
           {compact && (
-            <p className="flex items-center gap-2.5 text-[12.5px] leading-relaxed text-[#6E6E73]">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+            <p className="flex items-center gap-2.5 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
+              <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#34C759]">
                 <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
               </span>
               <span>Private message. Please don’t include payment details. / ব্যক্তিগত তথ্য বা কার্ডের বিবরণ দেবেন না।</span>
@@ -578,7 +578,7 @@ export const CustomerSupportRequestForm: React.FC<{
           )}
 
           {error && (
-            <p role="alert" className="rounded-xl bg-[#FF3B30]/10 px-3.5 py-2.5 text-[13px] font-medium text-[#D70015]">
+            <p role="alert" className="rounded-xl bg-[#FF3B30]/10 px-3.5 py-2.5 text-[14px] font-medium leading-[1.45] text-[#D70015]">
               {error}
             </p>
           )}
@@ -602,7 +602,7 @@ export const CustomerSupportRequestForm: React.FC<{
                 ? undefined
                 : { scaleX: 0.96, scaleY: 0.96, x: -2 }
             }
-            className="banner-cta-shine group/cta inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#007AFF] px-4 py-3 text-[16px] font-semibold tracking-[-0.01em] text-white shadow-[0_6px_18px_-6px_rgba(0,122,255,0.5)] transition-[background-color,box-shadow,opacity] hover:bg-[#0066D6] disabled:cursor-not-allowed disabled:opacity-45 will-change-transform"
+            className="banner-cta-shine group/cta inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#007AFF] px-4 py-3 text-[15px] font-semibold tracking-normal text-white shadow-[0_6px_18px_-6px_rgba(0,122,255,0.5)] transition-[background-color,box-shadow,opacity] hover:bg-[#0066D6] disabled:cursor-not-allowed disabled:opacity-45 will-change-transform"
           >
             {sendPhase === 'sending' ? (
               <LoaderCircle className="h-4.5 w-4.5 animate-spin" />
@@ -646,21 +646,21 @@ function CompactSupportAttachments({
   return (
     <div className="space-y-2.5">
       <div className="flex items-center gap-2.5">
-        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white shadow-2xs">
+        <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#34C759]">
           <ImagePlus className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
         </span>
         <div>
-          <p className="text-[14px] font-semibold text-[#1C1C1E]">
-            Add photo or screenshot <span className="font-normal text-[#6E6E73]">(optional)</span>
+          <p className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
+            Add photo or screenshot <span className="text-[14px] font-normal text-[#6B7280]">(optional)</span>
           </p>
-          <p className="text-[12px] text-[#6E6E73]">JPG, PNG, WebP · up to 5 MB each</p>
+          <p className="text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">JPG, PNG, WebP · up to 5 MB each</p>
         </div>
       </div>
       <div className="flex max-w-full gap-2.5 overflow-x-auto pb-0.5">
         {files.length < 3 && (
           <label className="flex h-[72px] w-[72px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-[#007AFF]/50 bg-[#007AFF]/[0.06] text-[#007AFF] transition-colors hover:bg-[#007AFF]/[0.12]">
             <Plus className="h-5 w-5" />
-            <span className="text-[11px] font-semibold">Add Image</span>
+            <span className="text-[12px] font-medium">Add Image</span>
             <input
               type="file"
               className="sr-only"

@@ -141,11 +141,11 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                   className="relative z-10 flex items-center justify-center"
                 >
                   <Icon
-                    strokeWidth={isActive ? 2.25 : 1.85}
+                    strokeWidth={isActive ? 2.15 : 1.9}
                     className={`h-[19px] w-[19px] transition-colors duration-200 ${
                       isActive
                         ? 'text-[#007AFF]'
-                        : 'text-[#636366] group-hover:text-[#1C1C1E]'
+                        : 'text-[#6B7280] group-hover:text-[#1C1C1E]'
                     }`}
                   />
                   {item.badge > 0 && (
@@ -153,7 +153,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={springTransition}
-                      className="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full ring-2 ring-white bg-[#FF3B30] px-1 text-[9px] font-bold text-white tabular-nums shadow-xs"
+                      className="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full ring-2 ring-white bg-[#FF3B30] px-1 text-[9px] font-semibold text-white tabular-nums shadow-xs"
                     >
                       {item.badge}
                     </motion.span>
@@ -171,10 +171,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                 </motion.div>
 
                 <span
-                  className={`relative z-10 mt-0.5 text-[10px] tracking-[0.01em] transition-colors duration-200 ${
+                  className={`relative z-10 mt-0.5 text-[11px] tracking-normal transition-colors duration-200 ${
                     isActive
-                      ? 'font-bold text-[#007AFF]'
-                      : 'font-medium text-[#636366] group-hover:text-[#1C1C1E]'
+                      ? 'font-semibold text-[#007AFF]'
+                      : 'font-medium text-[#6B7280] group-hover:text-[#1C1C1E]'
                   }`}
                 >
                   {item.label}

@@ -41,14 +41,14 @@ export function ContactSupportView({
               type="button"
               onClick={onBack}
               aria-label="Close"
-              className="btn-squash-stretch inline-flex min-h-11 items-center gap-0.5 rounded-full px-1.5 text-[16px] font-medium text-[#007AFF] transition-opacity hover:opacity-75 active:opacity-50"
+              className="btn-squash-stretch inline-flex min-h-11 items-center gap-0.5 rounded-full px-1.5 text-[15px] font-medium tracking-normal text-[#007AFF] transition-opacity hover:opacity-75 active:opacity-50"
             >
               <ChevronLeft className="h-6 w-6 -ml-1 stroke-[2.25]" />
               <span>Back</span>
             </button>
           </div>
 
-          <span className="truncate px-2 text-center text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">
+          <span className="truncate px-2 text-center text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
             Support
           </span>
 
@@ -57,7 +57,7 @@ export function ContactSupportView({
               <button
                 type="button"
                 onClick={onOpenSupportRequests}
-                className="btn-squash-stretch inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[15px] font-medium text-[#007AFF] transition-opacity hover:opacity-75 active:opacity-50 whitespace-nowrap"
+                className="btn-squash-stretch inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[15px] font-medium tracking-normal text-[#007AFF] transition-opacity hover:opacity-75 active:opacity-50 whitespace-nowrap"
               >
                 <span className="hidden sm:inline">My requests</span>
                 <span className="sm:hidden">Tickets</span>
@@ -70,13 +70,13 @@ export function ContactSupportView({
       <div className="mx-auto w-full max-w-4xl px-4 pb-[max(2.25rem,env(safe-area-inset-bottom))] pt-4 sm:px-6 sm:pt-5">
         {/* iOS Large Title Block */}
         <section className="mb-5">
-          <h1 className="text-[28px] font-bold tracking-[-0.025em] text-[#1C1C1E] leading-[1.15] sm:text-[32px]">
+          <h1 className="text-[28px] font-bold tracking-[-0.02em] text-[#111827] leading-[1.15] sm:text-[30px]">
             Contact Workshop Team
           </h1>
-          <p className="mt-1.5 max-w-2xl text-[15px] leading-[1.45] text-[#636366]">
+          <p className="mt-1.5 max-w-2xl text-[15px] font-normal leading-[1.45] text-[#3C3C43]">
             Questions about your order, pickup timing, seat cover fitment, or custom installation? Message our workshop team or reach us directly.
           </p>
-          <p className="mt-2 inline-flex items-center gap-2 text-[13px] font-medium text-[#636366]">
+          <p className="mt-2 inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.04em] text-[#6B7280]">
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#34C759]" aria-hidden="true" />
             <span>{WORKSHOP_INFO.workingHours}</span>
           </p>
@@ -86,7 +86,7 @@ export function ContactSupportView({
           {/* Primary Column: iOS Inset-Grouped Message Composer + Ticket Row */}
           <div className="min-w-0 space-y-5">
             <div>
-              <h2 className="mb-2 px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
+              <h2 className="mb-2 px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
                 Send a message
               </h2>
               <CustomerSupportRequestForm
@@ -112,10 +112,10 @@ export function ContactSupportView({
                       <Ticket className="h-[18px] w-[18px] stroke-[2]" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[15px] font-medium text-[#1C1C1E]">
+                      <span className="block truncate text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
                         View my support requests
                       </span>
-                      <span className="block truncate text-[12.5px] text-[#6E6E73]">
+                      <span className="block truncate text-[14px] font-normal leading-[1.45] text-[#6B7280]">
                         Track replies and ticket updates
                       </span>
                     </span>
@@ -133,7 +133,7 @@ export function ContactSupportView({
             }`}
           >
             <section>
-              <h3 className="mb-2 px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
+              <h3 className="mb-2 px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
                 Direct workshop channels
               </h3>
               <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
@@ -146,13 +146,13 @@ export function ContactSupportView({
                       <Phone className="h-[18px] w-[18px] stroke-[2]" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[15px] font-medium text-[#1C1C1E] tabular-nums">
+                      <span className="block truncate text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] tabular-nums">
                         Call {WORKSHOP_INFO.phone}
                       </span>
-                      <span className="block text-[12.5px] text-[#6E6E73]">Primary workshop desk</span>
+                      <span className="block text-[14px] font-normal leading-[1.45] text-[#6B7280]">Primary workshop desk</span>
                     </span>
                   </span>
-                  <span className="flex shrink-0 items-center gap-1 text-[14px] font-medium text-[#007AFF]">
+                  <span className="flex shrink-0 items-center gap-1 text-[14px] font-medium tracking-normal text-[#007AFF]">
                     <span>Call</span>
                     <ChevronRight className="h-4.5 w-4.5 text-[#C7C7CC]" />
                   </span>
@@ -167,13 +167,13 @@ export function ContactSupportView({
                       <Phone className="h-[18px] w-[18px] stroke-[2]" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[15px] font-medium text-[#1C1C1E] tabular-nums">
+                      <span className="block truncate text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] tabular-nums">
                         Call {WORKSHOP_INFO.phoneAlt}
                       </span>
-                      <span className="block text-[12.5px] text-[#6E6E73]">Alternate support line</span>
+                      <span className="block text-[14px] font-normal leading-[1.45] text-[#6B7280]">Alternate support line</span>
                     </span>
                   </span>
-                  <span className="flex shrink-0 items-center gap-1 text-[14px] font-medium text-[#007AFF]">
+                  <span className="flex shrink-0 items-center gap-1 text-[14px] font-medium tracking-normal text-[#007AFF]">
                     <span>Call</span>
                     <ChevronRight className="h-4.5 w-4.5 text-[#C7C7CC]" />
                   </span>
@@ -190,25 +190,25 @@ export function ContactSupportView({
                       <MessageCircle className="h-[18px] w-[18px] stroke-[2]" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[15px] font-medium text-[#1C1C1E]">
+                      <span className="block truncate text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
                         WhatsApp Direct Support
                       </span>
-                      <span className="block text-[12.5px] text-[#6E6E73]">Quick photos &amp; voice notes</span>
+                      <span className="block text-[14px] font-normal leading-[1.45] text-[#6B7280]">Quick photos &amp; voice notes</span>
                     </span>
                   </span>
-                  <span className="flex shrink-0 items-center gap-1 text-[14px] font-medium text-[#248A3D]">
+                  <span className="flex shrink-0 items-center gap-1 text-[14px] font-medium tracking-normal text-[#248A3D]">
                     <span>Chat</span>
                     <ChevronRight className="h-4.5 w-4.5 text-[#C7C7CC]" />
                   </span>
                 </a>
               </div>
-              <p className="mt-2 px-4 text-[12.5px] leading-snug text-[#6E6E73]">
+              <p className="mt-2 px-4 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
                 Reach Rofik Godi Centre immediately by phone or WhatsApp during workshop hours.
               </p>
             </section>
 
             <section>
-              <h3 className="mb-2 px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
+              <h3 className="mb-2 px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
                 Workshop details
               </h3>
               <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
@@ -217,8 +217,8 @@ export function ContactSupportView({
                     <Clock className="h-[18px] w-[18px] stroke-[2]" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[15px] font-medium text-[#1C1C1E]">Workshop Hours</p>
-                    <p className="mt-0.5 break-words text-[13px] leading-relaxed text-[#636366]">
+                    <p className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">Workshop Hours</p>
+                    <p className="mt-0.5 break-words text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
                       {WORKSHOP_INFO.workingHours}
                     </p>
                   </div>
@@ -228,8 +228,8 @@ export function ContactSupportView({
                     <MapPin className="h-[18px] w-[18px] stroke-[2]" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[15px] font-medium text-[#1C1C1E]">{WORKSHOP_INFO.name}</p>
-                    <p className="mt-0.5 break-words text-[13px] leading-relaxed text-[#636366]">
+                    <p className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">{WORKSHOP_INFO.name}</p>
+                    <p className="mt-0.5 break-words text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
                       {WORKSHOP_INFO.address}
                     </p>
                   </div>
@@ -237,7 +237,7 @@ export function ContactSupportView({
               </div>
             </section>
 
-            <div className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-[13px] font-medium text-[#636366] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-[14px] font-normal leading-[1.45] text-[#3C3C43] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
                 <Bell className="h-[18px] w-[18px] stroke-[2]" />
               </span>

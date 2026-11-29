@@ -824,13 +824,13 @@ export function NotificationsView({
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-[18px] sm:text-[19px] font-extrabold tracking-tight text-[#1C1C1E] leading-tight">
+            <h1 className="truncate text-[26px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#111827] leading-[1.12]">
               Notifications
             </h1>
             {!isGuest && !loading && (
-              <p className="text-[11px] font-semibold text-[#636366] tabular-nums">
+              <p className="text-[14px] font-normal leading-[1.45] text-[#6B7280] tabular-nums">
                 {totalUnreadCount > 0 ? (
-                  <span className="text-[#007AFF]">{totalUnreadCount} unread</span>
+                  <span className="text-[#007AFF] font-medium">{totalUnreadCount} unread</span>
                 ) : (
                   'All caught up'
                 )}
@@ -842,7 +842,7 @@ export function NotificationsView({
               type="button"
               onClick={() => void handleMarkAllRead()}
               disabled={markingAllRead}
-              className="ios-glass-pill inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[11.5px] font-bold text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95 disabled:opacity-50 whitespace-nowrap"
+              className="ios-glass-pill inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-[14px] font-semibold tracking-normal text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95 disabled:opacity-50 whitespace-nowrap"
             >
               <CheckCheck className="h-4 w-4 shrink-0 text-[#007AFF]" aria-hidden="true" />
               <span>Mark all read</span>
@@ -879,16 +879,16 @@ export function NotificationsView({
                     setFilter(name);
                     setRevealedDeleteId(null);
                   }}
-                  className={`relative inline-flex min-h-8.5 shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-all whitespace-nowrap cursor-pointer sm:gap-1.5 sm:px-3 ${
+                  className={`relative inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-[14px] font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer sm:gap-1.5 sm:px-3.5 ${
                     isActive
-                      ? 'bg-[#007AFF] text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.5)]'
+                      ? 'bg-[#007AFF] text-white font-semibold shadow-[0_6px_16px_-6px_rgba(0,122,255,0.5)]'
                       : 'ios-glass-pill text-[#1C1C1E] hover:bg-white/95'
                   }`}
                 >
                   <span>{name}</span>
                   <span
-                    className={`text-[10.5px] font-bold tabular-nums ${
-                      isActive ? 'text-white/90' : 'text-[#636366]'
+                    className={`text-[12px] font-medium tabular-nums ${
+                      isActive ? 'text-white/90' : 'text-[#6B7280]'
                     }`}
                   >
                     {counts[name]}
@@ -913,16 +913,16 @@ export function NotificationsView({
                   setRevealedDeleteId(null);
                 }}
                 aria-pressed={unreadOnly}
-                className={`inline-flex min-h-8.5 shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1 text-[14px] font-medium tracking-normal transition-colors whitespace-nowrap cursor-pointer ${
                   unreadOnly
-                    ? 'border-[#007AFF]/25 bg-[#007AFF]/[0.08] text-[#007AFF] shadow-2xs'
+                    ? 'border-[#007AFF]/25 bg-[#007AFF]/[0.08] text-[#007AFF] font-semibold shadow-2xs'
                     : 'border-black/[0.06] bg-white text-[#1C1C1E] shadow-2xs hover:bg-[#F2F2F7]'
                 }`}
               >
                 <span>Unread only</span>
                 <span
-                  className={`text-[10.5px] font-bold tabular-nums ${
-                    unreadOnly ? 'text-[#007AFF]' : 'text-[#636366]'
+                  className={`text-[12px] font-medium tabular-nums ${
+                    unreadOnly ? 'text-[#007AFF]' : 'text-[#6B7280]'
                   }`}
                 >
                   {categoryUnreadCount}
@@ -933,7 +933,7 @@ export function NotificationsView({
             )}
 
             {!loading && !loadError && (
-              <p className="text-xs font-semibold text-[#636366] tabular-nums">
+              <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280] tabular-nums">
                 {visible.length === 0
                   ? 'No notifications'
                   : `${visible.length} ${visible.length === 1 ? 'notification' : 'notifications'}`}
@@ -1031,10 +1031,10 @@ export function NotificationsView({
             {groupedNotifications.map((group) => (
               <section key={group.label} aria-label={`${group.label} notifications`} className="space-y-2">
                 <div className="flex items-center justify-between px-1">
-                  <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#6E6E73]">
+                  <h2 className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">
                     {group.label}
                   </h2>
-                  <span className="text-[11px] font-semibold tabular-nums text-[#8E8E93]">
+                  <span className="text-[12px] font-medium tabular-nums text-[#6B7280]">
                     {group.items.length}
                   </span>
                 </div>
@@ -1081,25 +1081,25 @@ export function NotificationsView({
                               )}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#636366]">
-                                <span className={!item.read_at ? 'font-bold text-[#007AFF]' : 'text-[#636366]'}>
+                              <div className="flex items-center gap-1.5 text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">
+                                <span className={!item.read_at ? 'font-semibold text-[#007AFF]' : 'text-[#6B7280]'}>
                                   {categoryLabel}
                                 </span>
                                 <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
-                                <time className="tabular-nums text-[#8E8E93]" dateTime={item.created_at}>
+                                <time className="tabular-nums text-[#6B7280]" dateTime={item.created_at}>
                                   {timeAgo(item.created_at)}
                                 </time>
                                 {!item.read_at && (
                                   <>
                                     <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
-                                    <span className="font-bold text-[#007AFF]">Unread</span>
+                                    <span className="font-semibold text-[#007AFF]">Unread</span>
                                   </>
                                 )}
                               </div>
-                              <h3 className="mt-0.5 line-clamp-2 text-[13px] font-extrabold leading-snug tracking-tight text-[#1C1C1E]">
+                              <h3 className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[#1C1C1E]">
                                 {item.title}
                               </h3>
-                              <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[#636366]">
+                              <p className="mt-0.5 line-clamp-2 text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
                                 {item.body}
                               </p>
                             </div>

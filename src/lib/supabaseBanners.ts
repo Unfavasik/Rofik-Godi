@@ -27,26 +27,26 @@ export const BANNER_FONT_OPTIONS: Array<{
 }> = [
   {
     id: 'outfit',
-    label: 'Plus Jakarta Bold',
-    familyName: 'Plus Jakarta Sans',
+    label: 'SF Pro Display Bold',
+    familyName: 'SF Pro Display',
     className: 'font-banner-outfit font-bold',
   },
   {
     id: 'syne',
-    label: 'Plus Jakarta ExtraBold',
-    familyName: 'Plus Jakarta Sans',
-    className: 'font-banner-syne font-extrabold',
+    label: 'SF Pro Display Heavy',
+    familyName: 'SF Pro Display',
+    className: 'font-banner-syne font-bold',
   },
   {
     id: 'serif',
-    label: 'Plus Jakarta Editorial',
-    familyName: 'Plus Jakarta Sans',
+    label: 'SF Pro Editorial',
+    familyName: 'SF Pro Display',
     className: 'font-banner-serif font-semibold',
   },
   {
     id: 'tech',
-    label: 'Manrope Sharp',
-    familyName: 'Manrope',
+    label: 'SF Pro Crisp',
+    familyName: 'SF Pro Text',
     className: 'font-banner-tech font-bold',
   },
 ];
@@ -61,9 +61,9 @@ export function normalizeBannerFontStyle(value?: unknown): BannerFontStyle | und
 export function getBannerFontClass(fontStyle?: BannerFontStyle | string | null): string {
   switch (fontStyle) {
     case 'syne':
-      return 'font-banner-syne font-extrabold tracking-[-0.025em]';
+      return 'font-banner-syne font-bold tracking-[-0.02em]';
     case 'serif':
-      return 'font-banner-serif font-semibold tracking-[-0.015em]';
+      return 'font-banner-serif font-semibold tracking-[-0.01em]';
     case 'tech':
       return 'font-banner-tech font-bold tracking-[-0.02em]';
     case 'outfit':
@@ -78,18 +78,18 @@ export function getBannerTitleSizeClass(
 ): string {
   const len = title.trim().length;
   if (variant === 'card') {
-    if (len <= 26) return 'text-[15px] leading-[1.15]';
-    if (len <= 52) return 'text-[13.5px] leading-[1.18]';
-    return 'text-[12.5px] leading-[1.22]';
+    if (len <= 26) return 'text-[16px] leading-[1.2]';
+    if (len <= 52) return 'text-[15px] leading-[1.22]';
+    return 'text-[14px] leading-[1.25]';
   }
   if (variant === 'preview') {
-    if (len <= 26) return 'text-[clamp(16px,3.4vw,20px)] leading-[1.12]';
-    if (len <= 52) return 'text-[clamp(14.5px,3vw,18px)] leading-[1.15]';
-    return 'text-[clamp(13px,2.6vw,16px)] leading-[1.2]';
+    if (len <= 26) return 'text-[clamp(17px,3.4vw,22px)] leading-[1.15]';
+    if (len <= 52) return 'text-[clamp(15px,3vw,18px)] leading-[1.18]';
+    return 'text-[clamp(14px,2.6vw,16px)] leading-[1.22]';
   }
-  if (len <= 26) return 'text-[clamp(15px,3.2vw,20px)] leading-[1.15]';
-  if (len <= 52) return 'text-[clamp(14px,2.8vw,18px)] leading-[1.18]';
-  return 'text-[clamp(13px,2.4vw,16px)] leading-[1.2]';
+  if (len <= 26) return 'text-[clamp(16px,3.2vw,20px)] leading-[1.18]';
+  if (len <= 52) return 'text-[clamp(15px,2.8vw,18px)] leading-[1.2]';
+  return 'text-[clamp(14px,2.4vw,16px)] leading-[1.22]';
 }
 
 export function parseBannerScheduleDate(value?: string | null): Date | null {

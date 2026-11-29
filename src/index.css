@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
-  --font-accent: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+  --font-accent: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
   --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   :root {
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
-    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
-    --font-accent: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+    --font-accent: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
     --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --bg-primary: #F2F2F7;
     --ios-blue: #007AFF;
@@ -25,8 +25,8 @@
     --ios-teal: #30B0C7;
     --ios-gray: #8E8E93;
     --ios-label: #1C1C1E;
-    --ios-secondary-label: #636366;
-    --ios-tertiary-label: #6E6E73;
+    --ios-secondary-label: #3C3C43;
+    --ios-tertiary-label: #6B7280;
     --ios-separator: rgba(60, 60, 67, 0.12);
     --brand-red: #D9232D;
     --brand-red-hover: #BF1B24;
@@ -46,32 +46,46 @@
     overflow-x: clip;
     overscroll-behavior-y: contain;
     background-color: #F2F2F7;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
   }
 
   body {
     min-height: 100vh;
-    font-family: var(--font-sans);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
     background-color: #F2F2F7;
     color: #1C1C1E;
+    font-size: 14px;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-tap-highlight-color: transparent;
   }
 
-  h4,
-  h5,
-  h6,
+  input,
+  textarea,
+  select,
   button,
   [role="button"] {
-    font-family: var(--font-accent);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
   }
 
-  h1,
-  h2,
-  h3 {
+  button,
+  [role="button"] {
+    letter-spacing: 0;
+  }
+
+  h1 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
   }
 
   /* SF Symbols-inspired crisp icon stroke consistency */
@@ -456,12 +470,18 @@ canvas {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
+.ios-icon-tile svg {
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .ios-section-label {
   font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #6E6E73;
+  color: #6B7280;
   padding-inline: 1rem;
 }
 

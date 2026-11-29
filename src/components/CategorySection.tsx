@@ -99,17 +99,17 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
     >
       <div className="mb-3 flex items-baseline justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-base sm:text-lg font-bold tracking-[-0.02em] text-[#1C1C1E]">
+          <h2 className="text-[16px] sm:text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
             {t('home.shopByCategory')}
           </h2>
-          <p className="mt-0.5 text-[11.5px] font-medium text-[#6E6E73]">
+          <p className="mt-0.5 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
             {t('home.categoryHint')}
           </p>
         </div>
         <button
           type="button"
           onClick={() => onSelectCategory('all')}
-          className="shrink-0 text-[12px] font-semibold text-[#007AFF] hover:text-[#0066D6] transition-colors cursor-pointer"
+          className="shrink-0 text-[14px] font-medium tracking-normal text-[#007AFF] hover:text-[#0066D6] transition-colors cursor-pointer"
         >
           {selectedCategory === 'all' ? t('home.showingAll') : t('home.viewAll')}
         </button>
@@ -183,7 +183,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
                 </span>
               ) : (
                 <span
-                  className={`ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white shadow-2xs transition-transform duration-200 group-hover:scale-105 ${bg}`}
+                  className={`ios-icon-tile h-9 w-9 rounded-[9px] transition-transform duration-200 group-hover:scale-105 ${bg}`}
                 >
                   <Icon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                 </span>
@@ -191,14 +191,14 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
 
               <div className="min-w-0 w-full">
                 <span
-                  className={`block truncate text-[13px] font-bold leading-tight transition-colors ${
+                  className={`block truncate text-[15px] font-semibold tracking-[-0.01em] leading-tight transition-colors ${
                     isActive ? 'text-[#007AFF]' : 'text-[#1C1C1E] group-hover:text-[#007AFF]'
                   }`}
                 >
                   {cat.title}
                 </span>
                 {cat.subtitle && (
-                  <span className="mt-0.5 block truncate text-[11px] font-medium text-[#6E6E73]">
+                  <span className="mt-0.5 block truncate text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">
                     {cat.subtitle}
                   </span>
                 )}

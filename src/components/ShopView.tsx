@@ -103,12 +103,12 @@ export const ShopView: React.FC<ShopViewProps> = ({
             type="button"
             onClick={onBack}
             aria-label="Go back"
-            className="inline-flex min-h-10 items-center gap-0.5 rounded-full pr-2 text-[17px] font-normal text-[#007AFF] active:opacity-60 transition-opacity cursor-pointer"
+            className="inline-flex min-h-10 items-center gap-0.5 rounded-full pr-2 text-[15px] font-medium tracking-normal text-[#007AFF] active:opacity-60 transition-opacity cursor-pointer"
           >
             <ChevronLeft className="h-6 w-6 -ml-1 stroke-[2.25]" />
             <span>Back</span>
           </button>
-          <span className="truncate text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">Shop</span>
+          <span className="truncate text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">Shop</span>
           <div className="flex shrink-0 items-center justify-end">
             <button
               type="button"
@@ -138,7 +138,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
               <CartBadge
                 count={cartCount}
                 showZero
-                className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[9.5px] font-bold text-white ring-2 ring-white tabular-nums"
+                className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[10px] font-semibold text-white ring-2 ring-white tabular-nums"
                 ringColorClassName="bg-[#007AFF]/40"
               />
             </button>
@@ -147,11 +147,11 @@ export const ShopView: React.FC<ShopViewProps> = ({
 
         <div className="px-3.5 pb-2.5 pt-1 sm:px-5">
           <div className="flex min-h-10 items-center rounded-xl bg-white px-3.5 py-1 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:ring-2 focus-within:ring-[#007AFF]/40 transition-all">
-            <Search className="h-4 w-4 shrink-0 text-[#8E8E93]" />
+            <Search className="h-4 w-4 shrink-0 text-[#6B7280]" />
             <input
               aria-label="Search seat covers"
               onChange={(event) => onSearch(event.target.value)}
-              className="ml-2 min-h-8 w-full min-w-0 bg-transparent text-base sm:text-[14px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]"
+              className="ml-2 min-h-8 w-full min-w-0 bg-transparent text-[15px] font-normal leading-[1.45] text-[#1C1C1E] outline-none placeholder:text-[#6B7280]"
               placeholder="Search seat covers, cushions..."
             />
           </div>
@@ -159,10 +159,10 @@ export const ShopView: React.FC<ShopViewProps> = ({
       </header>
 
       <div className="px-4 pt-3.5 pb-0.5 sm:px-5">
-        <h1 className="text-[28px] sm:text-[32px] font-bold tracking-[-0.025em] leading-[1.12] text-[#1C1C1E]">
+        <h1 className="text-[28px] sm:text-[30px] font-bold tracking-[-0.02em] leading-[1.15] text-[#111827]">
           Shop
         </h1>
-        <p className="mt-0.5 text-[13px] font-normal text-[#6E6E73]">
+        <p className="mt-0.5 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
           Seat covers &amp; workshop essentials
         </p>
       </div>
@@ -176,9 +176,9 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 type="button"
                 onClick={() => setCategory(item)}
                 aria-pressed={activeCategory === item}
-                className={`btn-squash-stretch min-h-9 shrink-0 rounded-full px-3.5 py-1 text-[12px] font-semibold transition-all cursor-pointer ${
+                className={`btn-squash-stretch min-h-9 shrink-0 rounded-full px-3.5 py-1 text-[14px] font-medium tracking-normal transition-all cursor-pointer ${
                   activeCategory === item
-                    ? 'bg-[#007AFF] text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.5)]'
+                    ? 'bg-[#007AFF] font-semibold text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.5)]'
                     : 'ios-glass-pill text-[#1C1C1E] hover:bg-white'
                 }`}
               >
@@ -193,7 +193,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
           type="button"
           onClick={onOpenSort}
           aria-label="Sort products"
-          className="ios-glass-pill btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1 text-[12px] font-semibold text-[#1C1C1E] hover:text-[#007AFF] transition-colors whitespace-nowrap cursor-pointer"
+          className="ios-glass-pill btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1 text-[14px] font-medium tracking-normal text-[#1C1C1E] hover:text-[#007AFF] transition-colors whitespace-nowrap cursor-pointer"
         >
           <ArrowUpDown className="h-3.5 w-3.5 text-[#007AFF]" /> {sortLabel}
         </button>
@@ -201,11 +201,11 @@ export const ShopView: React.FC<ShopViewProps> = ({
           type="button"
           onClick={onOpenFilter}
           aria-label="Filter products"
-          className="ios-glass-pill btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1 text-[12px] font-semibold text-[#1C1C1E] hover:text-[#007AFF] transition-colors whitespace-nowrap cursor-pointer"
+          className="ios-glass-pill btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1 text-[14px] font-medium tracking-normal text-[#1C1C1E] hover:text-[#007AFF] transition-colors whitespace-nowrap cursor-pointer"
         >
           <SlidersHorizontal className="h-3.5 w-3.5 text-[#007AFF]" /> Filter
           {activeFilterCount > 0 && (
-            <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#007AFF] px-1 text-[9.5px] font-bold text-white tabular-nums">
+            <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#007AFF] px-1 text-[10px] font-semibold text-white tabular-nums">
               {activeFilterCount}
             </span>
           )}
@@ -215,9 +215,9 @@ export const ShopView: React.FC<ShopViewProps> = ({
             type="button"
             onClick={onOpenVehicleFinder}
             aria-label="Open Vehicle Fitment Finder"
-            className={`btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1 text-[12px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+            className={`btn-squash-stretch flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1 text-[14px] font-medium tracking-normal transition-colors whitespace-nowrap cursor-pointer ${
               activeVehicleFilter
-                ? 'border border-[#34C759]/40 bg-[#34C759]/12 text-[#1E7E34]'
+                ? 'border border-[#34C759]/40 bg-[#34C759]/12 font-semibold text-[#1E7E34]'
                 : 'ios-glass-pill text-[#1C1C1E] hover:text-[#007AFF]'
             }`}
           >
@@ -228,7 +228,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
       </div>
 
       <div className="relative z-10 mt-2.5 flex items-center justify-between gap-2 px-3.5 sm:px-5">
-        <p className="text-xs font-semibold text-[#636366] tabular-nums" aria-live="polite">
+        <p className="text-[12px] font-medium tracking-[0.04em] text-[#6B7280] tabular-nums" aria-live="polite">
           {isLoading && renderableProducts.length === 0
             ? 'Loading products…'
             : error && renderableProducts.length === 0
@@ -244,7 +244,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
             className={`grid h-7.5 w-7.5 place-items-center rounded-full transition-all cursor-pointer ${
               layout === 'grid'
                 ? 'bg-[#007AFF] text-white shadow-xs'
-                : 'text-[#636366] hover:text-[#1C1C1E]'
+                : 'text-[#6B7280] hover:text-[#1C1C1E]'
             }`}
           >
             <LayoutGrid className="h-3.5 w-3.5" />
@@ -257,7 +257,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
             className={`grid h-7.5 w-7.5 place-items-center rounded-full transition-all cursor-pointer ${
               layout === 'list'
                 ? 'bg-[#007AFF] text-white shadow-xs'
-                : 'text-[#636366] hover:text-[#1C1C1E]'
+                : 'text-[#6B7280] hover:text-[#1C1C1E]'
             }`}
           >
             <List className="h-3.5 w-3.5" />
@@ -268,7 +268,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
       {error && <div className="px-3.5 sm:px-5 pt-2.5"><CatalogStatus state="error" onRetry={onRetry} /></div>}
       {isLoading && renderableProducts.length === 0 && <div className="px-3.5 sm:px-5 pt-2.5"><CatalogStatus state="loading" layoutMode={layout} /></div>}
       {!isLoading && !error && visibleProducts.length === 0 && (
-        <p className="mx-3.5 sm:mx-5 mt-3 rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] px-4 py-8 text-center text-[13px] font-medium text-[#6E6E73]" role="status">
+        <p className="mx-3.5 sm:mx-5 mt-3 rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] px-4 py-8 text-center text-[14px] font-normal leading-[1.45] text-[#6B7280]" role="status">
           No products found
         </p>
       )}

@@ -93,9 +93,9 @@ export function MyOrdersView({ orders, loading, products, reviews, customerName,
         <header className="ios-glass-bar relative isolate shrink-0 overflow-hidden px-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 text-[#1C1C1E] sm:px-5 sm:pb-3.5">
           <div className="relative z-10 flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#007AFF]"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#007AFF]" /> <span className="truncate">Your ride, in good hands</span></p>
-              <h2 id="my-orders-title" className="mt-1 text-[17px] font-extrabold tracking-[-0.02em] text-[#1C1C1E] sm:text-[19px]">My orders<span className="text-[#007AFF]">.</span></h2>
-              <p className="mt-0.5 text-[11px] text-[#636366]">Track your fitment, revisit past orders and keep every receipt close.</p>
+              <p className="flex items-center gap-1.5 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#007AFF]" /> <span className="truncate">Your ride, in good hands</span></p>
+              <h2 id="my-orders-title" className="mt-1 text-[26px] sm:text-[28px] font-bold tracking-[-0.02em] leading-[1.12] text-[#111827]">My orders<span className="text-[#007AFF]">.</span></h2>
+              <p className="mt-0.5 text-[14px] font-normal leading-[1.45] text-[#6B7280]">Track your fitment, revisit past orders and keep every receipt close.</p>
             </div>
             <button type="button" onClick={onClose} aria-label="Close orders" className="ios-glass-pill flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#1C1C1E] transition hover:bg-white/95 active:scale-95"><X className="h-4 w-4" /></button>
           </div>
@@ -109,13 +109,13 @@ export function MyOrdersView({ orders, loading, products, reviews, customerName,
         <div className="relative grid min-h-0 flex-1 grid-cols-1 bg-[#F2F2F7] md:grid-cols-[minmax(280px,0.82fr)_minmax(0,1.3fr)]">
           <section className={`relative z-10 min-h-0 min-w-0 flex-col overflow-x-hidden border-[#E5E5EA] bg-transparent md:border-r ${selectedOrder ? 'hidden md:flex' : 'flex'}`} aria-label="Order list">
             <div className="shrink-0 px-3.5 py-2.5 sm:px-4">
-              <label className="flex min-h-10 items-center gap-2 rounded-full border border-black/[0.08] bg-white px-3 text-[#636366] focus-within:border-[#007AFF] focus-within:ring-2 focus-within:ring-[#007AFF]/20">
+              <label className="flex min-h-10 items-center gap-2 rounded-full border border-black/[0.08] bg-white px-3 text-[#6B7280] focus-within:border-[#007AFF] focus-within:ring-2 focus-within:ring-[#007AFF]/20">
                 <Search className="h-3.5 w-3.5 shrink-0 text-[#8E8E93]" />
-                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find an order or product" className="min-w-0 flex-1 bg-transparent text-base sm:text-xs font-medium text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]" aria-label="Find an order or product" />
+                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find an order or product" className="min-w-0 flex-1 bg-transparent text-[14px] font-normal leading-[1.45] text-[#1C1C1E] outline-none placeholder:text-[#6B7280]" aria-label="Find an order or product" />
                 {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="grid min-h-9 min-w-9 -mr-1.5 place-items-center text-[#8E8E93] hover:text-[#1C1C1E]"><X className="h-3.5 w-3.5" /></button>}
               </label>
               <div className="no-scrollbar mt-2.5 flex max-w-full gap-1.5 overflow-x-auto" role="tablist" aria-label="Filter orders">
-                {filters.map((name) => <button key={name} type="button" role="tab" aria-selected={filter === name} onClick={() => setFilter(name)} className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold transition ${filter === name ? 'bg-[#007AFF] text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.45)]' : 'bg-white ring-1 ring-black/[0.06] text-[#1C1C1E] hover:bg-white/95'}`}>{name}<span className={`ml-1.5 ${filter === name ? 'text-white/90' : 'text-[#6E6E73]'}`}>{counts[name]}</span></button>)}
+                {filters.map((name) => <button key={name} type="button" role="tab" aria-selected={filter === name} onClick={() => setFilter(name)} className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-[14px] font-medium tracking-normal transition ${filter === name ? 'bg-[#007AFF] text-white font-semibold shadow-[0_6px_16px_-6px_rgba(0,122,255,0.45)]' : 'bg-white ring-1 ring-black/[0.06] text-[#1C1C1E] hover:bg-white/95'}`}>{name}<span className={`ml-1.5 text-[12px] ${filter === name ? 'text-white/90' : 'text-[#6B7280]'}`}>{counts[name]}</span></button>)}
               </div>
             </div>
             <div className="no-scrollbar min-h-0 min-w-0 flex-1 space-y-2 overflow-x-hidden overflow-y-auto p-3 sm:p-3.5">
@@ -165,14 +165,14 @@ function OrderCard({ order, products, selected, onSelect }: { order: CustomerOrd
           {order.order_items.length > 3 && <span className="z-10 flex h-9 w-9 items-center justify-center rounded-xl border-2 border-white bg-[#007AFF] text-[9.5px] font-bold text-white">+{order.order_items.length - 3}</span>}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2"><span className="truncate font-mono text-[11px] font-semibold tracking-wide text-[#6E6E73]">#{order.order_number}</span><StatusBadge status={order.status} /></div>
-          <h3 className="mt-1 line-clamp-1 text-[13px] font-semibold text-[#1C1C1E]">{firstNames[0] || 'Store pickup order'}{order.order_items.length > 1 && <span className="font-normal text-[#6E6E73]"> + {order.order_items.length - 1} more</span>}</h3>
-          <p className="mt-0.5 text-[11px] font-normal text-[#8E8E93]">{formatDate(order.created_at)} <span className="px-0.5">·</span> {itemCount} {itemCount === 1 ? 'item' : 'items'}</p>
+          <div className="flex items-center justify-between gap-2"><span className="truncate font-mono text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">#{order.order_number}</span><StatusBadge status={order.status} /></div>
+          <h3 className="mt-1 line-clamp-1 text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">{firstNames[0] || 'Store pickup order'}{order.order_items.length > 1 && <span className="font-normal text-[#6B7280]"> + {order.order_items.length - 1} more</span>}</h3>
+          <p className="mt-0.5 text-[13px] font-normal leading-[1.45] text-[#6B7280]">{formatDate(order.created_at)} <span className="px-0.5">·</span> {itemCount} {itemCount === 1 ? 'item' : 'items'}</p>
         </div>
       </div>
       <div className="mt-2.5 flex items-end justify-between border-t border-[#E5E5EA] pt-2.5">
-        <div><p className="text-[10px] font-medium uppercase tracking-[0.04em] text-[#8E8E93]">Order total</p><p className="mt-0.5 text-[15px] font-bold tracking-tight text-[#1C1C1E] tabular-nums">{formatMoney(order.total)}</p></div>
-        <span className={`inline-flex items-center gap-0.5 text-[12px] font-semibold transition ${selected ? 'text-[#007AFF]' : 'text-[#007AFF]'}`}>{cancelled ? 'Details' : complete ? 'View details' : 'Track order'}<ChevronRight className="h-4 w-4 text-[#C7C7CC]" /></span>
+        <div><p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">Order total</p><p className="mt-0.5 text-[16px] font-semibold tracking-[-0.01em] text-[#1C1C1E] tabular-nums">{formatMoney(order.total)}</p></div>
+        <span className={`inline-flex items-center gap-0.5 text-[14px] font-semibold tracking-normal transition ${selected ? 'text-[#007AFF]' : 'text-[#007AFF]'}`}>{cancelled ? 'Details' : complete ? 'View details' : 'Track order'}<ChevronRight className="h-4 w-4 text-[#C7C7CC]" /></span>
       </div>
     </button>
   </article>;
@@ -206,9 +206,9 @@ function OrderDetails({ order, products, reviews, customerName, onBack, onReview
       <section className="relative overflow-hidden rounded-2xl bg-white p-4 text-[#1C1C1E] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
         <div className="relative flex items-start justify-between gap-2.5">
           <div className="min-w-0">
-            <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">{cancelled ? 'Order update' : complete ? 'All set' : 'We’re on it'}</p>
-            <h1 className="mt-0.5 text-[20px] font-bold tracking-[-0.02em] text-[#1C1C1E]">{cancelled ? 'Order cancelled' : complete ? 'Order completed' : 'Your order is moving.'}</h1>
-            <p className="mt-0.5 max-w-[340px] text-[12.5px] leading-relaxed text-[#6E6E73]">{cancelled ? 'This order was cancelled. Need a hand? Contact our workshop.' : complete ? 'Your order is complete. Thanks for riding with us.' : 'We’ll update you here as your order gets prepared for pickup.'}</p>
+            <p className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">{cancelled ? 'Order update' : complete ? 'All set' : 'We’re on it'}</p>
+            <h1 className="mt-0.5 text-[26px] font-bold tracking-[-0.02em] leading-[1.12] text-[#111827]">{cancelled ? 'Order cancelled' : complete ? 'Order completed' : 'Your order is moving.'}</h1>
+            <p className="mt-0.5 max-w-[340px] text-[14px] font-normal leading-[1.45] text-[#6B7280]">{cancelled ? 'This order was cancelled. Need a hand? Contact our workshop.' : complete ? 'Your order is complete. Thanks for riding with us.' : 'We’ll update you here as your order gets prepared for pickup.'}</p>
           </div>
           <div className={`ios-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-white ${cancelled ? 'bg-[#FF3B30]' : complete ? 'bg-[#34C759]' : 'bg-[#007AFF]'}`}>
             {cancelled ? <X className="h-4.5 w-4.5" /> : complete ? <CheckCircle2 className="h-4.5 w-4.5" /> : <PackageCheck className="h-4.5 w-4.5" />}

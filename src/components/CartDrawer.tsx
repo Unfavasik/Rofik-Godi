@@ -192,8 +192,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={2} />
               </div>
               <div>
-                <h3 id="cart-dialog-title" className="text-[16px] font-bold text-[#1C1C1E] leading-tight">{t('cart.title')}</h3>
-                <p className="text-[11.5px] text-[#636366] font-medium">
+                <h3 id="cart-dialog-title" className="text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-tight">{t('cart.title')}</h3>
+                <p className="text-[12px] text-[#6B7280] font-medium tracking-[0.04em]">
                   {t('cart.selectedItems', { count: items.length })}
                 </p>
               </div>
@@ -217,8 +217,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <Store className="h-[18px] w-[18px]" strokeWidth={2} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[13px] font-semibold text-[#1C1C1E] leading-tight">{t('cart.pickupTitle')}</p>
-                  <p className="mt-0.5 text-[11.5px] text-[#6E6E73] leading-snug">{t('cart.pickupHint')}</p>
+                  <p className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-tight">{t('cart.pickupTitle')}</p>
+                  <p className="mt-0.5 text-[14px] font-normal leading-[1.45] text-[#6B7280]">{t('cart.pickupHint')}</p>
                 </div>
               </div>
 
@@ -253,7 +253,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <div className="flex-1 flex flex-col justify-between min-w-0">
                     <div>
                       <div className="flex justify-between items-start gap-1">
-                        <h4 className="min-w-0 pr-1 text-[13px] font-semibold text-[#1C1C1E] leading-tight break-words">
+                        <h4 className="min-w-0 pr-1 text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-tight break-words">
                           {item.product.title}
                         </h4>
                         <button
@@ -344,7 +344,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     </div>
                     <h4
                       id="cart-coupon-heading"
-                      className="truncate text-[13.5px] font-semibold tracking-tight text-[#1C1C1E]"
+                      className="truncate text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E]"
                     >
                       {t('cart.haveCoupon')}
                     </h4>

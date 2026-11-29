@@ -2351,17 +2351,17 @@ export default function App() {
               <section className="px-3.5 sm:px-5 mb-4" data-purpose="popular-picks">
                 <div className="flex justify-between items-baseline mb-2.5">
                   <div>
-                    <h3 className="text-[16px] font-bold text-[#1C1C1E] tracking-[-0.02em]">
+                    <h3 className="text-[16px] sm:text-[17px] font-semibold text-[#1C1C1E] tracking-[-0.01em]">
                       {translate(uiLanguage, 'home.popularPicks')}
                     </h3>
-                    <p className="text-[12px] text-[#6E6E73] font-medium">
+                    <p className="text-[14px] text-[#6B7280] font-normal leading-[1.45]">
                       {translate(uiLanguage, 'home.favourites')}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={scrollToShop}
-                    className="text-[12px] font-semibold text-[#007AFF] hover:text-[#0066D6] flex items-center gap-1 cursor-pointer transition-colors"
+                    className="text-[14px] font-medium tracking-normal text-[#007AFF] hover:text-[#0066D6] flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <span>{translate(uiLanguage, 'home.seeAll')}</span>
                     <span aria-hidden="true" className="text-xs">→</span>
@@ -2401,12 +2401,12 @@ export default function App() {
             <section id="shop-section" className="px-3.5 sm:px-5 mb-5">
               <div className="mb-2.5">
                 <div>
-                  <h3 className="text-[16px] font-bold text-[#1C1C1E] tracking-[-0.02em]">
+                  <h3 className="text-[16px] sm:text-[17px] font-semibold text-[#1C1C1E] tracking-[-0.01em]">
                     {selectedCategory === 'all'
                       ? 'All Seat Covers & Essentials'
                       : `${selectedCategory.charAt(0).toUpperCase()}${selectedCategory.slice(1)} Collection`}
                   </h3>
-                  <p className="text-[12px] text-[#6E6E73] font-medium tabular-nums">
+                  <p className="text-[14px] text-[#6B7280] font-normal leading-[1.45] tabular-nums">
                     {filteredProducts.length} {filteredProducts.length === 1 ? 'item' : 'items'}{' '}
                     available
                   </p>
@@ -2420,7 +2420,7 @@ export default function App() {
                     type="button"
                     onClick={() => setIsHomeSortOpen(true)}
                     aria-label="Sort products"
-                    className="ios-glass-pill btn-squash-stretch flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1 text-[12px] font-semibold text-[#1C1C1E] hover:text-[#007AFF] transition-colors cursor-pointer"
+                    className="ios-glass-pill btn-squash-stretch flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1 text-[14px] font-medium tracking-normal text-[#1C1C1E] hover:text-[#007AFF] transition-colors cursor-pointer"
                   >
                     <ArrowUpDown className="h-3.5 w-3.5 text-[#007AFF]" /> {SORT_LABELS[sortBy]?.label || 'Sort'}
                   </button>
@@ -2428,11 +2428,11 @@ export default function App() {
                     type="button"
                     onClick={() => setIsHomeFilterOpen(true)}
                     aria-label="Filter products"
-                    className="ios-glass-pill btn-squash-stretch flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1 text-[12px] font-semibold text-[#1C1C1E] hover:text-[#007AFF] transition-colors cursor-pointer"
+                    className="ios-glass-pill btn-squash-stretch flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1 text-[14px] font-medium tracking-normal text-[#1C1C1E] hover:text-[#007AFF] transition-colors cursor-pointer"
                   >
                     <SlidersHorizontal className="h-3.5 w-3.5 text-[#007AFF]" /> Filter
                     {activeHomeFiltersCount > 0 && (
-                      <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#007AFF] px-1 text-[9.5px] font-bold text-white tabular-nums">
+                      <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#007AFF] px-1 text-[10px] font-semibold text-white tabular-nums">
                         {activeHomeFiltersCount}
                       </span>
                     )}
@@ -2447,7 +2447,7 @@ export default function App() {
                     className={`btn-squash-stretch grid h-8 w-8 place-items-center rounded-full transition-all cursor-pointer ${
                       shopLayoutMode === 'grid'
                         ? 'bg-[#007AFF] text-white shadow-xs'
-                        : 'text-[#636366] hover:text-[#1C1C1E]'
+                        : 'text-[#6B7280] hover:text-[#1C1C1E]'
                     }`}
                   >
                     <LayoutGrid className="h-4 w-4" />
@@ -2460,7 +2460,7 @@ export default function App() {
                     className={`btn-squash-stretch grid h-8 w-8 place-items-center rounded-full transition-all cursor-pointer ${
                       shopLayoutMode === 'list'
                         ? 'bg-[#007AFF] text-white shadow-xs'
-                        : 'text-[#636366] hover:text-[#1C1C1E]'
+                        : 'text-[#6B7280] hover:text-[#1C1C1E]'
                     }`}
                   >
                     <List className="h-4 w-4" />
@@ -2474,7 +2474,7 @@ export default function App() {
                 searchQuery ||
                 activeHomeFiltersCount > 0) && (
                 <div className="flex flex-wrap items-center gap-1.5 mb-3">
-                  <span className="text-[11px] font-semibold text-[#6E6E73]">Active filters:</span>
+                  <span className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6B7280]">Active filters:</span>
 
                   {(selectedCategory !== 'all' || homeFilters.category !== 'all') && (
                     <button
@@ -2482,7 +2482,7 @@ export default function App() {
                         setSelectedCategory('all');
                         setHomeFilters((prev) => ({ ...prev, category: 'all' }));
                       }}
-                      className="bg-[#007AFF]/10 text-[#007AFF] ring-1 ring-[#007AFF]/20 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#007AFF]/10 text-[#007AFF] ring-1 ring-[#007AFF]/20 text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>
                         Category:{' '}
@@ -2498,7 +2498,7 @@ export default function App() {
                         setVehicleFilter(null);
                         setHomeFilters((prev) => ({ ...prev, vehicleBrand: 'all' }));
                       }}
-                      className="bg-[#34C759]/12 text-[#1B7A37] ring-1 ring-[#34C759]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#34C759]/12 text-[#1B7A37] ring-1 ring-[#34C759]/25 text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Vehicle: {vehicleFilter || homeFilters.vehicleBrand}</span>
                       <span>✕</span>
@@ -2508,7 +2508,7 @@ export default function App() {
                   {homeFilters.priceRange !== 'all' && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, priceRange: 'all' }))}
-                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>
                         {homeFilters.priceRange === 'under_300' && 'Under ৳300'}
@@ -2523,7 +2523,7 @@ export default function App() {
                   {homeFilters.maxPrice < 2000 && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, maxPrice: 2000 }))}
-                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Max ৳{homeFilters.maxPrice}</span>
                       <span>✕</span>
@@ -2533,7 +2533,7 @@ export default function App() {
                   {homeFilters.waterproofOnly && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, waterproofOnly: false }))}
-                      className="bg-[#30B0C7]/12 text-[#146E7E] ring-1 ring-[#30B0C7]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#30B0C7]/12 text-[#146E7E] ring-1 ring-[#30B0C7]/25 text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Waterproof</span>
                       <span>✕</span>
@@ -2543,7 +2543,7 @@ export default function App() {
                   {homeFilters.bestsellerOnly && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, bestsellerOnly: false }))}
-                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Bestseller</span>
                       <span>✕</span>
@@ -2553,7 +2553,7 @@ export default function App() {
                   {homeFilters.inStockOnly && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, inStockOnly: false }))}
-                      className="bg-[#34C759]/12 text-[#1B7A37] ring-1 ring-[#34C759]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#34C759]/12 text-[#1B7A37] ring-1 ring-[#34C759]/25 text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>In Stock</span>
                       <span>✕</span>
@@ -2565,7 +2565,7 @@ export default function App() {
                       onClick={() =>
                         setHomeFilters((prev) => ({ ...prev, customizableOnly: false }))
                       }
-                      className="bg-[#AF52DE]/12 text-[#8938B8] ring-1 ring-[#AF52DE]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#AF52DE]/12 text-[#8938B8] ring-1 ring-[#AF52DE]/25 text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Custom Fit</span>
                       <span>✕</span>
@@ -2575,7 +2575,7 @@ export default function App() {
                   {homeFilters.minRating > 0 && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, minRating: 0 }))}
-                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>{homeFilters.minRating}+ Stars</span>
                       <span>✕</span>
@@ -2585,7 +2585,7 @@ export default function App() {
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery('')}
-                      className="bg-white text-[#1C1C1E] ring-1 ring-black/[0.08] text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-white text-[#1C1C1E] ring-1 ring-black/[0.08] text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Search: "{searchQuery}"</span>
                       <span>✕</span>
@@ -2599,7 +2599,7 @@ export default function App() {
                       setSearchQuery('');
                       setHomeFilters(INITIAL_FILTERS);
                     }}
-                    className="text-[11px] font-semibold text-[#007AFF] hover:underline ml-1 cursor-pointer"
+                    className="text-[14px] font-medium tracking-normal text-[#007AFF] hover:underline ml-1 cursor-pointer"
                   >
                     Clear all
                   </button>
@@ -2611,7 +2611,7 @@ export default function App() {
                 <ProductGridSkeleton count={4} layoutMode={shopLayoutMode} />
               ) : filteredProducts.length === 0 ? (
                 <div className="bg-white rounded-2xl p-8 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                  <p className="text-[#6E6E73] text-sm font-medium mb-3">
+                  <p className="text-[#6B7280] text-[14px] font-normal leading-[1.45] mb-3">
                     No seat covers found matching your filter.
                   </p>
                   <button
@@ -2620,7 +2620,7 @@ export default function App() {
                       setVehicleFilter(null);
                       setSearchQuery('');
                     }}
-                    className="bg-[#007AFF] hover:bg-[#0066D6] text-white text-xs font-semibold px-4 py-2 rounded-full cursor-pointer transition-colors"
+                    className="bg-[#007AFF] hover:bg-[#0066D6] text-white text-[14px] font-semibold tracking-normal px-4 py-2 rounded-full cursor-pointer transition-colors"
                   >
                     Reset Filters
                   </button>
@@ -2668,15 +2668,15 @@ export default function App() {
             <CustomerReviews onOpenOrderHistory={() => openPageRoute('/my-orders')} />
 
             {/* Footer Brand Info */}
-            <footer className="mx-3.5 sm:mx-5 mb-2 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[#636366]">
+            <footer className="mx-3.5 sm:mx-5 mb-2 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[#3C3C43]">
               <div className="space-y-3">
                 <div className="flex justify-between items-start gap-3">
                   <div>
-                    <h4 className="text-[15px] font-bold tracking-[-0.015em] text-[#1C1C1E] flex items-center">
+                    <h4 className="text-[16px] font-semibold tracking-[-0.01em] text-[#1C1C1E] flex items-center">
                       <span>ROFIK</span>
                       <span className="text-[#007AFF] ml-1.5">GODI</span>
                     </h4>
-                    <p className="text-[10px] text-[#8E8E93] mt-0.5 tracking-[0.06em] uppercase font-medium">
+                    <p className="text-[12px] text-[#6B7280] mt-0.5 tracking-[0.04em] uppercase font-medium">
                       CENTRE · LOCAL RIDE ESSENTIALS
                     </p>
                   </div>
@@ -2686,7 +2686,7 @@ export default function App() {
                       href={`tel:${WORKSHOP_INFO.phone}`}
                       aria-label="Call Us"
                       title="Call Us"
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white shadow-2xs transition-opacity hover:opacity-90"
+                      className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF] transition-opacity hover:opacity-90"
                     >
                       <PhoneCall className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                     </a>
@@ -2696,26 +2696,26 @@ export default function App() {
                       rel="noreferrer"
                       aria-label="WhatsApp"
                       title="WhatsApp"
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white shadow-2xs transition-opacity hover:opacity-90"
+                      className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#34C759] transition-opacity hover:opacity-90"
                     >
                       <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
 
-                <p className="text-[12px] text-[#6E6E73] leading-relaxed">
+                <p className="text-[14px] font-normal text-[#3C3C43] leading-[1.45]">
                   Leading seat cover manufacturer for bikes, toto e-rickshaws, and scooters.
                   Handcrafted with Japanese stitching cords, anti-fatigue memory foam, and
                   weather-proof rexine.
                 </p>
 
-                <div className="border-t border-[#E5E5EA] pt-2.5 flex flex-wrap justify-between items-center text-[11px] text-[#8E8E93] gap-2">
+                <div className="border-t border-[#E5E5EA] pt-2.5 flex flex-wrap justify-between items-center text-[12px] font-medium tracking-[0.04em] text-[#6B7280] gap-2">
                   <span>© 2026 ROFIK GODI CENTRE</span>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => openPageRoute('/privacy-policy')}
-                      className="text-[#007AFF] hover:underline underline-offset-2"
+                      className="text-[14px] font-medium tracking-normal text-[#007AFF] hover:underline underline-offset-2"
                     >
                       Privacy Policy
                     </button>
@@ -2723,7 +2723,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => openPageRoute('/terms-and-conditions')}
-                      className="text-[#007AFF] hover:underline underline-offset-2"
+                      className="text-[14px] font-medium tracking-normal text-[#007AFF] hover:underline underline-offset-2"
                     >
                       Terms & Conditions
                     </button>

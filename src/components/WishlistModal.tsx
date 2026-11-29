@@ -157,10 +157,10 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                   <Heart className="h-[18px] w-[18px] fill-white" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-[16px] font-bold text-[#1C1C1E] leading-tight truncate">
+                  <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-tight truncate">
                     Your Wishlist
                   </h3>
-                  <p className="text-[11.5px] text-[#636366] font-semibold tabular-nums">
+                  <p className="text-[12px] text-[#6B7280] font-medium tracking-[0.04em] tabular-nums">
                     {wishlist.length} {wishlist.length === 1 ? 'item' : 'items'} saved
                     {wishlist.length > 0 && ` · ₹${totalSavedValue.toLocaleString('en-IN')}`}
                   </p>
@@ -197,9 +197,9 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveFilter('all')}
-                  className={`min-h-8 shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                  className={`min-h-8.5 shrink-0 rounded-full px-3 py-1 text-[14px] font-medium tracking-normal transition-all cursor-pointer ${
                     activeFilter === 'all'
-                      ? 'bg-[#007AFF] text-white shadow-xs'
+                      ? 'bg-[#007AFF] text-white font-semibold shadow-xs'
                       : 'ios-glass-pill text-[#1C1C1E] hover:bg-white'
                   }`}
                 >
@@ -208,9 +208,9 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveFilter('in-stock')}
-                  className={`min-h-8 shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                  className={`min-h-8.5 shrink-0 rounded-full px-3 py-1 text-[14px] font-medium tracking-normal transition-all cursor-pointer ${
                     activeFilter === 'in-stock'
-                      ? 'bg-[#007AFF] text-white shadow-xs'
+                      ? 'bg-[#007AFF] text-white font-semibold shadow-xs'
                       : 'ios-glass-pill text-[#1C1C1E] hover:bg-white'
                   }`}
                 >
@@ -221,9 +221,9 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                     key={catKey}
                     type="button"
                     onClick={() => setActiveFilter(catKey)}
-                    className={`min-h-8 shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`min-h-8.5 shrink-0 rounded-full px-3 py-1 text-[14px] font-medium tracking-normal transition-all cursor-pointer ${
                       activeFilter === catKey
-                        ? 'bg-[#007AFF] text-white shadow-xs'
+                        ? 'bg-[#007AFF] text-white font-semibold shadow-xs'
                         : 'ios-glass-pill text-[#1C1C1E] hover:bg-white'
                     }`}
                   >
@@ -370,7 +370,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                                 onSelectProduct(p);
                                 onClose();
                               }}
-                              className="text-[13.5px] font-semibold text-[#1C1C1E] leading-snug line-clamp-1 cursor-pointer hover:text-[#007AFF] transition-colors"
+                              className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-snug line-clamp-1 cursor-pointer hover:text-[#007AFF] transition-colors"
                             >
                               {p.title}
                             </h4>

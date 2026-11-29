@@ -113,10 +113,10 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
           <div className="min-w-0 flex flex-col">
-            <span className="text-[10.5px] font-semibold uppercase tracking-[0.04em] leading-none text-[#6E6E73]">
+            <span className="text-[12px] font-medium uppercase tracking-[0.04em] leading-none text-[#6B7280]">
               Rofik Godi Centre
             </span>
-            <h1 className="mt-0.5 truncate text-[15px] sm:text-[16px] font-bold tracking-[-0.02em] leading-tight text-[#1C1C1E] transition-colors group-hover:text-[#007AFF]">
+            <h1 className="mt-0.5 truncate text-[16px] sm:text-[17px] font-semibold tracking-[-0.01em] leading-tight text-[#1C1C1E] transition-colors group-hover:text-[#007AFF]">
               {currentUser?.isGuest ? 'Guest Rider' : currentUser?.name?.trim() || 'Rider'}
             </h1>
           </div>
@@ -132,8 +132,8 @@ export const Header: React.FC<HeaderProps> = ({
               title="Store Location"
               className="ios-glass-pill btn-squash-stretch relative flex h-10 w-10 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-full text-[#1C1C1E] transition-colors hover:text-[#007AFF] cursor-pointer"
             >
-              <MapPin className="h-[17px] w-[17px] text-[#FF3B30]" strokeWidth={2.1} aria-hidden="true" />
-              <span className="hidden sm:inline text-[12px] font-semibold">Store Map</span>
+              <MapPin className="h-[17px] w-[17px] text-[#FF3B30]" strokeWidth={2} aria-hidden="true" />
+              <span className="hidden sm:inline text-[14px] font-medium tracking-normal">Store Map</span>
             </button>
           )}
 
@@ -149,7 +149,7 @@ export const Header: React.FC<HeaderProps> = ({
               {notificationCount > 0 && (
                 <span
                   aria-label={`${notificationCount} unread notifications`}
-                  className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[9.5px] font-bold text-white ring-2 ring-white tabular-nums shadow-xs"
+                  className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[10px] font-semibold text-white ring-2 ring-white tabular-nums shadow-xs"
                 >
                   {notificationCount > 9 ? '9+' : notificationCount}
                 </span>
@@ -185,7 +185,7 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
             <CartBadge
               count={cartCount}
-              className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[9.5px] font-bold text-white ring-2 ring-white tabular-nums shadow-xs"
+              className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#FF3B30] px-1 text-[10px] font-semibold text-white ring-2 ring-white tabular-nums shadow-xs"
             />
           </button>
         </div>
@@ -207,14 +207,14 @@ export const Header: React.FC<HeaderProps> = ({
                 hasSearchQuery ? 'pr-20' : 'pr-11'
               } py-2 flex items-center gap-2.5 text-left transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)] cursor-pointer focus-visible:outline-hidden`}
             >
-              <Search className="w-4 h-4 text-[#8E8E93] shrink-0" />
+              <Search className="w-4 h-4 text-[#6B7280] shrink-0" />
               {hasSearchQuery ? (
-                <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-[#1C1C1E]">
+                <span className="min-w-0 flex-1 truncate text-[14px] sm:text-[15px] font-medium leading-[1.45] text-[#1C1C1E]">
                   {searchQuery}
                 </span>
               ) : (
-                <div className="min-w-0 flex-1 flex items-center gap-1.5 text-[13.5px] leading-5">
-                  <span className="text-[#8E8E93] font-normal shrink-0">Search</span>
+                <div className="min-w-0 flex-1 flex items-center gap-1.5 text-[14px] sm:text-[15px] leading-[1.45]">
+                  <span className="text-[#6B7280] font-normal shrink-0">Search</span>
                   <div
                     aria-live="off"
                     className="relative h-5 min-w-0 flex-1 overflow-hidden"
@@ -226,7 +226,7 @@ export const Header: React.FC<HeaderProps> = ({
                         animate={{ y: 0, opacity: 1 }}
                         exit={isReducedMotion ? { opacity: 0 } : { y: -12, opacity: 0 }}
                         transition={{ duration: isReducedMotion ? 0.01 : 0.24, ease: [0.16, 1, 0.3, 1] }}
-                        className="block truncate font-semibold text-[#1C1C1E]"
+                        className="block truncate font-medium text-[#1C1C1E]"
                       >
                         &ldquo;{activePrompt}&rdquo;
                       </motion.span>

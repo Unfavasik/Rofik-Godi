@@ -352,7 +352,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     e.stopPropagation();
                     handleActivateSlideLink();
                   }}
-                  className="banner-cta-shine pointer-events-auto group/cta font-accent shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-4 py-1.5 text-[12px] font-semibold tracking-[-0.01em] text-white shadow-[0_6px_16px_-4px_rgba(0,122,255,0.5)] transition-all active:scale-95 sm:text-[12.5px]"
+                  className="banner-cta-shine pointer-events-auto group/cta font-accent shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-4 py-1.5 text-[14px] font-semibold tracking-normal text-white shadow-[0_6px_16px_-4px_rgba(0,122,255,0.5)] transition-all active:scale-95"
                 >
                   <span>{slide.buttonLabel || 'Shop now'}</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" aria-hidden="true" />
@@ -432,7 +432,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                       initial={{ opacity: 0, x: -4 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.24, delay: 0.04 }}
-                      className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-[#FF3B30]/10 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#FF3B30]"
+                      className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-[#FF3B30]/10 px-2.5 py-0.5 text-[12px] font-medium uppercase tracking-[0.04em] text-[#FF3B30]"
                     >
                       <span className="h-1.5 w-1.5 rounded-full bg-[#FF3B30] animate-pulse" />
                       <span>Limited Offer</span>
@@ -457,7 +457,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                       initial={{ opacity: 0, y: 5 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                      className="font-banner-subtitle mt-0.5 break-words text-[12px] font-normal leading-[1.38] text-[#6E6E73] sm:text-[13px]"
+                      className="font-banner-subtitle mt-0.5 break-words text-[14px] font-normal leading-[1.45] text-[#3C3C43] sm:text-[15px]"
                     >
                       {slide.subtitle}
                     </motion.p>
@@ -474,7 +474,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     e.stopPropagation();
                     handleActivateSlideLink();
                   }}
-                  className="banner-cta-shine group/cta relative font-accent shrink-0 inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-4 py-1.5 text-[12.5px] font-semibold tracking-[-0.01em] text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all active:scale-95 sm:min-h-10 sm:px-5 sm:text-[13px]"
+                  className="banner-cta-shine group/cta relative font-accent shrink-0 inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-4 py-1.5 text-[14px] font-semibold tracking-normal text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all active:scale-95 sm:min-h-10 sm:px-5"
                 >
                   <span>{slide.buttonLabel || 'Shop now'}</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" aria-hidden="true" />
