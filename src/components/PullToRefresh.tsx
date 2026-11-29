@@ -238,7 +238,7 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
       {phase === 'refreshing' && (
         <div
           aria-hidden="true"
-          className="fixed inset-x-0 top-0 z-[91] h-[2.5px] overflow-hidden bg-white/10"
+          className="fixed inset-x-0 top-0 z-[91] h-[2.5px] overflow-hidden bg-black/[0.06]"
         >
           <motion.div
             initial={{ x: '-100%' }}
@@ -248,7 +248,7 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
                 ? { duration: 0.2 }
                 : { repeat: Infinity, duration: 1.05, ease: 'easeInOut' }
             }
-            className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#FF4D58] to-rose-300 shadow-[0_0_10px_rgba(255,77,88,0.85)]"
+            className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#007AFF] to-[#5AC8FA] shadow-[0_0_10px_rgba(0,122,255,0.65)]"
           />
         </div>
       )}
@@ -268,12 +268,12 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
                 ? { type: 'spring', stiffness: 520, damping: 38, mass: 0.5 }
                 : { type: 'spring', stiffness: 380, damping: 30, mass: 0.75 }
             }
-            className={`inline-flex items-center gap-2.5 rounded-full border bg-[#0B0A0C]/88 px-3.5 py-2 text-white backdrop-blur-2xl backdrop-saturate-150 shadow-[0_16px_36px_-10px_rgba(0,0,0,0.68),0_4px_12px_-2px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] ring-1 ring-black/40 ${
+            className={`inline-flex items-center gap-2.5 rounded-full border bg-white/92 px-3.5 py-2 text-[#1C1C1E] backdrop-blur-2xl backdrop-saturate-180 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06)] ${
               phase === 'done'
-                ? 'border-emerald-400/45'
+                ? 'border-[#34C759]/45'
                 : phase === 'ready'
-                  ? 'border-white/35'
-                  : 'border-white/18 border-t-white/30'
+                  ? 'border-[#007AFF]/35'
+                  : 'border-black/[0.08]'
             }`}
           >
             <span className="relative flex h-6 w-6 items-center justify-center">
@@ -287,7 +287,7 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
                   cy="12"
                   r={RING_RADIUS}
                   fill="none"
-                  stroke="rgba(255,255,255,0.16)"
+                  stroke="rgba(60,60,67,0.14)"
                   strokeWidth="2"
                 />
                 <circle
@@ -295,7 +295,7 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
                   cy="12"
                   r={RING_RADIUS}
                   fill="none"
-                  stroke={phase === 'done' ? '#34D399' : phase === 'ready' || phase === 'refreshing' ? '#FF4D58' : '#FFFFFF'}
+                  stroke={phase === 'done' ? '#34C759' : phase === 'ready' || phase === 'refreshing' ? '#007AFF' : '#8E8E93'}
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeDasharray={RING_CIRCUMFERENCE}
@@ -305,16 +305,16 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
               </svg>
 
               {phase === 'done' ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400" strokeWidth={2.75} aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-[#34C759]" strokeWidth={2.75} aria-hidden="true" />
               ) : phase === 'refreshing' ? (
                 <RefreshCw
-                  className={`h-3.5 w-3.5 text-white ${prefersReducedMotion ? '' : 'animate-spin'}`}
+                  className={`h-3.5 w-3.5 text-[#007AFF] ${prefersReducedMotion ? '' : 'animate-spin'}`}
                   strokeWidth={2.4}
                   aria-hidden="true"
                 />
               ) : (
                 <ArrowDown
-                  className="h-3.5 w-3.5 text-white transition-transform duration-200"
+                  className="h-3.5 w-3.5 text-[#1C1C1E] transition-transform duration-200"
                   style={{ transform: `rotate(${phase === 'ready' ? 180 : Math.round(progress * 140)}deg)` }}
                   strokeWidth={2.4}
                   aria-hidden="true"
@@ -322,7 +322,7 @@ export const PullToRefresh: React.FC<PullToRefreshProps> = ({
               )}
             </span>
 
-            <span className="font-accent text-[11.5px] font-bold tracking-[0.01em] text-white/95">
+            <span className="font-accent text-[11.5px] font-semibold tracking-[0.01em] text-[#1C1C1E]">
               {label}
             </span>
           </motion.div>

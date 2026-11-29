@@ -1,12 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowDown,
   ArrowUp,
   Check,
+  CheckCircle2,
   Copy,
+  Eye,
   GripVertical,
   ImagePlus,
   Loader2,
+  Package,
   Pencil,
   Plus,
   Search,
@@ -133,9 +137,9 @@ const Field: React.FC<{
   className?: string;
 }> = ({ label, hint, children, className = '' }) => (
   <label className={`block ${className}`}>
-    <span className="mb-1 block text-[11px] font-bold text-slate-600">{label}</span>
+    <span className="mb-1 block text-[11px] font-semibold text-[#6E6E73]">{label}</span>
     {children}
-    {hint && <span className="mt-1 block text-[10px] text-slate-400">{hint}</span>}
+    {hint && <span className="mt-1 block text-[10.5px] text-[#8E8E93]">{hint}</span>}
   </label>
 );
 const Input = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
@@ -551,14 +555,25 @@ export const AdminProductManager: React.FC<{
         <ProductOrderList products={filtered} saving={savingOrder} onMove={moveProduct} />
       )}
       <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Summary label="Total products" value={products.length.toString()} tone="text-[#1C1C1E]" loading={loadState === 'loading'} />
         <Summary
+          icon={<Package className="h-[18px] w-[18px] stroke-[2]" />}
+          iconBg="bg-[#007AFF]"
+          label="Total products"
+          value={products.length.toString()}
+          tone="text-[#1C1C1E]"
+          loading={loadState === 'loading'}
+        />
+        <Summary
+          icon={<Eye className="h-[18px] w-[18px] stroke-[2]" />}
+          iconBg="bg-[#34C759]"
           label="Visible in store"
           value={products.filter((product) => product.inStock).length.toString()}
           tone="text-[#34C759]"
           loading={loadState === 'loading'}
         />
         <Summary
+          icon={<AlertTriangle className="h-[18px] w-[18px] stroke-[2]" />}
+          iconBg="bg-[#FF9500]"
           label="Low / out of stock"
           value={products.filter((product) => !product.inStock).length.toString()}
           tone="text-[#FF3B30]"
@@ -632,19 +647,19 @@ export const AdminProductManager: React.FC<{
                     <tr key={row}>
                       <td className="px-4 py-2.5">
                         <div className="flex items-center gap-2.5">
-                          <div className="skeleton-shimmer h-9 w-9 rounded-lg bg-slate-200/75" />
+                          <div className="skeleton-shimmer h-9 w-9 rounded-lg bg-black/[0.08]" />
                           <div className="space-y-1.5">
-                            <div className="skeleton-shimmer h-3.5 w-36 rounded-full bg-slate-200/85" />
-                            <div className="skeleton-shimmer h-2.5 w-24 rounded-full bg-slate-200/60" />
+                            <div className="skeleton-shimmer h-3.5 w-36 rounded-full bg-black/[0.08]" />
+                            <div className="skeleton-shimmer h-2.5 w-24 rounded-full bg-[#F2F2F7]" />
                           </div>
                         </div>
                       </td>
-                      <td className="py-2.5"><div className="skeleton-shimmer h-3 w-20 rounded-full bg-slate-200/75" /></td>
-                      <td className="py-2.5"><div className="skeleton-shimmer h-3.5 w-14 rounded-full bg-slate-200/85" /></td>
-                      <td className="py-2.5"><div className="skeleton-shimmer h-3 w-14 rounded-full bg-slate-200/65" /></td>
-                      <td className="py-2.5"><div className="skeleton-shimmer h-5 w-20 rounded-full bg-slate-200/65" /></td>
-                      <td className="py-2.5"><div className="skeleton-shimmer h-5 w-16 rounded-full bg-slate-200/75" /></td>
-                      <td className="py-2.5 pr-4"><div className="skeleton-shimmer ml-auto h-6 w-20 rounded-lg bg-slate-200/65" /></td>
+                      <td className="py-2.5"><div className="skeleton-shimmer h-3 w-20 rounded-full bg-black/[0.08]" /></td>
+                      <td className="py-2.5"><div className="skeleton-shimmer h-3.5 w-14 rounded-full bg-black/[0.08]" /></td>
+                      <td className="py-2.5"><div className="skeleton-shimmer h-3 w-14 rounded-full bg-[#F2F2F7]" /></td>
+                      <td className="py-2.5"><div className="skeleton-shimmer h-5 w-20 rounded-full bg-[#F2F2F7]" /></td>
+                      <td className="py-2.5"><div className="skeleton-shimmer h-5 w-16 rounded-full bg-black/[0.08]" /></td>
+                      <td className="py-2.5 pr-4"><div className="skeleton-shimmer ml-auto h-6 w-20 rounded-lg bg-[#F2F2F7]" /></td>
                     </tr>
                   ))
                 : filtered.map((product) => (
@@ -735,7 +750,7 @@ export const AdminProductManager: React.FC<{
           </table>
         </div>
         {loadState !== 'loading' && filtered.length === 0 && (
-          <div className="py-10 text-center text-xs font-semibold text-slate-400">
+          <div className="py-10 text-center text-xs font-semibold text-[#8E8E93]">
             No products match your filters.
           </div>
         )}
@@ -853,19 +868,33 @@ const ProductOrderList: React.FC<{
   );
 };
 
-const Summary: React.FC<{ label: string; value: string; tone: string; loading?: boolean }> = ({
+const Summary: React.FC<{
+  icon: React.ReactNode;
+  iconBg: string;
+  label: string;
+  value: string;
+  tone: string;
+  loading?: boolean;
+}> = ({
+  icon,
+  iconBg,
   label,
   value,
   tone,
   loading,
 }) => (
-  <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-    <p className="text-[12px] font-medium text-[#6E6E73]">{label}</p>
-    {loading ? (
-      <div className="skeleton-shimmer mt-1.5 h-6 w-14 rounded-lg bg-[#E5E5EA]" />
-    ) : (
-      <p className={`mt-1 text-[24px] font-bold tracking-[-0.02em] tabular-nums ${tone}`}>{value}</p>
-    )}
+  <div className="flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+    <span className={`ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white ${iconBg}`}>
+      {icon}
+    </span>
+    <div className="min-w-0">
+      <p className="text-[12px] font-medium text-[#6E6E73]">{label}</p>
+      {loading ? (
+        <div className="skeleton-shimmer mt-1.5 h-6 w-14 rounded-lg bg-black/[0.08]" />
+      ) : (
+        <p className={`mt-0.5 text-[22px] font-bold tracking-[-0.02em] tabular-nums ${tone}`}>{value}</p>
+      )}
+    </div>
   </div>
 );
 
@@ -899,30 +928,40 @@ const AdminConnectionPanel: React.FC<{ notify: (message: string) => void }> = ({
   };
   if (sessionEmail)
     return (
-      <div className="mb-5 flex flex-col justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs sm:flex-row sm:items-center">
-        <p className="min-w-0 break-words font-bold text-emerald-800">
-          Supabase connected as <span className="break-all">{sessionEmail}</span>
-          <span className="ml-2 block text-[10px] font-semibold text-emerald-600 sm:inline">
-            RLS admin access depends on the admin_users row
+      <div className="mb-4 flex flex-col justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-xs ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:flex-row sm:items-center">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+            <CheckCircle2 className="h-[18px] w-[18px] stroke-[2]" />
           </span>
-        </p>
+          <p className="min-w-0 break-words font-semibold text-[#1C1C1E]">
+            Supabase connected as <span className="break-all text-[#248A3D]">{sessionEmail}</span>
+            <span className="ml-2 block text-[11px] font-normal text-[#6E6E73] sm:inline">
+              RLS admin access depends on the admin_users row
+            </span>
+          </p>
+        </div>
         <button
           onClick={() => client.auth.signOut()}
-          className="min-h-11 shrink-0 self-start rounded-lg border border-emerald-200 bg-white px-3.5 py-2 text-[11px] font-bold text-emerald-700 sm:self-auto"
+          className="min-h-9 shrink-0 self-start rounded-full bg-[#F2F2F7] px-3.5 py-1.5 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#E5E5EA] sm:self-auto"
         >
           Sign out
         </button>
       </div>
     );
   return (
-    <form onSubmit={signIn} className="mb-5 rounded-2xl border border-blue-100 bg-blue-50 p-4">
+    <form onSubmit={signIn} className="mb-4 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
       <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
-        <div className="min-w-0">
-          <p className="text-xs font-black text-blue-900">Connect admin account for shared sync</p>
-          <p className="mt-1 text-[10px] leading-relaxed text-blue-700">
-            Sign in with a Supabase Auth user that has a matching row in{' '}
-            <code>public.admin_users</code>. Without it, the UI stays in local fallback mode.
-          </p>
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+            <ShieldCheck className="h-[18px] w-[18px] stroke-[2]" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-[13px] font-bold text-[#1C1C1E]">Connect admin account for shared sync</p>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-[#6E6E73]">
+              Sign in with a Supabase Auth user that has a matching row in{' '}
+              <code>public.admin_users</code>. Without it, the UI stays in local fallback mode.
+            </p>
+          </div>
         </div>
         <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
           <Input
@@ -931,7 +970,6 @@ const AdminConnectionPanel: React.FC<{ notify: (message: string) => void }> = ({
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="admin@email.com"
-            className="bg-white"
           />
           <Input
             required
@@ -940,11 +978,10 @@ const AdminConnectionPanel: React.FC<{ notify: (message: string) => void }> = ({
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Password"
-            className="bg-white"
           />
           <button
             disabled={busy}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-[12px] bg-[#007AFF] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#0066D6] disabled:opacity-60"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-[12px] bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#0066D6] disabled:opacity-60"
           >
             {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
             {busy ? 'Connecting...' : 'Sign in'}
@@ -1129,13 +1166,13 @@ const ProductEditor: React.FC<{
       aria-labelledby="product-editor-title"
       className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white"
     >
-      <form onSubmit={submit} className="flex h-full min-h-0 flex-col bg-white">
-        <div className="z-10 flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 bg-white px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2.5 sm:px-6 sm:py-3">
+      <form onSubmit={submit} className="flex h-full min-h-0 flex-col bg-[#F2F2F7]">
+        <div className="z-10 flex shrink-0 items-center justify-between gap-3 border-b border-[#E5E5EA] bg-white/90 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2.5 backdrop-blur-xl sm:px-6 sm:py-3">
           <div className="min-w-0">
-            <h3 id="product-editor-title" className="truncate text-base font-black">
+            <h3 id="product-editor-title" className="truncate text-[17px] font-bold tracking-[-0.015em] text-[#1C1C1E]">
               {form.id ? 'Edit product' : 'Add product'}
             </h3>
-            <p className="mt-0.5 text-[11px] text-slate-400">
+            <p className="mt-0.5 text-[11px] text-[#6E6E73]">
               All fields marked with * are required for publishing.
             </p>
           </div>
@@ -1143,7 +1180,7 @@ const ProductEditor: React.FC<{
             type="button"
             onClick={onClose}
             aria-label="Close editor"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-slate-400 hover:bg-slate-100"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F2F2F7] text-[#6E6E73] hover:bg-[#E5E5EA]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -1152,7 +1189,7 @@ const ProductEditor: React.FC<{
           {validationError && (
             <p
               role="alert"
-              className="border-b border-red-100 bg-red-50 px-5 py-2.5 text-xs font-semibold text-red-700"
+              className="border-b border-[#FF3B30]/20 bg-[#FF3B30]/10 px-5 py-2.5 text-xs font-semibold text-[#D70015]"
             >
               {validationError}
             </p>
@@ -1261,7 +1298,7 @@ const ProductEditor: React.FC<{
                           onClick={() =>
                             set('guaranteeValidUntil', addMonthsToIsoDate(new Date(), preset.months))
                           }
-                          className="min-h-8 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-[11px] font-bold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
+                          className="min-h-8 rounded-xl bg-[#F2F2F7] px-2.5 text-[11px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.06] transition hover:bg-[#34C759]/12 hover:text-[#248A3D]"
                         >
                           {preset.label}
                         </button>
@@ -1418,57 +1455,59 @@ const ProductEditor: React.FC<{
               ))}
             </div>
           </div>
-          <div className="min-w-0 space-y-5">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
-              <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="min-w-0 space-y-4">
+            <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <div className="mb-2.5 flex items-center justify-between gap-2">
                 <div>
-                  <p className="text-[11px] font-black text-slate-800">Storefront cover</p>
-                  <p className="mt-0.5 text-[10px] text-slate-500">
+                  <p className="text-[12px] font-bold text-[#1C1C1E]">Storefront cover</p>
+                  <p className="mt-0.5 text-[11px] text-[#6E6E73]">
                     Automatically derived from colour photos
                   </p>
                 </div>
-                <span className="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-700">
+                <span className="rounded-full bg-[#34C759]/12 px-2.5 py-1 text-[10px] font-semibold text-[#248A3D]">
                   Auto from colours
                 </span>
               </div>
               {derived.image ? (
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                <div className="overflow-hidden rounded-2xl bg-[#F2F2F7] ring-1 ring-black/[0.05]">
                   <div className="relative aspect-square">
                     <img
                       src={derived.image}
                       alt="Storefront cover preview"
                       className="h-full w-full object-cover"
                     />
-                    <span className="absolute left-2 top-2 rounded-full bg-slate-900/80 px-2 py-1 text-[9px] font-bold text-white">
+                    <span className="absolute left-2.5 top-2.5 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
                       From {derived.coverColorName}
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="grid aspect-square place-items-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
+                <div className="grid aspect-square place-items-center rounded-2xl bg-[#F2F2F7] p-6 text-center ring-1 ring-black/[0.04]">
                   <div>
-                    <ImagePlus className="mx-auto h-8 w-8 text-slate-300" />
-                    <p className="mt-2 text-xs font-bold text-slate-500">
+                    <span className="ios-icon-tile mx-auto inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white">
+                      <ImagePlus className="h-[18px] w-[18px] stroke-[2]" />
+                    </span>
+                    <p className="mt-2.5 text-xs font-semibold text-[#6E6E73]">
                       Upload at least one image inside a colour above.
                     </p>
                   </div>
                 </div>
               )}
-              <p className="mt-2 text-[10px] text-slate-500">
+              <p className="mt-2 text-[11px] text-[#6E6E73]">
                 {derived.additionalImages.length} additional image
                 {derived.additionalImages.length === 1 ? '' : 's'} in the derived storefront
                 gallery.
               </p>
             </div>
-            <div className="rounded-2xl border border-amber-100 bg-amber-50 p-4 text-[11px] leading-relaxed text-amber-800">
-              <p className="font-black">Product rating</p>
+            <div className="rounded-2xl bg-[#FF9500]/10 p-4 text-[11px] leading-relaxed text-[#9A5B00] ring-1 ring-[#FF9500]/25">
+              <p className="font-bold">Product rating</p>
               <p className="mt-1">
                 Average rating and review count are calculated from published customer reviews and
                 cannot be edited here.
               </p>
             </div>
-            <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4 text-[11px] leading-relaxed text-blue-800">
-              <p className="font-black">Image storage note</p>
+            <div className="rounded-2xl bg-[#007AFF]/10 p-4 text-[11px] leading-relaxed text-[#0055B3] ring-1 ring-[#007AFF]/20">
+              <p className="font-bold">Image storage note</p>
               <p className="mt-1">
                 Every uploaded file is resized and converted to WebP in the browser, then saved to
                 the Supabase product-images bucket. Image URLs remain external URLs and are not
@@ -1478,10 +1517,10 @@ const ProductEditor: React.FC<{
           </div>
           <div className="min-w-0 lg:col-span-2">
             {!form.id && (
-              <div className="rounded-2xl border border-rose-100 bg-rose-50/50 p-4">
+              <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                 <div className="mb-3">
-                  <p className="text-xs font-black text-slate-800">New product announcement</p>
-                  <p className="mt-1 text-[10px] text-slate-500">
+                  <p className="text-[13px] font-bold text-[#1C1C1E]">New product announcement</p>
+                  <p className="mt-1 text-[11px] text-[#6E6E73]">
                     Optional: after the product saves, send its image and shop link to your chosen
                     audience.
                   </p>
@@ -1538,9 +1577,9 @@ const ProductEditor: React.FC<{
             </p>
             <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05]">
               <div className="flex items-start gap-2.5 p-3.5 pb-2.5">
-                <div className="ios-icon-tile flex h-8 w-8 shrink-0 items-center justify-center bg-[#5856D6] text-white">
-                  <Wand2 className="h-4 w-4" />
-                </div>
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white">
+                  <Wand2 className="h-[18px] w-[18px] stroke-[2]" />
+                </span>
                 <div className="min-w-0">
                   <p className="text-[13px] font-bold text-[#1C1C1E] sm:text-sm">Gemini AI autofill</p>
                   <p className="mt-0.5 text-[11px] leading-snug text-[#6E6E73]">
@@ -1564,20 +1603,20 @@ const ProductEditor: React.FC<{
                 </button>
                 <p
                   aria-live="polite"
-                  className={`mt-2.5 text-[11px] leading-relaxed ${imageAssistError ? 'text-rose-700' : 'text-slate-700'}`}
+                  className={`mt-2.5 text-[11px] leading-relaxed ${imageAssistError ? 'text-[#FF3B30]' : 'text-[#1C1C1E]'}`}
                 >
                   {imageAssistMessage ||
                     (derived.image
                       ? 'AI-generated—please check before saving. The suggestions replace the detail fields, and you can edit them anytime.'
                       : 'Upload a product image first to generate suggestions.')}
                 </p>
-                <p className="mt-1 text-[10px] leading-relaxed text-slate-500">
+                <p className="mt-1 text-[10.5px] leading-relaxed text-[#8E8E93]">
                   Only visible details are suggested. Package includes and installation will use the
                   standard defaults: 1 Seat Cover · Easy (DIY).
                 </p>
               </div>
             </div>
-            <label className="block text-xs font-bold text-slate-700">
+            <label className="block text-xs font-semibold text-[#6E6E73]">
               Short subtitle
               <Input
                 autoFocus
@@ -1596,7 +1635,7 @@ const ProductEditor: React.FC<{
                 ['Package Includes', 'packageIncludes'],
               ] as const
             ).map(([label, key]) => (
-              <label key={key} className="block text-xs font-bold text-slate-700">
+              <label key={key} className="block text-xs font-semibold text-[#6E6E73]">
                 {label}
                 <textarea
                   rows={3}
@@ -1611,11 +1650,11 @@ const ProductEditor: React.FC<{
                     }))
                   }
                   placeholder="One item per line"
-                  className="mt-1 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-base font-semibold sm:text-xs"
+                  className="mt-1 w-full resize-y rounded-xl bg-[#F2F2F7] px-3 py-2 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
                 />
               </label>
             ))}
-            <label className="block text-xs font-bold text-slate-700">
+            <label className="block text-xs font-semibold text-[#6E6E73]">
               Installation
               <Input
                 value={detailsDraft.installation}
@@ -1629,7 +1668,7 @@ const ProductEditor: React.FC<{
               <button
                 type="button"
                 onClick={() => setDetailsSheetOpen(false)}
-                className="min-h-9 rounded-xl border border-slate-200 px-3.5 py-1.5 text-xs font-bold"
+                className="min-h-10 rounded-[12px] bg-white px-4 py-1.5 text-xs font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08]"
               >
                 Cancel
               </button>
@@ -1652,44 +1691,44 @@ const ProductEditor: React.FC<{
           onClose={() => setBadgeSheetOpen(false)}
         >
           <div className="space-y-4">
-            <p className="text-[13px] leading-relaxed text-slate-600">
+            <p className="text-[13px] leading-relaxed text-[#6E6E73]">
               Choose an optional badge shown on the product card. Leave the label empty to remove it.
             </p>
 
             <label className="block space-y-1.5">
-              <span className="block text-[13px] font-bold text-slate-800">Badge label</span>
+              <span className="block text-[13px] font-semibold text-[#1C1C1E]">Badge label</span>
               <Input
                 value={badgeDraft.label}
                 onChange={(event) =>
                   setBadgeDraft((current) => ({ ...current, label: event.target.value }))
                 }
                 placeholder="New, Hot, Bestseller"
-                className="min-h-11 bg-white text-[15px] font-semibold text-slate-900 placeholder:text-slate-400"
+                className="min-h-11 bg-white text-[15px] font-semibold text-[#1C1C1E] placeholder:text-[#8E8E93]"
               />
             </label>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span id="badge-colour-label" className="text-[13px] font-bold text-slate-800">
+                <span id="badge-colour-label" className="text-[13px] font-semibold text-[#1C1C1E]">
                   Badge colour
                 </span>
                 {badgeDraft.label.trim() ? (
                   <span
                     data-testid="badge-colour-preview"
-                    className={`inline-flex items-center rounded-md px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-xs ${
+                    className={`inline-flex items-center rounded-md px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-xs ${
                       badgeDraft.color === 'green'
-                        ? 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-700'
+                        ? 'bg-[#34C759]'
                         : badgeDraft.color === 'blue'
-                          ? 'bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600'
+                          ? 'bg-[#007AFF]'
                           : badgeDraft.color === 'orange'
-                            ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-600'
-                            : 'bg-gradient-to-r from-[#B91822] via-[#D9232D] to-[#E11D48]'
+                            ? 'bg-[#FF9500]'
+                            : 'bg-[#FF3B30]'
                     }`}
                   >
                     {badgeDraft.label.trim()}
                   </span>
                 ) : (
-                  <span className="text-[12px] font-medium text-slate-500">No badge active</span>
+                  <span className="text-[12px] font-medium text-[#8E8E93]">No badge active</span>
                 )}
               </div>
               <div
@@ -1702,26 +1741,26 @@ const ProductEditor: React.FC<{
                     {
                       value: 'red',
                       label: 'Red',
-                      dotClass: 'bg-[#D9232D]',
-                      activeClass: 'border-[#D9232D] bg-rose-50 text-[#9F1239] ring-1 ring-[#D9232D]/20',
+                      dotClass: 'bg-[#FF3B30]',
+                      activeClass: 'border-[#FF3B30] bg-[#FF3B30]/10 text-[#D70015] ring-1 ring-[#FF3B30]/20',
                     },
                     {
                       value: 'green',
                       label: 'Green',
-                      dotClass: 'bg-emerald-600',
-                      activeClass: 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-600/20',
+                      dotClass: 'bg-[#34C759]',
+                      activeClass: 'border-[#34C759] bg-[#34C759]/10 text-[#248A3D] ring-1 ring-[#34C759]/20',
                     },
                     {
                       value: 'blue',
                       label: 'Blue',
-                      dotClass: 'bg-blue-600',
-                      activeClass: 'border-blue-600 bg-blue-50 text-blue-900 ring-1 ring-blue-600/20',
+                      dotClass: 'bg-[#007AFF]',
+                      activeClass: 'border-[#007AFF] bg-[#007AFF]/10 text-[#0055B3] ring-1 ring-[#007AFF]/20',
                     },
                     {
                       value: 'orange',
                       label: 'Orange',
-                      dotClass: 'bg-orange-500',
-                      activeClass: 'border-orange-500 bg-orange-50 text-orange-900 ring-1 ring-orange-500/20',
+                      dotClass: 'bg-[#FF9500]',
+                      activeClass: 'border-[#FF9500] bg-[#FF9500]/10 text-[#9A5B00] ring-1 ring-[#FF9500]/20',
                     },
                   ] as const
                 ).map((option) => {
@@ -1736,10 +1775,10 @@ const ProductEditor: React.FC<{
                       onClick={() =>
                         setBadgeDraft((current) => ({ ...current, color: option.value }))
                       }
-                      className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-[13px] font-bold transition active:scale-[0.97] ${
+                      className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-[13px] font-semibold transition active:scale-[0.97] ${
                         selected
                           ? `${option.activeClass} shadow-xs`
-                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                          : 'border-[#E5E5EA] bg-white text-[#1C1C1E] hover:bg-[#F2F2F7]'
                       }`}
                     >
                       <span
@@ -1754,7 +1793,7 @@ const ProductEditor: React.FC<{
             </div>
 
             <div className="space-y-2">
-              <p className="text-[12px] font-bold text-slate-600">Quick badges</p>
+              <p className="text-[12px] font-semibold text-[#6E6E73]">Quick badges</p>
               <div className="flex flex-wrap gap-2">
                 {[
                   'New',

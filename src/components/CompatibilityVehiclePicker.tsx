@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Bike, Check, Loader2, Motorbike, Search, X } from 'lucide-react';
 import { getCachedVehicleModels, loadVehicleModels, type VehicleCatalogModel } from '../lib/supabaseVehicleCatalog';
 import { getBrandInitials, getBrandLogoUrl } from '../lib/brandLogos';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 
 type Props = {
   open: boolean;
@@ -16,7 +15,7 @@ function BrandMark({ brand }: { brand: string }) {
   const url = getBrandLogoUrl(brand);
   if (!url || failed) {
     return (
-      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white text-[8px] font-black text-[#D9232D]">
+      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white text-[8px] font-black text-[#007AFF]">
         {getBrandInitials(brand)}
       </span>
     );
@@ -111,35 +110,34 @@ export function CompatibilityVehiclePicker({ open, selected, onApply, onClose }:
   const selectedNames = Array.from(picked).sort((a, b) => a.localeCompare(b));
 
   return (
-    <div className="ios-glass-canvas fixed inset-0 z-[70] flex w-full max-w-full flex-col overflow-x-hidden text-[#1C1C1E]" role="dialog" aria-modal="true" aria-label="Compatible vehicles picker">
+    <div className="ios-glass-canvas fixed inset-0 z-[70] flex w-full max-w-full flex-col overflow-x-hidden bg-[#F2F2F7] text-[#1C1C1E]" role="dialog" aria-modal="true" aria-label="Compatible vehicles picker">
       <header className="ios-glass-bar relative isolate shrink-0 overflow-hidden px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 text-[#1C1C1E]">
         <div className="relative z-10 flex items-center gap-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#007AFF]/12 text-[#007AFF]"><Bike className="h-5 w-5" /></span>
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white shadow-xs"><Bike className="h-[18px] w-[18px]" strokeWidth={2} /></span>
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-[17px] font-extrabold tracking-tight text-[#1C1C1E]">Compatible vehicles</h2>
             <p className="truncate text-[11px] font-medium text-[#636366]">Choose the bikes this seat cover fits</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close compatible vehicles picker" className="ios-glass-pill grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition hover:bg-white/95 active:scale-95">
+          <button type="button" onClick={onClose} aria-label="Close compatible vehicles picker" className="ios-glass-pill grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition hover:bg-white active:scale-95">
             <X className="h-5 w-5" />
           </button>
         </div>
       </header>
 
-      <div className="relative -mt-px min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-4 pt-4">
-        <VignettePageCurtain className="h-[190px]" />
+      <div className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-4 pt-4">
         <div className="relative z-10">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8E93]" />
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search bike or scooter..."
             aria-label="Search bike or scooter"
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-base sm:text-[13px] font-semibold text-slate-700 outline-none shadow-[0_8px_22px_-12px_rgba(15,23,42,0.2)] transition placeholder:font-normal placeholder:text-slate-400 focus:border-[#D9232D] focus:bg-white focus:ring-2 focus:ring-red-50"
+            className="h-11 w-full rounded-xl border border-[#E5E5EA] bg-white pl-10 pr-3 text-base sm:text-[13px] font-semibold text-[#1C1C1E] outline-none shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition placeholder:font-normal placeholder:text-[#8E8E93] focus:border-[#007AFF] focus:ring-2 focus:ring-[#007AFF]/15"
           />
         </div>
 
-        <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl bg-slate-100 p-1">
+        <div className="ios-segmented-track mt-3 grid grid-cols-3 gap-1">
           {([
             ['all', 'All vehicles', null],
             ['bike', 'Bike', Bike],
@@ -149,7 +147,7 @@ export function CompatibilityVehiclePicker({ open, selected, onApply, onClose }:
               key={value}
               type="button"
               onClick={() => setTab(value)}
-              className={`flex min-h-11 min-w-0 items-center justify-center gap-1 rounded-lg px-1.5 text-[11px] sm:text-[12px] font-extrabold transition ${tab === value ? 'bg-[#D9232D] text-white shadow-sm' : 'text-slate-700 hover:bg-white'}`}
+              className={`flex min-h-10 min-w-0 items-center justify-center gap-1 rounded-[8px] px-1.5 text-[11px] sm:text-[12px] font-semibold transition ${tab === value ? 'ios-segmented-pill-active font-bold' : 'text-[#636366] hover:text-[#1C1C1E]'}`}
             >
               {Icon && <Icon className="h-4 w-4 shrink-0" />}<span className="truncate">{label}</span>
             </button>
@@ -157,51 +155,51 @@ export function CompatibilityVehiclePicker({ open, selected, onApply, onClose }:
         </div>
 
         <div className="mt-4 flex items-center justify-between">
-          <p className="text-[13px] font-extrabold text-slate-900">{picked.size} selected</p>
+          <p className="text-[13px] font-bold text-[#1C1C1E]">{picked.size} selected</p>
           {picked.size > 0 && (
-            <button type="button" onClick={() => setPicked(new Set())} className="text-[12px] font-extrabold text-[#D9232D]">
+            <button type="button" onClick={() => setPicked(new Set())} className="text-[12px] font-semibold text-[#007AFF]">
               Clear all
             </button>
           )}
         </div>
 
         {loading ? (
-          <p className="flex items-center justify-center gap-2 rounded-2xl bg-slate-50 py-12 text-sm text-slate-500">
-            <Loader2 className="h-5 w-5 animate-spin text-[#D9232D]" />Loading vehicle catalog…
+          <p className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-white py-12 text-sm text-[#636366] ring-1 ring-black/[0.05]">
+            <Loader2 className="h-5 w-5 animate-spin text-[#007AFF]" />Loading vehicle catalog…
           </p>
         ) : groups.length === 0 ? (
-          <p className="rounded-2xl bg-slate-50 py-10 text-center text-sm text-slate-500">No vehicles match your search.</p>
+          <p className="mt-2 rounded-2xl bg-white py-10 text-center text-sm text-[#636366] ring-1 ring-black/[0.05]">No vehicles match your search.</p>
         ) : (
           <div className="mt-2 space-y-3">
-            <label className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-white p-3 shadow-sm">
+            <label className="flex items-center justify-between gap-3 rounded-2xl bg-white p-3 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               <span className="flex items-center gap-3">
                 <input
                   type="checkbox"
                   checked={allVisibleSelected}
                   onChange={toggleAllVisible}
                   aria-label="Select all vehicles"
-                  className="h-5 w-5 accent-[#D9232D]"
+                  className="h-5 w-5 accent-[#007AFF]"
                 />
-                <span className="text-[13px] font-extrabold text-slate-900">Select all vehicles</span>
+                <span className="text-[13px] font-bold text-[#1C1C1E]">Select all vehicles</span>
               </span>
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-600">{filtered.length} models</span>
+              <span className="rounded-full bg-[#F2F2F7] px-2.5 py-1 text-[10px] font-semibold text-[#636366]">{filtered.length} models</span>
             </label>
 
             {groups.map((group) => {
               const brandSelected = group.items.filter((model) => picked.has(model.name)).length;
               return (
-                <section key={group.brand} className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
-                  <div className="flex items-center gap-2.5 bg-[#FCEBEB]/70 px-3.5 py-2.5">
+                <section key={group.brand} className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                  <div className="flex items-center gap-2.5 border-b border-[#E5E5EA] bg-[#F2F2F7]/75 px-3.5 py-2.5">
                     <BrandMark brand={group.brand} />
-                    <h3 className="min-w-0 flex-1 truncate text-[14px] font-extrabold text-slate-900">{group.brand}</h3>
-                    <span className="shrink-0 text-[11px] font-semibold text-slate-500">{group.items.length} models</span>
+                    <h3 className="min-w-0 flex-1 truncate text-[14px] font-bold text-[#1C1C1E]">{group.brand}</h3>
+                    <span className="shrink-0 text-[11px] font-medium text-[#636366]">{group.items.length} models</span>
                   </div>
-                  <div className="divide-y divide-slate-50">
+                  <div className="divide-y divide-[#E5E5EA]">
                     {group.items.map((model) => {
                       const checked = picked.has(model.name);
                       return (
-                        <label key={model.id} className="flex min-h-12 cursor-pointer items-center gap-3 px-3.5 py-2.5 transition hover:bg-slate-50">
-                          <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 transition ${checked ? 'border-[#D9232D] bg-[#D9232D] text-white' : 'border-slate-300 bg-white'}`}>
+                        <label key={model.id} className="flex min-h-12 cursor-pointer items-center gap-3 px-3.5 py-2.5 transition hover:bg-[#F2F2F7]/50">
+                          <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 transition ${checked ? 'border-[#007AFF] bg-[#007AFF] text-white' : 'border-[#C7C7CC] bg-white'}`}>
                             {checked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                           </span>
                           <input
@@ -212,7 +210,7 @@ export function CompatibilityVehiclePicker({ open, selected, onApply, onClose }:
                             className="sr-only"
                           />
                           <ModelThumb image={model.image} />
-                          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-slate-800">{model.name}</span>
+                          <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-[#1C1C1E]">{model.name}</span>
                           {brandSelected > 0 && <span className="sr-only">{brandSelected} selected in {group.brand}</span>}
                         </label>
                       );
@@ -223,13 +221,13 @@ export function CompatibilityVehiclePicker({ open, selected, onApply, onClose }:
             })}
 
             {selectedNames.length > 0 && (
-              <div className="flex flex-wrap gap-2 rounded-2xl bg-slate-50 p-3">
+              <div className="flex flex-wrap gap-2 rounded-2xl bg-white p-3 ring-1 ring-black/[0.05]">
                 {selectedNames.map((name) => (
                   <button
                     key={name}
                     type="button"
                     onClick={() => toggleModel(name)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#FCEBEB] px-3 py-1.5 text-[11px] font-extrabold text-[#D9232D] transition hover:bg-red-100"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF]/10 px-3 py-1.5 text-[11px] font-bold text-[#007AFF] transition hover:bg-[#007AFF]/15"
                   >
                     {name}<X className="h-3.5 w-3.5" />
                   </button>
@@ -237,8 +235,8 @@ export function CompatibilityVehiclePicker({ open, selected, onApply, onClose }:
               </div>
             )}
 
-            <p className="flex items-center gap-1.5 px-1 pt-1 text-[11px] font-medium text-slate-400">
-              <span className="grid h-4 w-4 shrink-0 place-items-center rounded-full border border-slate-300 text-[9px] font-black text-slate-400">i</span>
+            <p className="flex items-center gap-1.5 px-1 pt-1 text-[11px] font-medium text-[#6E6E73]">
+              <span className="grid h-4 w-4 shrink-0 place-items-center rounded-full border border-[#C7C7CC] text-[9px] font-bold text-[#6E6E73]">i</span>
               You can select multiple models at once.
             </p>
           </div>
@@ -246,14 +244,14 @@ export function CompatibilityVehiclePicker({ open, selected, onApply, onClose }:
         </div>
       </div>
 
-      <footer className="grid shrink-0 grid-cols-2 gap-2.5 border-t border-slate-100 bg-white px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
-        <button type="button" onClick={onClose} className="min-h-12 rounded-xl border border-slate-200 bg-white text-[13px] font-extrabold text-slate-700 transition hover:bg-slate-50">
+      <footer className="grid shrink-0 grid-cols-2 gap-2.5 border-t border-[#E5E5EA] bg-white/95 backdrop-blur-xl px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+        <button type="button" onClick={onClose} className="min-h-12 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] text-[13px] font-semibold text-[#1C1C1E] transition hover:bg-[#E5E5EA]/70">
           Cancel
         </button>
         <button
           type="button"
           onClick={() => onApply(selectedNames)}
-          className="min-h-12 rounded-xl bg-[#D9232D] text-[13px] font-extrabold text-white shadow-sm transition hover:bg-[#bf1f29]"
+          className="min-h-12 rounded-xl bg-[#007AFF] text-[13px] font-bold text-white shadow-sm transition hover:bg-[#0066D6]"
         >
           Apply {picked.size} {picked.size === 1 ? 'vehicle' : 'vehicles'}
         </button>

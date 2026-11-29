@@ -23,7 +23,6 @@ import type { CustomerOrderRecord, Product } from '../types';
 import type { ProductReviewRecord } from '../lib/supabaseReviews';
 import { downloadOrderInvoice } from '../lib/orderInvoice';
 import { getOrderStatusLabel, isOrderComplete } from '../lib/orderPresentation';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 
 interface MyOrdersViewProps {
   orders: CustomerOrderRecord[];
@@ -100,24 +99,23 @@ export function MyOrdersView({ orders, loading, products, reviews, customerName,
             </div>
             <button type="button" onClick={onClose} aria-label="Close orders" className="ios-glass-pill flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#1C1C1E] transition hover:bg-white/95 active:scale-95"><X className="h-4 w-4" /></button>
           </div>
-          <div className="relative z-10 mt-2.5 grid grid-cols-3 gap-1.5 sm:max-w-[420px] sm:gap-2">
-            <SummaryStat label="Total orders" value={orders.length} icon={<ShoppingBag className="h-3.5 w-3.5" />} />
-            <SummaryStat label="In progress" value={counts['In progress']} icon={<Clock3 className="h-3.5 w-3.5" />} />
-            <SummaryStat label="Completed" value={counts.Completed} icon={<BadgeCheck className="h-3.5 w-3.5" />} />
+          <div className="relative z-10 mt-2.5 grid grid-cols-3 gap-1.5 sm:max-w-[440px] sm:gap-2">
+            <SummaryStat label="Total orders" value={orders.length} tone="bg-[#007AFF]" icon={<ShoppingBag className="h-[18px] w-[18px]" strokeWidth={2} />} />
+            <SummaryStat label="In progress" value={counts['In progress']} tone="bg-[#FF9500]" icon={<Clock3 className="h-[18px] w-[18px]" strokeWidth={2} />} />
+            <SummaryStat label="Completed" value={counts.Completed} tone="bg-[#34C759]" icon={<BadgeCheck className="h-[18px] w-[18px]" strokeWidth={2} />} />
           </div>
         </header>
 
-        <div className="relative -mt-px grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[minmax(280px,0.82fr)_minmax(0,1.3fr)]">
-          <VignettePageCurtain className="h-[190px] sm:h-[220px]" />
-          <section className={`relative z-10 min-h-0 min-w-0 flex-col overflow-x-hidden border-black/[0.06] bg-transparent md:border-r ${selectedOrder ? 'hidden md:flex' : 'flex'}`} aria-label="Order list">
+        <div className="relative grid min-h-0 flex-1 grid-cols-1 bg-[#F2F2F7] md:grid-cols-[minmax(280px,0.82fr)_minmax(0,1.3fr)]">
+          <section className={`relative z-10 min-h-0 min-w-0 flex-col overflow-x-hidden border-[#E5E5EA] bg-transparent md:border-r ${selectedOrder ? 'hidden md:flex' : 'flex'}`} aria-label="Order list">
             <div className="shrink-0 px-3.5 py-2.5 sm:px-4">
-              <label className="flex min-h-10 items-center gap-2 rounded-full border border-black/[0.08] bg-white/80 px-3 text-[#636366] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md focus-within:border-[#007AFF]/45 focus-within:ring-2 focus-within:ring-[#007AFF]/15">
-                <Search className="h-3.5 w-3.5 shrink-0" />
+              <label className="flex min-h-10 items-center gap-2 rounded-full border border-black/[0.08] bg-white px-3 text-[#636366] focus-within:border-[#007AFF] focus-within:ring-2 focus-within:ring-[#007AFF]/20">
+                <Search className="h-3.5 w-3.5 shrink-0 text-[#8E8E93]" />
                 <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find an order or product" className="min-w-0 flex-1 bg-transparent text-base sm:text-xs font-medium text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]" aria-label="Find an order or product" />
-                {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="grid min-h-9 min-w-9 -mr-1.5 place-items-center"><X className="h-3.5 w-3.5" /></button>}
+                {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="grid min-h-9 min-w-9 -mr-1.5 place-items-center text-[#8E8E93] hover:text-[#1C1C1E]"><X className="h-3.5 w-3.5" /></button>}
               </label>
               <div className="no-scrollbar mt-2.5 flex max-w-full gap-1.5 overflow-x-auto" role="tablist" aria-label="Filter orders">
-                {filters.map((name) => <button key={name} type="button" role="tab" aria-selected={filter === name} onClick={() => setFilter(name)} className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold transition ${filter === name ? 'bg-[#007AFF] text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.45)]' : 'ios-glass-pill text-[#1C1C1E] hover:bg-white/95'}`}>{name}<span className={`ml-1.5 ${filter === name ? 'text-white/90' : 'text-[#636366]'}`}>{counts[name]}</span></button>)}
+                {filters.map((name) => <button key={name} type="button" role="tab" aria-selected={filter === name} onClick={() => setFilter(name)} className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold transition ${filter === name ? 'bg-[#007AFF] text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.45)]' : 'bg-white ring-1 ring-black/[0.06] text-[#1C1C1E] hover:bg-white/95'}`}>{name}<span className={`ml-1.5 ${filter === name ? 'text-white/90' : 'text-[#6E6E73]'}`}>{counts[name]}</span></button>)}
               </div>
             </div>
             <div className="no-scrollbar min-h-0 min-w-0 flex-1 space-y-2 overflow-x-hidden overflow-y-auto p-3 sm:p-3.5">
@@ -125,7 +123,7 @@ export function MyOrdersView({ orders, loading, products, reviews, customerName,
                 <OrderCard key={order.id} order={order} products={productById} selected={selectedOrderId === order.id} onSelect={() => setSelectedOrderId(order.id)} />
               ))}
             </div>
-            <div className="hidden shrink-0 items-center gap-2 border-t border-[#e9e7e4] bg-[#fbfaf9] px-4 py-2.5 text-[10px] font-medium text-[#96969b] md:flex"><ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> Securely linked to your account</div>
+            <div className="hidden shrink-0 items-center gap-2 border-t border-[#E5E5EA] bg-white/90 px-4 py-2.5 text-[11px] font-medium text-[#6E6E73] md:flex"><ShieldCheck className="h-3.5 w-3.5 text-[#34C759]" /> Securely linked to your account</div>
           </section>
 
           <section className={`relative z-10 no-scrollbar min-h-0 min-w-0 flex-col overflow-x-hidden overflow-y-auto bg-transparent ${selectedOrder ? 'flex' : 'hidden md:flex'}`} aria-label="Order details">
@@ -137,10 +135,10 @@ export function MyOrdersView({ orders, loading, products, reviews, customerName,
               onBack={() => setSelectedOrderId(null)}
               onReview={onReview}
             /> : <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#c6c3bf] shadow-[0_5px_20px_rgba(25,25,25,0.04)]"><Package className="h-7 w-7" strokeWidth={1.5} /></div>
-              <h3 className="mt-4 text-[16px] font-extrabold tracking-tight text-[#292a2e]">Every order has a story.</h3>
-              <p className="mt-1.5 max-w-[260px] text-[11.5px] leading-5 text-[#8a8b91]">Choose an order to see product details, fitment status and your invoice.</p>
-              <div className="mt-4 flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold text-[#76777e]"><ArrowLeft className="h-3.5 w-3.5" /> Select an order from the list</div>
+              <div className="ios-icon-tile flex h-12 w-12 items-center justify-center rounded-[12px] bg-[#007AFF] text-white shadow-[0_6px_16px_-4px_rgba(0,122,255,0.35)]"><Package className="h-6 w-6" strokeWidth={2} /></div>
+              <h3 className="mt-4 text-[17px] font-semibold tracking-tight text-[#1C1C1E]">Every order has a story.</h3>
+              <p className="mt-1.5 max-w-[260px] text-[12.5px] leading-relaxed text-[#6E6E73]">Choose an order to see product details, fitment status and your invoice.</p>
+              <div className="mt-4 flex items-center gap-2 rounded-full bg-white ring-1 ring-black/[0.06] px-3.5 py-1.5 text-[11.5px] font-medium text-[#636366]"><ArrowLeft className="h-3.5 w-3.5 text-[#007AFF]" /> Select an order from the list</div>
             </div>}
           </section>
         </div>
@@ -149,8 +147,8 @@ export function MyOrdersView({ orders, loading, products, reviews, customerName,
   );
 }
 
-function SummaryStat({ label, value, icon }: { label: string; value: number; icon: ReactNode }) {
-  return <div className="classic-glass min-w-0 overflow-hidden flex items-center gap-2 rounded-2xl px-2.5 py-2 sm:gap-3 sm:px-3.5"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#007AFF]/12 text-[#007AFF]">{icon}</span><span className="min-w-0"><b className="block text-[14px] font-extrabold leading-none text-[#1C1C1E] tabular-nums sm:text-[16px]">{value}</b><span className="mt-1 block truncate text-[9.5px] font-semibold text-[#636366]">{label}</span></span></div>;
+function SummaryStat({ label, value, icon, tone }: { label: string; value: number; icon: ReactNode; tone: string }) {
+  return <div className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] min-w-0 overflow-hidden flex items-center gap-2.5 rounded-2xl px-2.5 py-2 sm:px-3"><span className={`ios-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-white ${tone}`}>{icon}</span><span className="min-w-0"><b className="block text-[14px] font-bold leading-none text-[#1C1C1E] tabular-nums sm:text-[16px]">{value}</b><span className="mt-1 block truncate text-[10px] font-medium text-[#6E6E73]">{label}</span></span></div>;
 }
 
 function OrderCard({ order, products, selected, onSelect }: { order: CustomerOrderRecord; products: Map<string, Product>; selected: boolean; onSelect: () => void }) {
@@ -183,8 +181,8 @@ function OrderCard({ order, products, selected, onSelect }: { order: CustomerOrd
 function ProductThumb({ item, product, size = 'large' }: { item?: CustomerOrderRecord['order_items'][number]; product?: Product; size?: 'small' | 'large' }) {
   const [failed, setFailed] = useState(false);
   const box = size === 'small' ? 'h-9 w-9 rounded-lg' : 'h-10.5 w-10.5 rounded-lg';
-  if (product?.image && !failed) return <span className={`relative block shrink-0 overflow-hidden border-2 border-white bg-[#efeeec] shadow-sm ${box}`}><img src={product.image} alt={product.title} onError={() => setFailed(true)} className="h-full w-full object-cover" loading="lazy" /></span>;
-  return <span className={`flex shrink-0 items-center justify-center border-2 border-white bg-[#efeeec] text-[#aaa8a4] shadow-sm ${box}`} role="img" aria-label={item?.product_name ? `Product image unavailable for ${item.product_name}` : 'Product image unavailable'}>{failed ? <ImageOff className={size === 'small' ? 'h-4 w-4' : 'h-4.5 w-4.5'} /> : <Package className={size === 'small' ? 'h-4 w-4' : 'h-4.5 w-4.5'} strokeWidth={1.5} />}</span>;
+  if (product?.image && !failed) return <span className={`relative block shrink-0 overflow-hidden border-2 border-white bg-[#F2F2F7] shadow-sm ${box}`}><img src={product.image} alt={product.title} onError={() => setFailed(true)} className="h-full w-full object-cover" loading="lazy" /></span>;
+  return <span className={`flex shrink-0 items-center justify-center border-2 border-white bg-[#F2F2F7] text-[#8E8E93] shadow-sm ${box}`} role="img" aria-label={item?.product_name ? `Product image unavailable for ${item.product_name}` : 'Product image unavailable'}>{failed ? <ImageOff className={size === 'small' ? 'h-4 w-4' : 'h-4.5 w-4.5'} /> : <Package className={size === 'small' ? 'h-4 w-4' : 'h-4.5 w-4.5'} strokeWidth={1.5} />}</span>;
 }
 
 function OrderDetails({ order, products, reviews, customerName, onBack, onReview }: {
@@ -199,10 +197,10 @@ function OrderDetails({ order, products, reviews, customerName, onBack, onReview
   const complete = isComplete(order.status);
   const currentStep = statusIndex[order.status] ?? 0;
   return <motion.div key={order.id} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} className="flex min-h-full flex-col">
-    <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#e9e7e4] bg-[#f7f6f4]/95 px-3 py-1.5 backdrop-blur sm:px-4 sm:py-2">
-      <button type="button" onClick={onBack} className="inline-flex min-h-8.5 items-center gap-1 rounded-full px-2 py-1 text-[11px] font-bold text-[#777980] hover:bg-white md:hidden"><ArrowLeft className="h-3.5 w-3.5" />All orders</button>
-      <span className="hidden text-[10px] font-bold uppercase tracking-[0.17em] text-[#a0a0a5] md:inline">Order details</span>
-      <span className="ml-auto font-mono text-[10px] font-bold text-[#85868d]">#{order.order_number}</span>
+    <div className="ios-glass-bar sticky top-0 z-10 flex items-center justify-between px-3 py-1.5 sm:px-4 sm:py-2">
+      <button type="button" onClick={onBack} className="inline-flex min-h-8.5 items-center gap-1 rounded-full px-2 py-1 text-[13px] font-medium text-[#007AFF] hover:bg-black/[0.04] md:hidden"><ArrowLeft className="h-4 w-4" />All orders</button>
+      <span className="hidden text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8E8E93] md:inline">Order details</span>
+      <span className="ml-auto font-mono text-[11px] font-semibold text-[#6E6E73]">#{order.order_number}</span>
     </div>
     <div className="mx-auto w-full max-w-[560px] space-y-2.5 p-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:space-y-3 sm:p-4 sm:pb-6">
       <section className="relative overflow-hidden rounded-2xl bg-white p-4 text-[#1C1C1E] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
@@ -249,8 +247,8 @@ function OrderDetails({ order, products, reviews, customerName, onBack, onReview
       </section>
 
       <section className="grid gap-2.5 sm:grid-cols-2">
-        <InfoCard icon={<MapPin className="h-3.5 w-3.5" />} label="Pickup details" title={order.pickup_store || 'Workshop pickup'} detail={order.vehicle_model ? `Fitment for ${order.vehicle_model}` : 'Bring your vehicle for a perfect fit.'} />
-        <InfoCard icon={<ShieldCheck className="h-3.5 w-3.5" />} label="Order placed by" title={customerName || order.customer_name || 'Customer'} detail={`${order.customer_phone || 'Phone not provided'} · ${order.payment_method.replaceAll('_', ' ').toLowerCase()}`} />
+        <InfoCard icon={<MapPin className="h-[18px] w-[18px]" strokeWidth={2} />} tone="bg-[#FF3B30]" label="Pickup details" title={order.pickup_store || 'Workshop pickup'} detail={order.vehicle_model ? `Fitment for ${order.vehicle_model}` : 'Bring your vehicle for a perfect fit.'} />
+        <InfoCard icon={<ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} />} tone="bg-[#34C759]" label="Order placed by" title={customerName || order.customer_name || 'Customer'} detail={`${order.customer_phone || 'Phone not provided'} · ${order.payment_method.replaceAll('_', ' ').toLowerCase()}`} />
       </section>
       {complete && <div className="flex items-center justify-between gap-2.5 rounded-2xl ring-1 ring-black/[0.05] bg-white px-4 py-3"><p className="text-[12.5px] font-normal text-[#6E6E73]">Love the fit? Leave a quick product review.</p><button type="button" onClick={() => {
         const item = order.order_items.find((row) => row.product_id);
@@ -273,8 +271,8 @@ function PriceRow({ label, amount, highlight = false }: { label: string; amount:
   return <div className="flex items-center justify-between py-1"><span className="text-[12px] font-normal text-[#6E6E73]">{label}</span><span className={`text-[12px] font-semibold tabular-nums ${highlight ? 'text-[#34C759]' : 'text-[#1C1C1E]'}`}>{highlight ? `−${formatMoney(Math.abs(amount))}` : formatMoney(amount)}</span></div>;
 }
 
-function InfoCard({ icon, label, title, detail }: { icon: ReactNode; label: string; title: string; detail: string }) {
-  return <div className="min-w-0 rounded-2xl ring-1 ring-black/[0.05] bg-white p-3.5"><div className="flex items-center gap-1.5 text-[#6E6E73]"><span className="text-[#007AFF]">{icon}</span><span className="text-[10.5px] font-medium uppercase tracking-[0.04em]">{label}</span></div><p className="mt-1 truncate text-[13.5px] font-semibold text-[#1C1C1E]">{title}</p><p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[#6E6E73]">{detail}</p></div>;
+function InfoCard({ icon, label, title, detail, tone = 'bg-[#007AFF]' }: { icon: ReactNode; label: string; title: string; detail: string; tone?: string }) {
+  return <div className="min-w-0 rounded-2xl ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] bg-white p-3.5"><div className="flex items-center gap-2.5"><span className={`ios-icon-tile h-8 w-8 rounded-[8px] text-white shrink-0 ${tone}`}>{icon}</span><div className="min-w-0"><span className="block text-[10.5px] font-medium uppercase tracking-[0.04em] text-[#8E8E93]">{label}</span><p className="truncate text-[14px] font-semibold text-[#1C1C1E]">{title}</p></div></div><p className="mt-2 line-clamp-2 text-[12px] leading-relaxed text-[#6E6E73]">{detail}</p></div>;
 }
 
 function LoadingOrders() {
@@ -284,28 +282,28 @@ function LoadingOrders() {
       {[0, 1, 2].map((key) => (
         <div
           key={key}
-          className="overflow-hidden rounded-2xl border border-[#eceae7] bg-white p-3 sm:p-3.5 space-y-2.5"
+          className="overflow-hidden rounded-2xl ring-1 ring-black/[0.05] bg-white p-3 sm:p-3.5 space-y-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
         >
           <div className="flex items-start gap-2.5">
             <div className="flex shrink-0 -space-x-2">
-              <div className="skeleton-shimmer h-9 w-9 rounded-lg border-2 border-white bg-[#eceae7]" />
-              <div className="skeleton-shimmer h-9 w-9 rounded-lg border-2 border-white bg-[#e4e1dd]" />
+              <div className="skeleton-shimmer h-9 w-9 rounded-lg border-2 border-white bg-black/[0.08]" />
+              <div className="skeleton-shimmer h-9 w-9 rounded-lg border-2 border-white bg-black/[0.06]" />
             </div>
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <div className="skeleton-shimmer h-3 w-20 rounded bg-[#eceae7]" />
-                <div className="skeleton-shimmer h-4 w-18 rounded-full bg-[#f4ece6]" />
+                <div className="skeleton-shimmer h-3 w-20 rounded bg-black/[0.08]" />
+                <div className="skeleton-shimmer h-4 w-18 rounded-full bg-black/[0.06]" />
               </div>
-              <div className="skeleton-shimmer h-3.5 w-40 max-w-full rounded bg-[#e8e5e1]" />
-              <div className="skeleton-shimmer h-2.5 w-28 rounded bg-[#f0eeeb]" />
+              <div className="skeleton-shimmer h-3.5 w-40 max-w-full rounded bg-black/[0.08]" />
+              <div className="skeleton-shimmer h-2.5 w-28 rounded bg-black/[0.05]" />
             </div>
           </div>
-          <div className="flex items-center justify-between border-t border-[#f0efed] pt-2">
+          <div className="flex items-center justify-between border-t border-[#E5E5EA] pt-2">
             <div className="space-y-1">
-              <div className="skeleton-shimmer h-2 w-14 rounded bg-[#f0eeeb]" />
-              <div className="skeleton-shimmer h-3.5 w-16 rounded bg-[#e6e3df]" />
+              <div className="skeleton-shimmer h-2 w-14 rounded bg-black/[0.05]" />
+              <div className="skeleton-shimmer h-3.5 w-16 rounded bg-black/[0.08]" />
             </div>
-            <div className="skeleton-shimmer h-3.5 w-16 rounded bg-[#f0eeeb]" />
+            <div className="skeleton-shimmer h-3.5 w-16 rounded bg-black/[0.05]" />
           </div>
         </div>
       ))}

@@ -228,8 +228,8 @@ export const CustomerSupportRequestForm: React.FC<{
     return (
       <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         <div className="flex items-start gap-3.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#FF9500] text-white shadow-2xs">
-            <LockKeyhole className="h-5 w-5" />
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#FF9500] text-white shadow-2xs">
+            <LockKeyhole className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
             <h4 className="text-[16px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">
@@ -258,8 +258,8 @@ export const CustomerSupportRequestForm: React.FC<{
         role="status"
       >
         <div className="flex items-start gap-3.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#34C759] text-white shadow-2xs">
-            <Check className="h-5 w-5 stroke-[2.5]" />
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#34C759] text-white shadow-2xs">
+            <Check className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
             <h4 className="text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">Request received</h4>
@@ -394,8 +394,8 @@ export const CustomerSupportRequestForm: React.FC<{
         <div className="space-y-2.5 p-4 sm:px-5">
           <div className="flex items-center justify-between gap-2">
             <label htmlFor="support-order-select" className="flex items-center gap-2.5 text-[14px] font-semibold text-[#1C1C1E]">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[#FF9500] text-white">
-                <Package className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white shadow-2xs">
+                <Package className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
               </span>
               <span>{compact ? 'Order ID' : 'Link an order'}</span>
               <span className="font-normal text-[#6E6E73]">(optional)</span>
@@ -417,7 +417,7 @@ export const CustomerSupportRequestForm: React.FC<{
               aria-busy="true"
               className="space-y-1.5"
             >
-              <div className="skeleton-shimmer h-11 w-full rounded-xl bg-[#E5E5EA]/70" />
+              <div className="skeleton-shimmer h-11 w-full rounded-xl bg-black/[0.08]" />
             </div>
           ) : null}
 
@@ -544,9 +544,11 @@ export const CustomerSupportRequestForm: React.FC<{
                   {files.map((file, index) => (
                     <li
                       key={`${file.name}-${index}`}
-                      className="flex items-center gap-2.5 rounded-xl bg-[#F2F2F7]/80 px-3 py-2 text-[13px] font-medium text-[#1C1C1E]"
+                      className="flex items-center gap-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] font-medium text-[#1C1C1E]"
                     >
-                      <FileText className="h-4 w-4 shrink-0 text-[#007AFF]" />
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                        <FileText className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                      </span>
                       <span className="min-w-0 flex-1 truncate">{file.name}</span>
                       <button
                         type="button"
@@ -567,8 +569,10 @@ export const CustomerSupportRequestForm: React.FC<{
         {/* Submit & Privacy Footer */}
         <div className="space-y-3 p-4 sm:px-5">
           {compact && (
-            <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-[#6E6E73]">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#34C759]" aria-hidden="true" />
+            <p className="flex items-center gap-2.5 text-[12.5px] leading-relaxed text-[#6E6E73]">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+                <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+              </span>
               <span>Private message. Please don’t include payment details. / ব্যক্তিগত তথ্য বা কার্ডের বিবরণ দেবেন না।</span>
             </p>
           )}
@@ -642,8 +646,8 @@ function CompactSupportAttachments({
   return (
     <div className="space-y-2.5">
       <div className="flex items-center gap-2.5">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[#34C759] text-white">
-          <ImagePlus className="h-3.5 w-3.5" />
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white shadow-2xs">
+          <ImagePlus className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
         </span>
         <div>
           <p className="text-[14px] font-semibold text-[#1C1C1E]">

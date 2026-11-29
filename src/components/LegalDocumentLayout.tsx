@@ -18,7 +18,6 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { WORKSHOP_INFO } from '../data/products';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 
 export interface LegalClauseItem {
   label: string;
@@ -286,7 +285,7 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
   return (
     <div
       ref={rootRef}
-      className="ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden text-[#1C1C1E] select-text font-sans"
+      className="ios-glass-canvas bg-[#F2F2F7] min-h-dvh w-full max-w-full overflow-x-hidden text-[#1C1C1E] select-text font-sans"
     >
       {/* Persistent Sticky Apple iOS Classic Glass Top Header + Quick Jump Menu */}
       <header className="sticky top-0 z-30">
@@ -297,7 +296,7 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
                 type="button"
                 onClick={onBack}
                 aria-label="Go back"
-                className="ios-glass-pill flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#1C1C1E] transition-all hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/35 active:scale-95"
+                className="ios-glass-pill flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#007AFF] transition-all hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/35 active:scale-95"
               >
                 <ArrowLeft className="h-4.5 w-4.5 stroke-[2.2]" />
               </button>
@@ -335,13 +334,15 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
         </div>
 
         {/* Persistent Quick Jump Bar */}
-        <div className="border-b border-black/[0.06] bg-white/75 backdrop-blur-xl">
+        <div className="border-b border-black/[0.06] bg-white/80 backdrop-blur-xl">
           <nav
             aria-label="Quick Jump navigation"
             className="mx-auto flex max-w-3xl items-center gap-1.5 overflow-x-auto no-scrollbar px-4 py-2 sm:px-6"
           >
-            <span className="inline-flex shrink-0 items-center gap-1.5 pr-1.5 text-[11px] font-bold text-slate-500 whitespace-nowrap">
-              <Compass className="h-3.5 w-3.5 text-[#D9232D]" />
+            <span className="inline-flex shrink-0 items-center gap-1.5 pr-1.5 text-[11px] font-bold text-[#636366] whitespace-nowrap">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[#007AFF] text-white shadow-xs">
+                <Compass className="h-3.5 w-3.5" strokeWidth={2} />
+              </span>
               <span>Quick Jump</span>
             </span>
 
@@ -356,10 +357,10 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
                   type="button"
                   onClick={() => handleQuickJump(section.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`inline-flex min-h-8.5 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[11.5px] font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] whitespace-nowrap ${
+                  className={`inline-flex min-h-8.5 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[11.5px] font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#D9232D] text-white shadow-[0_6px_14px_-6px_rgba(217,35,45,0.65)]'
-                      : 'border border-slate-200/80 bg-white/95 text-slate-700 hover:border-rose-200 hover:text-[#D9232D]'
+                      ? 'bg-[#007AFF] text-white shadow-[0_6px_14px_-6px_rgba(0,122,255,0.5)]'
+                      : 'border border-[#E5E5EA] bg-white text-[#1C1C1E] hover:border-[#007AFF]/40 hover:text-[#007AFF]'
                   }`}
                 >
                   <span className="tabular-nums opacity-80">{section.number}</span>
@@ -371,22 +372,21 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
         </div>
 
         {/* Hairline Scroll Reading Progress Bar */}
-        <div className="h-[2px] w-full bg-slate-100/90 overflow-hidden" aria-hidden="true">
+        <div className="h-[2px] w-full bg-black/[0.05] overflow-hidden" aria-hidden="true">
           <div
-            className="h-full origin-left bg-gradient-to-r from-[#D9232D] via-[#E11D48] to-[#F43F5E] transition-transform duration-150 ease-out will-change-transform"
+            className="h-full origin-left bg-gradient-to-r from-[#007AFF] via-[#5AC8FA] to-[#34C759] transition-transform duration-150 ease-out will-change-transform"
             style={{ transform: `scaleX(${readingProgress})` }}
           />
         </div>
       </header>
 
-      <div className="relative -mt-px">
-        <VignettePageCurtain className="h-[190px] sm:h-[220px]" />
+      <div className="relative">
         <main className="relative z-10 mx-auto max-w-3xl space-y-4 px-4 pb-[max(4.5rem,env(safe-area-inset-bottom))] pt-4 sm:px-6 sm:pt-5">
         {/* Editorial Hero Summary Card */}
-        <section className="rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-5">
+        <section className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] font-semibold text-slate-500 tabular-nums">
-              <span className="font-bold text-[#D9232D]">{WORKSHOP_INFO.name}</span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] font-semibold text-[#636366] tabular-nums">
+              <span className="font-bold text-[#007AFF]">{WORKSHOP_INFO.name}</span>
               <span aria-hidden="true">·</span>
               <span>Updated {lastUpdated}</span>
               <span aria-hidden="true">·</span>
@@ -397,27 +397,29 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
               <span>{estimatedMinutes} min read</span>
             </div>
 
-            <h2 className="max-w-2xl text-[19px] font-black leading-[1.25] tracking-tight text-slate-950 [text-wrap:balance] sm:text-[22px]">
+            <h2 className="max-w-2xl text-[19px] font-black leading-[1.25] tracking-tight text-[#1C1C1E] [text-wrap:balance] sm:text-[22px]">
               {heroTitle}
             </h2>
-            <p className="max-w-2xl text-[13px] leading-relaxed text-slate-600 sm:text-[13.5px]">
+            <p className="max-w-2xl text-[13px] leading-relaxed text-[#636366] sm:text-[13.5px]">
               {heroDescription}
             </p>
           </div>
 
-          <div className="relative mt-4 grid grid-cols-1 gap-3 border-t border-slate-200/70 pt-4 sm:grid-cols-3 sm:gap-4">
-            {highlights.map((item) => {
+          <div className="relative mt-4 grid grid-cols-1 gap-3 border-t border-[#E5E5EA] pt-4 sm:grid-cols-3 sm:gap-4">
+            {highlights.map((item, idx) => {
               const Icon = item.icon;
+              const squircleBg =
+                idx % 3 === 0 ? 'bg-[#007AFF]' : idx % 3 === 1 ? 'bg-[#34C759]' : 'bg-[#5856D6]';
               return (
                 <div key={item.title} className="flex items-start gap-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-50/90 text-[#D9232D] ring-1 ring-inset ring-rose-100">
-                    <Icon className="h-4 w-4" />
+                  <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white shadow-xs ${squircleBg}`}>
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[12.5px] font-extrabold leading-snug text-slate-900">
+                    <p className="text-[12.5px] font-extrabold leading-snug text-[#1C1C1E]">
                       {item.title}
                     </p>
-                    <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-500">
+                    <p className="mt-0.5 text-[11.5px] leading-relaxed text-[#636366]">
                       {item.description}
                     </p>
                   </div>
@@ -430,25 +432,25 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
         {/* Search, Count & Expand All Controls */}
         <section
           aria-label="Document search and reading controls"
-          className="rounded-2xl border border-slate-200/80 bg-white/92 p-3 shadow-[0_8px_22px_-18px_rgba(15,23,42,0.14)] backdrop-blur-md sm:p-3.5"
+          className="rounded-2xl bg-white p-3 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-3.5"
         >
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8E93]" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
-                className="min-h-10.5 w-full rounded-xl border border-slate-200/90 bg-slate-50/75 pl-10 pr-10 text-base sm:text-[13px] font-medium text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#D9232D] focus:bg-white focus:ring-2 focus:ring-rose-100"
+                className="min-h-10.5 w-full rounded-xl border border-[#E5E5EA] bg-[#F2F2F7]/75 pl-10 pr-10 text-base sm:text-[13px] font-medium text-[#1C1C1E] outline-none transition placeholder:text-[#8E8E93] focus:border-[#007AFF] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/15"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/60 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D]"
+                  className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#636366] hover:bg-black/[0.05] hover:text-[#1C1C1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -456,14 +458,14 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
             </div>
 
             <div className="flex items-center justify-between gap-3 sm:justify-end">
-              <span className="text-[11.5px] font-semibold text-slate-500 tabular-nums whitespace-nowrap">
+              <span className="text-[11.5px] font-semibold text-[#636366] tabular-nums whitespace-nowrap">
                 Showing {filteredSections.length} of {sections.length}
               </span>
               <button
                 type="button"
                 onClick={handleToggleAll}
                 disabled={filteredSections.length === 0}
-                className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-3.5 text-[12px] font-extrabold text-slate-800 transition-colors hover:border-rose-200 hover:bg-rose-50/60 hover:text-[#D9232D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap"
+                className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl border border-[#E5E5EA] bg-white px-3.5 text-[12px] font-bold text-[#1C1C1E] transition-colors hover:border-[#007AFF]/40 hover:bg-[#007AFF]/[0.06] hover:text-[#007AFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap"
               >
                 {allVisibleExpanded ? 'Collapse all' : 'Expand all'}
               </button>
@@ -473,35 +475,44 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
 
         {/* Clause Sections List */}
         {filteredSections.length === 0 ? (
-          <section className="rounded-2xl border border-slate-200/80 bg-white/95 px-5 py-9 text-center shadow-[0_8px_22px_-18px_rgba(15,23,42,0.12)]">
-            <p className="text-[14px] font-extrabold text-slate-900">
+          <section className="rounded-2xl bg-white px-5 py-9 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <p className="text-[14px] font-extrabold text-[#1C1C1E]">
               No clauses matched "{searchQuery.trim()}"
             </p>
-            <p className="mt-1 text-[12px] text-slate-500">
+            <p className="mt-1 text-[12px] text-[#636366]">
               Try a different keyword like payment, pickup, embroidery, deletion, or notification.
             </p>
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="mt-4 inline-flex min-h-10 items-center justify-center rounded-xl bg-[#D9232D] px-4 text-[12px] font-extrabold text-white transition-colors hover:bg-[#B91822] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D]"
+              className="mt-4 inline-flex min-h-10 items-center justify-center rounded-xl bg-[#007AFF] px-4 text-[12px] font-bold text-white transition-colors hover:bg-[#0066D6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]"
             >
               Reset search
             </button>
           </section>
         ) : (
           <div className="space-y-2.5">
-            {filteredSections.map((section) => {
+            {filteredSections.map((section, sectionIdx) => {
               const Icon = section.icon;
               const isExpanded = Boolean(normalizedQuery) || expandedIds.includes(section.id);
+              const sectionBadgeColors = [
+                'bg-[#007AFF]',
+                'bg-[#5856D6]',
+                'bg-[#34C759]',
+                'bg-[#FF9500]',
+                'bg-[#30B0C7]',
+                'bg-[#AF52DE]',
+              ];
+              const badgeColor = sectionBadgeColors[sectionIdx % sectionBadgeColors.length];
 
               return (
                 <article
                   key={section.id}
                   id={`legal-section-${section.id}`}
-                  className={`scroll-mt-32 overflow-hidden rounded-2xl border bg-white/95 backdrop-blur-sm transition-colors ${
+                  className={`scroll-mt-32 overflow-hidden rounded-2xl bg-white transition-all ${
                     isExpanded
-                      ? 'border-rose-200/90 shadow-[0_10px_26px_-18px_rgba(217,35,45,0.18)]'
-                      : 'border-slate-200/80 shadow-[0_4px_14px_-12px_rgba(15,23,42,0.1)] hover:border-slate-300/90'
+                      ? 'ring-1 ring-[#007AFF]/35 shadow-[0_8px_22px_-16px_rgba(0,122,255,0.2)]'
+                      : 'ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:ring-black/[0.1]'
                   }`}
                 >
                   <button
@@ -509,37 +520,35 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
                     onClick={() => toggleSection(section.id)}
                     aria-expanded={isExpanded}
                     aria-controls={`legal-panel-${section.id}`}
-                    className="flex min-h-14 w-full items-start justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-slate-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D9232D] sm:px-5"
+                    className="flex min-h-14 w-full items-start justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#F2F2F7]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#007AFF] sm:px-5"
                   >
                     <div className="flex min-w-0 items-start gap-3">
                       <span
-                        className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                          isExpanded
-                            ? 'bg-[#D9232D] text-white shadow-[0_6px_14px_-6px_rgba(217,35,45,0.6)]'
-                            : 'bg-rose-50 text-[#D9232D] ring-1 ring-inset ring-rose-100'
+                        className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white shadow-xs transition-colors ${
+                          isExpanded ? 'bg-[#007AFF]' : badgeColor
                         }`}
                       >
-                        <Icon className="h-4 w-4" />
+                        <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
                       </span>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-baseline gap-x-1.5">
-                          <span className="text-[12px] font-black text-[#D9232D] tabular-nums">
+                          <span className="text-[12px] font-black text-[#007AFF] tabular-nums">
                             {section.number}.
                           </span>
-                          <h3 className="text-[14px] font-extrabold leading-snug text-slate-950 sm:text-[15px]">
+                          <h3 className="text-[14px] font-extrabold leading-snug text-[#1C1C1E] sm:text-[15px]">
                             {section.title}
                           </h3>
                         </div>
-                        <p className="mt-1 text-[12px] leading-relaxed text-slate-500 sm:text-[12.5px]">
+                        <p className="mt-1 text-[12px] leading-relaxed text-[#636366] sm:text-[12.5px]">
                           {section.summary}
                         </p>
                       </div>
                     </div>
 
-                    <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400">
+                    <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#C7C7CC]">
                       <ChevronDown
                         className={`h-4 w-4 transition-transform duration-200 ${
-                          isExpanded ? 'rotate-180 text-[#D9232D]' : ''
+                          isExpanded ? 'rotate-180 text-[#007AFF]' : ''
                         }`}
                       />
                     </span>
@@ -553,14 +562,14 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
                         animate={{ opacity: 1 }}
                         exit={shouldReduceMotion ? undefined : { opacity: 0 }}
                         transition={{ duration: 0.16 }}
-                        className="divide-y divide-slate-100 border-t border-slate-100 bg-slate-50/45 px-4 py-2 sm:px-5"
+                        className="divide-y divide-[#E5E5EA] border-t border-[#E5E5EA] bg-[#F2F2F7]/50 px-4 py-2 sm:px-5"
                       >
                         {section.details.map((item) => (
                           <div key={item.label} className="py-3 first:pt-2 last:pb-2">
-                            <h4 className="text-[12.5px] font-extrabold text-slate-900 sm:text-[13px]">
+                            <h4 className="text-[12.5px] font-bold text-[#1C1C1E] sm:text-[13px]">
                               {item.label}
                             </h4>
-                            <p className="mt-1 text-[12.5px] leading-[1.65] text-slate-600 sm:text-[13px]">
+                            <p className="mt-1 text-[12.5px] leading-[1.65] text-[#636366] sm:text-[13px]">
                               {item.text}
                             </p>
                           </div>
@@ -577,20 +586,22 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
         {/* Workshop & Grievance Officer Contact Block */}
         <section
           aria-label="Workshop and grievance contact details"
-          className="rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-[0_8px_24px_-18px_rgba(15,23,42,0.14)] backdrop-blur-md sm:p-5"
+          className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5"
         >
           <div className="flex flex-col gap-3.5 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-[#D9232D]" />
-                <h3 className="text-[14px] font-extrabold text-slate-950 sm:text-[15px]">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF3B30] text-white shadow-xs">
+                  <MapPin className="h-[18px] w-[18px]" strokeWidth={2} />
+                </span>
+                <h3 className="text-[14px] font-extrabold text-[#1C1C1E] sm:text-[15px]">
                   {WORKSHOP_INFO.name} · Workshop &amp; Grievance Contact
                 </h3>
               </div>
-              <p className="text-[12.5px] leading-relaxed text-slate-600">
+              <p className="text-[12.5px] leading-relaxed text-[#636366]">
                 {WORKSHOP_INFO.address}
               </p>
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] font-medium text-slate-500 tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] font-medium text-[#6E6E73] tabular-nums">
                 <span>{WORKSHOP_INFO.workingHours}</span>
                 <span aria-hidden="true">·</span>
                 <span>{WORKSHOP_INFO.phone}</span>
@@ -603,7 +614,7 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
               <button
                 type="button"
                 onClick={onOpenStoreInfo}
-                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-xl border border-rose-200 bg-rose-50/75 px-3.5 text-[11.5px] font-extrabold text-[#D9232D] transition-colors hover:bg-rose-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] whitespace-nowrap"
+                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-xl bg-[#007AFF]/10 px-3.5 text-[11.5px] font-bold text-[#007AFF] transition-colors hover:bg-[#007AFF]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] whitespace-nowrap"
               >
                 <span>View Store Map &amp; Hours</span>
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -611,26 +622,30 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
             )}
           </div>
 
-          <div className="mt-3.5 flex flex-wrap gap-2 border-t border-slate-100 pt-3.5">
+          <div className="mt-3.5 flex flex-wrap gap-2 border-t border-[#E5E5EA] pt-3.5">
             <a
               href={formatTelHref(WORKSHOP_INFO.phone)}
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12px] font-bold text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] whitespace-nowrap"
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#E5E5EA] bg-white px-3 text-[12px] font-semibold text-[#1C1C1E] transition-colors hover:bg-[#F2F2F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] whitespace-nowrap"
             >
-              <Phone className="h-3.5 w-3.5 text-[#D9232D]" />
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[#007AFF] text-white">
+                <Phone className="h-3.5 w-3.5" strokeWidth={2} />
+              </span>
               <span>Call {WORKSHOP_INFO.phone}</span>
             </a>
 
             <button
               type="button"
               onClick={() => void handleCopyEmail()}
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12px] font-bold text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] whitespace-nowrap"
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#E5E5EA] bg-white px-3 text-[12px] font-semibold text-[#1C1C1E] transition-colors hover:bg-[#F2F2F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] whitespace-nowrap"
             >
-              <Mail className="h-3.5 w-3.5 text-slate-600" />
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[#5856D6] text-white">
+                <Mail className="h-3.5 w-3.5" strokeWidth={2} />
+              </span>
               <span>{WORKSHOP_INFO.email}</span>
               {copiedEmail ? (
-                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                <Check className="h-3.5 w-3.5 text-[#34C759]" />
               ) : (
-                <Copy className="h-3.5 w-3.5 text-slate-400" />
+                <Copy className="h-3.5 w-3.5 text-[#8E8E93]" />
               )}
             </button>
 
@@ -638,11 +653,11 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
               href={formatWhatsAppHref(WORKSHOP_INFO.whatsapp, whatsappMessage)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[#1F9D55] px-3.5 text-[12px] font-extrabold text-white transition-colors hover:bg-[#178245] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F9D55] whitespace-nowrap"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[#34C759] px-3.5 text-[12px] font-bold text-white transition-colors hover:bg-[#2DB84E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34C759] whitespace-nowrap"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
+              <MessageCircle className="h-4 w-4" strokeWidth={2} />
               <span>WhatsApp Support</span>
-              <ExternalLink className="h-3 w-3 opacity-80" />
+              <ExternalLink className="h-3 w-3 opacity-85" />
             </a>
           </div>
         </section>
@@ -658,17 +673,17 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
                 key={link.label}
                 type="button"
                 onClick={link.onClick}
-                className="group flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/95 px-4 py-3 text-left shadow-[0_6px_18px_-14px_rgba(15,23,42,0.12)] transition-all hover:border-rose-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D]"
+                className="group flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-left ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all hover:ring-[#007AFF]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]"
               >
                 <div className="min-w-0">
-                  <p className="text-[13px] font-extrabold text-slate-900 group-hover:text-[#D9232D] transition-colors">
+                  <p className="text-[13px] font-bold text-[#1C1C1E] group-hover:text-[#007AFF] transition-colors">
                     {link.label}
                   </p>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-slate-500">
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#636366]">
                     {link.description}
                   </p>
                 </div>
-                <ChevronRight className="h-4 w-4 shrink-0 text-[#D9232D] transition-transform group-hover:translate-x-0.5" />
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#C7C7CC] transition-transform group-hover:translate-x-0.5 group-hover:text-[#007AFF]" />
               </button>
             ))}
           </section>
@@ -679,11 +694,11 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-5 text-[13px] font-extrabold text-white shadow-[0_12px_24px_-14px_rgba(217,35,45,0.68)] transition-all hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] active:scale-[0.99]"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#007AFF] px-5 text-[13px] font-bold text-white shadow-[0_10px_22px_-12px_rgba(0,122,255,0.55)] transition-all hover:bg-[#0066D6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] active:scale-[0.99]"
           >
             <span>{primaryCtaLabel}</span>
           </button>
-          <p className="text-[11.5px] leading-relaxed text-slate-500">{acceptanceNote}</p>
+          <p className="text-[11.5px] leading-relaxed text-[#6E6E73]">{acceptanceNote}</p>
         </section>
       </main>
       </div>

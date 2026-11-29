@@ -111,25 +111,25 @@ export function AdminNotificationComposer({
   return (
     <section className="mb-5 overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
       <div className="flex items-start gap-3 border-b border-[#E5E5EA] px-4 py-3.5 sm:px-5">
-        <span className="ios-icon-tile grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-[#007AFF] text-white">
-          <BellRing className="h-4 w-4" />
+        <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+          <BellRing className="h-[18px] w-[18px] stroke-[2]" />
         </span>
         <div>
           <h3 className="text-[14px] font-bold text-[#1C1C1E] sm:text-[15px]">Send a customer notification</h3>
-          <p className="mt-0.5 text-[11px] text-[#636366]">Create a custom in-app update for all customers or selected accounts.</p>
+          <p className="mt-0.5 text-[11px] text-[#6E6E73]">Create a custom in-app update for all customers or selected accounts.</p>
         </div>
       </div>
 
       <form onSubmit={(event) => void submit(event)} className="grid grid-cols-1 gap-4 p-4 sm:p-5 xl:grid-cols-[minmax(0,1fr)_minmax(240px,.8fr)]">
         <div className="min-w-0 space-y-3">
-          <label className="block min-w-0 text-[11px] font-semibold text-[#636366]">
+          <label className="block min-w-0 text-[11px] font-semibold text-[#6E6E73]">
             Notification type
             <select value={kind} onChange={(event) => setKind(event.target.value)} className="mt-1 min-h-10 w-full rounded-[12px] bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs">
               {kinds.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
             </select>
           </label>
           <div>
-            <p className="mb-1 text-[11px] font-semibold text-[#636366]">
+            <p className="mb-1 text-[11px] font-semibold text-[#6E6E73]">
               Action link <span className="font-normal text-[#8E8E93]">(optional)</span>
             </p>
             <BannerLinkPicker
@@ -139,18 +139,18 @@ export function AdminNotificationComposer({
               allowClear
             />
           </div>
-          <label className="block text-[11px] font-semibold text-[#636366]">
+          <label className="block text-[11px] font-semibold text-[#6E6E73]">
             Title
             <input required maxLength={120} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="A fresh arrival for your ride" className="mt-1 min-h-10 w-full rounded-[12px] bg-[#F2F2F7] px-3 py-1.5 text-base text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs" />
             <span className="mt-1 block text-right text-[10px] font-normal text-[#8E8E93]">{title.length}/120</span>
           </label>
-          <label className="block text-[11px] font-semibold text-[#636366]">
+          <label className="block text-[11px] font-semibold text-[#6E6E73]">
             Message
             <textarea required rows={3} maxLength={1000} value={body} onChange={(event) => setBody(event.target.value)} placeholder="Write the message customers will see in their notification inbox..." className="mt-1 w-full resize-y rounded-[12px] bg-[#F2F2F7] px-3 py-2 text-base leading-relaxed text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs" />
             <span className="mt-1 block text-right text-[10px] font-normal text-[#8E8E93]">{body.length}/1000</span>
           </label>
           <div>
-            <label className="mb-1 block text-[11px] font-semibold text-[#636366]">Notification image <span className="font-normal text-[#8E8E93]">(optional)</span></label>
+            <label className="mb-1 block text-[11px] font-semibold text-[#6E6E73]">Notification image <span className="font-normal text-[#8E8E93]">(optional)</span></label>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input type="url" value={imageUrl} onChange={(event) => setImageUrl(event.target.value)} placeholder="Paste an https:// image URL" className="min-h-10 min-w-0 flex-1 rounded-[12px] bg-[#F2F2F7] px-3 py-1.5 text-base text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs" />
               <input ref={imageInput} type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="hidden" onChange={(event) => void uploadImage(event.target.files?.[0])} />
@@ -182,19 +182,27 @@ export function AdminNotificationComposer({
 
         <aside className="min-w-0 rounded-2xl bg-[#F2F2F7] p-3.5 ring-1 ring-black/[0.05]">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#636366]">Live preview</p>
-            <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#636366] ring-1 ring-black/[0.05]">{audience === 'ALL' ? `All ${customers.length} accounts` : `${selectedUserIds.length} selected`}</span>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#6E6E73]">Live preview</p>
+            <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#6E6E73] ring-1 ring-black/[0.05]">{audience === 'ALL' ? `All ${customers.length} accounts` : `${selectedUserIds.length} selected`}</span>
           </div>
           <article className="overflow-hidden rounded-xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-            {imageUrl ? <img src={imageUrl} alt="Notification preview" className="h-28 w-full object-cover" /> : <div className="grid h-20 place-items-center bg-[#007AFF]/10 text-[#007AFF]"><BellRing className="h-6 w-6" /></div>}
+            {imageUrl ? (
+              <img src={imageUrl} alt="Notification preview" className="h-28 w-full object-cover" />
+            ) : (
+              <div className="grid h-20 place-items-center bg-[#F2F2F7]">
+                <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white">
+                  <BellRing className="h-[18px] w-[18px] stroke-[2]" />
+                </span>
+              </div>
+            )}
             <div className="p-3">
               <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#007AFF]">{kinds.find((item) => item.value === kind)?.label}</p>
               <h4 className="mt-1 break-words text-xs font-bold text-[#1C1C1E] sm:text-sm">{title || 'Your notification title'}</h4>
-              <p className="mt-1 break-words whitespace-pre-wrap text-[11px] leading-relaxed text-[#636366]">{body || 'Your custom message will appear here.'}</p>
+              <p className="mt-1 break-words whitespace-pre-wrap text-[11px] leading-relaxed text-[#6E6E73]">{body || 'Your custom message will appear here.'}</p>
               {hasPreviewLink && <div className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#007AFF]">View details <Link2 className="h-3 w-3" /></div>}
             </div>
           </article>
-          {imageUrl && <button type="button" onClick={() => setImageUrl('')} className="mt-2.5 inline-flex min-h-8 items-center gap-1 px-2 text-[11px] font-semibold text-[#636366] hover:text-[#FF3B30]"><X className="h-3.5 w-3.5" />Remove image</button>}
+          {imageUrl && <button type="button" onClick={() => setImageUrl('')} className="mt-2.5 inline-flex min-h-8 items-center gap-1 px-2 text-[11px] font-semibold text-[#6E6E73] hover:text-[#FF3B30]"><X className="h-3.5 w-3.5" />Remove image</button>}
         </aside>
       </form>
     </section>

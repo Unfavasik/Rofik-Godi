@@ -19,7 +19,7 @@ export const CatalogStatus: React.FC<CatalogStatusProps> = ({
   layoutMode = 'grid',
 }) => {
   const spacing = compact ? 'px-4 py-5' : 'px-6 py-8';
-  const baseClass = `w-full rounded-2xl border border-slate-200 bg-white text-center shadow-xs ${spacing}`;
+  const baseClass = `w-full rounded-2xl bg-white text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] ${spacing}`;
 
   if (state === 'loading') {
     return (
@@ -35,16 +35,18 @@ export const CatalogStatus: React.FC<CatalogStatusProps> = ({
   if (state === 'error') {
     return (
       <div className={baseClass} role="alert" aria-live="assertive">
-        <AlertCircle className="mx-auto h-7 w-7 text-amber-600" aria-hidden="true" />
-        <h2 className="mt-3 text-base font-bold text-slate-900">Couldn’t load the product catalog</h2>
-        <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500">
+        <span className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#FF9500] text-white shadow-xs" aria-hidden="true">
+          <AlertCircle className="h-5 w-5" strokeWidth={2} />
+        </span>
+        <h2 className="mt-3 text-base font-bold text-[#1C1C1E]">Couldn’t load the product catalog</h2>
+        <p className="mx-auto mt-1 max-w-sm text-sm text-[#636366]">
           Check your connection and try again. Your account and saved data are not affected.
         </p>
         {onRetry && (
           <button
             type="button"
             onClick={onRetry}
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#D9232D] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#007AFF] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#0066D6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2"
           >
             <RotateCw className="h-4 w-4" aria-hidden="true" />
             Try again
@@ -56,9 +58,11 @@ export const CatalogStatus: React.FC<CatalogStatusProps> = ({
 
   return (
     <div className={baseClass} role="status" aria-live="polite">
-      <PackageSearch className="mx-auto h-7 w-7 text-slate-400" aria-hidden="true" />
-      <h2 className="mt-3 text-base font-bold text-slate-900">No active products yet</h2>
-      <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500">
+      <span className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#8E8E93] text-white shadow-xs" aria-hidden="true">
+        <PackageSearch className="h-5 w-5" strokeWidth={2} />
+      </span>
+      <h2 className="mt-3 text-base font-bold text-[#1C1C1E]">No active products yet</h2>
+      <p className="mx-auto mt-1 max-w-sm text-sm text-[#636366]">
         New products will appear here once they’re published.
       </p>
     </div>

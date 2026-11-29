@@ -14,7 +14,6 @@ import { AccountDeletionView } from './AccountDeletionView';
 import { SettingsCouponsSkeleton, SettingsPageSkeleton } from './AccountPageSkeleton';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
 import { SrishtiLabsLogo } from './SrishtiLabsLogo';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 import { useAppUpdate, type AppUpdateInfo } from '../hooks/useAppUpdate';
 import { useApkInstaller } from '../hooks/useApkInstaller';
@@ -98,7 +97,7 @@ const SettingsRow: React.FC<SettingsRowProps> = ({ icon, iconBg, title, subtitle
 const SettingsGroup: React.FC<{ label: string; children: React.ReactNode; lightLabel?: boolean }> = ({ label, children }) => (
   <section className="space-y-2">
     <h2 className="px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">{label}</h2>
-    <div className="classic-glass overflow-hidden rounded-2xl divide-y divide-black/[0.06]">{children}</div>
+    <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">{children}</div>
   </section>
 );
 
@@ -118,24 +117,23 @@ const SectionPage: React.FC<SectionPageProps> = ({ title, subtitle, eyebrow = 'S
         <button
           onClick={onBack}
           aria-label="Back to settings"
-          className="ios-glass-pill h-10 w-10 rounded-full text-[#1C1C1E] hover:bg-white/95 flex items-center justify-center transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/35 cursor-pointer"
+          className="ios-glass-pill h-10 w-10 rounded-full text-[#007AFF] hover:bg-white/95 flex items-center justify-center transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/35 cursor-pointer"
           type="button"
         >
           <BackArrow />
         </button>
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#636366]">
-            <span className="font-bold text-[#007AFF]">Settings</span>
+            <span className="font-semibold text-[#007AFF]">Settings</span>
             <span aria-hidden="true">·</span>
             <span className="truncate">{eyebrow}</span>
           </p>
-          <h1 className="mt-0.5 text-[18px] sm:text-[19px] font-extrabold text-[#1C1C1E] tracking-tight leading-tight truncate">{title}</h1>
-          <p className="text-[11.5px] text-[#636366] font-medium truncate">{subtitle}</p>
+          <h1 className="mt-0.5 text-[18px] sm:text-[19px] font-bold text-[#1C1C1E] tracking-tight leading-tight truncate">{title}</h1>
+          <p className="text-[11.5px] text-[#636366] font-normal truncate">{subtitle}</p>
         </div>
       </div>
     </section>
-    <div className="relative -mt-px flex-1 flex flex-col">
-      <VignettePageCurtain className="h-[210px] sm:h-[240px]" />
+    <div className="relative flex-1 flex flex-col">
       <div className="relative z-10 mx-auto w-full max-w-3xl flex-1 px-4 pb-[max(3rem,env(safe-area-inset-bottom))] pt-4 space-y-3.5 sm:px-6">{children}</div>
     </div>
   </div>
@@ -370,27 +368,27 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   if (section === 'notifications') {
     return (
       <SectionPage title={t('settings.notifications')} subtitle="Choose what appears in your in-app inbox" eyebrow="Inbox & Alerts" onBack={closeSection}>
-        {settingsNotice && <p role="status" className="rounded-xl border border-emerald-200/80 bg-emerald-50/90 px-3 py-2 text-[11px] font-bold leading-relaxed text-emerald-800">{settingsNotice}</p>}
-        <div className="space-y-2">
+        {settingsNotice && <p role="status" className="rounded-xl border border-[#34C759]/25 bg-[#34C759]/10 px-3.5 py-2.5 text-[12px] font-semibold leading-relaxed text-[#1F7A38]">{settingsNotice}</p>}
+        <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
           {[
-            { key: 'offers', label: 'Festival Discounts & Coupons', desc: 'Alerts about seasonal flash sales & discounts', icon: <Tag className="h-4 w-4 text-slate-700" />, tone: 'bg-slate-100' },
-            { key: 'orderUpdates', label: 'Order Status & Tracking', desc: 'Realtime updates when stitching starts or completes', icon: <Truck className="h-4 w-4 text-slate-700" />, tone: 'bg-slate-100' },
-            { key: 'workshopAlerts', label: 'Support & Workshop Replies', desc: 'Responses to your support requests', icon: <MessageCircle className="h-4 w-4 text-slate-700" />, tone: 'bg-slate-100' },
-            { key: 'systemUpdates', label: 'Product & Account Updates', desc: 'New products, profile and service notices', icon: <Package className="h-4 w-4 text-slate-700" />, tone: 'bg-slate-100' },
+            { key: 'offers', label: 'Festival Discounts & Coupons', desc: 'Alerts about seasonal flash sales & discounts', icon: <Tag className="h-[18px] w-[18px]" strokeWidth={2} />, tone: 'bg-[#AF52DE]' },
+            { key: 'orderUpdates', label: 'Order Status & Tracking', desc: 'Realtime updates when stitching starts or completes', icon: <Truck className="h-[18px] w-[18px]" strokeWidth={2} />, tone: 'bg-[#007AFF]' },
+            { key: 'workshopAlerts', label: 'Support & Workshop Replies', desc: 'Responses to your support requests', icon: <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />, tone: 'bg-[#5856D6]' },
+            { key: 'systemUpdates', label: 'Product & Account Updates', desc: 'New products, profile and service notices', icon: <Package className="h-[18px] w-[18px]" strokeWidth={2} />, tone: 'bg-[#FF9500]' },
           ].map((item) => {
             const checked = notificationState[item.key as keyof typeof notificationState];
             return (
-              <div key={item.key} className="flex justify-between items-center p-3 bg-white rounded-xl border border-slate-200/85 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+              <div key={item.key} className="flex justify-between items-center px-4 py-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${item.tone}`}>{item.icon}</div>
+                  <div className={`ios-icon-tile h-8 w-8 rounded-[8px] ${item.tone}`}>{item.icon}</div>
                   <div className="min-w-0 pr-2">
-                    <div className="flex items-center gap-1.5">
-                      <div className="text-[12.5px] font-bold text-slate-900 truncate">{item.label}</div>
-                      <span className={`rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase ${checked ? 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200/70' : 'bg-slate-100 text-slate-500'}`}>
+                    <div className="flex items-center gap-2">
+                      <div className="text-[14px] font-medium text-[#1C1C1E] truncate">{item.label}</div>
+                      <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase ${checked ? 'bg-[#34C759]/12 text-[#1F7A38]' : 'bg-[#F2F2F7] text-[#8E8E93]'}`}>
                         {checked ? 'Active' : 'Muted'}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">{item.desc}</div>
+                    <div className="text-[12px] text-[#6E6E73] mt-0.5">{item.desc}</div>
                   </div>
                 </div>
                 <button
@@ -399,20 +397,20 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   aria-label={item.label}
                   aria-checked={checked}
                   onClick={() => setNotificationState({ ...notificationState, [item.key]: !checked })}
-                  className={`relative ml-2.5 h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? 'bg-[#D9232D]' : 'bg-slate-200'}`}
+                  className={`relative ml-2.5 h-[31px] w-[51px] shrink-0 rounded-full transition-colors ${checked ? 'bg-[#34C759]' : 'bg-[#E5E5EA]'}`}
                 >
-                  <span className={`absolute left-0 top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${checked ? 'translate-x-5.5' : 'translate-x-0.5'}`} />
+                  <span className={`absolute left-0.5 top-0.5 h-[27px] w-[27px] rounded-full bg-white shadow-sm transition-transform ${checked ? 'translate-x-5' : 'translate-x-0'}`} />
                 </button>
               </div>
             );
           })}
         </div>
 
-        <p className="text-[10.5px] leading-relaxed text-slate-500 px-1">These preferences filter your in-app inbox, unread badge, and push notifications. WhatsApp delivery is not affected.</p>
+        <p className="text-[11.5px] leading-relaxed text-[#6E6E73] px-1">These preferences filter your in-app inbox, unread badge, and push notifications. WhatsApp delivery is not affected.</p>
 
         <button
           onClick={saveNotifications}
-          className="w-full min-h-11 py-2.5 bg-[#D9232D] hover:bg-[#BE1C25] text-white text-xs font-bold rounded-xl active:scale-[0.99] transition-colors"
+          className="w-full min-h-11 py-2.5 bg-[#007AFF] hover:bg-[#0066D6] text-white text-[14px] font-semibold rounded-xl active:scale-[0.99] transition-colors"
         >
           Save Preferences
         </button>
@@ -423,12 +421,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   if (section === 'app') {
     return (
       <SectionPage title={t('settings.appPreferences')} subtitle={t('settings.appSettingsHint')} eyebrow="Language & Haptics" onBack={closeSection}>
-        {settingsNotice && <p role="status" className="rounded-xl border border-emerald-200/80 bg-emerald-50/90 px-3 py-2 text-[11px] font-bold leading-relaxed text-emerald-800">{settingsNotice}</p>}
+        {settingsNotice && <p role="status" className="rounded-xl border border-[#34C759]/25 bg-[#34C759]/10 px-3.5 py-2.5 text-[12px] font-semibold leading-relaxed text-[#1F7A38]">{settingsNotice}</p>}
 
-        <div className="p-3.5 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-[0_6px_18px_-12px_rgba(15,23,42,0.06)] space-y-2.5">
-          <label className="text-xs font-extrabold text-slate-800 flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-              <Globe className="w-3.5 h-3.5" />
+        <div className="p-4 bg-white rounded-2xl ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3">
+          <label className="text-[14px] font-semibold text-[#1C1C1E] flex items-center gap-2.5">
+            <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
+              <Globe className="h-[18px] w-[18px]" strokeWidth={2} />
             </span>
             <span>{t('settings.language')}</span>
           </label>
@@ -441,10 +439,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <button
                 key={l.id}
                 onClick={() => setLanguage(l.id as PreferredLanguage)}
-                className={`min-h-10 min-w-[88px] flex-1 py-2 px-2.5 rounded-xl text-xs font-extrabold border transition-all flex items-center justify-center gap-1.5 ${
+                className={`min-h-10 min-w-[88px] flex-1 py-2 px-3 rounded-xl text-[13px] font-semibold transition-all flex items-center justify-center gap-1.5 ${
                   language === l.id
-                    ? 'border-[#D9232D] bg-gradient-to-br from-[#FFF1F2] to-[#FFE4E6] text-[#D9232D] shadow-2xs'
-                    : 'border-slate-200/80 bg-slate-50/70 text-slate-700 hover:bg-slate-100'
+                    ? 'bg-[#007AFF] text-white shadow-xs'
+                    : 'bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]'
                 }`}
               >
                 <span>{l.label}</span>
@@ -452,13 +450,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </button>
             ))}
           </div>
-          <p className="text-[10.5px] leading-relaxed text-slate-500">{language === 'hi' ? t('settings.hindiHint') : t('settings.banglaHint')}</p>
+          <p className="text-[11.5px] leading-relaxed text-[#6E6E73]">{language === 'hi' ? t('settings.hindiHint') : t('settings.banglaHint')}</p>
         </div>
 
-        <label className="flex items-center justify-between p-3.5 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-[0_6px_18px_-12px_rgba(15,23,42,0.06)] text-xs font-extrabold text-slate-800 cursor-pointer">
+        <label className="flex items-center justify-between p-4 bg-white rounded-2xl ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[14px] font-medium text-[#1C1C1E] cursor-pointer">
           <span className="pr-3">
-            <span className="block text-[12.5px]">{t('settings.haptic')}</span>
-            <span className="mt-0.5 block text-[11px] font-medium text-slate-500">{t('settings.hapticHint')}</span>
+            <span className="block text-[14px] font-medium text-[#1C1C1E]">{t('settings.haptic')}</span>
+            <span className="mt-0.5 block text-[12px] font-normal text-[#6E6E73]">{t('settings.hapticHint')}</span>
           </span>
           <input
             type="checkbox"
@@ -466,13 +464,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             aria-label={t('settings.haptic')}
             checked={hapticFeedback}
             onChange={(event) => setHapticFeedback(event.target.checked)}
-            className="h-5 w-5 cursor-pointer rounded accent-[#D9232D] text-[#D9232D] focus:ring-[#D9232D]"
+            className="h-5 w-5 cursor-pointer rounded accent-[#34C759] text-[#34C759] focus:ring-[#34C759]"
           />
         </label>
 
         <button
           onClick={saveAppPreferences}
-          className="w-full min-h-11 py-2.5 bg-gradient-to-r from-[#D9232D] to-[#B91822] text-white text-xs font-black rounded-xl shadow-md shadow-red-600/20 hover:brightness-105 active:scale-[0.99] transition-all"
+          className="w-full min-h-11 py-2.5 bg-[#007AFF] hover:bg-[#0066D6] text-white text-[14px] font-semibold rounded-xl active:scale-[0.99] transition-colors"
         >
           {t('settings.savePreferences')}
         </button>
@@ -510,26 +508,31 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     return (
       <SectionPage title={t('settings.coupons')} subtitle="Tap an offer for details or copy its code" eyebrow="Exclusive Rewards" onBack={closeSection}>
         {couponOffersLoading ? <SettingsCouponsSkeleton />
-          : couponOffersError ? <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-center text-xs font-semibold text-amber-800">{couponOffersError}</p>
-          : couponOffers.length === 0 ? <div className="rounded-2xl border border-slate-200/80 bg-white/95 py-8 px-4 text-center shadow-2xs"><div className="mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-[#D9232D]"><Tag className="h-4.5 w-4.5" /></div><p className="text-xs font-bold text-slate-600">No active coupon offers right now. Please check back later.</p></div>
+          : couponOffersError ? <p role="status" className="rounded-xl border border-[#FF9500]/25 bg-[#FF9500]/10 p-3 text-center text-xs font-semibold text-[#B26200]">{couponOffersError}</p>
+          : couponOffers.length === 0 ? <div className="rounded-2xl bg-white py-8 px-4 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"><div className="ios-icon-tile mx-auto mb-3 h-9 w-9 rounded-[9px] bg-[#AF52DE]"><Tag className="h-[18px] w-[18px]" strokeWidth={2} /></div><p className="text-[13px] font-medium text-[#636366]">No active coupon offers right now. Please check back later.</p></div>
           : couponOffers.map((offer) => (
-            <div key={offer.code} className="relative overflow-hidden rounded-xl border border-rose-200/80 bg-gradient-to-r from-[#FFF5F5] via-white to-[#FFF7ED] p-3 shadow-[0_8px_20px_-14px_rgba(217,35,45,0.12)] transition hover:border-rose-300">
-              <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
-                <button type="button" onClick={() => setSelectedCouponOffer(offer)} className="min-w-0 flex-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] focus-visible:ring-offset-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-md border border-dashed border-rose-300 bg-rose-50/80 px-2 py-0.5 font-mono text-[13px] font-black tracking-wider text-[#D9232D]">{offer.code}</span>
-                    <span className="rounded-full bg-[#D9232D] px-2 py-0.5 text-[9.5px] font-extrabold text-white shadow-2xs">{couponBenefit(offer)}</span>
+            <div key={offer.code} className="relative overflow-hidden rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:bg-[#FAFAFC]">
+              <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+                <button type="button" onClick={() => setSelectedCouponOffer(offer)} className="min-w-0 flex-1 flex items-start gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2 rounded-xl">
+                  <span className="ios-icon-tile mt-0.5 h-8 w-8 rounded-[8px] bg-[#AF52DE]">
+                    <Tag className="h-[18px] w-[18px]" strokeWidth={2} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-md border border-dashed border-[#007AFF]/40 bg-[#007AFF]/[0.06] px-2 py-0.5 font-mono text-[13px] font-bold tracking-wider text-[#007AFF]">{offer.code}</span>
+                      <span className="rounded-full bg-[#34C759] px-2 py-0.5 text-[10px] font-semibold text-white">{couponBenefit(offer)}</span>
+                    </div>
+                    <p className="mt-1 break-words text-[12px] font-normal text-[#636366]">{couponDetails(offer)}</p>
+                    <p className="mt-1 text-[11px] font-medium text-[#8E8E93]">Valid until {new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(offer.expires_at))}</p>
                   </div>
-                  <p className="mt-1 break-words text-[11px] font-medium text-slate-600">{couponDetails(offer)}</p>
-                  <p className="mt-1 text-[10px] font-bold text-slate-400">Valid until {new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(offer.expires_at))}</p>
                 </button>
-                <button type="button" onClick={() => handleCopyCoupon(offer.code)} className={`min-h-10 shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition-all active:scale-95 ${copiedCoupon === offer.code ? 'bg-emerald-600 text-white shadow-xs' : 'border border-slate-200 bg-white text-slate-900 shadow-2xs hover:border-[#D9232D] hover:text-[#D9232D]'}`}>
+                <button type="button" onClick={() => handleCopyCoupon(offer.code)} className={`min-h-10 shrink-0 rounded-xl px-3.5 py-1.5 text-[13px] font-semibold transition-all active:scale-95 ${copiedCoupon === offer.code ? 'bg-[#34C759] text-white' : 'bg-[#007AFF]/10 text-[#007AFF] hover:bg-[#007AFF]/15'}`}>
                   {copiedCoupon === offer.code ? 'Copied!' : 'Copy'}
                 </button>
               </div>
             </div>
           ))}
-        {copyError && <p role="alert" className="rounded-xl bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-800">{copyError}</p>}
+        {copyError && <p role="alert" className="rounded-xl bg-[#FF9500]/10 px-3 py-2 text-[11px] leading-relaxed text-[#B26200]">{copyError}</p>}
       </SectionPage>
     );
   }
@@ -537,16 +540,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   if (section === 'reviews') {
     return (
       <SectionPage title={t('settings.reviews')} subtitle="Help other riders with your feedback" eyebrow="Verified Reviews" onBack={closeSection}>
-        <div className="space-y-3 py-5 text-center bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.07)] p-4">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-500 ring-1 ring-inset ring-amber-200/70">
-            <Star className="h-6 w-6 fill-current" />
+        <div className="space-y-3 py-6 text-center bg-white rounded-2xl ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-5">
+          <div className="ios-icon-tile mx-auto h-9 w-9 rounded-[9px] bg-[#FF9500]">
+            <Star className="h-[18px] w-[18px] fill-current" strokeWidth={2} />
           </div>
-          <h2 className="text-[15px] font-black text-slate-900">Verified product reviews</h2>
-          <p className="text-xs leading-relaxed text-slate-500 max-w-[300px] mx-auto">Reviews are tied to products in a completed order. Open your order history to choose a purchased product and submit a verified review.</p>
+          <h2 className="text-[17px] font-bold text-[#1C1C1E]">Verified product reviews</h2>
+          <p className="text-[13px] leading-relaxed text-[#636366] max-w-[300px] mx-auto">Reviews are tied to products in a completed order. Open your order history to choose a purchased product and submit a verified review.</p>
           <button
             type="button"
             onClick={() => onOpenOrders?.()}
-            className="w-full min-h-11 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] py-2.5 text-xs font-black text-white shadow-md shadow-red-600/20 transition-all hover:brightness-105"
+            className="w-full min-h-11 rounded-xl bg-[#007AFF] hover:bg-[#0066D6] py-2.5 text-[14px] font-semibold text-white transition-colors"
           >
             {isAuthenticated ? 'Open order history' : 'Sign in to review a purchase'}
           </button>
@@ -563,16 +566,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     const craftPillars = [
       {
         icon: Layers3,
+        tone: 'bg-[#007AFF]',
         title: 'Automotive-Grade Rexine',
         detail: 'Weather-resistant materials selected to hold grip and color through heat and monsoon rain.',
       },
       {
         icon: Award,
+        tone: 'bg-[#5856D6]',
         title: 'High-Tensile Precision Stitching',
         detail: 'Reinforced seams and neat piping built for daily commuting and commercial Toto routes.',
       },
       {
         icon: ShieldCheck,
+        tone: 'bg-[#34C759]',
         title: 'Comfort-Tuned Foam & On-Spot Fitment',
         detail: 'Density options tailored to your seat shape with complimentary workshop installation.',
       },
@@ -581,29 +587,28 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     return (
       <SectionPage title={t('settings.about')} subtitle="The craft and people behind your ride comfort" eyebrow="Our Workshop" onBack={closeSection}>
         {/* Editorial Workshop Hero */}
-        <section className="relative overflow-hidden rounded-2xl border border-slate-900/10 bg-[#141D33] shadow-[0_18px_40px_-22px_rgba(15,23,42,0.5)]">
+        <section className="relative overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
           <img
             src="/images/rofik-godi-store.webp"
             alt="Rofik Godi Centre workshop in Berhampore"
-            className="h-48 w-full object-cover opacity-80 sm:h-56"
+            className="h-44 w-full object-cover sm:h-52"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/45 to-transparent" />
-          <div className="absolute inset-x-4 bottom-4 flex items-end gap-3.5 text-white sm:inset-x-5 sm:bottom-5">
+          <div className="flex items-center gap-3.5 p-4">
             <img
               src="/images/rofik-center-splash.webp"
               alt="Rofik Godi Centre emblem"
-              className="h-14 w-14 shrink-0 rounded-2xl border border-white/25 object-cover shadow-lg sm:h-16 sm:w-16"
+              className="h-14 w-14 shrink-0 rounded-2xl object-cover ring-1 ring-black/[0.08] sm:h-16 sm:w-16"
             />
             <div className="min-w-0">
-              <p className="flex flex-wrap items-center gap-x-1.5 text-[11px] font-semibold text-rose-200/95">
+              <p className="flex flex-wrap items-center gap-x-1.5 text-[11px] font-semibold text-[#007AFF]">
                 <span>Est. 2007</span>
                 <span aria-hidden="true">·</span>
                 <span>Berhampore, Murshidabad</span>
               </p>
-              <h2 className="mt-0.5 text-[21px] font-black leading-tight tracking-tight [text-wrap:balance] sm:text-2xl">
+              <h2 className="mt-0.5 text-[20px] font-bold leading-tight tracking-tight text-[#1C1C1E] [text-wrap:balance] sm:text-[22px]">
                 {WORKSHOP_INFO.name}
               </h2>
-              <p className="mt-1 text-[12px] leading-snug text-slate-200/90 sm:text-[12.5px]">
+              <p className="mt-1 text-[12.5px] leading-snug text-[#636366]">
                 Custom bike, scooter &amp; Toto seat tailoring crafted for everyday Indian roads.
               </p>
             </div>
@@ -613,47 +618,47 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {/* Quiet Quantitative Proof Bar */}
         <section
           aria-label="Workshop highlights"
-          className="grid grid-cols-3 divide-x divide-slate-200/80 rounded-2xl border border-slate-200/80 bg-white/95 py-3.5 shadow-[0_8px_22px_-18px_rgba(15,23,42,0.14)] backdrop-blur-md"
+          className="grid grid-cols-3 divide-x divide-[#E5E5EA] rounded-2xl bg-white py-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
         >
           <div className="px-3 text-center">
-            <p className="text-[19px] font-black tracking-tight text-[#D9232D] tabular-nums sm:text-xl">4.8 / 5</p>
-            <p className="mt-0.5 text-[11px] font-semibold text-slate-500">Rider rating</p>
+            <p className="text-[19px] font-bold tracking-tight text-[#007AFF] tabular-nums sm:text-xl">4.8 / 5</p>
+            <p className="mt-0.5 text-[11px] font-medium text-[#6E6E73]">Rider rating</p>
           </div>
           <div className="px-3 text-center">
-            <p className="text-[19px] font-black tracking-tight text-slate-950 tabular-nums sm:text-xl">{workshopYears}+ yrs</p>
-            <p className="mt-0.5 text-[11px] font-semibold text-slate-500">Craft since 2007</p>
+            <p className="text-[19px] font-bold tracking-tight text-[#1C1C1E] tabular-nums sm:text-xl">{workshopYears}+ yrs</p>
+            <p className="mt-0.5 text-[11px] font-medium text-[#6E6E73]">Craft since 2007</p>
           </div>
           <div className="px-3 text-center">
-            <p className="text-[19px] font-black tracking-tight text-slate-950 tabular-nums sm:text-xl">{WORKSHOP_INFO.services.length}</p>
-            <p className="mt-0.5 text-[11px] font-semibold text-slate-500">Core services</p>
+            <p className="text-[19px] font-bold tracking-tight text-[#1C1C1E] tabular-nums sm:text-xl">{WORKSHOP_INFO.services.length}</p>
+            <p className="mt-0.5 text-[11px] font-medium text-[#6E6E73]">Core services</p>
           </div>
         </section>
 
         {/* Story & Craft Standards */}
-        <section className="rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-[0_8px_24px_-18px_rgba(15,23,42,0.14)] backdrop-blur-md sm:p-5">
+        <section className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="space-y-2">
-            <h2 className="text-[15px] font-black tracking-tight text-slate-950 sm:text-[16px]">
+            <h2 className="text-[16px] font-bold tracking-tight text-[#1C1C1E]">
               Local craftsmanship, built for everyday riding
             </h2>
-            <p className="text-[13px] leading-[1.65] text-slate-600 sm:text-[13.5px]">
-              At <strong className="font-bold text-slate-900">{WORKSHOP_INFO.name}</strong>, we design and stitch durable, comfortable seat covers and custom seat upgrades for motorcycles, scooters, and Toto e-rickshaws across Murshidabad.
+            <p className="text-[13px] leading-[1.6] text-[#636366] sm:text-[13.5px]">
+              At <strong className="font-semibold text-[#1C1C1E]">{WORKSHOP_INFO.name}</strong>, we design and stitch durable, comfortable seat covers and custom seat upgrades for motorcycles, scooters, and Toto e-rickshaws across Murshidabad.
             </p>
-            <p className="text-[13px] leading-[1.65] text-slate-600 sm:text-[13.5px]">
+            <p className="text-[13px] leading-[1.6] text-[#636366] sm:text-[13.5px]">
               From a quick same-day fitment to custom piping, foam reinforcement, and personalized machine embroidery, every cover is cut and finished hands-on at our Berhampore workshop.
             </p>
           </div>
 
-          <div className="mt-4 divide-y divide-slate-100 border-t border-slate-100 pt-1">
+          <div className="mt-4 divide-y divide-[#E5E5EA] border-t border-[#E5E5EA] pt-1">
             {craftPillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div key={pillar.title} className="flex items-start gap-3 py-3 last:pb-0.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-[#D9232D] ring-1 ring-inset ring-rose-100">
-                    <Icon className="h-4 w-4" />
+                  <span className={`ios-icon-tile h-8 w-8 rounded-[8px] ${pillar.tone}`}>
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-[13px] font-extrabold text-slate-900">{pillar.title}</h3>
-                    <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">{pillar.detail}</p>
+                    <h3 className="text-[14px] font-semibold text-[#1C1C1E]">{pillar.title}</h3>
+                    <p className="mt-0.5 text-[12.5px] leading-relaxed text-[#636366]">{pillar.detail}</p>
                   </div>
                 </div>
               );
@@ -662,65 +667,71 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </section>
 
         {/* Numbered Workshop Services */}
-        <section className="rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-[0_8px_24px_-18px_rgba(15,23,42,0.14)] backdrop-blur-md sm:p-5">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-[#D9232D] ring-1 ring-inset ring-rose-100">
-              <Wrench className="h-4 w-4" />
+        <section className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <div className="flex items-center gap-3">
+            <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF9500]">
+              <Wrench className="h-[18px] w-[18px]" strokeWidth={2} />
             </span>
             <div>
-              <h2 className="text-[15px] font-black text-slate-950">What we do at the workshop</h2>
-              <p className="text-[11.5px] font-medium text-slate-500">Tailoring and on-spot installation for your vehicle</p>
+              <h2 className="text-[16px] font-bold text-[#1C1C1E]">What we do at the workshop</h2>
+              <p className="text-[12px] text-[#6E6E73]">Tailoring and on-spot installation for your vehicle</p>
             </div>
           </div>
-          <ol className="mt-3.5 divide-y divide-slate-100 border-t border-slate-100">
+          <ol className="mt-3.5 divide-y divide-[#E5E5EA] border-t border-[#E5E5EA]">
             {WORKSHOP_INFO.services.map((service, index) => (
               <li key={service} className="flex items-start gap-3 py-2.5 last:pb-0.5">
-                <span className="mt-0.5 text-[11.5px] font-black text-[#D9232D] tabular-nums">
+                <span className="mt-0.5 text-[12px] font-bold text-[#007AFF] tabular-nums">
                   {String(index + 1).padStart(2, '0')}.
                 </span>
-                <span className="text-[13px] font-semibold leading-snug text-slate-700">{service}</span>
+                <span className="text-[13.5px] font-medium leading-snug text-[#1C1C1E]">{service}</span>
               </li>
             ))}
           </ol>
         </section>
 
         {/* Visit & Contact Workshop */}
-        <section className="rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-[0_8px_24px_-18px_rgba(15,23,42,0.14)] backdrop-blur-md sm:p-5">
-          <h2 className="text-[15px] font-black text-slate-950">Visit the workshop</h2>
-          <p className="mt-0.5 text-[12px] text-slate-500">Drop in for free on-spot seat fitment or custom order pickup</p>
+        <section className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <h2 className="text-[16px] font-bold text-[#1C1C1E]">Visit the workshop</h2>
+          <p className="mt-0.5 text-[12.5px] text-[#6E6E73]">Drop in for free on-spot seat fitment or custom order pickup</p>
 
-          <div className="mt-3.5 space-y-2.5 text-[12.5px] font-medium text-slate-600">
-            <p className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D9232D]" />
-              <span className="leading-relaxed">{WORKSHOP_INFO.address}</span>
-            </p>
-            <p className="flex items-center gap-2.5">
-              <Clock3 className="h-4 w-4 shrink-0 text-slate-500" />
-              <span className="tabular-nums">{WORKSHOP_INFO.workingHours}</span>
-            </p>
-            <p className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 shrink-0 text-emerald-600" />
-              <span className="tabular-nums">{WORKSHOP_INFO.phone} · {WORKSHOP_INFO.phoneAlt}</span>
-            </p>
+          <div className="mt-3.5 divide-y divide-[#E5E5EA] border-t border-[#E5E5EA] text-[13px] font-medium text-[#1C1C1E]">
+            <div className="flex items-start gap-3 py-2.5">
+              <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF3B30]">
+                <MapPin className="h-[18px] w-[18px]" strokeWidth={2} />
+              </span>
+              <span className="leading-relaxed text-[#636366]">{WORKSHOP_INFO.address}</span>
+            </div>
+            <div className="flex items-center gap-3 py-2.5">
+              <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF9500]">
+                <Clock3 className="h-[18px] w-[18px]" strokeWidth={2} />
+              </span>
+              <span className="tabular-nums text-[#1C1C1E]">{WORKSHOP_INFO.workingHours}</span>
+            </div>
+            <div className="flex items-center gap-3 py-2.5">
+              <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
+                <Phone className="h-[18px] w-[18px]" strokeWidth={2} />
+              </span>
+              <span className="tabular-nums text-[#1C1C1E]">{WORKSHOP_INFO.phone} · {WORKSHOP_INFO.phoneAlt}</span>
+            </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-3.5">
+          <div className="mt-3.5 flex flex-wrap gap-2 border-t border-[#E5E5EA] pt-3.5">
             <a
               href={telHref}
-              className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12px] font-bold text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 whitespace-nowrap"
+              className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#007AFF]/10 px-3.5 text-[13px] font-semibold text-[#007AFF] transition-colors hover:bg-[#007AFF]/15 whitespace-nowrap"
             >
-              <Phone className="h-3.5 w-3.5 text-[#D9232D]" />
+              <Phone className="h-4 w-4" />
               <span>Call Workshop</span>
             </a>
             <a
               href={whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#1F9D55] px-3.5 text-[12px] font-extrabold text-white transition-colors hover:bg-[#178245] whitespace-nowrap"
+              className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#34C759] px-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2EB350] whitespace-nowrap"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
+              <MessageCircle className="h-4 w-4" />
               <span>WhatsApp</span>
-              <ExternalLink className="h-3 w-3 opacity-80" />
+              <ExternalLink className="h-3.5 w-3.5 opacity-80" />
             </a>
           </div>
 
@@ -728,9 +739,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenStoreInfo()}
-              className="banner-cta-shine group/cta mt-2.5 flex w-full min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] py-2.5 text-[13px] font-extrabold text-white shadow-[0_10px_20px_-12px_rgba(217,35,45,0.6)] transition-all hover:brightness-105 active:scale-[0.99]"
+              className="mt-2.5 flex w-full min-h-11 items-center justify-center gap-2 rounded-xl bg-[#007AFF] hover:bg-[#0066D6] py-2.5 text-[14px] font-semibold text-white transition-colors active:scale-[0.99]"
             >
-              <MapPin className="h-4 w-4 transition-transform duration-200 group-hover/cta:scale-110" />
+              <MapPin className="h-4 w-4" />
               <span>Open store map</span>
             </button>
           )}
@@ -744,7 +755,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <button
             type="button"
             onClick={() => (onOpenPrivacyPage ? onOpenPrivacyPage() : setActiveDialog('privacy'))}
-            className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white/95 px-3.5 py-2.5 text-left text-[12px] font-extrabold text-slate-800 transition-colors hover:border-rose-200 hover:text-[#D9232D]"
+            className="group/row flex min-h-11 items-center justify-between gap-2 rounded-xl bg-white px-3.5 py-2.5 text-left text-[13px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] transition-colors hover:text-[#007AFF]"
           >
             <span>Privacy Policy</span>
             <ChevronRight />
@@ -752,7 +763,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <button
             type="button"
             onClick={() => (onOpenTermsPage ? onOpenTermsPage() : setActiveDialog('terms'))}
-            className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white/95 px-3.5 py-2.5 text-left text-[12px] font-extrabold text-slate-800 transition-colors hover:border-rose-200 hover:text-[#D9232D]"
+            className="group/row flex min-h-11 items-center justify-between gap-2 rounded-xl bg-white px-3.5 py-2.5 text-left text-[13px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] transition-colors hover:text-[#007AFF]"
           >
             <span>Terms &amp; Conditions</span>
             <ChevronRight />
@@ -760,7 +771,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <button
             type="button"
             onClick={() => (onOpenPersonalData ? onOpenPersonalData() : setActiveDialog('personal-data'))}
-            className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white/95 px-3.5 py-2.5 text-left text-[12px] font-extrabold text-slate-800 transition-colors hover:border-rose-200 hover:text-[#D9232D]"
+            className="group/row flex min-h-11 items-center justify-between gap-2 rounded-xl bg-white px-3.5 py-2.5 text-left text-[13px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] transition-colors hover:text-[#007AFF]"
           >
             <span>Personal Data</span>
             <ChevronRight />
@@ -772,7 +783,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           aria-label="Powered by Srishti Labs"
           className="flex flex-col items-center justify-center gap-1 pt-4 pb-2 text-center"
         >
-          <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-slate-400">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8E8E93]">
             Powered by
           </p>
           <SrishtiLabsLogo
@@ -795,7 +806,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {
         label: 'Orders & pickup',
         icon: ShoppingBag,
-        tone: 'bg-slate-100 text-slate-700',
+        tone: 'bg-[#007AFF]',
         items: [
           { q: 'How do I place an order?', a: 'Choose a product, select your vehicle fitment, add any available customization, then add it to your cart and complete checkout.' },
           { q: 'Where can I see my order status?', a: 'Open Account → Order history. Select an order to see its status timeline, payment details, pickup information and invoice.' },
@@ -805,7 +816,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {
         label: 'Products & fitment',
         icon: Wrench,
-        tone: 'bg-slate-100 text-slate-700',
+        tone: 'bg-[#FF9500]',
         items: [
           { q: 'How does on-spot fitting work?', a: 'Free on-spot seat fitment is available at our workshop. Contact the team before travelling so we can confirm timing and availability.' },
           { q: 'How do I find the right vehicle model?', a: 'Use Vehicle Fitment Finder on the shop or home page. Select your vehicle category, company and model before choosing a cover.' },
@@ -816,7 +827,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {
         label: 'Payment & after-sales',
         icon: CreditCard,
-        tone: 'bg-slate-100 text-slate-700',
+        tone: 'bg-[#34C759]',
         items: [
           { q: 'Which payment methods are supported?', a: 'Available payment options are shown during checkout. Your order page also shows the payment method and payment status.' },
           { q: 'Can I change or cancel an order?', a: 'Open the order details as soon as possible. Cancellation or changes depend on the preparation status; contact support for help.' },
@@ -826,7 +837,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {
         label: 'Store & app',
         icon: MapPin,
-        tone: 'bg-slate-100 text-slate-700',
+        tone: 'bg-[#FF3B30]',
         items: [
           { q: 'Where is Rofik Godi Centre?', a: `${WORKSHOP_INFO.address}. We are open ${WORKSHOP_INFO.workingHours}.`, action: 'store' },
           { q: 'How does the store map work?', a: 'Open Store map to see the workshop, check drive, bike or walking time from your location, and start turn-by-turn directions.' },
@@ -842,41 +853,53 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
     return (
       <SectionPage title={t('settings.help')} subtitle="Answers for shopping, pickup, fitment and support" eyebrow="Help & FAQ" onBack={closeSection}>
-        <div className="rounded-2xl bg-gradient-to-br from-[#17223B] to-[#293A63] p-3.5 text-white shadow-[0_8px_20px_rgba(23,34,59,0.18)]">
-          <div className="flex items-start gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10"><HelpCircle className="h-5 w-5" /></div>
-            <div><p className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-blue-200">Rofik Godi Centre</p><h2 className="mt-0.5 text-[15px] font-black">How can we help?</h2><p className="mt-0.5 text-[11px] leading-relaxed text-slate-300">Search answers about your order, vehicle fitment or workshop visit.</p></div>
+        <div className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="flex items-start gap-3">
+            <div className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#5856D6]">
+              <HelpCircle className="h-[18px] w-[18px]" strokeWidth={2} />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">Rofik Godi Centre</p>
+              <h2 className="mt-0.5 text-[17px] font-bold text-[#1C1C1E]">How can we help?</h2>
+              <p className="mt-0.5 text-[12px] leading-relaxed text-[#636366]">Search answers about your order, vehicle fitment or workshop visit.</p>
+            </div>
           </div>
-          <label className="mt-3 flex min-h-10 items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-slate-400 shadow-sm">
+          <label className="mt-3 flex min-h-10 items-center gap-2 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3 py-1.5 text-[#8E8E93] focus-within:border-[#007AFF] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/15 transition-all">
             <Search className="h-4 w-4 shrink-0" />
-            <input value={faqQuery} onChange={(event) => setFaqQuery(event.target.value)} placeholder="Search help topics" aria-label="Search help topics" className="min-w-0 flex-1 bg-transparent text-base sm:text-xs font-medium text-slate-800 outline-none placeholder:text-slate-400" />
+            <input value={faqQuery} onChange={(event) => setFaqQuery(event.target.value)} placeholder="Search help topics" aria-label="Search help topics" className="min-w-0 flex-1 bg-transparent text-base sm:text-[13px] font-medium text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]" />
           </label>
         </div>
 
         {visibleGroups.length ? visibleGroups.map((group) => {
           const GroupIcon = group.icon;
           return (
-            <section key={group.label} className="space-y-1.5">
-              <div className="flex items-center gap-2 px-1 pt-1.5"><span className={`flex h-7 w-7 items-center justify-center rounded-lg ${group.tone}`}><GroupIcon className="h-3.5 w-3.5" /></span><h2 className="text-[11px] font-black uppercase tracking-[0.12em] text-slate-500">{group.label}</h2></div>
-              <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 shadow-[0_6px_18px_-12px_rgba(15,23,42,0.06)]">
-                {group.items.map((faq, index) => {
+            <section key={group.label} className="space-y-2">
+              <div className="flex items-center gap-2.5 px-1 pt-1.5">
+                <span className={`ios-icon-tile h-8 w-8 rounded-[8px] ${group.tone}`}>
+                  <GroupIcon className="h-[18px] w-[18px]" strokeWidth={2} />
+                </span>
+                <h2 className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">{group.label}</h2>
+              </div>
+              <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
+                {group.items.map((faq) => {
                   const faqKey = `${group.label}:${faq.q}`;
                   const isOpen = openFaq === faqKey;
                   return (
-                    <div key={faq.q} className={index ? 'border-t border-slate-100' : ''}>
-                      <button type="button" onClick={() => setOpenFaq(isOpen ? null : faqKey)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-2.5 px-3.5 py-2.5 text-left transition-colors hover:bg-slate-50">
-                        <span className="text-[12.5px] font-bold leading-snug text-slate-900">{faq.q}</span><ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    <div key={faq.q}>
+                      <button type="button" onClick={() => setOpenFaq(isOpen ? null : faqKey)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-2.5 px-4 py-3 text-left transition-colors hover:bg-[#F2F2F7]/70">
+                        <span className="text-[14px] font-medium leading-snug text-[#1C1C1E]">{faq.q}</span>
+                        <ChevronDown className={`h-4 w-4 shrink-0 text-[#C7C7CC] transition-transform ${isOpen ? 'rotate-180 text-[#007AFF]' : ''}`} />
                       </button>
-                      {isOpen && <div className="px-3.5 pb-3 text-[11.5px] leading-relaxed text-slate-600"><p>{faq.a}</p>{faq.action === 'store' && onOpenStoreInfo && <button type="button" onClick={onOpenStoreInfo} className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-bold text-emerald-700">Open store map <MapPin className="h-3 w-3" /></button>}</div>}
+                      {isOpen && <div className="px-4 pb-3.5 text-[13px] leading-relaxed text-[#636366]"><p>{faq.a}</p>{faq.action === 'store' && onOpenStoreInfo && <button type="button" onClick={onOpenStoreInfo} className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#34C759]/12 px-3 py-1 text-[11px] font-semibold text-[#1F7A38]">Open store map <MapPin className="h-3.5 w-3.5" /></button>}</div>}
                     </div>
                   );
                 })}
               </div>
             </section>
           );
-        }) : <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center"><Search className="mx-auto h-6 w-6 text-slate-300" /><p className="mt-2 text-xs font-bold text-slate-700">No matching help topics</p><button type="button" onClick={() => setFaqQuery('')} className="mt-2 text-[11px] font-bold text-[#D9232D] underline">Clear search</button></div>}
+        }) : <div className="rounded-2xl bg-white p-6 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"><Search className="mx-auto h-6 w-6 text-[#C7C7CC]" /><p className="mt-2 text-[14px] font-semibold text-[#1C1C1E]">No matching help topics</p><button type="button" onClick={() => setFaqQuery('')} className="mt-2 text-[12px] font-semibold text-[#007AFF] hover:underline">Clear search</button></div>}
 
-        <div className="rounded-2xl border border-rose-100 bg-rose-50 p-3.5 text-center"><p className="text-xs font-bold text-slate-800">Still need help?</p><p className="mt-0.5 text-[11px] text-slate-500">Our workshop team can help with a specific order or fitment.</p>{onOpenContactSupport && <button type="button" onClick={() => onOpenContactSupport()} className="banner-cta-shine mt-2.5 rounded-xl bg-[#D9232D] px-4 py-2 text-xs font-bold text-white shadow-sm shadow-red-600/20 transition-all hover:bg-red-700 hover:shadow-md active:scale-[0.98]">Contact support</button>}</div>
+        <div className="rounded-2xl bg-white p-4 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"><p className="text-[14px] font-semibold text-[#1C1C1E]">Still need help?</p><p className="mt-0.5 text-[12px] text-[#636366]">Our workshop team can help with a specific order or fitment.</p>{onOpenContactSupport && <button type="button" onClick={() => onOpenContactSupport()} className="mt-3 rounded-xl bg-[#007AFF] hover:bg-[#0066D6] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors active:scale-[0.98]">Contact support</button>}</div>
       </SectionPage>
     );
   }
@@ -892,20 +915,20 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <button
               onClick={onBack}
               aria-label={t('common.back')}
-              className="ios-glass-pill h-10 w-10 rounded-full text-[#1C1C1E] hover:bg-white/95 flex items-center justify-center transition-colors active:scale-95 shrink-0 cursor-pointer"
+              className="ios-glass-pill h-10 w-10 rounded-full text-[#007AFF] hover:bg-white/95 flex items-center justify-center transition-colors active:scale-95 shrink-0 cursor-pointer"
               type="button"
             >
               <BackArrow />
             </button>
             <div className="min-w-0">
-              <h1 className="text-[18px] sm:text-[19px] font-extrabold text-[#1C1C1E] tracking-tight leading-tight truncate">{t('settings.title')}</h1>
-              <p className="text-[11.5px] text-[#636366] font-medium truncate">
+              <h1 className="text-[18px] sm:text-[19px] font-bold text-[#1C1C1E] tracking-tight leading-tight truncate">{t('settings.title')}</h1>
+              <p className="text-[11.5px] text-[#636366] font-normal truncate">
                 {t('settings.subtitle')}
               </p>
             </div>
           </div>
           <div className="hidden xs:flex flex-col items-end gap-1 shrink-0">
-            <span className="ios-glass-pill rounded-full px-2.5 py-1 text-[10.5px] font-bold text-[#1C1C1E]">
+            <span className="ios-glass-pill rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#1C1C1E]">
               {languageLabel}
             </span>
           </div>
@@ -913,10 +936,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </section>
       {/* END: NavigationHeader */}
 
-      <div className="relative -mt-px flex-1 flex flex-col">
-        <VignettePageCurtain className="h-[230px] sm:h-[260px]" />
-
-        {pwaInstallCard && <div className="relative z-10 mx-auto w-full max-w-3xl px-3.5 pt-2.5">{pwaInstallCard}</div>}
+      <div className="relative flex-1 flex flex-col">
+        {pwaInstallCard && <div className="relative z-10 mx-auto w-full max-w-3xl px-3.5 pt-3">{pwaInstallCard}</div>}
 
         {/* BEGIN: SettingsMenuList */}
         <nav aria-label={t('settings.title')} className="relative z-10 mx-auto w-full max-w-3xl flex-1 px-3.5 space-y-4 mt-3 pb-8">
@@ -932,17 +953,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     ? { type: 'spring', stiffness: 360, damping: 28, mass: 0.78 }
                     : { duration: 0 }
                 }
-                className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 text-slate-900 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.16)]"
+                className="relative overflow-hidden rounded-2xl bg-white p-4 text-[#1C1C1E]"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#D9232D]/[0.07] blur-2xl"
-                />
-
                 <div className="relative z-10">
                   <div className="flex items-start gap-3">
                     {/* Animated Update Emblem */}
-                    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
+                    <div className="relative flex h-11 w-11 shrink-0 items-center justify-center">
                       <motion.span
                         aria-hidden="true"
                         animate={updateCardMotion.ringAnimate}
@@ -951,17 +967,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                             ? { duration: 2.4, repeat: Infinity, ease: 'easeOut' }
                             : { duration: 0 }
                         }
-                        className="absolute inset-0 rounded-2xl border border-[#D9232D]/40"
-                      />
-                      <motion.span
-                        aria-hidden="true"
-                        animate={updateCardMotion.haloAnimate}
-                        transition={
-                          updateCardMotion.enabled
-                            ? { duration: 2.8, repeat: Infinity, ease: 'easeInOut' }
-                            : { duration: 0 }
-                        }
-                        className="absolute inset-0 rounded-2xl bg-[#D9232D]/25 blur-[5px]"
+                        className="absolute inset-0 rounded-xl border border-[#007AFF]/35"
                       />
                       <motion.div
                         animate={updateCardMotion.emblemAnimate}
@@ -970,21 +976,21 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                             ? { duration: 3.1, repeat: Infinity, ease: 'easeInOut' }
                             : { duration: 0 }
                         }
-                        className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#D9232D] to-[#a6161f] text-white shadow-[0_10px_20px_-8px_rgba(217,35,45,0.65)]"
+                        className="ios-icon-tile relative h-9 w-9 rounded-[9px] bg-[#007AFF]"
                       >
-                        <Rocket className="h-5 w-5" />
+                        <Rocket className="h-[18px] w-[18px]" strokeWidth={2} />
                       </motion.div>
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-bold tracking-tight text-[#D9232D] tabular-nums">
+                      <p className="text-[11px] font-semibold tracking-tight text-[#007AFF] tabular-nums">
                         <span>v{resolvedAppUpdate.versionName}</span>
-                        <span aria-hidden="true" className="mx-1.5 text-slate-300">·</span>
+                        <span aria-hidden="true" className="mx-1.5 text-[#C7C7CC]">·</span>
                         <span>Ready to install</span>
                       </p>
                       <h2
                         id="settings-app-update-title"
-                        className="mt-0.5 text-[15.5px] font-extrabold tracking-tight text-slate-900 leading-snug"
+                        className="mt-0.5 text-[16px] font-bold tracking-tight text-[#1C1C1E] leading-snug"
                       >
                         {resolvedAppUpdate.title || 'New update available'}
                       </h2>
@@ -992,7 +998,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   </div>
 
                   {!!resolvedAppUpdate.notes?.length && (
-                    <ul className="mt-3 space-y-1.5 border-t border-slate-100 pt-2.5">
+                    <ul className="mt-3 space-y-1.5 border-t border-[#E5E5EA] pt-2.5">
                       {resolvedAppUpdate.notes.slice(0, 3).map((note, index) => (
                         <motion.li
                           key={note}
@@ -1003,9 +1009,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                             duration: 0.22,
                             ease: [0.16, 1, 0.3, 1],
                           }}
-                          className="flex items-start gap-2 text-[12px] font-medium leading-snug text-slate-600"
+                          className="flex items-start gap-2 text-[12.5px] leading-snug text-[#636366]"
                         >
-                          <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-rose-50 text-[#D9232D]">
+                          <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[#007AFF]/10 text-[#007AFF]">
                             <Check className="h-2.5 w-2.5 stroke-[3]" aria-hidden="true" />
                           </span>
                           <span>{note}</span>
@@ -1015,14 +1021,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   )}
 
                   {updateBusy && (
-                    <div className="mt-3 border-t border-slate-100 pt-3" role="status" aria-live="polite">
-                      <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div className="mt-3 border-t border-[#E5E5EA] pt-3" role="status" aria-live="polite">
+                      <div className="h-2 overflow-hidden rounded-full bg-[#F2F2F7]">
                         <div
-                          className="h-full rounded-full bg-[#D9232D] transition-[width] duration-300"
+                          className="h-full rounded-full bg-[#007AFF] transition-[width] duration-300"
                           style={{ width: `${updatePercent}%` }}
                         />
                       </div>
-                      <p className="mt-1.5 text-xs font-bold text-slate-600 tabular-nums">
+                      <p className="mt-1.5 text-xs font-semibold text-[#636366] tabular-nums">
                         {updatePhase === 'downloading'
                           ? `Downloading… ${updatePercent}%`
                           : 'Download complete. Tap Install on the next screen.'}
@@ -1033,7 +1039,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   {updatePhase === 'permission' && (
                     <p
                       role="status"
-                      className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50 p-2.5 text-[11.5px] font-semibold text-amber-800"
+                      className="mt-3 rounded-xl border border-[#FF9500]/25 bg-[#FF9500]/10 p-2.5 text-[11.5px] font-semibold text-[#B26200]"
                     >
                       Turn on &ldquo;Allow from this source&rdquo; for Rofik Godi Center, go back, then tap Update now again.
                     </p>
@@ -1042,16 +1048,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   {updatePhase === 'error' && (
                     <p
                       role="alert"
-                      className="mt-3 rounded-xl border border-red-200/80 bg-red-50 p-2.5 text-[11.5px] font-semibold text-red-700"
+                      className="mt-3 rounded-xl border border-[#FF3B30]/20 bg-[#FF3B30]/10 p-2.5 text-[11.5px] font-semibold text-[#FF3B30]"
                     >
                       Download failed. Check your internet and try again.
                     </p>
                   )}
 
-                  <div className="mt-3.5 flex flex-col gap-2.5 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+                  <div className="mt-3.5 flex flex-col gap-2.5 border-t border-[#E5E5EA] pt-3 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="flex items-center gap-1.5 text-[11.5px] text-[#636366]">
                       <ShieldCheck
-                        className={`h-3.5 w-3.5 shrink-0 ${hasInAppUpdater ? 'text-emerald-600' : 'text-slate-400'}`}
+                        className={`h-4 w-4 shrink-0 ${hasInAppUpdater ? 'text-[#34C759]' : 'text-[#8E8E93]'}`}
                         aria-hidden="true"
                       />
                       <span>
@@ -1065,7 +1071,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       disabled={updatePhase === 'downloading'}
                       onClick={handleStartAppUpdate}
                       whileTap={updateCardMotion.enabled && updatePhase !== 'downloading' ? { scale: 0.97 } : undefined}
-                      className="banner-cta-shine inline-flex min-h-11 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#D9232D] px-5 py-2.5 text-xs font-extrabold text-white shadow-[0_10px_22px_-10px_rgba(217,35,45,0.6)] transition-colors hover:bg-[#b91822] disabled:opacity-60"
+                      className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#007AFF] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#0066D6] disabled:opacity-60"
                     >
                       {updatePhase === 'downloading' ? (
                         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -1095,7 +1101,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <SettingsRow
             onClick={() => openSection('notifications')}
             iconBg="bg-[#FF3B30] text-white"
-            icon={<Bell className="w-4 h-4" />}
+            icon={<Bell className="h-[18px] w-[18px]" strokeWidth={2} />}
             title={t('settings.notifications')}
             subtitle={t('settings.offersUpdates')}
             badge={`${enabledNotificationsCount}/4 on`}
@@ -1103,7 +1109,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <SettingsRow
             onClick={() => openSection('app')}
             iconBg="bg-[#007AFF] text-white"
-            icon={<Globe className="w-4 h-4" />}
+            icon={<Globe className="h-[18px] w-[18px]" strokeWidth={2} />}
             title={t('settings.appSettings')}
             subtitle={t('settings.appSettingsHint')}
             badge={languageLabel}
@@ -1111,7 +1117,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <SettingsRow
             onClick={() => void handleShareApp()}
             iconBg="bg-[#34C759] text-white"
-            icon={<Share2 className="w-4 h-4" />}
+            icon={<Share2 className="h-[18px] w-[18px]" strokeWidth={2} />}
             title="Invite friends"
             subtitle="Share the app with other riders"
           />
@@ -1121,15 +1127,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <SettingsRow
             onClick={() => { setSelectedCouponOffer(null); openSection('coupons'); }}
             iconBg="bg-[#AF52DE] text-white"
-            icon={<Tag className="w-4 h-4" />}
+            icon={<Tag className="h-[18px] w-[18px]" strokeWidth={2} />}
             title={t('settings.coupons')}
             subtitle={t('settings.saveMore')}
           />
           {onOpenWishlist && (
             <SettingsRow
               onClick={onOpenWishlist}
-              iconBg="bg-[#FF2D55] text-white"
-              icon={<Heart className="w-4 h-4" />}
+              iconBg="bg-[#FF3B30] text-white"
+              icon={<Heart className="h-[18px] w-[18px]" strokeWidth={2} />}
               title="Wishlist"
               subtitle="Saved seat covers & favorites"
             />
@@ -1140,14 +1146,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               else openSection('help');
             }}
             iconBg="bg-[#FF9500] text-white"
-            icon={<Clock3 className="w-4 h-4" />}
+            icon={<Clock3 className="h-[18px] w-[18px]" strokeWidth={2} />}
             title={t('settings.orderHistory')}
             subtitle={t('settings.pastPurchases')}
           />
           <SettingsRow
             onClick={() => openSection('reviews')}
             iconBg="bg-[#FF9500] text-white"
-            icon={<Star className="w-4 h-4" />}
+            icon={<Star className="h-[18px] w-[18px]" strokeWidth={2} />}
             title={t('settings.reviews')}
             subtitle={t('settings.reviewPurchases')}
           />
@@ -1157,7 +1163,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <SettingsRow
             onClick={() => onOpenContactSupport?.()}
             iconBg="bg-[#5856D6] text-white"
-            icon={<Phone className="w-4 h-4" />}
+            icon={<Phone className="h-[18px] w-[18px]" strokeWidth={2} />}
             title="Contact Support"
             subtitle="Message the workshop team"
           />
@@ -1165,7 +1171,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <SettingsRow
               onClick={onOpenStoreInfo}
               iconBg="bg-[#FF3B30] text-white"
-              icon={<MapPin className="w-4 h-4" />}
+              icon={<MapPin className="h-[18px] w-[18px]" strokeWidth={2} />}
               title="Store & Workshop"
               subtitle="Timings, location and store details"
             />
@@ -1176,7 +1182,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <SettingsRow
             onClick={() => onOpenPrivacyPage ? onOpenPrivacyPage() : setActiveDialog('privacy')}
             iconBg="bg-[#34C759] text-white"
-            icon={<ShieldCheck className="w-4 h-4" />}
+            icon={<ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} />}
             title={t('settings.privacy')}
             subtitle={t('settings.dataSecurity')}
           />
@@ -1184,7 +1190,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             onClick={() => onOpenTermsPage ? onOpenTermsPage() : setActiveDialog('terms')}
             iconBg="bg-[#007AFF] text-white"
             icon={
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             }
@@ -1194,21 +1200,21 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <SettingsRow
             onClick={() => (onOpenPersonalData ? onOpenPersonalData() : setActiveDialog('personal-data'))}
             iconBg="bg-[#30B0C7] text-white"
-            icon={<Layers3 className="w-4 h-4" />}
+            icon={<Layers3 className="h-[18px] w-[18px]" strokeWidth={2} />}
             title="Personal Data"
             subtitle="How your data is processed"
           />
           <SettingsRow
             onClick={() => openSection('about')}
             iconBg="bg-[#8E8E93] text-white"
-            icon={<Award className="w-4 h-4" />}
+            icon={<Award className="h-[18px] w-[18px]" strokeWidth={2} />}
             title={t('settings.about')}
             subtitle={t('settings.ourStory')}
           />
           <SettingsRow
             onClick={() => openSection('help')}
             iconBg="bg-[#5856D6] text-white"
-            icon={<HelpCircle className="w-4 h-4" />}
+            icon={<HelpCircle className="h-[18px] w-[18px]" strokeWidth={2} />}
             title={t('settings.help')}
             subtitle="Common questions"
           />
@@ -1219,7 +1225,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             danger
             onClick={() => openSection('delete-account')}
             iconBg="bg-[#FF3B30] text-white"
-            icon={<Trash2 className="w-4 h-4" />}
+            icon={<Trash2 className="h-[18px] w-[18px]" strokeWidth={2} />}
             title="Delete account"
             subtitle="Schedule deletion with a 7-day grace period"
           />
@@ -1232,7 +1238,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             }}
             iconBg="bg-[#FF3B30] text-white"
             icon={
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+              <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             }
@@ -1243,9 +1249,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </nav>
       {/* END: SettingsMenuList */}
 
-      <p className="relative z-10 pb-5 text-center text-[10px] font-medium text-gray-400">Rofik Godi Centre • App version 1.0.0</p>
+      <p className="relative z-10 pb-5 text-center text-[11px] font-medium text-[#8E8E93]">Rofik Godi Centre • App version 1.0.0</p>
 
-      {settingsNotice && <p role="status" className="relative z-10 mx-auto w-full max-w-3xl px-3.5 mb-4 rounded-xl bg-emerald-50 px-3 py-2 text-[11px] font-medium leading-relaxed text-emerald-800">{settingsNotice}</p>}
+      {settingsNotice && <p role="status" className="relative z-10 mx-auto w-full max-w-3xl px-3.5 mb-4 rounded-xl bg-[#34C759]/12 px-3 py-2 text-[12px] font-medium leading-relaxed text-[#1F7A38]">{settingsNotice}</p>}
       </div>
 
       {/* --- DIALOGS (logout confirmation + offline privacy/terms fallback) --- */}
@@ -1257,7 +1263,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
             transition={{ type: 'spring', damping: 26, stiffness: 220 }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#F8FAFC]"
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#F2F2F7]"
           >
             <PrivacyPolicyView
               onBack={() => setActiveDialog(null)}
@@ -1280,7 +1286,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
             transition={{ type: 'spring', damping: 26, stiffness: 220 }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#F8FAFC]"
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#F2F2F7]"
           >
             <TermsConditionsView
               onBack={() => setActiveDialog(null)}
@@ -1302,7 +1308,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
             transition={{ type: 'spring', damping: 26, stiffness: 220 }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#F8FAFC]"
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#F2F2F7]"
           >
             <PersonalDataView
               onBack={() => setActiveDialog(null)}
@@ -1321,23 +1327,23 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <AnimatePresence>
         {activeDialog === 'logout' && (
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setActiveDialog(null)} className="fixed inset-0 bg-black/60 backdrop-blur-xs" />
-            <motion.div initial={{ scale: 0.95, y: 15 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 15 }} className="relative z-10 w-full max-w-full sm:max-w-[360px] overflow-x-hidden rounded-t-2xl sm:rounded-2xl bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl space-y-3.5 text-center">
-              <div className="w-10 h-10 rounded-xl bg-[#FEECEC] text-[#EF4444] mx-auto flex items-center justify-center">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setActiveDialog(null)} className="fixed inset-0 bg-black/50 backdrop-blur-xs" />
+            <motion.div initial={{ scale: 0.95, y: 15 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 15 }} className="relative z-10 w-full max-w-full sm:max-w-[360px] overflow-x-hidden rounded-t-2xl sm:rounded-2xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl space-y-3.5 text-center">
+              <div className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#FF3B30] mx-auto">
+                <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
 
               <div>
-                <h3 className="text-[15px] font-bold text-gray-900">Sign out of account?</h3>
-                <p className="text-xs text-gray-500 mt-1">You'll need to sign in again to access your account.</p>
+                <h3 className="text-[17px] font-bold text-[#1C1C1E]">Sign out of account?</h3>
+                <p className="text-[13px] text-[#636366] mt-1">You'll need to sign in again to access your account.</p>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 pt-2">
                 <button
                   onClick={() => setActiveDialog(null)}
-                  className="min-h-11 py-2.5 bg-gray-100 text-gray-700 text-xs font-bold rounded-xl"
+                  className="min-h-11 py-2.5 bg-[#F2F2F7] text-[#1C1C1E] text-[14px] font-semibold rounded-xl hover:bg-[#E5E5EA] transition-colors"
                 >
                   Cancel
                 </button>
@@ -1357,12 +1363,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       setLogoutError('Could not sign out. Please try again.');
                     }
                   }}
-                  className="min-h-11 py-2.5 bg-[#EF4444] text-white text-xs font-bold rounded-xl"
+                  className="min-h-11 py-2.5 bg-[#FF3B30] hover:bg-[#E0352B] text-white text-[14px] font-semibold rounded-xl transition-colors"
                 >
                   {logoutConfirmed ? 'Signing out...' : 'Sign Out'}
                 </button>
               </div>
-              {logoutError && <p role="alert" className="text-xs font-semibold text-red-600">{logoutError}</p>}
+              {logoutError && <p role="alert" className="text-xs font-semibold text-[#FF3B30]">{logoutError}</p>}
             </motion.div>
           </div>
         )}

@@ -348,17 +348,17 @@ export const InvoiceTemplate: React.FC<{
   );
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F6F7FA] px-2 py-3 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-8 print:bg-white print:p-0">
+    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F7] px-2 py-3 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-8 print:bg-white print:p-0">
       <style>{PRINT_CSS}</style>
 
       {/* Crisp Single-Row Sticky Action Bar */}
-      <div className="no-print sticky top-2 z-20 mx-auto mb-3.5 flex max-w-[210mm] items-center justify-between gap-2 rounded-full border border-[#E2E8F0] bg-white/95 px-2.5 py-1.5 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.16)] backdrop-blur-xl sm:mb-5 sm:px-3.5 sm:py-2">
+      <div className="no-print sticky top-2 z-20 mx-auto mb-3.5 flex max-w-[210mm] items-center justify-between gap-2 rounded-full border border-black/[0.06] bg-white/90 px-2.5 py-1.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.14)] backdrop-blur-xl sm:mb-5 sm:px-3.5 sm:py-2">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {onClose ? (
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-8.5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-[11px] font-bold text-slate-700 transition hover:border-slate-300 hover:bg-white hover:text-slate-950 active:scale-[0.98] sm:h-9 sm:px-3.5 sm:text-xs"
+              className="inline-flex h-8.5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#E5E5EA] bg-[#F2F2F7] px-3 text-[11px] font-bold text-[#007AFF] transition hover:bg-[#E5E5EA]/70 active:scale-[0.98] sm:h-9 sm:px-3.5 sm:text-xs"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Close</span>
@@ -366,18 +366,18 @@ export const InvoiceTemplate: React.FC<{
           ) : null}
 
           <div className="flex min-w-0 items-center gap-2">
-            <span className="hidden h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#FFF1F2] to-[#FFE4E6] text-[#BE123C] sm:grid">
-              <FileCheck2 className="h-4 w-4" />
+            <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white shadow-xs sm:inline-flex">
+              <FileCheck2 className="h-[18px] w-[18px]" strokeWidth={2} />
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 text-[11px] sm:text-xs">
-                <p className="hidden truncate font-bold text-slate-900 sm:block">Official Invoice</p>
-                <span aria-hidden="true" className="hidden text-slate-300 sm:inline">
+                <p className="hidden truncate font-bold text-[#1C1C1E] sm:block">Official Invoice</p>
+                <span aria-hidden="true" className="hidden text-[#C7C7CC] sm:inline">
                   ·
                 </span>
                 <span
                   className={`shrink-0 font-bold ${
-                    paid ? 'text-[#047857]' : 'text-[#B45309]'
+                    paid ? 'text-[#34C759]' : 'text-[#FF9500]'
                   }`}
                 >
                   {paid ? 'Paid' : 'Pending'}
@@ -387,11 +387,11 @@ export const InvoiceTemplate: React.FC<{
                 type="button"
                 onClick={() => void handleCopyOrderNumber()}
                 title="Copy invoice number"
-                className="group flex max-w-full items-center gap-1 font-mono text-[10px] font-semibold text-slate-500 tabular-nums transition hover:text-[#BE123C] sm:text-[11px]"
+                className="group flex max-w-full items-center gap-1 font-mono text-[10px] font-semibold text-[#636366] tabular-nums transition hover:text-[#007AFF] sm:text-[11px]"
               >
                 <span className="truncate">#{order.order_number}</span>
                 {copiedOrderNo ? (
-                  <Check className="h-2.5 w-2.5 shrink-0 text-[#059669]" />
+                  <Check className="h-2.5 w-2.5 shrink-0 text-[#34C759]" />
                 ) : (
                   <Copy className="h-2.5 w-2.5 shrink-0 opacity-60 group-hover:opacity-100" />
                 )}
@@ -405,12 +405,12 @@ export const InvoiceTemplate: React.FC<{
             type="button"
             disabled={downloadingPdf}
             onClick={() => void handleDownloadPdf()}
-            className="inline-flex h-8.5 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FECDD3] bg-[#FFF5F6] px-2.5 text-[11px] font-bold text-[#BE123C] transition hover:border-[#FDA4AF] hover:bg-[#FFE4E6] active:scale-[0.98] disabled:opacity-60 sm:h-9 sm:px-3.5 sm:text-xs"
+            className="inline-flex h-8.5 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#007AFF]/25 bg-[#007AFF]/10 px-2.5 text-[11px] font-bold text-[#007AFF] transition hover:bg-[#007AFF]/15 active:scale-[0.98] disabled:opacity-60 sm:h-9 sm:px-3.5 sm:text-xs"
           >
             {downloaded ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#047857]" />
-                <span className="text-[#047857]">Saved PDF</span>
+                <Check className="h-3.5 w-3.5 text-[#34C759]" />
+                <span className="text-[#1B7A37]">Saved PDF</span>
               </>
             ) : (
               <>
@@ -422,7 +422,7 @@ export const InvoiceTemplate: React.FC<{
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex h-8.5 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#D9232D] to-[#BE123C] px-3 text-[11px] font-bold text-white shadow-[0_8px_18px_-6px_rgba(217,35,45,0.48)] transition hover:brightness-105 active:scale-[0.98] sm:h-9 sm:px-4 sm:text-xs"
+            className="inline-flex h-8.5 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#007AFF] px-3 text-[11px] font-bold text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] sm:h-9 sm:px-4 sm:text-xs"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>Print</span>
@@ -433,34 +433,34 @@ export const InvoiceTemplate: React.FC<{
       {/* Elevated Porcelain Paper Invoice Sheet */}
       <article
         id="invoice-sheet"
-        className="mx-auto flex min-h-0 w-full max-w-full flex-col overflow-hidden rounded-[22px] border border-[#E2E8F0] bg-white text-slate-800 shadow-[0_22px_56px_-24px_rgba(15,23,42,0.14)] sm:min-h-[297mm] sm:max-w-[210mm] sm:rounded-[26px] print:rounded-none print:border-0 print:shadow-none"
+        className="mx-auto flex min-h-0 w-full max-w-full flex-col overflow-hidden rounded-[22px] border border-[#E5E5EA] bg-white text-[#1C1C1E] shadow-[0_18px_48px_-24px_rgba(0,0,0,0.14)] sm:min-h-[297mm] sm:max-w-[210mm] sm:rounded-[26px] print:rounded-none print:border-0 print:shadow-none"
       >
-        {/* Signature Crimson-to-Teal Top Accent Ribbon */}
-        <div className="h-2 w-full shrink-0 bg-gradient-to-r from-[#B91C1C] via-[#E11D48] to-[#0D9488]" />
+        {/* iOS Blue-to-Green Top Accent Ribbon */}
+        <div className="h-2 w-full shrink-0 bg-gradient-to-r from-[#007AFF] via-[#5AC8FA] to-[#34C759]" />
 
         {/* Airy Workshop Letterhead + Aligned Receipt Strip */}
-        <header className="border-b border-[#E2E8F0] bg-gradient-to-b from-[#F8FAFC] to-white px-4 py-5 sm:px-9 sm:py-7">
+        <header className="border-b border-[#E5E5EA] bg-gradient-to-b from-[#F2F2F7]/70 to-white px-4 py-5 sm:px-9 sm:py-7">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-start gap-3">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#D9232D] to-[#9F1239] text-white shadow-[0_8px_18px_-8px_rgba(217,35,45,0.55)] sm:h-11 sm:w-11">
+              <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#007AFF] text-white shadow-xs sm:h-11 sm:w-11">
                 <span className="font-mono text-xs font-black tracking-tight">RGC</span>
               </div>
               <div className="min-w-0">
-                <p className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.12em] text-[#D9232D] sm:text-[10.5px]">
+                <p className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.12em] text-[#007AFF] sm:text-[10.5px]">
                   Custom Seat Cover Workshop
                 </p>
-                <h1 className="mt-0.5 text-[15.5px] leading-tight font-extrabold tracking-tight text-slate-950 break-words sm:text-2xl">
+                <h1 className="mt-0.5 text-[15.5px] leading-tight font-extrabold tracking-tight text-[#1C1C1E] break-words sm:text-2xl">
                   {store.name}
                 </h1>
               </div>
             </div>
 
             <div className="shrink-0 text-right">
-              <p className="hidden text-[10px] font-semibold text-slate-400 sm:block">
+              <p className="hidden text-[10px] font-semibold text-[#8E8E93] sm:block">
                 Tax &amp; Workshop Receipt
               </p>
               <div className="flex items-center justify-end gap-1.5 sm:mt-0.5 sm:gap-2">
-                <span className="text-[15px] font-extrabold tracking-tight text-slate-900 sm:text-xl">
+                <span className="text-[15px] font-extrabold tracking-tight text-[#1C1C1E] sm:text-xl">
                   Invoice
                 </span>
                 <span
@@ -477,18 +477,18 @@ export const InvoiceTemplate: React.FC<{
           </div>
 
           {/* Contact Details */}
-          <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-stone-600">
+          <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#636366]">
             <span className="inline-flex items-start gap-1.5 leading-snug">
-              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D9232D]" />
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF3B30]" />
               <span>{store.address}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 font-medium tabular-nums">
-              <Phone className="h-3 w-3 shrink-0 text-[#059669]" />
+              <Phone className="h-3 w-3 shrink-0 text-[#34C759]" />
               <span>{store.phone}</span>
             </span>
             {store.email ? (
               <span className="inline-flex items-center gap-1.5 font-medium break-all">
-                <Mail className="h-3 w-3 shrink-0 text-[#BE123C]" />
+                <Mail className="h-3 w-3 shrink-0 text-[#5856D6]" />
                 <span>{store.email}</span>
               </span>
             ) : null}
@@ -514,8 +514,8 @@ export const InvoiceTemplate: React.FC<{
               </dd>
             </div>
             <div className="col-span-2 flex items-center justify-between border-t border-[#E2E8F0] pt-2 sm:col-span-1 sm:block sm:border-t-0 sm:pt-0 sm:text-right">
-              <dt className="text-[10px] font-semibold text-slate-400">Mode</dt>
-              <dd className="font-bold text-[#BE123C] sm:mt-0.5">Workshop Pickup</dd>
+              <dt className="text-[10px] font-semibold text-[#8E8E93]">Mode</dt>
+              <dd className="font-bold text-[#007AFF] sm:mt-0.5">Workshop Pickup</dd>
             </div>
           </dl>
         </header>
@@ -569,13 +569,13 @@ export const InvoiceTemplate: React.FC<{
 
               {/* Workshop Pickup */}
               <div className="col-span-2 min-w-0 border-t border-[#E2E8F0] bg-white/75 p-3.5 sm:order-2 sm:col-span-1 sm:border-t-0 sm:bg-transparent sm:p-4">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#BE123C]/85">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#007AFF]">
                   Workshop pickup (No online delivery)
                 </p>
-                <p className="mt-1 text-[13px] font-bold text-slate-950 break-words">
+                <p className="mt-1 text-[13px] font-bold text-[#1C1C1E] break-words">
                   {order.pickup_store || store.name}
                 </p>
-                <p className="mt-0.5 text-[10.5px] leading-relaxed text-slate-500">
+                <p className="mt-0.5 text-[10.5px] leading-relaxed text-[#636366]">
                   {pickupToken
                     ? 'Collect in person with your pickup code · Free on-spot seat fitment'
                     : 'Collect in person at the pickup store · Free on-spot seat fitment'}
@@ -584,9 +584,9 @@ export const InvoiceTemplate: React.FC<{
             </div>
 
             {order.vehicle_model ? (
-              <div className="flex items-center gap-2 border-t border-[#E2E8F0] bg-[#FFF5F6]/70 px-3.5 py-2.5 text-[11px] font-bold text-slate-800 sm:px-4">
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-[#FFE4E6] text-[#BE123C]">
-                  <Wrench className="h-3 w-3" />
+              <div className="flex items-center gap-2.5 border-t border-[#E2E8F0] bg-[#007AFF]/[0.05] px-3.5 py-2.5 text-[11px] font-bold text-[#1C1C1E] sm:px-4">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[#007AFF] text-white shadow-xs">
+                  <Wrench className="h-3.5 w-3.5" strokeWidth={2} />
                 </span>
                 <span className="truncate">Vehicle: {order.vehicle_model}</span>
               </div>
@@ -714,9 +714,9 @@ export const InvoiceTemplate: React.FC<{
               </div>
 
               <div>
-                <div className="flex items-baseline justify-between border-t border-[#FECDD3] bg-[#FFF5F6] px-3.5 py-3 sm:px-4">
-                  <span className="text-xs font-extrabold text-[#9F1239]">Total</span>
-                  <span className="font-mono text-lg font-extrabold text-slate-950 tabular-nums">
+                <div className="flex items-baseline justify-between border-t border-[#007AFF]/20 bg-[#007AFF]/[0.06] px-3.5 py-3 sm:px-4">
+                  <span className="text-xs font-extrabold text-[#007AFF]">Total</span>
+                  <span className="font-mono text-lg font-extrabold text-[#1C1C1E] tabular-nums">
                     {money(order.total)}
                   </span>
                 </div>
@@ -729,8 +729,8 @@ export const InvoiceTemplate: React.FC<{
                 ) : null}
 
                 <div className="border-t border-[#E2E8F0] bg-white px-3.5 py-2.5 sm:px-4">
-                  <p className="text-[10px] font-medium text-slate-400">Amount in words</p>
-                  <p className="mt-0.5 text-[11px] font-bold leading-snug text-slate-700 break-words">
+                  <p className="text-[10px] font-medium text-[#8E8E93]">Amount in words</p>
+                  <p className="mt-0.5 text-[11px] font-bold leading-snug text-[#1C1C1E] break-words">
                     {amountInWords(order.total)}
                   </p>
                 </div>
@@ -740,14 +740,14 @@ export const InvoiceTemplate: React.FC<{
             {/* Workshop Promise / Pickup Code */}
             <div className="flex flex-col gap-3 sm:order-1 sm:col-span-6">
               {pickupToken ? (
-                <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#FB7185]/70 bg-gradient-to-br from-[#FFF5F6] to-white p-4 text-center">
-                  <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#BE123C]">
+                <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#007AFF]/45 bg-[#007AFF]/[0.04] p-4 text-center">
+                  <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#007AFF]">
                     Pickup code
                   </p>
-                  <p className="mt-1 font-mono text-xl font-extrabold tracking-[0.2em] text-[#BE123C] break-all sm:text-2xl">
+                  <p className="mt-1 font-mono text-xl font-extrabold tracking-[0.2em] text-[#007AFF] break-all sm:text-2xl">
                     {pickupToken}
                   </p>
-                  <p className="mt-1 text-[11px] font-medium text-slate-500">
+                  <p className="mt-1 text-[11px] font-medium text-[#636366]">
                     Show this code at the store
                   </p>
                 </div>
@@ -834,22 +834,22 @@ export const InvoiceTemplate: React.FC<{
                   </div>
 
                   {/* Void / Excluded Panel */}
-                  <div className="flex flex-col justify-between rounded-xl border border-[#FECDD3] bg-[#FFF5F6] p-3">
+                  <div className="flex flex-col justify-between rounded-xl border border-[#FF3B30]/25 bg-[#FF3B30]/[0.04] p-3">
                     <div>
-                      <p className="flex items-center gap-1.5 text-[11px] font-bold text-[#BE123C]">
+                      <p className="flex items-center gap-1.5 text-[11px] font-bold text-[#FF3B30]">
                         <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
                         <span>Guarantee Void / Strictly Excluded</span>
                       </p>
-                      <p className="mt-1 text-[10.5px] leading-relaxed text-slate-600">
+                      <p className="mt-1 text-[10.5px] leading-relaxed text-[#636366]">
                         <XCircle
                           aria-hidden="true"
-                          className="mr-1 inline h-3 w-3 align-text-bottom text-[#E11D48]"
+                          className="mr-1 inline h-3 w-3 align-text-bottom text-[#FF3B30]"
                         />
                         Not valid for cat or animal scratches, bilet / blade or sharp-object cuts,
                         fire or burn damage, or intentional misuse.
                       </p>
                     </div>
-                    <p className="mt-2 border-t border-[#FECDD3]/70 pt-1.5 text-[10px] font-semibold text-[#BE123C]">
+                    <p className="mt-2 border-t border-[#FF3B30]/15 pt-1.5 text-[10px] font-semibold text-[#FF3B30]">
                       Cat Scratches · Bilet / Blade Cuts · Fire / Burn · Self-Damage
                     </p>
                   </div>
@@ -896,34 +896,34 @@ export const InvoiceTemplate: React.FC<{
             data-testid="invoice-terms-policy-card"
             className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white"
           >
-            <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 sm:px-4">
-              <div className="flex items-center gap-2">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#D9232D] text-white shadow-xs">
-                  <ShieldCheck className="h-3.5 w-3.5" />
+            <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-[#E2E8F0] bg-[#F2F2F7]/65 px-3.5 py-2.5 sm:px-4">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[#007AFF] text-white shadow-xs">
+                  <ShieldCheck className="h-4 w-4" strokeWidth={2} />
                 </span>
-                <p className="text-xs font-extrabold tracking-wide text-slate-900">
+                <p className="text-xs font-extrabold tracking-wide text-[#1C1C1E]">
                   {invoiceTerms.policyHeading}
                 </p>
               </div>
-              <span className="text-[10px] font-bold text-[#BE123C]">
+              <span className="text-[10px] font-bold text-[#007AFF]">
                 Store Pickup Only · No Online Delivery
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-2.5 p-3 sm:grid-cols-2 sm:gap-2.5 sm:p-3.5">
               {invoiceTerms.clauses.map((clause, idx) => {
-                const badgePalette = 'bg-slate-100 text-slate-700';
+                const badgePalette = 'bg-[#F2F2F7] text-[#1C1C1E]';
 
                 return (
                   <div
                     key={clause.number}
-                    className={`rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/80 p-2.5 sm:p-3 ${
+                    className={`rounded-xl border border-[#E5E5EA] bg-[#F2F2F7]/50 p-2.5 sm:p-3 ${
                       idx === invoiceTerms.clauses.length - 1 && invoiceTerms.clauses.length % 2 === 1
                         ? 'sm:col-span-2'
                         : ''
                     }`}
                   >
-                    <p className="flex items-start gap-2 text-[11px] font-bold leading-snug text-slate-900">
+                    <p className="flex items-start gap-2 text-[11px] font-bold leading-snug text-[#1C1C1E]">
                       <span
                         className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-extrabold ${badgePalette}`}
                       >
@@ -931,7 +931,7 @@ export const InvoiceTemplate: React.FC<{
                       </span>
                       <span className="pt-0.5">
                         {clause.title}:{' '}
-                        <span className="font-normal text-slate-600">{clause.body}</span>
+                        <span className="font-normal text-[#636366]">{clause.body}</span>
                       </span>
                     </p>
                   </div>
@@ -940,12 +940,12 @@ export const InvoiceTemplate: React.FC<{
             </div>
           </div>
 
-          <div className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#FECDD3] bg-gradient-to-r from-[#FFF5F6] via-white to-[#ECFDF5]/60 px-4 py-3.5 sm:flex-row sm:items-center">
+          <div className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#007AFF]/20 bg-gradient-to-r from-[#007AFF]/[0.05] via-white to-[#34C759]/[0.06] px-4 py-3.5 sm:flex-row sm:items-center">
             <div className="min-w-0">
-              <p className="text-xs font-extrabold text-[#9F1239]">
+              <p className="text-xs font-extrabold text-[#1C1C1E]">
                 {invoiceTerms.closingTitle}
               </p>
-              <p className="mt-0.5 text-[11px] font-bold text-[#047857]">
+              <p className="mt-0.5 text-[11px] font-bold text-[#1B7A37]">
                 {invoiceTerms.closingSubtitle}
               </p>
             </div>

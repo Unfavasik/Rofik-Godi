@@ -32,19 +32,21 @@ export const CheckoutCouponValidator: React.FC<CheckoutCouponValidatorProps> = (
 
   return (
     <div
-      className="mt-4 min-w-0 max-w-full overflow-hidden rounded-2xl border border-slate-200/85 bg-slate-50/75 p-3"
+      className="mt-4 min-w-0 max-w-full overflow-hidden rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7]/75 p-3"
       data-testid="checkout-coupon-validator"
     >
       <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="flex min-w-0 items-center gap-1.5 text-xs font-extrabold text-slate-900">
-          <Tag className="h-3.5 w-3.5 shrink-0 text-[#D9232D]" />
+        <span className="flex min-w-0 items-center gap-2 text-xs font-bold text-[#1C1C1E]">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[#AF52DE] text-white shadow-xs">
+            <Tag className="h-3.5 w-3.5" strokeWidth={2} />
+          </span>
           <span className="truncate">{t('cart.haveCoupon')}</span>
         </span>
         {appliedCoupon && (
           <button
             type="button"
             onClick={onRemove}
-            className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-xs font-bold text-[#D9232D] transition-colors hover:bg-rose-50 hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-[#FF3B30] transition-colors hover:bg-[#FF3B30]/10 hover:underline whitespace-nowrap shrink-0"
           >
             <X className="h-3.5 w-3.5" />
             <span>{t('cart.remove')}</span>
@@ -57,13 +59,15 @@ export const CheckoutCouponValidator: React.FC<CheckoutCouponValidatorProps> = (
           role="status"
           aria-live="polite"
           data-testid="checkout-coupon-success"
-          className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-emerald-200/90 bg-emerald-50/90 px-3 py-2.5 text-emerald-900 shadow-2xs"
+          className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[#34C759]/30 bg-[#34C759]/10 px-3 py-2.5 text-[#1B7A37] shadow-2xs"
         >
           <span className="flex min-w-0 items-center gap-2 text-xs font-bold">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[#34C759] text-white">
+              <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
+            </span>
             <span className="truncate">{t('cart.applied', { code: appliedCoupon.code })}</span>
           </span>
-          <span className="shrink-0 whitespace-nowrap text-xs font-black text-emerald-700 tabular-nums">
+          <span className="shrink-0 whitespace-nowrap text-xs font-black text-[#1B7A37] tabular-nums">
             −{formatInr(appliedCoupon.discount)}
           </span>
         </div>
@@ -88,16 +92,16 @@ export const CheckoutCouponValidator: React.FC<CheckoutCouponValidatorProps> = (
             autoCapitalize="characters"
             autoComplete="off"
             spellCheck={false}
-            className={`min-h-11 min-w-0 flex-1 rounded-xl border px-3 text-base font-bold uppercase tracking-wide text-slate-900 outline-none transition placeholder:text-sm placeholder:font-medium placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 disabled:opacity-60 sm:text-xs sm:placeholder:text-xs ${
+            className={`min-h-11 min-w-0 flex-1 rounded-xl border px-3 text-base font-bold uppercase tracking-wide text-[#1C1C1E] outline-none transition placeholder:text-sm placeholder:font-medium placeholder:normal-case placeholder:tracking-normal placeholder:text-[#8E8E93] disabled:opacity-60 sm:text-xs sm:placeholder:text-xs ${
               errorMessage
-                ? 'border-rose-400 bg-rose-50/50 focus:border-[#D9232D] focus:ring-4 focus:ring-rose-100'
-                : 'border-slate-200/90 bg-white focus:border-[#D9232D] focus:ring-4 focus:ring-red-100'
+                ? 'border-[#FF3B30] bg-[#FF3B30]/[0.05] focus:border-[#FF3B30] focus:ring-4 focus:ring-[#FF3B30]/12'
+                : 'border-[#E5E5EA] bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/12'
             }`}
           />
           <button
             type="submit"
             disabled={isValidating}
-            className="banner-cta-shine group/cta inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-4 text-xs font-black text-white shadow-2xs transition-all hover:brightness-105 hover:shadow-md active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap"
+            className="banner-cta-shine group/cta inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#007AFF] px-4 text-xs font-bold text-white shadow-2xs transition-all hover:bg-[#0066D6] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap"
           >
             {isValidating ? (
               <>
@@ -117,18 +121,20 @@ export const CheckoutCouponValidator: React.FC<CheckoutCouponValidatorProps> = (
           role="alert"
           aria-live="polite"
           data-testid="checkout-coupon-error"
-          className="mt-2 flex items-start gap-1.5 rounded-xl border border-rose-200 bg-rose-50/95 px-2.5 py-2 text-[11px] font-semibold text-rose-700"
+          className="mt-2 flex items-start gap-2 rounded-xl border border-[#FF3B30]/25 bg-[#FF3B30]/[0.06] px-2.5 py-2 text-[11px] font-semibold text-[#FF3B30]"
         >
-          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D9232D]" />
-          <span className="min-w-0 break-words">{errorMessage}</span>
+          <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-[#FF3B30] text-white">
+            <AlertCircle className="h-3 w-3" strokeWidth={2.2} />
+          </span>
+          <span className="min-w-0 break-words pt-0.5">{errorMessage}</span>
         </div>
       )}
 
       {!appliedCoupon && unappliedOffers.length > 0 && (
-        <div className="mt-3 border-t border-slate-200/75 pt-2.5">
+        <div className="mt-3 border-t border-[#E5E5EA] pt-2.5">
           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[10.5px] font-bold text-slate-500">{t('cart.eligibleOffers')}</p>
-            <span className="text-[10.5px] font-semibold text-emerald-700">
+            <p className="text-[10.5px] font-bold text-[#636366]">{t('cart.eligibleOffers')}</p>
+            <span className="text-[10.5px] font-semibold text-[#1B7A37]">
               {t('cart.available', { count: unappliedOffers.length })}
             </span>
           </div>
@@ -139,26 +145,26 @@ export const CheckoutCouponValidator: React.FC<CheckoutCouponValidatorProps> = (
                 type="button"
                 disabled={isValidating}
                 onClick={() => onApply(offer.code)}
-                className="flex min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-xl border border-rose-200/75 bg-white px-2.5 py-2 text-left transition hover:border-[#D9232D]/50 hover:bg-rose-50/40 disabled:opacity-60"
+                className="flex min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-xl border border-[#007AFF]/20 bg-white px-2.5 py-2 text-left transition hover:border-[#007AFF]/45 hover:bg-[#007AFF]/[0.04] disabled:opacity-60"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono text-[11px] font-black tracking-wide text-[#D9232D]">
+                    <span className="font-mono text-[11px] font-black tracking-wide text-[#007AFF]">
                       {offer.code}
                     </span>
-                    <span className="text-[10.5px] font-bold text-slate-700">
+                    <span className="text-[10.5px] font-bold text-[#1C1C1E]">
                       {offer.discount_type === 'PERCENTAGE'
                         ? `${offer.discount_value}% ${t('cart.off')}`
                         : `${formatInr(offer.discount_value)} ${t('cart.off')}`}
                     </span>
                   </div>
-                  <p className="mt-0.5 truncate text-[10px] font-medium text-slate-500">
+                  <p className="mt-0.5 truncate text-[10px] font-medium text-[#636366]">
                     {offer.minimum_order_value > 0
                       ? t('cart.minimumOrder', { amount: formatInr(offer.minimum_order_value) })
                       : t('cart.noMinimum')}
                   </p>
                 </div>
-                <span className="shrink-0 whitespace-nowrap text-[10.5px] font-extrabold text-[#D9232D]">
+                <span className="shrink-0 whitespace-nowrap text-[10.5px] font-bold text-[#007AFF]">
                   {t('cart.tapToApply')}
                 </span>
               </button>

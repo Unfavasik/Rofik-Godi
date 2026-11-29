@@ -173,7 +173,7 @@ export const CartArcOverlay: React.FC<CartArcOverlayProps> = ({
                     </span>
                   )}
                 </span>
-                <span className="absolute -right-1.5 -top-1.5 flex h-[20px] min-w-[20px] items-center justify-center rounded-full border-2 border-white bg-[#D9232D] px-1 text-[10px] font-semibold leading-none text-white shadow-[0_2px_6px_rgba(15,23,42,0.18)] tabular-nums">
+                <span className="absolute -right-1.5 -top-1.5 flex h-[20px] min-w-[20px] items-center justify-center rounded-full border-2 border-white bg-[#007AFF] px-1 text-[10px] font-semibold leading-none text-white shadow-[0_2px_6px_rgba(0,122,255,0.28)] tabular-nums">
                   +1
                 </span>
               </motion.div>

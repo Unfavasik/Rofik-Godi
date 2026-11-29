@@ -218,7 +218,7 @@ export function AvatarCropModal({ file, onCancel, onConfirm }: AvatarCropModalPr
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
         <h2 className="min-w-0 truncate text-[13px] font-bold text-white">{t('account.cropTitle')}</h2>
-        <button type="button" onClick={confirm} disabled={!dims || exporting} className="min-h-11 shrink-0 rounded-full px-3.5 text-[13px] font-bold text-white transition-colors hover:bg-white/10 disabled:opacity-40">
+        <button type="button" onClick={confirm} disabled={!dims || exporting} className="min-h-11 shrink-0 rounded-full px-3.5 text-[15px] font-semibold text-[#007AFF] transition-colors hover:bg-white/10 disabled:opacity-40">
           {t('account.cropSave')}
         </button>
       </div>
@@ -269,7 +269,7 @@ export function AvatarCropModal({ file, onCancel, onConfirm }: AvatarCropModalPr
               value={scale}
               disabled={!dims}
               onChange={onSliderChange}
-              className="h-1.5 w-full accent-white"
+              className="h-1.5 w-full accent-[#007AFF]"
             />
           </div>
         </>

@@ -10,7 +10,6 @@ import {
 import { MAX_ORDER_ITEM_QUANTITY } from '../lib/cart';
 import { useI18n } from '../lib/i18n';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { EmptyCartState } from './EmptyCartState';
 import { getSquashStretchMotionProps } from '../lib/motionChoreography';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
@@ -189,8 +188,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           {/* Apple iOS Classic Glass Header */}
           <div className="ios-glass-bar relative isolate flex shrink-0 justify-between items-center px-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 sm:px-4">
             <div className="relative z-10 flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-[11px] bg-[#007AFF] flex items-center justify-center text-white shadow-2xs">
-                <ShoppingBag className="w-4.5 h-4.5" />
+              <div className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#007AFF] flex items-center justify-center text-white shrink-0">
+                <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={2} />
               </div>
               <div>
                 <h3 id="cart-dialog-title" className="text-[16px] font-bold text-[#1C1C1E] leading-tight">{t('cart.title')}</h3>
@@ -209,22 +208,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </button>
           </div>
 
-          {/* Scrollable iOS Classic Glass Canvas */}
-          <div className="relative -mt-px min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto no-scrollbar">
-            <VignettePageCurtain className="h-[180px] sm:h-[200px]" />
+          {/* Scrollable iOS Canvas */}
+          <div className="relative bg-[#F2F2F7] min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto no-scrollbar">
             <div className="relative z-10 px-3.5 pt-3 pb-4 space-y-2.5 sm:px-4">
-              {/* Store Pickup Classic Glass Card */}
-              <div className="classic-glass rounded-2xl px-3.5 py-2.5">
-                <div className="flex items-center gap-1.5 text-[12px] font-bold text-[#1C1C1E]">
-                  <Store className="h-3.5 w-3.5 text-[#007AFF]" />
-                  <span>{t('cart.pickupTitle')}</span>
+              {/* Store Pickup iOS Card */}
+              <div className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] rounded-2xl px-3.5 py-2.5 flex items-center gap-3">
+                <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF] text-white shrink-0">
+                  <Store className="h-[18px] w-[18px]" strokeWidth={2} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold text-[#1C1C1E] leading-tight">{t('cart.pickupTitle')}</p>
+                  <p className="mt-0.5 text-[11.5px] text-[#6E6E73] leading-snug">{t('cart.pickupHint')}</p>
                 </div>
-                <p className="mt-0.5 pl-5 text-[11px] text-[#636366]">{t('cart.pickupHint')}</p>
               </div>
 
-              {reorderNotice && <div role="status" aria-live="polite" className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold leading-relaxed text-amber-950 shadow-xs">
+              {reorderNotice && <div role="status" aria-live="polite" className="flex items-start gap-2 rounded-2xl bg-[#FF9500]/12 ring-1 ring-[#FF9500]/25 px-3 py-2 text-xs font-medium leading-relaxed text-[#1C1C1E]">
                 <p className="min-w-0 flex-1">{reorderNotice}</p>
-                {onDismissReorderNotice && <button type="button" onClick={onDismissReorderNotice} aria-label={t('cart.dismissReorder')} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-amber-900 hover:bg-amber-100"><X className="h-3.5 w-3.5" aria-hidden="true" /></button>}
+                {onDismissReorderNotice && <button type="button" onClick={onDismissReorderNotice} aria-label={t('cart.dismissReorder')} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#B25E00] hover:bg-[#FF9500]/15"><X className="h-3.5 w-3.5" aria-hidden="true" /></button>}
               </div>}
 
               {items.length === 0 ? (
@@ -238,10 +238,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               items.map((item) => (
                 <div
                   key={item.cartItemId}
-                  className="bg-white rounded-xl p-2.5 border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.03)] flex gap-2.5 relative"
+                  className="bg-white rounded-2xl p-3 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex gap-3 relative"
                 >
                   {/* Thumbnail */}
-                  <div className="w-14 h-14 rounded-xl bg-gray-100 overflow-hidden flex-shrink-0 border border-gray-100">
+                  <div className="w-15 h-15 rounded-xl bg-[#F2F2F7] overflow-hidden flex-shrink-0 border border-black/[0.05]">
                     <img
                       src={item.selectedColor?.images?.[0] ?? item.product.image}
                       alt={item.product.title}
@@ -253,12 +253,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <div className="flex-1 flex flex-col justify-between min-w-0">
                     <div>
                       <div className="flex justify-between items-start gap-1">
-                        <h4 className="min-w-0 pr-1 text-[12px] font-black text-gray-900 leading-tight break-words">
+                        <h4 className="min-w-0 pr-1 text-[13px] font-semibold text-[#1C1C1E] leading-tight break-words">
                           {item.product.title}
                         </h4>
                         <button
                           onClick={() => onRemoveItem(item.cartItemId)}
-                          className="grid h-8 w-8 shrink-0 place-items-center text-gray-400 hover:text-red-500 transition-colors"
+                          className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#8E8E93] hover:bg-[#FF3B30]/10 hover:text-[#FF3B30] transition-colors"
                           aria-label={t('cart.removeItem')}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -267,29 +267,29 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                       {/* Custom Tags (Color, stitch, embroidery) */}
                       <div className="flex flex-wrap gap-1 mt-1">
-                        <span className="inline-flex items-center gap-1 text-[9.5px] font-semibold bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-medium bg-[#F2F2F7] text-[#636366] px-1.5 py-0.5 rounded-md">
                           <span
-                            className="w-2 h-2 rounded-full border border-gray-300"
+                            className="w-2 h-2 rounded-full border border-black/15"
                             style={{ backgroundColor: item.selectedColor.hex }}
                           />
                           {item.selectedColor.name}
                         </span>
 
                         {item.selectedStitch && (
-                          <span className="text-[9.5px] font-semibold bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-medium bg-[#F2F2F7] text-[#636366] px-1.5 py-0.5 rounded-md">
                             {item.selectedStitch}
                           </span>
                         )}
 
                         {item.selectedThickness && item.selectedThickness.extraPrice > 0 && (
-                          <span className="text-[9.5px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-semibold bg-[#FF9500]/12 text-[#B25E00] px-1.5 py-0.5 rounded-md">
                             {item.selectedThickness.label}
                           </span>
                         )}
 
                         {item.customEmbroideryText && (
-                          <span className="text-[9.5px] font-black bg-black text-amber-300 px-1.5 py-0.5 rounded uppercase flex items-center gap-0.5">
-                            <Sparkles className="w-2 h-2" />
+                          <span className="text-[10px] font-semibold bg-[#1C1C1E] text-[#FFD60A] px-1.5 py-0.5 rounded-md uppercase flex items-center gap-0.5">
+                            <Sparkles className="w-2.5 h-2.5" />
                             "{item.customEmbroideryText}"
                           </span>
                         )}
@@ -297,28 +297,28 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     </div>
 
                     {/* Price & Quantity Stepper */}
-                    <div className="flex flex-wrap justify-between items-center gap-2 mt-1.5 pt-1 border-t border-gray-50">
-                      <div className="text-[13px] font-bold text-[#1C1C1E] tabular-nums shrink-0">
+                    <div className="flex flex-wrap justify-between items-center gap-2 mt-2 pt-2 border-t border-[#E5E5EA]">
+                      <div className="text-[14px] font-bold text-[#1C1C1E] tabular-nums shrink-0">
                         {formatMoney(item.unitPrice * item.quantity)}
                       </div>
 
-                      <div className="flex items-center border border-gray-200 rounded-lg bg-gray-50 p-0.5">
+                      <div className="flex items-center border border-black/[0.06] rounded-[10px] bg-[#F2F2F7] p-0.5">
                         <button
                           type="button"
                           onClick={() => onUpdateQuantity(item.cartItemId, item.quantity - 1)}
                           aria-label={t('cart.decreaseQuantity', { title: item.product.title })}
-                          className="h-8 w-8 rounded bg-white shadow-2xs text-gray-700 text-xs font-bold flex items-center justify-center hover:bg-gray-100"
+                          className="h-8 w-8 rounded-lg bg-white shadow-2xs text-[#1C1C1E] text-xs font-bold flex items-center justify-center hover:bg-white/80"
                         >
                           -
                         </button>
-                        <span className="w-6 text-center text-[11px] font-bold text-gray-900">
+                        <span className="w-7 text-center text-[12px] font-semibold text-[#1C1C1E] tabular-nums">
                           {item.quantity}
                         </span>
                         <button
                           type="button"
                           onClick={() => onUpdateQuantity(item.cartItemId, item.quantity + 1)} disabled={!item.product.inStock || item.quantity >= MAX_ORDER_ITEM_QUANTITY}
                           aria-label={item.quantity >= MAX_ORDER_ITEM_QUANTITY ? t('cart.maxQuantity', { title: item.product.title }) : t('cart.increaseQuantity', { title: item.product.title })}
-                          className="h-8 w-8 rounded bg-white shadow-2xs text-gray-700 text-xs font-bold flex items-center justify-center hover:bg-gray-100"
+                          className="h-8 w-8 rounded-lg bg-white shadow-2xs text-[#1C1C1E] text-xs font-bold flex items-center justify-center hover:bg-white/80 disabled:opacity-45"
                         >
                           +
                         </button>
@@ -334,17 +334,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <section
                 aria-labelledby="cart-coupon-heading"
                 data-testid="cart-coupon-section"
-                className="mt-2 rounded-xl border border-slate-200/85 bg-white/95 p-2.5 shadow-[0_4px_14px_-10px_rgba(15,23,42,0.12)]"
+                className="mt-2 rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-3"
               >
                 {/* Compact Single-Row Header */}
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <div className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#AF52DE] text-white">
-                      <TicketPercent className="h-3.5 w-3.5" aria-hidden="true" />
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="ios-icon-tile grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-[#AF52DE] text-white">
+                      <TicketPercent className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                     </div>
                     <h4
                       id="cart-coupon-heading"
-                      className="truncate text-[12.5px] font-semibold tracking-tight text-[#1C1C1E]"
+                      className="truncate text-[13.5px] font-semibold tracking-tight text-[#1C1C1E]"
                     >
                       {t('cart.haveCoupon')}
                     </h4>
@@ -353,20 +353,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <button
                       type="button"
                       onClick={handleRemoveCoupon}
-                      className="inline-flex h-6.5 shrink-0 items-center gap-0.5 rounded-md px-1.5 text-[11px] font-semibold text-[#FF3B30] transition-colors hover:bg-[#FF3B30]/10 active:scale-[0.97]"
+                      className="inline-flex h-7 shrink-0 items-center gap-0.5 rounded-full px-2 text-[11.5px] font-semibold text-[#FF3B30] transition-colors hover:bg-[#FF3B30]/10 active:scale-[0.97]"
                     >
                       <X className="h-3 w-3" aria-hidden="true" />
                       <span>{t('cart.remove')}</span>
                     </button>
                   ) : eligibleCouponOffers.length > 0 ? (
-                    <span className="shrink-0 text-[10px] font-bold text-emerald-700 tabular-nums">
+                    <span className="shrink-0 text-[11px] font-semibold text-[#34C759] tabular-nums">
                       {t('cart.available', { count: eligibleCouponOffers.length })}
                     </span>
                   ) : null}
                 </div>
 
                 {/* Applied Ticket OR Compact Input Form */}
-                <div className="mt-2">
+                <div className="mt-2.5">
                   <AnimatePresence mode="wait" initial={false}>
                     {appliedCoupon ? (
                       <motion.div
@@ -378,22 +378,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         animate={{ opacity: 1, y: 0 }}
                         exit={prefersReducedMotion ? undefined : { opacity: 0, y: -3 }}
                         transition={{ duration: 0.15, ease: 'easeOut' }}
-                        className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-emerald-200/90 bg-gradient-to-r from-emerald-50/95 via-white to-emerald-50/60 px-2.5 py-1.5"
+                        className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[#34C759]/25 bg-[#34C759]/10 px-2.5 py-2"
                       >
-                        <div className="flex min-w-0 items-center gap-2">
-                          <div className="grid h-6.5 w-6.5 shrink-0 place-items-center rounded-md bg-emerald-600 text-white">
-                            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <div className="ios-icon-tile grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-[#34C759] text-white">
+                            <CheckCircle2 className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate text-[11px] font-black leading-tight text-emerald-950">
+                            <p className="truncate text-[12px] font-semibold leading-tight text-[#1C1C1E]">
                               {t('cart.applied', { code: appliedCoupon.code })}
                             </p>
-                            <p className="truncate text-[9.5px] font-semibold text-emerald-700 tabular-nums">
+                            <p className="truncate text-[10.5px] font-medium text-[#1E7E34] tabular-nums">
                               {t('cart.savedOnOrder', { amount: formatMoney(appliedCoupon.discount) })}
                             </p>
                           </div>
                         </div>
-                        <span className="shrink-0 whitespace-nowrap text-[12px] font-black text-emerald-700 tabular-nums">
+                        <span className="shrink-0 whitespace-nowrap text-[13px] font-bold text-[#1E7E34] tabular-nums">
                           −{formatMoney(appliedCoupon.discount)}
                         </span>
                       </motion.div>
@@ -476,19 +476,19 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                 {/* Compact Offers List */}
                 {!(appliedCoupon && !couponOffersLoading && !couponOffersError && eligibleCouponOffers.length === 0) && (
-                  <div className="mt-2 border-t border-slate-100 pt-2">
+                  <div className="mt-2.5 border-t border-[#E5E5EA] pt-2.5">
                     {couponOffersLoading ? (
                       <div aria-busy="true">
                         <span className="sr-only">{t('cart.loadingCoupons')}</span>
-                        <div className="h-11 rounded-lg border border-slate-100 bg-slate-50/90 animate-pulse" />
+                        <div className="h-11 rounded-xl bg-black/[0.06] animate-pulse" />
                       </div>
                     ) : couponOffersError ? (
-                      <div className="flex items-center gap-1.5 rounded-lg border border-amber-200/80 bg-amber-50/80 px-2 py-1.5 text-[10px] font-semibold text-amber-900">
-                        <AlertCircle className="h-3 w-3 shrink-0 text-amber-600" aria-hidden="true" />
+                      <div className="flex items-center gap-1.5 rounded-xl bg-[#FF9500]/12 px-2.5 py-1.5 text-[11px] font-medium text-[#B25E00]">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[#FF9500]" aria-hidden="true" />
                         <span>{couponOffersError}</span>
                       </div>
                     ) : eligibleCouponOffers.length === 0 ? (
-                      <p className="py-1 text-center text-[10.5px] font-medium text-slate-400">
+                      <p className="py-1 text-center text-[11px] font-normal text-[#8E8E93]">
                         {t('cart.noEligibleCoupons')}
                       </p>
                     ) : (
@@ -602,7 +602,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           <button
                             type="button"
                             onClick={() => setShowAllOffers((prev) => !prev)}
-                            className="flex h-7 w-full items-center justify-center gap-1 rounded-lg border border-slate-200/80 bg-slate-50/80 text-[10.5px] font-bold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                            className="flex h-8 w-full items-center justify-center gap-1 rounded-xl bg-[#F2F2F7] text-[11.5px] font-semibold text-[#007AFF] transition-colors hover:bg-[#E5E5EA]"
                           >
                             <span>
                               {showAllOffers
@@ -610,9 +610,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                                 : t('cart.showAllOffers', { count: eligibleCouponOffers.length })}
                             </span>
                             {showAllOffers ? (
-                              <ChevronUp className="h-3 w-3" aria-hidden="true" />
+                              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
                             ) : (
-                              <ChevronDown className="h-3 w-3" aria-hidden="true" />
+                              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                             )}
                           </button>
                         )}
@@ -627,19 +627,19 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
           {/* Bottom Billing Breakdown & Checkout CTA */}
           {items.length > 0 && (
-            <div className="shrink-0 p-3.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] bg-white border-t border-gray-100 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] space-y-2.5">
-              <div className="space-y-1 text-[11px]">
-                <div className="flex justify-between text-gray-600">
+            <div className="shrink-0 p-3.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] bg-white border-t border-[#E5E5EA] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] space-y-2.5">
+              <div className="space-y-1 text-[12px]">
+                <div className="flex justify-between text-[#6E6E73]">
                   <span>{t('cart.subtotal')}</span>
-                  <span>{formatMoney(displayedSubtotal)}</span>
+                  <span className="font-medium text-[#1C1C1E] tabular-nums">{formatMoney(displayedSubtotal)}</span>
                 </div>
                 {appliedCoupon && (
-                  <div className="flex justify-between text-emerald-600 font-semibold">
+                  <div className="flex justify-between text-[#34C759] font-semibold tabular-nums">
                     <span>{t('cart.coupon', { code: appliedCoupon.code })}</span>
                     <span>-{formatMoney(discount)}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-emerald-600">
+                <div className="flex justify-between text-[#34C759]">
                   <span>{t('cart.storePickup')}</span>
                   <strong>{t('cart.free')}</strong>
                 </div>

@@ -108,8 +108,8 @@ export function ContactSupportView({
                   className="btn-squash-stretch flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F2F2F7]/60 active:bg-[#E5E5EA]/70"
                 >
                   <span className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white shadow-2xs">
-                      <Ticket className="h-4.5 w-4.5" />
+                    <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#5856D6]">
+                      <Ticket className="h-[18px] w-[18px] stroke-[2]" />
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate text-[15px] font-medium text-[#1C1C1E]">
@@ -142,8 +142,8 @@ export function ContactSupportView({
                   className="group flex min-h-[58px] items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[#F2F2F7]/60 active:bg-[#E5E5EA]/70"
                 >
                   <span className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white shadow-2xs">
-                      <Phone className="h-4 w-4" />
+                    <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
+                      <Phone className="h-[18px] w-[18px] stroke-[2]" />
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate text-[15px] font-medium text-[#1C1C1E] tabular-nums">
@@ -163,8 +163,8 @@ export function ContactSupportView({
                   className="group flex min-h-[58px] items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[#F2F2F7]/60 active:bg-[#E5E5EA]/70"
                 >
                   <span className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white shadow-2xs">
-                      <Phone className="h-4 w-4" />
+                    <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
+                      <Phone className="h-[18px] w-[18px] stroke-[2]" />
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate text-[15px] font-medium text-[#1C1C1E] tabular-nums">
@@ -186,8 +186,8 @@ export function ContactSupportView({
                   className="group flex min-h-[58px] items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[#F2F2F7]/60 active:bg-[#E5E5EA]/70"
                 >
                   <span className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white shadow-2xs">
-                      <MessageCircle className="h-4 w-4" />
+                    <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#34C759]">
+                      <MessageCircle className="h-[18px] w-[18px] stroke-[2]" />
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate text-[15px] font-medium text-[#1C1C1E]">
@@ -213,8 +213,8 @@ export function ContactSupportView({
               </h3>
               <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
                 <div className="flex items-start gap-3 px-4 py-3.5">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white shadow-2xs">
-                    <Clock className="h-4 w-4" />
+                  <span className="ios-icon-tile mt-0.5 h-8 w-8 rounded-[8px] bg-[#FF9500]">
+                    <Clock className="h-[18px] w-[18px] stroke-[2]" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-[15px] font-medium text-[#1C1C1E]">Workshop Hours</p>
@@ -224,8 +224,8 @@ export function ContactSupportView({
                   </div>
                 </div>
                 <div className="flex items-start gap-3 px-4 py-3.5">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF3B30] text-white shadow-2xs">
-                    <MapPin className="h-4 w-4" />
+                  <span className="ios-icon-tile mt-0.5 h-8 w-8 rounded-[8px] bg-[#FF3B30]">
+                    <MapPin className="h-[18px] w-[18px] stroke-[2]" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-[15px] font-medium text-[#1C1C1E]">{WORKSHOP_INFO.name}</p>
@@ -237,8 +237,10 @@ export function ContactSupportView({
               </div>
             </section>
 
-            <div className="flex items-center gap-2.5 px-4 text-[13px] font-medium text-[#636366]">
-              <Bell className="h-4 w-4 shrink-0 text-[#007AFF]" />
+            <div className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-[13px] font-medium text-[#636366] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
+                <Bell className="h-[18px] w-[18px] stroke-[2]" />
+              </span>
               <span>You’ll get a notification when we reply.</span>
             </div>
           </aside>

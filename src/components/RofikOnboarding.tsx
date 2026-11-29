@@ -61,8 +61,8 @@ const SLIDES: Slide[] = [
 ];
 
 const THEME = {
-  dark: { h: "text-white", accent: "text-[#FF6F88]", p: "text-white/90", on: "bg-white", off: "bg-white/35", bg: "bg-[#770216]" },
-  light: { h: "text-[#0F1B3D]", accent: "text-[#E11D2E]", p: "text-slate-500", on: "bg-[#E11D2E]", off: "bg-slate-200", bg: "bg-white" },
+  dark: { h: "text-[#1C1C1E]", accent: "text-[#007AFF]", p: "text-[#6E6E73]", on: "bg-[#007AFF]", off: "bg-[#C7C7CC]", bg: "bg-[#F2F2F7]" },
+  light: { h: "text-[#1C1C1E]", accent: "text-[#007AFF]", p: "text-[#6E6E73]", on: "bg-[#007AFF]", off: "bg-[#C7C7CC]", bg: "bg-[#F2F2F7]" },
 } as const;
 
 const EASE =
@@ -141,9 +141,9 @@ export default function RofikOnboarding({ onFinish }: Props) {
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
-      className="relative mx-auto h-[100dvh] w-full max-w-[440px] touch-pan-y select-none overflow-hidden bg-white sm:my-4 sm:h-[min(calc(100dvh_-_2rem),880px)] sm:rounded-[36px] sm:shadow-2xl"
+      className="relative mx-auto h-[100dvh] w-full max-w-[440px] touch-pan-y select-none overflow-hidden bg-[#F2F2F7] sm:my-4 sm:h-[min(calc(100dvh_-_2rem),880px)] sm:rounded-[36px] sm:ring-1 sm:ring-black/[0.06] sm:shadow-2xl"
     >
-      {/* Artwork fits the width at the top; its bottom fades into the slide colour, so the text sits below the character */}
+      {/* Artwork fits the width at the top; its bottom fades cleanly into #F2F2F7 */}
       <div className={`absolute inset-0 flex ${ease}`} style={trackStyle}>
         {SLIDES.map((s, k) => (
           <div key={s.title} className={`relative h-full w-full shrink-0 overflow-hidden ${THEME[s.theme].bg}`} aria-hidden={k !== i}>
@@ -155,8 +155,9 @@ export default function RofikOnboarding({ onFinish }: Props) {
               loading={k === i ? "eager" : "lazy"}
               decoding="async"
               fetchPriority={k === i ? "high" : "low"}
-              className="pointer-events-none absolute left-0 top-0 h-auto w-full [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent)] [transform:translateY(clamp(-14%,calc((100dvh_-_760px)*.45),0px))]"
+              className="pointer-events-none absolute left-0 top-0 h-auto w-full [-webkit-mask-image:linear-gradient(to_bottom,#000_72%,transparent)] [mask-image:linear-gradient(to_bottom,#000_72%,transparent)] [transform:translateY(clamp(-14%,calc((100dvh_-_760px)*.45),0px))]"
             />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#F2F2F7] via-[#F2F2F7]/92 to-transparent" />
           </div>
         ))}
       </div>
@@ -202,7 +203,7 @@ export default function RofikOnboarding({ onFinish }: Props) {
             onClick={() => onFinish?.()}
             tabIndex={i === 0 ? -1 : 0}
             aria-hidden={i === 0}
-            className={`overflow-hidden text-base font-semibold text-slate-500 transition-all duration-300 ${
+            className={`overflow-hidden text-base font-medium text-[#007AFF] transition-all duration-300 hover:opacity-75 ${
               i === 0 ? "pointer-events-none max-w-0 px-0 opacity-0" : "max-w-[90px] px-2.5 py-3.5"
             }`}
           >
@@ -211,12 +212,12 @@ export default function RofikOnboarding({ onFinish }: Props) {
           <button
             type="button"
             onClick={next}
-            className={`banner-cta-shine group/cta relative h-[58px] rounded-full bg-[linear-gradient(90deg,#F2364F,#D5122F)] text-[17px] font-bold text-white shadow-[0_12px_24px_-10px_rgba(225,29,46,0.7)] transition-all duration-[400ms] hover:brightness-105 hover:shadow-[0_14px_28px_-8px_rgba(225,29,46,0.75)] active:scale-[0.97] ${
+            className={`banner-cta-shine group/cta relative h-[54px] rounded-full bg-[#007AFF] text-[17px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(0,122,255,0.6)] transition-all duration-[400ms] hover:bg-[#0066D6] active:scale-[0.97] ${
               i === 0 ? "w-full" : "w-3/5"
             }`}
           >
             {SLIDES[i].cta}
-            <Arrow className="absolute right-[22px] top-[19px] h-5 w-5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+            <Arrow className="absolute right-[22px] top-[17px] h-5 w-5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
           </button>
         </div>
       </div>

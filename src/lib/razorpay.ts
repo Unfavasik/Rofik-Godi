@@ -121,7 +121,7 @@ export async function openRazorpayCheckout(orderNumber: string): Promise<VerifyR
       orderId: createData.razorpayOrderId,
       email: createData.prefill.email,
       contact: createData.prefill.contact,
-      themeColor: '#D9232D',
+      themeColor: '#007AFF',
     });
     const { data, error } = await client.functions.invoke<VerifyResponse>(
       'verify-razorpay-payment',
@@ -154,7 +154,7 @@ export async function openRazorpayCheckout(orderNumber: string): Promise<VerifyR
       description: `Pickup order #${createData.orderNumber}`,
       order_id: createData.razorpayOrderId,
       prefill: createData.prefill,
-      theme: { color: '#D9232D' },
+      theme: { color: '#007AFF' },
       ...(Capacitor.isNativePlatform() ? { webview_intent: true } : {}),
       handler: async (response) => {
         const { data, error } = await client.functions.invoke<VerifyResponse>(

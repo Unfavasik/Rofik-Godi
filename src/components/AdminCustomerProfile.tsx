@@ -2,10 +2,10 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
   ArrowDownUp,
-  ArrowLeft,
   BarChart3,
   CalendarDays,
   CheckCircle2,
+  ChevronLeft,
   ChevronRight,
   Clock3,
   Crown,
@@ -46,20 +46,20 @@ type CustomerNote = {
 };
 type NotesByCustomer = Record<string, CustomerNote[]>;
 
-const noteCategories: Array<{ label: CustomerNoteCategory; icon: LucideIcon }> = [
-  { label: 'Important', icon: Crown },
-  { label: 'Delivery', icon: Package },
-  { label: 'Payment', icon: IndianRupee },
-  { label: 'Call', icon: Phone },
-  { label: 'General', icon: Tag },
+const noteCategories: Array<{ label: CustomerNoteCategory; icon: LucideIcon; squircleBg: string }> = [
+  { label: 'Important', icon: Crown, squircleBg: 'bg-[#FF3B30]' },
+  { label: 'Delivery', icon: Package, squircleBg: 'bg-[#007AFF]' },
+  { label: 'Payment', icon: IndianRupee, squircleBg: 'bg-[#34C759]' },
+  { label: 'Call', icon: Phone, squircleBg: 'bg-[#007AFF]' },
+  { label: 'General', icon: Tag, squircleBg: 'bg-[#8E8E93]' },
 ];
 
 const categoryClasses: Record<CustomerNoteCategory, string> = {
   Important: 'bg-[#FF3B30]/10 text-[#FF3B30] ring-[#FF3B30]/20',
-  Delivery: 'bg-[#F2F2F7] text-[#1C1C1E] ring-black/[0.06]',
+  Delivery: 'bg-[#007AFF]/10 text-[#007AFF] ring-[#007AFF]/20',
   Payment: 'bg-[#34C759]/12 text-[#248A3D] ring-[#34C759]/25',
-  Call: 'bg-[#007AFF]/10 text-[#007AFF] ring-[#007AFF]/20',
-  General: 'bg-[#F2F2F7] text-[#636366] ring-black/[0.06]',
+  Call: 'bg-[#5856D6]/10 text-[#5856D6] ring-[#5856D6]/20',
+  General: 'bg-[#F2F2F7] text-[#6E6E73] ring-black/[0.06]',
 };
 
 const money = (value: number) => `₹${Number(value || 0).toLocaleString('en-IN')}`;
@@ -119,15 +119,15 @@ function StatusPill({ status }: { status: string }) {
   const normalized = status.toUpperCase();
   const style =
     normalized === 'COMPLETED' || normalized === 'PICKED_UP'
-      ? 'bg-emerald-50 text-emerald-700'
+      ? 'bg-[#34C759]/12 text-[#248A3D]'
       : normalized === 'CANCELLED'
-        ? 'bg-rose-50 text-rose-700'
+        ? 'bg-[#FF3B30]/10 text-[#FF3B30]'
         : normalized === 'NEW'
-          ? 'bg-blue-50 text-blue-700'
-          : 'bg-amber-50 text-amber-700';
+          ? 'bg-[#007AFF]/10 text-[#007AFF]'
+          : 'bg-[#FF9500]/12 text-[#B25000]';
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-extrabold ${style}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold ${style}`}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-current" />
       {status.replaceAll('_', ' ')}
@@ -139,25 +139,27 @@ function SummaryTile({
   icon: Icon,
   label,
   value,
-  tone,
+  iconBg = 'bg-[#007AFF]',
 }: {
   icon: LucideIcon;
   label: string;
   value: string;
-  tone: string;
+  iconBg?: string;
 }) {
   return (
-    <article className={`min-w-0 rounded-2xl p-3 text-center ${tone}`}>
-      <span className="mx-auto grid h-8 w-8 place-items-center rounded-full bg-white shadow-2xs">
-        <Icon className="h-4 w-4 text-[#007AFF]" />
+    <article className="min-w-0 rounded-2xl bg-white p-3.5 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+      <span
+        className={`ios-icon-tile mx-auto inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-white ${iconBg}`}
+      >
+        <Icon className="h-[18px] w-[18px] stroke-[2]" />
       </span>
       <p
-        className="mt-1.5 truncate text-sm font-black tracking-tight text-slate-900 sm:text-base"
+        className="mt-2 truncate text-sm font-bold tracking-tight text-[#1C1C1E] sm:text-base"
         title={value}
       >
         {value}
       </p>
-      <p className="mt-0.5 text-[10px] font-medium text-slate-500">{label}</p>
+      <p className="mt-0.5 text-[11px] font-medium text-[#6E6E73]">{label}</p>
     </article>
   );
 }
@@ -166,20 +168,22 @@ function DetailRow({
   icon: Icon,
   label,
   value,
-  accent = 'bg-blue-50 text-blue-600',
+  iconBg = 'bg-[#007AFF]',
 }: {
   icon: LucideIcon;
   label: string;
   value: string;
-  accent?: string;
+  iconBg?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-start gap-2.5 border-t border-slate-100 py-2.5 first:border-t-0 sm:grid sm:grid-cols-[34px_minmax(115px,.8fr)_minmax(0,1.3fr)] sm:items-center sm:gap-3">
-      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${accent}`}>
-        <Icon className="h-3.5 w-3.5" />
+    <div className="flex flex-wrap items-start gap-3 border-t border-[#E5E5EA] py-3 first:border-t-0 sm:grid sm:grid-cols-[36px_minmax(115px,.8fr)_minmax(0,1.3fr)] sm:items-center sm:gap-3">
+      <span
+        className={`ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-white ${iconBg}`}
+      >
+        <Icon className="h-[18px] w-[18px] stroke-[2]" />
       </span>
-      <span className="min-w-0 pt-1 text-[11px] font-semibold text-slate-500 sm:pt-0 sm:text-xs">{label}</span>
-      <span className="w-full min-w-0 break-words pl-[42px] text-xs font-semibold text-slate-800 sm:w-auto sm:pl-0 sm:text-[13px]">
+      <span className="min-w-0 pt-1 text-[12px] font-medium text-[#6E6E73] sm:pt-0">{label}</span>
+      <span className="w-full min-w-0 break-words pl-[44px] text-[13px] font-semibold text-[#1C1C1E] sm:w-auto sm:pl-0">
         {value || 'Not available'}
       </span>
     </div>
@@ -374,22 +378,22 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50"
+          className="inline-flex min-h-9 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[15px] font-medium text-[#007AFF] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition active:opacity-70"
         >
-          <ArrowLeft className="h-4 w-4" />
-          Back to customers
+          <ChevronLeft className="h-5 w-5 -ml-1 stroke-[2.2]" />
+          <span>Back</span>
         </button>
         <div
-          className="mt-5 rounded-2xl bg-white p-8 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+          className="mt-4 rounded-2xl bg-white p-8 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
           role={isLoading ? 'status' : 'alert'}
         >
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#007AFF]/10 text-[#007AFF]">
-            <ShoppingBag className="h-6 w-6" />
-          </div>
-          <h2 id="customer-profile-title" className="mt-4 text-lg font-black text-slate-900">
+          <span className="ios-icon-tile mx-auto inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white">
+            <ShoppingBag className="h-[18px] w-[18px] stroke-[2]" />
+          </span>
+          <h2 id="customer-profile-title" className="mt-4 text-lg font-bold tracking-tight text-[#1C1C1E]">
             {isLoading ? 'Loading customer profile' : 'Customer not found'}
           </h2>
-          <p className="mx-auto mt-1 max-w-md text-xs leading-5 text-slate-500">
+          <p className="mx-auto mt-1 max-w-md text-[13px] leading-5 text-[#6E6E73]">
             {isLoading
               ? 'Loading this customer’s account and order history from the store.'
               : `No customer record is available for ${customerId}. Return to the customer list and try again.`}
@@ -420,22 +424,32 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
   return (
     <section className="mx-auto w-full max-w-[960px] overflow-x-hidden pb-6" aria-labelledby="customer-profile-title">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
-        <h2
-          id="customer-profile-title"
-          className="text-lg font-black tracking-tight text-slate-900 sm:text-xl"
-        >
-          Customer profile
-        </h2>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex min-h-9 items-center gap-0.5 rounded-full bg-white px-2.5 py-1 text-[15px] font-medium text-[#007AFF] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition active:opacity-70"
+          >
+            <ChevronLeft className="h-5 w-5 -ml-1 stroke-[2.2]" />
+            <span>Back</span>
+          </button>
+          <h2
+            id="customer-profile-title"
+            className="text-[20px] font-bold tracking-[-0.02em] text-[#1C1C1E] sm:text-[22px]"
+          >
+            Customer profile
+          </h2>
+        </div>
         <button
           type="button"
           onClick={onBack}
-          className="min-h-9 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50"
+          className="min-h-9 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#007AFF] ring-1 ring-black/[0.06] transition hover:bg-[#F2F2F7]"
         >
           All customers
         </button>
       </div>
 
-      <header className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-4">
+      <header className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
         <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center">
           <div className="relative mx-auto grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full bg-[#007AFF] text-xl font-bold text-white ring-2 ring-[#F2F2F7] sm:mx-0 sm:h-20 sm:w-20 sm:text-2xl">
             <span aria-hidden="true">{initials || 'C'}</span>
@@ -453,25 +467,29 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
           </div>
           <div className="min-w-0 flex-1 text-center sm:text-left">
             <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-              <h3 className="max-w-full truncate text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
+              <h3 className="max-w-full truncate text-[20px] font-bold tracking-[-0.02em] text-[#1C1C1E] sm:text-[22px]">
                 {customer.name}
               </h3>
             </div>
-            <div className="mt-2 flex flex-col items-center gap-x-4 gap-y-1.5 text-xs text-slate-600 sm:flex-row sm:flex-wrap sm:items-start">
-              <span className="inline-flex max-w-full min-w-0 items-center gap-1.5">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-slate-500" />
-                <span className="truncate">{customer.email || 'Email not available'}</span>
+            <div className="mt-2 flex flex-col items-center gap-x-4 gap-y-2 text-[13px] text-[#6E6E73] sm:flex-row sm:flex-wrap sm:items-center">
+              <span className="inline-flex max-w-full min-w-0 items-center gap-2">
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white">
+                  <Mail className="h-[18px] w-[18px] stroke-[2]" />
+                </span>
+                <span className="truncate font-medium text-[#1C1C1E]">{customer.email || 'Email not available'}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 tabular-nums">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-slate-500" />
-                <span>{customer.phone || 'Phone not available'}</span>
+              <span className="inline-flex items-center gap-2 tabular-nums">
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                  <Phone className="h-[18px] w-[18px] stroke-[2]" />
+                </span>
+                <span className="font-medium text-[#1C1C1E]">{customer.phone || 'Phone not available'}</span>
               </span>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setEditNoticeOpen(true)}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 self-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 sm:self-start"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 self-center rounded-full bg-[#F2F2F7] px-3.5 py-2 text-xs font-semibold text-[#007AFF] ring-1 ring-black/[0.04] transition-colors hover:bg-[#E5E5EA] sm:self-start"
           >
             <Pencil className="h-3.5 w-3.5" />
             Edit
@@ -484,25 +502,25 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
           icon={ShoppingBag}
           label="Total orders"
           value={Number(customer.orderCount || 0).toLocaleString('en-IN')}
-          tone="bg-slate-100"
+          iconBg="bg-[#007AFF]"
         />
         <SummaryTile
           icon={IndianRupee}
           label="Total spending"
           value={money(customer.totalSpent)}
-          tone="bg-rose-50"
+          iconBg="bg-[#34C759]"
         />
         <SummaryTile
           icon={CalendarDays}
           label="Customer since"
           value={dateLabel(customer.createdAt, false)}
-          tone="bg-slate-100"
+          iconBg="bg-[#FF9500]"
         />
         <SummaryTile
           icon={RefreshCw}
           label="Status"
           value={customer.status || 'New'}
-          tone="bg-slate-100"
+          iconBg="bg-[#30B0C7]"
         />
       </div>
 
@@ -521,7 +539,7 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
               aria-selected={activeTab === id}
               aria-controls={`customer-profile-panel-${id}`}
               onClick={() => setActiveTab(id)}
-              className={`flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-[9px] px-2 text-[10px] font-semibold transition sm:gap-1.5 sm:px-3 sm:text-xs ${activeTab === id ? 'bg-white text-[#1C1C1E] shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : 'text-[#636366] hover:text-[#1C1C1E]'}`}
+              className={`flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-[9px] px-2 text-[11px] font-semibold transition sm:gap-1.5 sm:px-3 sm:text-[13px] ${activeTab === id ? 'bg-white text-[#1C1C1E] shadow-[0_1px_3px_rgba(0,0,0,0.08)]' : 'text-[#6E6E73] hover:text-[#1C1C1E]'}`}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">{label}</span>
@@ -535,22 +553,22 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
         role="tabpanel"
         aria-labelledby="customer-profile-tab-orders"
         hidden={activeTab !== 'orders'}
-        className="mt-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[0_4px_20px_rgba(15,23,42,.035)] sm:p-4"
+        className="mt-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
       >
-        <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-slate-100 pb-3">
+        <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-[#E5E5EA] pb-3">
           <div>
-            <h3 className="text-base font-black tracking-tight text-slate-900 sm:text-lg">
+            <h3 className="text-[16px] font-bold tracking-[-0.01em] text-[#1C1C1E] sm:text-[17px]">
               Recent order history
             </h3>
-            <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
+            <p className="mt-0.5 text-[12px] leading-snug text-[#6E6E73]">
               Latest orders placed by this customer, with saved product details.
             </p>
           </div>
-          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-500">
+          <span className="rounded-full bg-[#F2F2F7] px-2.5 py-1 text-[11px] font-semibold text-[#6E6E73]">
             {history.length} {history.length === 1 ? 'order' : 'orders'} loaded
           </span>
         </div>
-        <div className="mt-2.5 space-y-2.5">
+        <div className="mt-3 divide-y divide-[#E5E5EA] overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05]">
           {history.map((order) => {
             const firstItem = order.items[0];
             const firstImage = firstItem ? findProductImage(firstItem, products) : '';
@@ -558,16 +576,16 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
             return (
               <article
                 key={order.id}
-                className="rounded-xl border border-slate-200 bg-white p-3 transition hover:border-slate-300 hover:shadow-sm"
+                className="p-3.5 transition hover:bg-[#F2F2F7]/60"
               >
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => onOpenOrder(order)}
                     aria-label={`Open order ${order.orderNumber}`}
-                    className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                    className="flex min-w-0 flex-1 items-center gap-3 text-left"
                   >
-                    <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-slate-100 text-slate-300 sm:h-14 sm:w-14">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#F2F2F7] ring-1 ring-black/[0.05] sm:h-14 sm:w-14">
                       {firstImage ? (
                         <img
                           src={firstImage}
@@ -576,35 +594,37 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <Package className="h-5 w-5" />
+                        <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                          <Package className="h-[18px] w-[18px] stroke-[2]" />
+                        </span>
                       )}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-mono text-xs font-black text-slate-900">
+                      <span className="block truncate font-mono text-[13px] font-bold text-[#1C1C1E]">
                         {order.id}
                       </span>
-                      <span className="mt-0.5 block truncate text-[10px] text-slate-500 sm:text-[11px]">
+                      <span className="mt-0.5 block truncate text-[11px] text-[#6E6E73]">
                         {dateLabel(order.createdAt)}
                       </span>
                       <span className="mt-1.5 block">
                         <StatusPill status={order.status} />
                       </span>
                     </span>
-                    <span className="flex shrink-0 items-center gap-1 text-xs font-black text-slate-900 sm:text-sm">
+                    <span className="flex shrink-0 items-center gap-1.5 text-[14px] font-bold tabular-nums text-[#1C1C1E]">
                       {money(order.amount)}
-                      <ChevronRight className="h-4 w-4 text-slate-400" />
+                      <ChevronRight className="h-4 w-4 text-[#C7C7CC]" />
                     </span>
                   </button>
                 </div>
                 {order.items.length > 0 && (
-                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5">
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#E5E5EA] pt-2.5">
                     {visibleItems.map((item, index) => {
                       const image = findProductImage(item, products);
                       return (
                         <span
                           key={`${order.id}-${item.product_id || item.product_name}-${index}`}
                           title={item.product_name || 'Product'}
-                          className="grid h-9 w-9 place-items-center overflow-hidden rounded-lg bg-slate-100 text-slate-300 ring-1 ring-slate-200"
+                          className="grid h-9 w-9 place-items-center overflow-hidden rounded-lg bg-[#F2F2F7] ring-1 ring-black/[0.05]"
                         >
                           {image ? (
                             <img
@@ -614,17 +634,19 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
                               className="h-full w-full object-cover"
                             />
                           ) : (
-                            <Package className="h-3.5 w-3.5" />
+                            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                              <Package className="h-[18px] w-[18px] stroke-[2]" />
+                            </span>
                           )}
                         </span>
                       );
                     })}
                     {order.items.length > visibleItems.length && (
-                      <span className="rounded-lg bg-slate-50 px-2.5 py-2 text-[10px] font-bold text-slate-500">
+                      <span className="rounded-lg bg-[#F2F2F7] px-2.5 py-2 text-[11px] font-semibold text-[#6E6E73]">
                         +{order.items.length - visibleItems.length} more
                       </span>
                     )}
-                    <span className="ml-auto text-[10px] text-slate-500">
+                    <span className="ml-auto text-[11px] font-medium text-[#8E8E93]">
                       {order.items.reduce((sum, item) => sum + Number(item.quantity || 1), 0)}{' '}
                       {order.items.length === 1 ? 'item' : 'items'}
                     </span>
@@ -634,12 +656,12 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
             );
           })}
           {!history.length && (
-            <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-8 text-center">
-              <span className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-white text-slate-300 shadow-sm">
-                <ShoppingBag className="h-4 w-4" />
+            <div className="bg-[#F2F2F7]/50 px-4 py-10 text-center">
+              <span className="ios-icon-tile mx-auto inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white">
+                <ShoppingBag className="h-[18px] w-[18px] stroke-[2]" />
               </span>
-              <p className="mt-2.5 text-xs font-bold text-slate-700">No matching order records</p>
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-3 text-[14px] font-semibold text-[#1C1C1E]">No matching order records</p>
+              <p className="mt-1 text-[12px] text-[#8E8E93]">
                 Orders for this customer will appear here when available.
               </p>
             </div>
@@ -654,36 +676,38 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
         hidden={activeTab !== 'details'}
         className="mt-3 space-y-3"
       >
-        <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[0_4px_20px_rgba(15,23,42,.035)] sm:p-4">
+        <section className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div className="mb-2.5">
-            <h3 className="text-base font-black tracking-tight text-slate-900 sm:text-lg">
+            <h3 className="text-[16px] font-bold tracking-[-0.01em] text-[#1C1C1E] sm:text-[17px]">
               Customer details
             </h3>
-            <p className="mt-0.5 text-[11px] text-slate-500">
+            <p className="mt-0.5 text-[12px] text-[#6E6E73]">
               Basic information associated with this customer account.
             </p>
           </div>
-          <DetailRow icon={UserRound} label="Full name" value={customer.name} />
-          <DetailRow icon={Mail} label="Email address" value={customer.email} />
-          <DetailRow icon={Phone} label="Phone number" value={customer.phone} />
+          <DetailRow icon={UserRound} label="Full name" value={customer.name} iconBg="bg-[#007AFF]" />
+          <DetailRow icon={Mail} label="Email address" value={customer.email} iconBg="bg-[#5856D6]" />
+          <DetailRow icon={Phone} label="Phone number" value={customer.phone} iconBg="bg-[#34C759]" />
           <DetailRow
             icon={UsersRound}
             label="Customer type"
             value={`${customer.status || 'New'} customer`}
+            iconBg="bg-[#30B0C7]"
           />
           <DetailRow
             icon={CalendarDays}
             label="Customer since"
             value={dateLabel(customer.createdAt, false)}
+            iconBg="bg-[#FF9500]"
           />
-          <DetailRow icon={ShoppingBag} label="Last order" value={dateLabel(customer.lastOrder)} />
+          <DetailRow icon={ShoppingBag} label="Last order" value={dateLabel(customer.lastOrder)} iconBg="bg-[#AF52DE]" />
         </section>
-        <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[0_4px_20px_rgba(15,23,42,.035)] sm:p-4">
+        <section className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div>
-            <h3 className="text-base font-black tracking-tight text-slate-900 sm:text-lg">
+            <h3 className="text-[16px] font-bold tracking-[-0.01em] text-[#1C1C1E] sm:text-[17px]">
               Order insights
             </h3>
-            <p className="mt-0.5 text-[11px] text-slate-500">
+            <p className="mt-0.5 text-[12px] text-[#6E6E73]">
               A quick summary of this customer’s order activity.
             </p>
           </div>
@@ -692,28 +716,28 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
               icon={ShoppingBag}
               label="Total orders"
               value={Number(customer.orderCount || 0).toLocaleString('en-IN')}
-              tone="bg-slate-100"
+              iconBg="bg-[#007AFF]"
             />
             <SummaryTile
               icon={CheckCircle2}
               label="Completed in history"
               value={completedOrders.toLocaleString('en-IN')}
-              tone="bg-slate-100"
+              iconBg="bg-[#34C759]"
             />
             <SummaryTile
               icon={Clock3}
               label="New in history"
               value={newOrders.toLocaleString('en-IN')}
-              tone="bg-slate-100"
+              iconBg="bg-[#FF9500]"
             />
             <SummaryTile
               icon={BarChart3}
               label="Average order value"
               value={money(averageOrderValue)}
-              tone="bg-rose-50"
+              iconBg="bg-[#5856D6]"
             />
           </div>
-          <p className="mt-2.5 text-[10px] text-slate-400">
+          <p className="mt-2.5 text-[11px] text-[#8E8E93]">
             Order-status insights use the latest orders loaded by the admin workspace.
           </p>
         </section>
@@ -724,13 +748,13 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
         role="tabpanel"
         aria-labelledby="customer-profile-tab-notes"
         hidden={activeTab !== 'notes'}
-        className="mt-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[0_4px_20px_rgba(15,23,42,.035)] sm:p-4"
+        className="mt-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
       >
         <div>
-          <h3 className="text-base font-black tracking-tight text-slate-900 sm:text-lg">
+          <h3 className="text-[16px] font-bold tracking-[-0.01em] text-[#1C1C1E] sm:text-[17px]">
             Customer notes
           </h3>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[12px] text-[#6E6E73]">
             New notes are sent to this customer as in-app notifications. Existing team-only notes are not sent retroactively.
           </p>
         </div>
@@ -739,7 +763,7 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
             Write a note to this customer
           </label>
           <div className="relative">
-            <FileText className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
+            <FileText className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#8E8E93]" />
             <textarea
               id="customer-note-content"
               value={noteText}
@@ -747,9 +771,9 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
               onChange={(event) => setNoteText(event.target.value)}
               rows={2}
               placeholder="Write a note to share with this customer…"
-              className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50/40 py-2.5 pl-9 pr-4 text-base leading-5 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-300 focus:bg-white focus:ring-4 focus:ring-blue-50 sm:text-xs"
+              className="w-full resize-y rounded-[12px] bg-[#F2F2F7] py-3 pl-10 pr-4 text-base leading-5 text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none transition placeholder:text-[#8E8E93] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[13px]"
             />
-            <span className="absolute bottom-2.5 right-3 text-[10px] text-slate-400">
+            <span className="absolute bottom-2.5 right-3 text-[10.5px] font-medium text-[#8E8E93]">
               {noteText.length}/500
             </span>
           </div>
@@ -761,9 +785,9 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
                   type="button"
                   aria-pressed={noteCategory === label}
                   onClick={() => setNoteCategory(label)}
-                  className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ring-1 transition sm:text-[10px] ${noteCategory === label ? categoryClasses[label] : 'bg-white text-slate-400 ring-slate-200 hover:text-slate-700'}`}
+                  className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ring-1 transition ${noteCategory === label ? categoryClasses[label] : 'bg-white text-[#6E6E73] ring-[#E5E5EA] hover:text-[#1C1C1E]'}`}
                 >
-                  <Icon className="h-3 w-3" />
+                  <Icon className="h-3.5 w-3.5" />
                   {label}
                 </button>
               ))}
@@ -771,25 +795,25 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
             <button
               type="submit"
               disabled={!noteText.trim() || notesSaving}
-              className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[12px] bg-[#007AFF] px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] disabled:cursor-not-allowed disabled:opacity-45 sm:text-[11px]"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[12px] bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <Send className="h-3.5 w-3.5" />
-              {notesSaving ? 'Saving & notifying…' : 'Save & notify'}
+              <Send className="h-4 w-4 text-white" />
+              <span>{notesSaving ? 'Saving & notifying…' : 'Save & notify'}</span>
             </button>
           </div>
         </form>
         {notesError && (
           <div
-            className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[11px] leading-5 text-amber-800"
+            className="mt-3 rounded-xl bg-[#FF9500]/10 px-3.5 py-2.5 text-[12px] leading-5 text-[#9A5B00] ring-1 ring-[#FF9500]/25"
             role="status"
           >
             Note update was not confirmed: {notesError}
           </div>
         )}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-100 pt-3">
-          <h4 className="text-xs font-black text-slate-900 sm:text-sm">Notes ({customerNotes.length})</h4>
-          <label className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-base font-semibold text-slate-600 sm:text-[11px]">
-            <ArrowDownUp className="h-3.5 w-3.5 shrink-0" />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#E5E5EA] pt-3">
+          <h4 className="text-[13px] font-bold text-[#1C1C1E] sm:text-sm">Notes ({customerNotes.length})</h4>
+          <label className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#F2F2F7] px-3 py-1.5 text-base font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] sm:text-[12px]">
+            <ArrowDownUp className="h-3.5 w-3.5 shrink-0 text-[#6E6E73]" />
             <span className="sr-only">Sort notes</span>
             <select
               aria-label="Sort notes"
@@ -804,43 +828,50 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
         </div>
         <div className="mt-2.5 space-y-2">
           {notesLoading ? (
-            <p
-              className="rounded-xl bg-slate-50 px-4 py-6 text-center text-xs text-slate-400"
-              role="status"
-            >
-              Loading customer notes…
-            </p>
+            <div className="space-y-2" role="status">
+              <p className="sr-only">Loading customer notes…</p>
+              {[0, 1].map((row) => (
+                <div key={row} className="flex items-center gap-3 rounded-2xl bg-[#F2F2F7] p-3">
+                  <div className="skeleton-shimmer h-8 w-8 rounded-[8px] bg-black/[0.08]" />
+                  <div className="flex-1 space-y-1.5">
+                    <div className="skeleton-shimmer h-3 w-28 rounded-full bg-black/[0.08]" />
+                    <div className="skeleton-shimmer h-3 w-full rounded-full bg-black/[0.08]" />
+                  </div>
+                </div>
+              ))}
+            </div>
           ) : sortedNotes.length ? (
             sortedNotes.map((note) => {
-              const Icon =
-                noteCategories.find((category) => category.label === note.category)?.icon || Tag;
+              const catMeta = noteCategories.find((category) => category.label === note.category);
+              const Icon = catMeta?.icon || Tag;
+              const squircleBg = catMeta?.squircleBg || 'bg-[#8E8E93]';
               return (
                 <article
                   key={note.id}
-                  className="flex items-start gap-2.5 rounded-xl border border-slate-200 p-3"
+                  className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05]"
                 >
                   <span
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${categoryClasses[note.category].split(' ').slice(0, 2).join(' ')}`}
+                    className={`ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-white ${squircleBg}`}
                   >
-                    <Icon className="h-3.5 w-3.5" />
+                    <Icon className="h-[18px] w-[18px] stroke-[2]" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-[9px] font-extrabold ${categoryClasses[note.category]}`}
+                        className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ${categoryClasses[note.category]}`}
                       >
                         {note.category}
                       </span>
                       <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-[9px] font-bold ${note.customerNotifiedAt ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}
+                        className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${note.customerNotifiedAt ? 'bg-[#34C759]/12 text-[#248A3D]' : 'bg-[#F2F2F7] text-[#6E6E73]'}`}
                       >
                         {note.customerNotifiedAt ? 'Sent to customer' : 'Team-only'}
                       </span>
                     </div>
-                    <p className="mt-1.5 whitespace-pre-wrap break-words text-xs leading-5 text-slate-700">
+                    <p className="mt-1.5 whitespace-pre-wrap break-words text-[13px] leading-5 text-[#1C1C1E]">
                       {note.content}
                     </p>
-                    <p className="mt-1.5 text-[10px] text-slate-400">
+                    <p className="mt-1.5 text-[11px] text-[#8E8E93]">
                       Added by {note.author || 'Admin'} <span className="px-1">·</span>{' '}
                       {dateLabel(note.createdAt)}
                     </p>
@@ -851,18 +882,20 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
                     disabled={notesSaving}
                     aria-label={`Remove ${note.category.toLowerCase()} note`}
                     title={note.customerNotifiedAt ? 'Remove from admin notes only; the customer notification cannot be recalled.' : 'Remove note'}
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40"
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-[#8E8E93] transition hover:bg-[#FF3B30]/10 hover:text-[#FF3B30] disabled:opacity-40"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4 w-4" />
                   </button>
                 </article>
               );
             })
           ) : (
-            <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-8 text-center">
-              <FileText className="mx-auto h-5 w-5 text-slate-300" />
-              <p className="mt-2 text-xs font-bold text-slate-600">No notes yet</p>
-              <p className="mt-1 text-[10px] text-slate-400">
+            <div className="rounded-2xl bg-[#F2F2F7] px-4 py-8 text-center">
+              <span className="ios-icon-tile mx-auto inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#8E8E93] text-white">
+                <FileText className="h-[18px] w-[18px] stroke-[2]" />
+              </span>
+              <p className="mt-2.5 text-[13px] font-semibold text-[#1C1C1E]">No notes yet</p>
+              <p className="mt-1 text-[11px] text-[#8E8E93]">
                 Add a note to keep helpful context with this customer profile.
               </p>
             </div>
@@ -872,7 +905,7 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
 
       {editNoticeOpen && (
         <div
-          className="fixed inset-0 z-[70] flex items-end justify-center overflow-hidden bg-slate-950/40 p-0 sm:items-center sm:p-4"
+          className="fixed inset-0 z-[70] flex items-end justify-center overflow-hidden bg-black/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
           role="presentation"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setEditNoticeOpen(false);
@@ -882,7 +915,7 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby="customer-edit-notice-title"
-            className="max-h-[92dvh] w-full max-w-full overflow-y-auto overflow-x-hidden rounded-t-2xl bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-sm sm:rounded-2xl sm:p-5"
+            className="max-h-[92dvh] w-full max-w-full overflow-y-auto overflow-x-hidden rounded-t-[20px] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-sm sm:rounded-[20px] sm:p-5"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -900,12 +933,12 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
                 type="button"
                 onClick={() => setEditNoticeOpen(false)}
                 aria-label="Close"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F2F2F7] text-[#636366]"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F2F2F7] text-[#6E6E73]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="mt-2.5 text-xs leading-5 text-[#636366]">
+            <p className="mt-2.5 text-[13px] leading-5 text-[#6E6E73]">
               Name, email and phone are managed through the customer’s account. This admin workspace
               does not have permission to change those fields.
             </p>
@@ -915,7 +948,7 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
                 setEditNoticeOpen(false);
                 setActiveTab('details');
               }}
-              className="mt-4 min-h-10 w-full rounded-[14px] bg-[#007AFF] px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6]"
+              className="mt-4 min-h-10 w-full rounded-[14px] bg-[#007AFF] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6]"
             >
               View customer details
             </button>

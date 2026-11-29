@@ -10,9 +10,9 @@ export interface CartBadgeProps {
 
 export const CartBadge: React.FC<CartBadgeProps> = ({
   count,
-  className = 'absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-[#D9232D] text-white text-[9px] font-black rounded-full flex items-center justify-center border-2 border-white shadow-xs tabular-nums',
+  className = 'absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-[#FF3B30] text-white text-[9px] font-bold rounded-full flex items-center justify-center border-2 border-white shadow-xs tabular-nums',
   showZero = false,
-  ringColorClassName = 'bg-[#D9232D]/45',
+  ringColorClassName = 'bg-[#FF3B30]/45',
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const [scope, animate] = useAnimate<HTMLSpanElement>();

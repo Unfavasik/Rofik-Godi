@@ -132,7 +132,7 @@ function BrandMark({
   if (logoUrl && !failed) {
     return (
       <span
-        className={`flex ${dims} shrink-0 items-center justify-center overflow-hidden rounded-md bg-white p-0.5 ring-1 ring-slate-200/80`}
+        className={`flex ${dims} shrink-0 items-center justify-center overflow-hidden rounded-md bg-white p-0.5 ring-1 ring-black/[0.08]`}
       >
         <img
           src={logoUrl}
@@ -148,7 +148,7 @@ function BrandMark({
 
   return (
     <span
-      className={`flex ${dims} shrink-0 items-center justify-center rounded-md bg-slate-100 font-bold tracking-tight text-slate-600 ring-1 ring-slate-200/80`}
+      className={`flex ${dims} shrink-0 items-center justify-center rounded-md bg-[#F2F2F7] font-bold tracking-tight text-[#6E6E73] ring-1 ring-black/[0.08]`}
     >
       {getBrandInitials(brand)}
     </span>
@@ -171,7 +171,7 @@ function VehicleThumbnail({
 
   return (
     <div
-      className={`flex ${className} shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-white`}
+      className={`flex ${className} shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E5E5EA] bg-white`}
     >
       {showImage ? (
         <img
@@ -183,7 +183,7 @@ function VehicleThumbnail({
           className="h-full w-full object-contain p-1"
         />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-slate-50 text-slate-400">
+        <div className="flex h-full w-full flex-col items-center justify-center bg-[#F2F2F7] text-[#8E8E93]">
           <VehicleTypeGlyph type={type} className="h-5 w-5" />
         </div>
       )}
@@ -349,23 +349,23 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
       {/* Header Row */}
       <div className="relative z-10 flex flex-wrap items-start justify-between gap-2.5">
         {isSheet ? (
-          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-medium text-slate-500">
-            <span className="font-semibold text-emerald-700">100% Fit Guarantee</span>
-            <span aria-hidden="true" className="text-slate-300">·</span>
+          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-medium text-[#6E6E73]">
+            <span className="font-semibold text-[#1B7A37]">100% Fit Guarantee</span>
+            <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
             <span>Select your ride for exact workshop-fitted covers</span>
           </p>
         ) : (
           <div className="flex min-w-0 items-start gap-2.5">
-            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#D9232D] text-white shadow-[0_8px_18px_-8px_rgba(217,35,45,0.65)]">
-              <ShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />
+            <div className="ios-icon-tile mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white shadow-xs">
+              <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <h3 className="font-display text-[15px] font-black tracking-tight text-slate-900 sm:text-base [text-wrap:balance]">
+              <h3 className="text-[15.5px] font-bold tracking-[-0.015em] text-[#1C1C1E] sm:text-base [text-wrap:balance]">
                 Vehicle Fitment Finder
               </h3>
-              <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] font-medium text-slate-500">
-                <span className="font-semibold text-emerald-700">100% Fit Guarantee</span>
-                <span aria-hidden="true" className="text-slate-300">·</span>
+              <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] font-medium text-[#6E6E73]">
+                <span className="font-semibold text-[#1B7A37]">100% Fit Guarantee</span>
+                <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
                 <span>Select your ride for exact workshop-fitted covers</span>
               </p>
             </div>
@@ -377,11 +377,11 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
             <button
               type="button"
               onClick={handleUseSavedVehicle}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-bold text-slate-700 transition-colors hover:border-rose-200 hover:bg-rose-50/70 hover:text-[#D9232D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] whitespace-nowrap"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3 py-1.5 text-[11px] font-semibold text-[#1C1C1E] transition-colors hover:border-[#007AFF]/40 hover:bg-[#007AFF]/10 hover:text-[#007AFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] whitespace-nowrap"
             >
               <VehicleTypeGlyph
                 type={toFinderType(parsedSavedVehicle.parsed.type)}
-                className="h-3.5 w-3.5 shrink-0 text-[#D9232D]"
+                className="h-3.5 w-3.5 shrink-0 text-[#007AFF]"
               />
               <span className="max-w-[140px] truncate">
                 My ride: {parsedSavedVehicle.parsed.model || parsedSavedVehicle.raw}
@@ -393,7 +393,7 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
             <button
               type="button"
               onClick={handleClear}
-              className="inline-flex min-h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] whitespace-nowrap"
+              className="inline-flex min-h-9 items-center gap-1 rounded-xl border border-[#E5E5EA] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#6E6E73] transition-colors hover:bg-[#F2F2F7] hover:text-[#1C1C1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] whitespace-nowrap"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Reset</span>
@@ -406,7 +406,7 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
       <div
         role="group"
         aria-label="Vehicle type"
-        className="relative z-10 mt-3.5 grid grid-cols-3 gap-1 rounded-xl bg-slate-100/90 p-1 ring-1 ring-slate-200/70"
+        className="ios-segmented-track relative z-10 mt-3.5 grid grid-cols-3 gap-1"
       >
           {TYPE_META.map((tab) => {
             const active = selectedType === tab.id;
@@ -416,21 +416,21 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleTypeChange(tab.id)}
-                className={`relative flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] whitespace-nowrap ${
-                  active ? 'text-slate-900' : 'text-slate-500 hover:text-slate-800'
+                className={`relative flex min-h-10 items-center justify-center gap-1.5 rounded-[9px] px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] whitespace-nowrap ${
+                  active ? 'text-[#1C1C1E]' : 'text-[#6E6E73] hover:text-[#1C1C1E]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId={prefersReducedMotion ? undefined : 'vehicle-finder-active-type'}
                     transition={{ type: 'spring', stiffness: 500, damping: 36 }}
-                    className="absolute inset-0 rounded-lg bg-white shadow-[0_2px_8px_-2px_rgba(15,23,42,0.12)] ring-1 ring-slate-200/70"
+                    className="ios-segmented-pill-active absolute inset-0 rounded-[9px]"
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-1.5">
                   <VehicleTypeGlyph
                     type={tab.id}
-                    className={`h-4 w-4 shrink-0 ${active ? 'text-[#D9232D]' : 'text-slate-400'}`}
+                    className={`h-4 w-4 shrink-0 ${active ? 'text-[#007AFF]' : 'text-[#8E8E93]'}`}
                   />
                   <span>{tab.label}</span>
                 </span>
@@ -442,9 +442,9 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
         {/* Quick Popular Brands Strip (1-tap brand selection with real logos) */}
         {quickBrands.length > 0 && (
           <div className="relative z-10 mt-3">
-            <div className="mb-1.5 flex items-center justify-between text-[11px] text-slate-500">
-              <span className="font-semibold text-slate-600">Popular {currentTypeLabel} brands</span>
-              <span className="tabular-nums text-slate-400">{currentBrands.length} companies</span>
+            <div className="mb-1.5 flex items-center justify-between text-[11px] text-[#6E6E73]">
+              <span className="font-semibold text-[#6E6E73]">Popular {currentTypeLabel} brands</span>
+              <span className="tabular-nums text-[#8E8E93]">{currentBrands.length} companies</span>
             </div>
             <div className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 py-0.5">
               {quickBrands.map((brand) => {
@@ -455,10 +455,10 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleBrandSelect(isSelected ? '' : brand)}
-                    className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] active:scale-[0.98] whitespace-nowrap ${
+                    className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] active:scale-[0.98] whitespace-nowrap ${
                       isSelected
-                        ? 'border-[#D9232D] bg-rose-50/75 text-slate-900 shadow-[0_4px_12px_-6px_rgba(217,35,45,0.45)]'
-                        : 'border-slate-200/85 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                        ? 'border-[#007AFF] bg-[#007AFF]/[0.08] text-[#007AFF] shadow-[0_4px_12px_-6px_rgba(0,122,255,0.4)]'
+                        : 'border-[#E5E5EA] bg-white text-[#1C1C1E] hover:border-[#C7C7CC] hover:bg-[#F2F2F7]/60'
                     }`}
                   >
                     <BrandMark brand={brand} size="xs" />
@@ -474,25 +474,25 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
         <div className="relative z-10 mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <div>
             <div className="mb-1 flex items-center justify-between text-[11px]">
-              <span className="font-semibold text-slate-600">01. Company</span>
+              <span className="font-semibold text-[#6E6E73]">01. Company</span>
               {selectedBrand && (
-                <span className="font-semibold text-emerald-700">Selected</span>
+                <span className="font-semibold text-[#1B7A37]">Selected</span>
               )}
             </div>
-            <label className="relative flex min-h-11 items-center rounded-xl border border-slate-200/90 bg-slate-50/80 transition-colors focus-within:border-[#D9232D] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#D9232D]/15">
+            <label className="relative flex min-h-11 items-center rounded-xl border border-[#E5E5EA] bg-[#F2F2F7]/85 transition-colors focus-within:border-[#007AFF] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/20">
               <span className="sr-only">Select company</span>
               <span className="pointer-events-none ml-2.5 flex shrink-0 items-center">
                 {selectedBrand ? (
                   <BrandMark brand={selectedBrand} size="xs" />
                 ) : (
-                  <VehicleTypeGlyph type={selectedType} className="h-4 w-4 text-slate-400" />
+                  <VehicleTypeGlyph type={selectedType} className="h-4 w-4 text-[#8E8E93]" />
                 )}
               </span>
               <select
                 aria-label="Select company"
                 value={selectedBrand}
                 onChange={(event) => handleBrandSelect(event.target.value)}
-                className="min-h-11 w-full cursor-pointer appearance-none bg-transparent py-2 pl-2.5 pr-9 text-base font-semibold text-slate-900 focus:outline-none sm:text-[13px]"
+                className="min-h-11 w-full cursor-pointer appearance-none bg-transparent py-2 pl-2.5 pr-9 text-base font-semibold text-[#1C1C1E] focus:outline-none sm:text-[13px]"
               >
                 <option value="">{catalogLoading ? 'Loading companies…' : 'Select Company'}</option>
                 {currentBrands.map((brand) => (
@@ -503,16 +503,16 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
               </select>
               <ChevronDown
                 aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8E93]"
               />
             </label>
           </div>
 
           <div>
             <div className="mb-1 flex items-center justify-between text-[11px]">
-              <span className="font-semibold text-slate-600">02. Model</span>
+              <span className="font-semibold text-[#6E6E73]">02. Model</span>
               {selectedBrand && (
-                <span className="tabular-nums text-slate-400">
+                <span className="tabular-nums text-[#8E8E93]">
                   {currentModels.length} {currentModels.length === 1 ? 'model' : 'models'}
                 </span>
               )}
@@ -520,8 +520,8 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
             <label
               className={`relative flex min-h-11 items-center rounded-xl border transition-colors ${
                 selectedBrand
-                  ? 'border-slate-200/90 bg-slate-50/80 focus-within:border-[#D9232D] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#D9232D]/15'
-                  : 'border-slate-200/60 bg-slate-100/70 opacity-65'
+                  ? 'border-[#E5E5EA] bg-[#F2F2F7]/85 focus-within:border-[#007AFF] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/20'
+                  : 'border-[#E5E5EA] bg-[#F2F2F7]/50 opacity-65'
               }`}
             >
               <span className="sr-only">Select model</span>
@@ -530,8 +530,8 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
                 value={selectedModel}
                 onChange={(event) => setSelectedModel(event.target.value)}
                 disabled={!selectedBrand}
-                className={`min-h-11 w-full appearance-none bg-transparent py-2 pl-3 pr-9 text-base font-semibold text-slate-900 focus:outline-none sm:text-[13px] ${
-                  !selectedBrand ? 'cursor-not-allowed text-slate-400' : 'cursor-pointer'
+                className={`min-h-11 w-full appearance-none bg-transparent py-2 pl-3 pr-9 text-base font-semibold text-[#1C1C1E] focus:outline-none sm:text-[13px] ${
+                  !selectedBrand ? 'cursor-not-allowed text-[#8E8E93]' : 'cursor-pointer'
                 }`}
               >
                 <option value="">
@@ -549,7 +549,7 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
               </select>
               <ChevronDown
                 aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8E93]"
               />
             </label>
           </div>
@@ -564,29 +564,29 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 mt-3 border-t border-slate-200/75 pt-3"
+              className="relative z-10 mt-3 border-t border-[#E5E5EA] pt-3"
             >
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-slate-600">
+                <span className="text-[11px] font-semibold text-[#6E6E73]">
                   Quick pick a {selectedBrand} model
                 </span>
                 {currentModels.length > 6 && (
-                  <div className="relative flex min-h-8 w-full max-w-[200px] items-center rounded-lg border border-slate-200 bg-slate-50 px-2 focus-within:border-[#D9232D] focus-within:bg-white">
-                    <Search aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <div className="relative flex min-h-8 w-full max-w-[200px] items-center rounded-lg border border-[#E5E5EA] bg-[#F2F2F7] px-2 focus-within:border-[#007AFF] focus-within:bg-white">
+                    <Search aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#8E8E93]" />
                     <input
                       type="text"
                       value={modelQuery}
                       onChange={(event) => setModelQuery(event.target.value)}
                       placeholder={`Filter ${selectedBrand}…`}
                       aria-label={`Filter ${selectedBrand} models`}
-                      className="w-full min-w-0 bg-transparent px-1.5 py-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                      className="w-full min-w-0 bg-transparent px-1.5 py-1 text-xs font-medium text-[#1C1C1E] placeholder:text-[#8E8E93] focus:outline-none"
                     />
                     {modelQuery && (
                       <button
                         type="button"
                         aria-label="Clear model filter"
                         onClick={() => setModelQuery('')}
-                        className="text-slate-400 hover:text-slate-600"
+                        className="text-[#8E8E93] hover:text-[#1C1C1E]"
                       >
                         <X className="h-3 w-3" />
                       </button>
@@ -605,14 +605,14 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSelectedModel(active ? '' : model.name)}
-                        className={`group relative flex w-28 shrink-0 flex-col items-center rounded-xl border p-2 text-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] active:scale-[0.98] ${
+                        className={`group relative flex w-28 shrink-0 flex-col items-center rounded-xl border p-2 text-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] active:scale-[0.98] ${
                           active
-                            ? 'border-[#D9232D] bg-rose-50/60 shadow-[0_6px_16px_-10px_rgba(217,35,45,0.5)]'
-                            : 'border-slate-200/80 bg-slate-50/60 hover:border-slate-300 hover:bg-white'
+                            ? 'border-[#007AFF] bg-[#007AFF]/[0.08] shadow-[0_6px_16px_-10px_rgba(0,122,255,0.45)]'
+                            : 'border-[#E5E5EA] bg-[#F2F2F7]/65 hover:border-[#C7C7CC] hover:bg-white'
                         }`}
                       >
                         {active && (
-                          <span className="absolute right-1.5 top-1.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-[#D9232D] text-white shadow-xs">
+                          <span className="absolute right-1.5 top-1.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-[#007AFF] text-white shadow-xs">
                             <Check className="h-2.5 w-2.5 stroke-[3]" aria-hidden="true" />
                           </span>
                         )}
@@ -622,7 +622,7 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
                           type={selectedType}
                           className="h-12 w-full"
                         />
-                        <span className="mt-1.5 line-clamp-2 w-full text-[11px] font-bold leading-tight text-slate-800">
+                        <span className="mt-1.5 line-clamp-2 w-full text-[11px] font-bold leading-tight text-[#1C1C1E]">
                           {model.name}
                         </span>
                       </button>
@@ -630,7 +630,7 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
                   })}
                 </div>
               ) : (
-                <p className="py-2 text-xs font-medium text-slate-400">
+                <p className="py-2 text-xs font-medium text-[#8E8E93]">
                   No {selectedBrand} models match "{modelQuery}".
                 </p>
               )}
@@ -647,7 +647,7 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 mt-3 flex items-center gap-3 rounded-xl bg-slate-50/90 p-2.5 ring-1 ring-slate-200/80"
+              className="relative z-10 mt-3 flex items-center gap-3 rounded-xl bg-[#F2F2F7] p-2.5 ring-1 ring-black/[0.05]"
             >
               <VehicleThumbnail
                 image={selectedVehicle.image}
@@ -656,17 +656,17 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
                 className="h-16 w-24 sm:h-16 sm:w-28"
               />
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#6E6E73]">
                   <BrandMark brand={selectedVehicle.brand} size="xs" />
                   <span className="truncate">{selectedVehicle.brand}</span>
-                  <span aria-hidden="true" className="text-slate-300">·</span>
+                  <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
                   <span>{currentTypeLabel}</span>
                 </div>
-                <p className="mt-0.5 line-clamp-2 text-[13.5px] font-black leading-snug text-slate-900">
+                <p className="mt-0.5 line-clamp-2 text-[13.5px] font-bold leading-snug text-[#1C1C1E]">
                   {selectedVehicle.name}
                 </p>
-                <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-[#1B7A37]">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#34C759]" aria-hidden="true" />
                   <span>Verified workshop fit · Free on-spot fitting</span>
                 </p>
               </div>
@@ -675,22 +675,22 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
         </AnimatePresence>
 
         {/* Footer Status & Single Primary Action */}
-        <div className="relative z-10 mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/75 pt-3">
+        <div className="relative z-10 mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E5EA] pt-3">
           <div className="min-w-0 flex-1 text-xs">
             {activeVehicleFilter ? (
-              <div className="flex min-w-0 items-center gap-1.5 font-semibold text-emerald-700">
-                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <div className="flex min-w-0 items-center gap-1.5 font-semibold text-[#1B7A37]">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34C759]" aria-hidden="true" />
                 <span className="truncate">
-                  Showing covers for <strong className="font-extrabold text-slate-900">{activeVehicleFilter}</strong>
+                  Showing covers for <strong className="font-bold text-[#1C1C1E]">{activeVehicleFilter}</strong>
                 </span>
               </div>
             ) : effectiveQuery ? (
-              <div className="flex flex-wrap items-center gap-x-1.5 text-slate-600">
-                <span className="truncate font-semibold text-slate-800">{effectiveQuery}</span>
+              <div className="flex flex-wrap items-center gap-x-1.5 text-[#6E6E73]">
+                <span className="truncate font-semibold text-[#1C1C1E]">{effectiveQuery}</span>
                 {matchingCoverCount !== null && (
                   <>
-                    <span aria-hidden="true" className="text-slate-300">·</span>
-                    <span className="font-semibold tabular-nums text-emerald-700">
+                    <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
+                    <span className="font-semibold tabular-nums text-[#1B7A37]">
                       {matchingCoverCount > 0
                         ? `${matchingCoverCount} matching ${matchingCoverCount === 1 ? 'cover' : 'covers'}`
                         : 'Workshop custom fit available'}
@@ -699,7 +699,7 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
                 )}
               </div>
             ) : (
-              <span className="font-medium text-slate-500">
+              <span className="font-medium text-[#6E6E73]">
                 Pick a company or model above to filter compatible covers
               </span>
             )}
@@ -711,10 +711,10 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
             whileTap={selectedBrand && !prefersReducedMotion ? { scale: 0.97 } : undefined}
             disabled={!selectedBrand}
             onClick={handleApplyFilter}
-            className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] focus-visible:ring-offset-2 whitespace-nowrap ${
+            className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2 whitespace-nowrap ${
               selectedBrand
-                ? 'banner-cta-shine cursor-pointer bg-gradient-to-r from-[#D9232D] to-[#B91822] text-white shadow-[0_8px_20px_-6px_rgba(217,35,45,0.55)] hover:brightness-105'
-                : 'cursor-not-allowed bg-slate-100 text-slate-400'
+                ? 'banner-cta-shine cursor-pointer bg-[#007AFF] hover:bg-[#0066D6] text-white shadow-[0_8px_20px_-6px_rgba(0,122,255,0.48)]'
+                : 'cursor-not-allowed bg-[#E5E5EA] text-[#8E8E93]'
             }`}
           >
             <span>Find Covers</span>
@@ -734,7 +734,7 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
 
   return (
     <section className="mb-4 px-3.5 sm:px-5" data-purpose="vehicle-fitment-finder">
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200/85 bg-white/92 p-4 shadow-[0_14px_34px_-22px_rgba(15,23,42,0.18)] backdrop-blur-xl sm:p-5">
+      <div className="relative overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
         {content}
       </div>
     </section>
@@ -768,10 +768,10 @@ export const VehicleFitmentTriggerBar: React.FC<VehicleFitmentTriggerBarProps> =
   return (
     <section className="mb-3.5 px-3.5 sm:px-5" data-purpose="vehicle-fitment-trigger">
       <div
-        className={`classic-glass flex min-h-[54px] items-center justify-between gap-2.5 rounded-2xl px-3 py-2 transition-all ${
+        className={`flex min-h-[54px] items-center justify-between gap-2.5 rounded-2xl px-3 py-2 ring-1 transition-all ${
           activeVehicleFilter
-            ? 'border-[#34C759]/45 bg-[#34C759]/10'
-            : 'hover:bg-white/90'
+            ? 'ring-[#34C759]/45 bg-[#34C759]/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
+            : 'bg-white ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-[#FAFAFC]'
         }`}
       >
         <button
@@ -792,13 +792,13 @@ export const VehicleFitmentTriggerBar: React.FC<VehicleFitmentTriggerBarProps> =
                 />
               </span>
             ) : (
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#34C759] text-white shadow-xs">
-                <CheckCircle2 className="h-4.5 w-4.5" aria-hidden="true" />
+              <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#34C759] text-white shadow-xs">
+                <CheckCircle2 className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
               </span>
             )
           ) : (
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#007AFF]/12 text-[#007AFF]">
-              <ShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />
+            <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white shadow-xs">
+              <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
             </span>
           )}
 

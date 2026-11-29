@@ -169,12 +169,12 @@ export const AdminProductColorEditor: React.FC<Props> = ({
   return (
     <section
       aria-label="Product color options"
-      className="rounded-xl border border-slate-200 bg-slate-50 p-3"
+      className="rounded-2xl bg-[#F2F2F7] p-3.5 ring-1 ring-black/[0.05]"
     >
       <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2.5">
         <div className="min-w-0">
-          <h3 className="text-xs font-black text-slate-800">Product color options</h3>
-          <p className="mt-0.5 max-w-xl text-[10px] leading-relaxed text-slate-500">
+          <h3 className="text-[13px] font-bold text-[#1C1C1E]">Product color options</h3>
+          <p className="mt-0.5 max-w-xl text-[11px] leading-relaxed text-[#6E6E73]">
             Each colour holds its own photos. The first image of a colour is its main image, and the
             first colour with photos also becomes the product cover. Colours without photos reuse
             that default gallery.
@@ -197,7 +197,7 @@ export const AdminProductColorEditor: React.FC<Props> = ({
               },
             ]);
           }}
-          className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700"
+          className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#007AFF] ring-1 ring-black/[0.06] transition hover:bg-[#E5E5EA]/60"
         >
           <Plus className="h-3.5 w-3.5" />
           Add color
@@ -222,10 +222,10 @@ export const AdminProductColorEditor: React.FC<Props> = ({
               // A stable key is critical: keying by color.name remounts the card
               // on every keystroke and dismisses the mobile keyboard mid-edit.
               key={index}
-              className="rounded-xl border border-slate-200 bg-white p-2.5"
+              className="rounded-2xl bg-white p-3 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
             >
-              <div className="mb-1.5 flex items-center justify-between gap-2">
-                <p className="text-[10px] font-extrabold uppercase tracking-wide text-slate-400">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#8E8E93]">
                   Color {index + 1}
                 </p>
                 <button
@@ -233,14 +233,14 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                   onClick={() => onChange(colors.filter((_, colorIndex) => colorIndex !== index))}
                   disabled={colors.length <= 1 || autoFillIndex !== null}
                   aria-label={`Remove color ${color.name || index + 1}`}
-                  className="rounded-lg p-1 text-slate-400 disabled:opacity-30"
+                  className="rounded-lg p-1.5 text-[#8E8E93] transition hover:bg-[#FF3B30]/10 hover:text-[#FF3B30] disabled:opacity-30"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
                 <label className="min-w-0">
-                  <span className="mb-1 block text-[10px] font-bold text-slate-500">
+                  <span className="mb-1 block text-[11px] font-semibold text-[#6E6E73]">
                     Display name
                   </span>
                   <input
@@ -250,11 +250,11 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                     }
                     placeholder="Crimson Red"
                     aria-label={`Color name ${index + 1}`}
-                    className="min-h-9 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-base sm:text-xs font-semibold"
+                    className="min-h-9 w-full rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
                   />
                 </label>
                 <label className="min-w-0">
-                  <span className="mb-1 block text-[10px] font-bold text-slate-500">
+                  <span className="mb-1 block text-[11px] font-semibold text-[#6E6E73]">
                     Hex code or CSS color name
                   </span>
                   <input
@@ -263,10 +263,10 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                     placeholder="#D9232D or navy"
                     aria-label={`Color code or CSS name ${index + 1}`}
                     aria-invalid={!validColor}
-                    className="min-h-9 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-base sm:text-xs font-semibold"
+                    className="min-h-9 w-full rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
                   />
                 </label>
-                <label className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-lg border">
+                <label className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-xl ring-1 ring-black/10">
                   <input
                     type="color"
                     value={toColorPickerValue(color.hex)}
@@ -277,14 +277,14 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                 </label>
               </div>
               {!validColor && (
-                <p role="alert" className="mt-1 text-[10px] font-semibold text-rose-600">
+                <p role="alert" className="mt-1 text-[11px] font-semibold text-[#FF3B30]">
                   Enter a valid color.
                 </p>
               )}
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E5EA] pt-2.5">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-black text-slate-600">Colour details</p>
-                  <p className="break-words text-[10px] text-slate-400">
+                  <p className="text-[11px] font-bold text-[#1C1C1E]">Colour details</p>
+                  <p className="break-words text-[10.5px] text-[#8E8E93]">
                     {color.subtitle || 'No subtitle'} · {summary(color)}
                   </p>
                 </div>
@@ -335,39 +335,39 @@ export const AdminProductColorEditor: React.FC<Props> = ({
               {uploadingIndex === index && (
                 <UploadProgressBar state={uploadProgress.state} compact className="mt-2" />
               )}
-              <div className="mt-2">
+              <div className="mt-2.5">
                 <button
                   type="button"
                   onClick={() => void autoFillDetails(index)}
                   disabled={!images.length || autoFillIndex !== null || uploadingIndex !== null}
-                  className="inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1.5 text-[10px] font-bold text-slate-800 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-[11px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] transition-colors hover:bg-[#E5E5EA] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {autoFillIndex === index ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#5856D6]" />
                   ) : (
-                    <Wand2 className="h-3.5 w-3.5 text-slate-600" />
+                    <Wand2 className="h-3.5 w-3.5 text-[#5856D6]" />
                   )}
                   {autoFillIndex === index ? 'Analyzing image…' : 'Auto-fill details from image'}
                 </button>
-                <p className="mt-1 text-[9px] leading-relaxed text-slate-500">
+                <p className="mt-1 text-[10px] leading-relaxed text-[#8E8E93]">
                   AI-generated, please check before saving.
                 </p>
               </div>
-              <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+              <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[#E5E5EA] pt-2.5">
                 <div className="flex items-center gap-2">
-                  <p className="text-[10px] font-black text-slate-700">Photos · {images.length}</p>
+                  <p className="text-[11px] font-bold text-[#1C1C1E]">Photos · {images.length}</p>
                   {coverColorIndex === index && (
-                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[8px] font-black text-emerald-700">
+                    <span className="rounded-full bg-[#34C759]/12 px-2 py-0.5 text-[9.5px] font-semibold text-[#248A3D]">
                       Product cover
                     </span>
                   )}
                 </div>
                 {images.length > 0 && (
-                  <span className="text-[9px] text-slate-400">First image = main</span>
+                  <span className="text-[10px] text-[#8E8E93]">First image = main</span>
                 )}
               </div>
               {images.length === 0 && (
-                <p className="mt-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[9px] leading-relaxed text-slate-500">
+                <p className="mt-1.5 rounded-xl bg-[#F2F2F7] px-2.5 py-2 text-[10.5px] leading-relaxed text-[#6E6E73]">
                   {coverColorIndex === index
                     ? 'No photos yet. Upload one to make this the product cover.'
                     : `Customers see the default gallery from ${coverColorIndex >= 0 ? colors[coverColorIndex]?.name : 'the first colour with photos'}.`}
@@ -377,7 +377,7 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                 {images.map((image, imageIndex) => (
                   <div
                     key={`${image}-${imageIndex}`}
-                    className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100"
+                    className="overflow-hidden rounded-xl bg-[#F2F2F7] ring-1 ring-black/[0.06]"
                   >
                     <div className="relative aspect-square">
                       <img
@@ -394,7 +394,7 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                           )
                         }
                         aria-label={`Remove ${color.name} image ${imageIndex + 1}`}
-                        className="absolute right-1 top-1 grid h-9 w-9 place-items-center rounded-full bg-slate-900/80 text-white"
+                        className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-full bg-black/65 text-white backdrop-blur-sm"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -476,16 +476,16 @@ const ColorDetailsForm: React.FC<{
     ['Package Includes', packageIncludes, setPackageIncludes, productDefaults.packageIncludes],
   ] as const;
   return (
-    <div className="space-y-2.5">
-      <p className="text-[11px] leading-relaxed text-slate-500">
+    <div className="space-y-3">
+      <p className="text-[12px] leading-relaxed text-[#6E6E73]">
         Empty fields use the product default. Fill a field to give this colour its own value.
       </p>
-      <label className="block text-xs font-bold">
+      <label className="block text-[12px] font-semibold text-[#1C1C1E]">
         Copy details from another colour
         <select
           value={copyFrom}
           onChange={(event) => setCopyFrom(event.target.value)}
-          className="mt-1 min-h-9 w-full rounded-xl border px-3 py-1.5 text-base sm:text-xs"
+          className="mt-1 min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
         >
           <option value="">Choose colour</option>
           {colors.map(
@@ -502,37 +502,37 @@ const ColorDetailsForm: React.FC<{
         type="button"
         onClick={onCopy}
         disabled={!copyFrom}
-        className="min-h-9 rounded-lg border px-3 py-1.5 text-xs sm:text-[10px] font-bold disabled:opacity-40"
+        className="min-h-9 rounded-xl bg-[#007AFF]/10 px-3 py-1.5 text-xs font-semibold text-[#007AFF] disabled:opacity-40 sm:text-[11px]"
       >
         Apply copied details
       </button>
-      <label className="block text-xs font-bold">
+      <label className="block text-[12px] font-semibold text-[#1C1C1E]">
         Short subtitle
         <input
           value={subtitle}
           onChange={(event) => setSubtitle(event.target.value)}
-          className="mt-1 min-h-9 w-full rounded-xl border px-3 py-1.5 text-base sm:text-xs"
+          className="mt-1 min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
           placeholder={productDefaults.subtitle || 'Product default subtitle'}
         />
       </label>
       {listFields.map(([label, value, setter, fallback]) => (
-        <label key={label} className="block text-xs font-bold">
+        <label key={label} className="block text-[12px] font-semibold text-[#1C1C1E]">
           {label}
           <textarea
             rows={3}
             value={value}
             onChange={(event) => setter(event.target.value)}
-            className="mt-1 w-full rounded-xl border px-3 py-2 text-base sm:text-xs"
+            className="mt-1 w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
             placeholder={fallback.length ? fallback.join('\n') : 'One per line'}
           />
         </label>
       ))}
-      <label className="block text-xs font-bold">
+      <label className="block text-[12px] font-semibold text-[#1C1C1E]">
         Installation
         <input
           value={installation}
           onChange={(event) => setInstallation(event.target.value)}
-          className="mt-1 min-h-9 w-full rounded-xl border px-3 py-1.5 text-base sm:text-xs"
+          className="mt-1 min-h-10 w-full rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
           placeholder={productDefaults.installation || DEFAULT_INSTALLATION}
         />
       </label>
@@ -540,7 +540,7 @@ const ColorDetailsForm: React.FC<{
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-9 rounded-xl border px-3.5 py-1.5 text-xs font-bold"
+          className="min-h-10 rounded-[12px] bg-white px-4 py-1.5 text-xs font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08]"
         >
           Cancel
         </button>

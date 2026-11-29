@@ -24,20 +24,20 @@ export const VoiceSearchBanner: React.FC<VoiceSearchBannerProps> = ({
         role="status"
         aria-live="polite"
         data-purpose="voice-listening-banner"
-        className="mt-2 flex items-center justify-between gap-2.5 rounded-xl border border-rose-200 bg-rose-50/95 px-3 py-2 text-xs"
+        className="mt-2 flex items-center justify-between gap-2.5 rounded-xl bg-white px-3 py-2 text-xs ring-1 ring-[#007AFF]/25 shadow-xs"
       >
-        <div className="flex min-w-0 flex-1 items-center gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <span
             aria-hidden="true"
-            className="voice-mic-pulse flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#D9232D] text-white"
+            className="voice-mic-pulse inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white shadow-xs"
           >
-            <Mic className="h-3.5 w-3.5" />
+            <Mic className="h-[18px] w-[18px]" strokeWidth={2} />
           </span>
-          <p className="min-w-0 flex-1 truncate font-semibold text-slate-900">
+          <p className="min-w-0 flex-1 truncate font-semibold text-[#1C1C1E]">
             {interimTranscript ? (
               <span>&ldquo;{interimTranscript}&rdquo;</span>
             ) : (
-              <span className="text-[#D9232D]">
+              <span className="text-[#007AFF]">
                 Listening… Speak a seat cover or bike model
               </span>
             )}
@@ -47,7 +47,7 @@ export const VoiceSearchBanner: React.FC<VoiceSearchBannerProps> = ({
         <button
           type="button"
           onClick={onStop}
-          className="min-h-8 shrink-0 rounded-lg border border-rose-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#D9232D] hover:bg-rose-100/70 transition-colors cursor-pointer"
+          className="min-h-8 shrink-0 rounded-lg border border-[#007AFF]/25 bg-[#007AFF]/10 px-2.5 py-1 text-[11px] font-bold text-[#007AFF] hover:bg-[#007AFF]/15 transition-colors cursor-pointer"
         >
           Stop
         </button>
@@ -59,11 +59,13 @@ export const VoiceSearchBanner: React.FC<VoiceSearchBannerProps> = ({
     <div
       role="alert"
       data-purpose="voice-error-banner"
-      className="mt-2 flex items-center justify-between gap-2.5 rounded-xl border border-amber-200 bg-amber-50/95 px-3 py-2 text-xs"
+      className="mt-2 flex items-center justify-between gap-2.5 rounded-xl bg-white px-3 py-2 text-xs ring-1 ring-[#FF9500]/30 shadow-xs"
     >
-      <div className="flex min-w-0 flex-1 items-center gap-2">
-        <AlertCircle className="h-4 w-4 shrink-0 text-amber-700" />
-        <p className="min-w-0 flex-1 font-medium text-amber-950">{error}</p>
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white shadow-xs" aria-hidden="true">
+          <AlertCircle className="h-[18px] w-[18px]" strokeWidth={2} />
+        </span>
+        <p className="min-w-0 flex-1 font-medium text-[#1C1C1E]">{error}</p>
       </div>
 
       <button
@@ -71,7 +73,7 @@ export const VoiceSearchBanner: React.FC<VoiceSearchBannerProps> = ({
         onClick={onDismissError}
         aria-label="Dismiss voice search notice"
         title="Dismiss"
-        className="flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-lg text-amber-700 hover:bg-amber-100 transition-colors cursor-pointer"
+        className="flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-lg text-[#636366] hover:bg-[#F2F2F7] transition-colors cursor-pointer"
       >
         <X className="h-3.5 w-3.5" />
       </button>

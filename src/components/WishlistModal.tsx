@@ -15,7 +15,6 @@ import { WishlistPageSkeleton } from './AccountPageSkeleton';
 import { PRODUCT_IMAGE_ZOOM_TRANSITION, PRODUCT_IMAGE_ZOOM_VARIANTS } from './ProductCard';
 import { getProductBadgeInfo, ProductCornerRibbon } from './ProductCornerRibbon';
 import { CartBadge } from './CartBadge';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { getProductAvailability, isProductSellable } from '../lib/productAvailability';
 
 interface WishlistModalProps {
@@ -154,8 +153,8 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
           <div className="ios-glass-bar sticky top-0 z-20 relative isolate px-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
             <div className="relative z-10 flex justify-between items-center gap-2.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-[11px] bg-[#FF3B30] flex items-center justify-center text-white shrink-0 shadow-2xs">
-                  <Heart className="w-4 h-4 fill-white" />
+                <div className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#FF3B30] flex items-center justify-center text-white shrink-0">
+                  <Heart className="h-[18px] w-[18px] fill-white" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[16px] font-bold text-[#1C1C1E] leading-tight truncate">
@@ -245,16 +244,18 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="mx-3.5 mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/95 px-3 py-2 text-xs text-emerald-900 shadow-xs"
+                className="mx-3.5 mt-2.5 flex items-center justify-between gap-2 rounded-2xl bg-[#34C759]/12 border border-[#34C759]/25 px-3 py-2 text-xs text-[#1C1C1E]"
               >
-                <span className="flex min-w-0 items-center gap-1.5 font-bold">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                <span className="flex min-w-0 items-center gap-2 font-semibold">
+                  <span className="ios-icon-tile h-7 w-7 rounded-[7px] bg-[#34C759] text-white shrink-0">
+                    <CheckCircle2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  </span>
                   <span className="truncate">{transferNotice}</span>
                 </span>
                 <button
                   type="button"
                   onClick={onOpenCart}
-                  className="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-extrabold text-white transition-colors hover:bg-emerald-700 whitespace-nowrap cursor-pointer"
+                  className="shrink-0 rounded-full bg-[#34C759] px-3 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[#2DB34E] whitespace-nowrap cursor-pointer"
                 >
                   View Cart
                 </button>
@@ -263,8 +264,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
           </AnimatePresence>
 
           {/* List */}
-          <div className="relative -mt-px min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto no-scrollbar bg-[#F2F2F7]">
-            <VignettePageCurtain className="h-[230px] sm:h-[250px]" />
+          <div className="relative min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto no-scrollbar bg-[#F2F2F7]">
             <div className="relative z-10 px-3.5 py-3 space-y-2.5">
             {isLoading ? (
               <WishlistPageSkeleton />
@@ -385,28 +385,28 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                           </div>
 
                           <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                            <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+                            <span className="inline-flex items-center rounded-md bg-[#F2F2F7] px-2 py-0.5 text-[10.5px] font-medium text-[#636366]">
                               {p.categoryLabel}
                             </span>
                             <span
-                              className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9.5px] font-extrabold ${
+                              className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-semibold ${
                                 availability.state === 'out-of-stock'
-                                  ? 'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200/70'
+                                  ? 'bg-[#FF3B30]/12 text-[#D70015]'
                                   : availability.state === 'low-stock'
-                                    ? 'bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-200/70'
-                                    : 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200/70'
+                                    ? 'bg-[#FF9500]/14 text-[#B25E00]'
+                                    : 'bg-[#34C759]/12 text-[#1E7E34]'
                               }`}
                             >
                               {availability.label}
                             </span>
                             {alreadyInCart && sellable && (
-                              <span className="text-[10px] font-bold text-emerald-700">
+                              <span className="text-[10.5px] font-semibold text-[#34C759]">
                                 · In cart
                               </span>
                             )}
                             {p.rating > 0 && (
-                              <span className="inline-flex items-center gap-0.5 text-[10px] font-extrabold text-amber-600">
-                                <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                              <span className="inline-flex items-center gap-0.5 text-[10.5px] font-semibold text-[#FF9500]">
+                                <Star className="h-3 w-3 fill-[#FF9500] text-[#FF9500]" />
                                 {p.rating.toFixed(1)}
                               </span>
                             )}

@@ -15,7 +15,6 @@ import {
   Wrench,
 } from 'lucide-react';
 import type { Product } from '../types';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 
 const STORE_IMAGE = '/images/rofik-godi-store.webp';
 const shortFeatureLabel = (value: string) => {
@@ -50,6 +49,7 @@ export function NewProductNotificationDetails({
   const lowestPrice = product.price + Math.min(0, ...(product.thicknessOptions || []).map((option) => option.extraPrice));
   const features = (product.features || []).slice(0, 4);
   const featureIcons = [Gem, ShieldCheck, Package, Wrench];
+  const featureTones = ['bg-[#007AFF]', 'bg-[#34C759]', 'bg-[#5856D6]', 'bg-[#FF9500]'];
   const dateLabel = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(createdAt));
   const share = async () => {
     try {
@@ -68,14 +68,14 @@ export function NewProductNotificationDetails({
   };
 
   return (
-    <main className="new-arrival-detail ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-[#1C1C1E]">
+    <main className="new-arrival-detail ios-glass-canvas bg-[#F2F2F7] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-[#1C1C1E]">
       <header className="ios-glass-bar sticky top-0 z-20 relative isolate overflow-hidden text-[#1C1C1E]">
         <div className="relative z-10 mx-auto flex min-h-[58px] w-full max-w-2xl items-center gap-3 px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 sm:px-5">
           <button
             type="button"
             onClick={onBack}
             aria-label="Back to notifications"
-            className="ios-glass-pill grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition hover:bg-white/95 active:scale-95"
+            className="ios-glass-pill grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#007AFF] transition hover:bg-white/95 active:scale-95"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
@@ -89,11 +89,9 @@ export function NewProductNotificationDetails({
         </div>
       </header>
 
-      <div className="relative -mt-px">
-        <VignettePageCurtain className="h-[220px] sm:h-[250px]" />
-        <div className="relative z-10 mx-auto max-w-2xl space-y-3.5 px-3 pt-4 sm:px-5 sm:pt-5">
-        <section className="rounded-3xl border border-slate-200/85 bg-white p-3.5 shadow-[0_6px_20px_-10px_rgba(15,23,42,0.08)] sm:p-4">
-          <div className="relative overflow-hidden rounded-2xl bg-slate-100">
+      <div className="mx-auto max-w-2xl space-y-3.5 px-3 pt-4 sm:px-5 sm:pt-5">
+        <section className="rounded-2xl bg-white ring-1 ring-black/[0.05] p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-4">
+          <div className="relative overflow-hidden rounded-2xl bg-[#F2F2F7]">
             <img
               src={image}
               alt={product.title}
@@ -107,9 +105,9 @@ export function NewProductNotificationDetails({
               type="button"
               onClick={() => setLiked((value) => !value)}
               aria-label={liked ? 'Remove from favorites' : 'Add to favorites'}
-              className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-white/95 text-slate-800 shadow-md backdrop-blur-xs transition active:scale-95"
+              className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-white/95 text-[#1C1C1E] shadow-md backdrop-blur-xs transition active:scale-95"
             >
-              <Heart className={`h-5 w-5 ${liked ? 'fill-[#D9232D] text-[#D9232D]' : ''}`} />
+              <Heart className={`h-5 w-5 ${liked ? 'fill-[#FF3B30] text-[#FF3B30]' : ''}`} />
             </button>
             {images.length > 1 && (
               <>
@@ -147,7 +145,7 @@ export function NewProductNotificationDetails({
                   aria-label={`View product image ${index + 1}`}
                   onClick={() => setActiveImage(index)}
                   className={`h-[56px] min-w-[56px] flex-1 overflow-hidden rounded-xl border-2 transition ${
-                    activeImage === index ? 'border-[#D9232D] p-0.5' : 'border-transparent opacity-80 hover:opacity-100'
+                    activeImage === index ? 'border-[#007AFF] p-0.5' : 'border-transparent opacity-80 hover:opacity-100'
                   }`}
                 >
                   <img src={src} alt="" referrerPolicy="no-referrer" className="h-full w-full rounded-lg object-cover" />
@@ -169,40 +167,40 @@ export function NewProductNotificationDetails({
           )}
 
           <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span className="text-[#D9232D]">{product.categoryLabel}</span>
-            <span aria-hidden="true" className="text-slate-300">·</span>
-            <span className={`inline-flex items-center gap-1 ${product.inStock ? 'text-emerald-700' : 'text-slate-500'}`}>
+            <span className="text-[#007AFF]">{product.categoryLabel}</span>
+            <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
+            <span className={`inline-flex items-center gap-1 ${product.inStock ? 'text-[#248A3D]' : 'text-[#8E8E93]'}`}>
               {product.inStock ? <Check className="h-3.5 w-3.5" /> : <Package className="h-3.5 w-3.5" />}
               <span>{product.inStock ? 'In Stock' : 'Currently unavailable'}</span>
             </span>
           </div>
 
-          <h2 className="mt-1.5 text-[21px] sm:text-[23px] font-black leading-tight tracking-tight text-slate-950">
+          <h2 className="mt-1.5 text-[21px] sm:text-[23px] font-black leading-tight tracking-tight text-[#1C1C1E]">
             {product.title}
           </h2>
-          <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-slate-600">
+          <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-[#636366]">
             {product.subtitle || product.description}
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-100 bg-gradient-to-r from-[#FFF1F2] to-[#FFF8F8] px-4 py-3">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F2F2F7] px-4 py-3">
             <div className="shrink-0">
-              <span className="block text-[11px] font-semibold text-slate-500">Starting from</span>
-              <strong className="text-[24px] font-black leading-tight tabular-nums text-[#D9232D]">
+              <span className="block text-[11px] font-semibold text-[#636366]">Starting from</span>
+              <strong className="text-[24px] font-black leading-tight tabular-nums text-[#1C1C1E]">
                 ₹{lowestPrice.toLocaleString('en-IN')}
               </strong>
             </div>
-            <div className="hidden h-9 w-px bg-rose-200/80 min-[340px]:block" aria-hidden="true" />
+            <div className="hidden h-9 w-px bg-[#E5E5EA] min-[340px]:block" aria-hidden="true" />
             <div className="flex min-w-0 flex-1 items-center gap-2.5">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-[#D9232D] shadow-2xs">
-                <Tag className="h-4 w-4" />
+              <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#AF52DE] text-white">
+                <Tag className="h-[18px] w-[18px]" strokeWidth={2} />
               </span>
               <div className="min-w-0">
-                <b className="block truncate text-xs font-extrabold text-[#D9232D]">
+                <b className="block truncate text-xs font-extrabold text-[#007AFF]">
                   {product.originalPrice > product.price
                     ? `${Math.round((1 - product.price / product.originalPrice) * 100)}% off`
                     : 'Special product'}
                 </b>
-                <span className="block truncate text-[11px] font-medium tabular-nums text-slate-500">
+                <span className="block truncate text-[11px] font-medium tabular-nums text-[#636366]">
                   {product.originalPrice > product.price
                     ? `MRP ₹${product.originalPrice.toLocaleString('en-IN')}`
                     : 'Quality made for your ride'}
@@ -212,9 +210,9 @@ export function NewProductNotificationDetails({
           </div>
 
           {product.compatibility.length > 0 && (
-            <div className="mt-3 flex items-start gap-2 rounded-2xl border border-slate-200/75 bg-slate-50 px-3.5 py-2.5">
-              <span className="shrink-0 text-[11px] font-extrabold uppercase tracking-wide text-slate-500">Fits</span>
-              <span className="min-w-0 line-clamp-2 text-[12px] font-medium leading-snug text-slate-700">
+            <div className="mt-3 flex items-start gap-2 rounded-2xl bg-[#F2F2F7] px-3.5 py-2.5">
+              <span className="shrink-0 text-[11px] font-extrabold uppercase tracking-wide text-[#8E8E93]">Fits</span>
+              <span className="min-w-0 line-clamp-2 text-[12px] font-medium leading-snug text-[#1C1C1E]">
                 {product.compatibility.slice(0, 3).join(' · ')}
                 {product.compatibility.length > 3 ? ` +${product.compatibility.length - 3} more` : ''}
               </span>
@@ -225,12 +223,13 @@ export function NewProductNotificationDetails({
             <div className="mt-4 grid grid-cols-4 gap-2 text-center">
               {features.map((feature, index) => {
                 const Icon = featureIcons[index] || ShieldCheck;
+                const tone = featureTones[index % featureTones.length];
                 return (
                   <div key={feature} title={feature} className="min-w-0">
-                    <div className="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-rose-50 text-[#D9232D]">
-                      <Icon className="h-5 w-5" />
+                    <div className={`mx-auto ios-icon-tile h-9 w-9 rounded-[9px] text-white ${tone}`}>
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
                     </div>
-                    <span className="mt-1.5 line-clamp-2 block text-[10.5px] font-semibold leading-snug text-slate-600">
+                    <span className="mt-1.5 line-clamp-2 block text-[10.5px] font-semibold leading-snug text-[#636366]">
                       {shortFeatureLabel(feature)}
                     </span>
                   </div>
@@ -240,7 +239,7 @@ export function NewProductNotificationDetails({
           )}
         </section>
 
-        <section className="flex items-center gap-3 rounded-3xl border border-slate-200/85 bg-white p-3 shadow-[0_4px_16px_-8px_rgba(15,23,42,0.06)]">
+        <section className="flex items-center gap-3 rounded-2xl bg-white ring-1 ring-black/[0.05] p-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <img
             src={STORE_IMAGE}
             alt="Rofik Godi Center storefront"
@@ -249,18 +248,20 @@ export function NewProductNotificationDetails({
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1">
-              <b className="truncate text-[13.5px] font-extrabold text-slate-900">Rofik Godi Center</b>
-              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <b className="truncate text-[13.5px] font-extrabold text-[#1C1C1E]">Rofik Godi Center</b>
+              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#C7C7CC]" />
             </div>
-            <p className="mt-1 flex items-center gap-1 truncate text-[11px] text-slate-500">
-              <MapPin className="h-3.5 w-3.5 shrink-0" />
+            <p className="mt-1 flex items-center gap-1.5 truncate text-[11px] text-[#636366]">
+              <span className="ios-icon-tile h-5 w-5 rounded-[5px] bg-[#FF3B30] text-white">
+                <MapPin className="h-3 w-3" strokeWidth={2.2} />
+              </span>
               <span className="truncate">Berhampore, Murshidabad</span>
             </p>
-            <p className="mt-1 flex items-center gap-1 text-[11px] text-slate-600 tabular-nums">
+            <p className="mt-1 flex items-center gap-1 text-[11px] text-[#636366] tabular-nums">
               {product.reviewCount > 0 ? (
                 <>
-                  <Star className="h-3.5 w-3.5 shrink-0 fill-amber-400 text-amber-400" />
-                  <b className="text-slate-900">{product.rating.toFixed(1)}</b>
+                  <Star className="h-3.5 w-3.5 shrink-0 fill-[#FF9500] text-[#FF9500]" />
+                  <b className="text-[#1C1C1E]">{product.rating.toFixed(1)}</b>
                   <span>({product.reviewCount} reviews)</span>
                 </>
               ) : (
@@ -275,9 +276,9 @@ export function NewProductNotificationDetails({
             type="button"
             onClick={() => onViewProduct(product)}
             disabled={!product.inStock}
-            className="banner-cta-shine group/cta flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#D9232D] via-[#E51E35] to-[#B91822] px-4 text-sm font-extrabold text-white shadow-md transition-all hover:brightness-105 hover:shadow-lg active:scale-[0.98] disabled:opacity-50"
+            className="group/cta flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#007AFF] px-4 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-50"
           >
-            <Package className="h-4 w-4 shrink-0" />
+            <Package className="h-4.5 w-4.5 shrink-0" />
             <span className="truncate">View product</span>
             <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
           </button>
@@ -285,13 +286,12 @@ export function NewProductNotificationDetails({
             type="button"
             onClick={() => void share()}
             aria-label="Share product"
-            className="flex min-h-12 shrink-0 items-center justify-center gap-1.5 rounded-2xl border border-rose-200 bg-white px-4 text-xs font-extrabold text-[#D9232D] transition-colors hover:bg-rose-50 active:scale-95"
+            className="flex min-h-12 shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-white ring-1 ring-black/[0.06] px-4 text-xs font-bold text-[#007AFF] transition-colors hover:bg-[#F2F2F7] active:scale-95"
           >
             <Share2 className="h-4 w-4" />
             <span>Share</span>
           </button>
         </div>
-      </div>
       </div>
     </main>
   );

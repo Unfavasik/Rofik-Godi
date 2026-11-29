@@ -151,7 +151,7 @@ export const EmptyCartState: React.FC<EmptyCartStateProps> = ({
         }}
         whileHover={motionConfig.ctaHover}
         whileTap={motionConfig.ctaTap}
-        className="btn-squash-stretch banner-cta-shine group/cta inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#D9232D] px-7 py-2.5 text-[13.5px] font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_6px_16px_-6px_rgba(15,23,42,0.28)] hover:bg-[#C31D27] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_20px_-6px_rgba(15,23,42,0.34)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9232D] focus-visible:ring-offset-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+        className="btn-squash-stretch banner-cta-shine group/cta inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#007AFF] px-7 py-2.5 text-[13.5px] font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_18px_-6px_rgba(0,122,255,0.45)] hover:bg-[#0066D6] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_22px_-6px_rgba(0,122,255,0.52)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-offset-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
       >
         <ShoppingBag className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/cta:-rotate-6" aria-hidden="true" />
         <span>{ctaLabel}</span>

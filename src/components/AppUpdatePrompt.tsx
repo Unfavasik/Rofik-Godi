@@ -133,8 +133,8 @@ export const AppUpdatePrompt = () => {
             {/* Sheet Body */}
             <div className="px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:pb-5">
               {!!update.notes?.length && (
-                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/85 p-3.5">
-                  <p className="text-[11px] font-bold text-slate-500">
+                <div className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05]">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[#6E6E73]">
                     What&apos;s new in this update
                   </p>
                   <ul className="mt-2 space-y-2">
@@ -148,10 +148,10 @@ export const AppUpdatePrompt = () => {
                           duration: 0.24,
                           ease: [0.16, 1, 0.3, 1],
                         }}
-                        className="flex items-start gap-2.5 text-[13px] font-medium leading-snug text-slate-700"
+                        className="flex items-start gap-2.5 text-[13px] font-medium leading-snug text-[#1C1C1E]"
                       >
-                        <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-red-50 text-[#D9232D]">
-                          <Check className="h-2.5 w-2.5 stroke-[3]" />
+                        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] bg-[#007AFF] text-white">
+                          <Check className="h-3 w-3 stroke-[2.5]" />
                         </span>
                         <span>{note}</span>
                       </motion.li>
@@ -162,13 +162,13 @@ export const AppUpdatePrompt = () => {
 
               {busy && (
                 <div className="mt-4" role="status" aria-live="polite">
-                  <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-2.5 overflow-hidden rounded-full bg-black/[0.08]">
                     <div
-                      className="h-full rounded-full bg-[#D9232D] transition-[width] duration-300"
+                      className="h-full rounded-full bg-[#007AFF] transition-[width] duration-300"
                       style={{ width: `${percent}%` }}
                     />
                   </div>
-                  <p className="mt-2 text-center text-xs font-bold text-slate-600 tabular-nums">
+                  <p className="mt-2 text-center text-xs font-semibold text-[#636366] tabular-nums">
                     {phase === 'downloading'
                       ? `Downloading… ${percent}%`
                       : 'Download complete. Tap Install on the next screen.'}
@@ -179,7 +179,7 @@ export const AppUpdatePrompt = () => {
               {phase === 'permission' && (
                 <p
                   role="status"
-                  className="mt-4 rounded-2xl border border-amber-200/80 bg-amber-50 p-3 text-xs font-semibold text-amber-800"
+                  className="mt-4 rounded-2xl border border-[#FF9500]/30 bg-[#FF9500]/10 p-3 text-xs font-semibold text-[#8A4F00]"
                 >
                   Turn on &ldquo;Allow from this source&rdquo; for Rofik Godi Center, go back, then tap Update now again.
                 </p>
@@ -188,7 +188,7 @@ export const AppUpdatePrompt = () => {
               {phase === 'error' && (
                 <p
                   role="alert"
-                  className="mt-4 rounded-2xl border border-red-200/80 bg-red-50 p-3 text-xs font-semibold text-red-700"
+                  className="mt-4 rounded-2xl border border-[#FF3B30]/25 bg-[#FF3B30]/[0.08] p-3 text-xs font-semibold text-[#FF3B30]"
                 >
                   Download failed. Check your internet and try again.
                 </p>
@@ -201,7 +201,7 @@ export const AppUpdatePrompt = () => {
                     type="button"
                     onClick={dismiss}
                     whileTap={sheetMotion.enabled ? { scale: 0.97 } : undefined}
-                    className="min-h-12 flex-1 rounded-2xl border border-slate-200/90 bg-slate-100/90 px-4 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-200/80"
+                    className="min-h-12 flex-1 rounded-2xl border border-[#E5E5EA] bg-white px-4 text-sm font-semibold text-[#1C1C1E] transition-colors hover:bg-white/80"
                   >
                     Later
                   </motion.button>
@@ -211,7 +211,7 @@ export const AppUpdatePrompt = () => {
                   disabled={phase === 'downloading'}
                   onClick={() => void startInstall()}
                   whileTap={sheetMotion.enabled && phase !== 'downloading' ? { scale: 0.97 } : undefined}
-                  className="banner-cta-shine group relative flex min-h-12 flex-[1.45] items-center justify-center gap-2 overflow-hidden rounded-2xl bg-[#D9232D] px-5 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(217,35,45,0.65)] transition-colors hover:bg-[#b91822] disabled:opacity-60"
+                  className="banner-cta-shine group relative flex min-h-12 flex-[1.45] items-center justify-center gap-2 overflow-hidden rounded-2xl bg-[#007AFF] px-5 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(0,122,255,0.45)] transition-colors hover:bg-[#0066D6] disabled:opacity-60"
                 >
                   {phase === 'downloading' ? (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -235,10 +235,10 @@ export const AppUpdatePrompt = () => {
 
               <p
                 data-testid="app-update-installer-status"
-                className="mt-3.5 flex items-center justify-center gap-1.5 text-center text-[11px] font-medium text-slate-500"
+                className="mt-3.5 flex items-center justify-center gap-1.5 text-center text-[11px] font-medium text-[#636366]"
               >
                 <ShieldCheck
-                  className={`h-3.5 w-3.5 shrink-0 ${hasInAppUpdater ? 'text-emerald-600' : 'text-slate-400'}`}
+                  className={`h-3.5 w-3.5 shrink-0 ${hasInAppUpdater ? 'text-[#34C759]' : 'text-[#8E8E93]'}`}
                   aria-hidden="true"
                 />
                 <span>

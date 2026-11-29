@@ -33,7 +33,6 @@ import { getCouponOfferForNotification, isCouponNotification } from '../lib/coup
 import { NewProductNotificationDetails } from './NewProductNotificationDetails';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
 import { SupportNotificationDetails } from './SupportNotificationDetails';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 import {
   getCustomerNotificationCategory,
@@ -106,25 +105,25 @@ const getNotificationDayGroup = (value: string): 'Today' | 'Earlier' => {
 };
 
 const iconFor = (item: NotificationItem) => {
-  if (isSupportNotification(item)) return <MessageCircle className="h-5 w-5" aria-hidden="true" />;
+  if (isSupportNotification(item)) return <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />;
   const value = item.kind.toLowerCase();
-  if (value.includes('security')) return <ShieldAlert className="h-5 w-5" aria-hidden="true" />;
-  if (value.includes('order') || value.includes('pickup')) return <Truck className="h-5 w-5" aria-hidden="true" />;
-  if (value.includes('offer') || value.includes('promo') || value.includes('coupon')) return <Tag className="h-5 w-5" aria-hidden="true" />;
-  if (value.includes('review')) return <Star className="h-5 w-5" aria-hidden="true" />;
-  if (value.includes('arrival') || value.includes('product')) return <Package className="h-5 w-5" aria-hidden="true" />;
-  return <Bell className="h-5 w-5" aria-hidden="true" />;
+  if (value.includes('security')) return <ShieldAlert className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />;
+  if (value.includes('order') || value.includes('pickup')) return <Truck className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />;
+  if (value.includes('offer') || value.includes('promo') || value.includes('coupon')) return <Tag className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />;
+  if (value.includes('review')) return <Star className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />;
+  if (value.includes('arrival') || value.includes('product')) return <Package className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />;
+  return <Bell className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />;
 };
 
 const toneFor = (item: NotificationItem) => {
-  if (isSupportNotification(item)) return 'bg-rose-100/80 text-[#D9232D]';
+  if (isSupportNotification(item)) return 'bg-[#5856D6] text-white';
   const value = item.kind.toLowerCase();
-  if (value.includes('security')) return 'bg-amber-100/70 text-amber-700';
-  if (value.includes('order') || value.includes('pickup')) return 'bg-rose-100/80 text-[#D9232D]';
-  if (value.includes('offer') || value.includes('promo') || value.includes('coupon')) return 'bg-rose-100/80 text-[#D9232D]';
-  if (value.includes('review')) return 'bg-amber-100/70 text-amber-600';
-  if (value.includes('arrival') || value.includes('product')) return 'bg-slate-100 text-slate-700';
-  return 'bg-slate-100 text-slate-700';
+  if (value.includes('security')) return 'bg-[#FF3B30] text-white';
+  if (value.includes('order') || value.includes('pickup')) return 'bg-[#007AFF] text-white';
+  if (value.includes('offer') || value.includes('promo') || value.includes('coupon')) return 'bg-[#AF52DE] text-white';
+  if (value.includes('review')) return 'bg-[#FF9500] text-white';
+  if (value.includes('arrival') || value.includes('product')) return 'bg-[#30B0C7] text-white';
+  return 'bg-[#8E8E93] text-white';
 };
 
 export function NotificationsView({
@@ -676,14 +675,14 @@ export function NotificationsView({
         );
       }
       return (
-        <main className="ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-[#1C1C1E]">
+        <main className="ios-glass-canvas bg-[#F2F2F7] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-[#1C1C1E]">
           <header className="ios-glass-bar sticky top-0 z-20 relative isolate overflow-hidden pt-[env(safe-area-inset-top)]">
             <div className="relative z-10 mx-auto flex min-h-[52px] w-full max-w-2xl items-center gap-2.5 px-3 py-1.5 sm:px-5">
               <button
                 type="button"
                 onClick={() => setSelectedNotification(null)}
                 aria-label="Back to notifications"
-                className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
+                className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#007AFF] transition-colors hover:bg-white/95 active:scale-95"
               >
                 <ArrowLeft className="h-5 w-5" />
               </button>
@@ -692,28 +691,26 @@ export function NotificationsView({
               </h1>
             </div>
           </header>
-          <div className="relative -mt-px">
-            <VignettePageCurtain />
-            <section className="relative z-10 mx-auto max-w-2xl px-4 py-4 sm:px-5">
+          <section className="mx-auto max-w-2xl px-4 py-4 sm:px-5">
             {couponDetailsLoading ? (
-              <div className="space-y-3 rounded-2xl border border-slate-200/85 bg-white p-5 shadow-xs" aria-busy="true" aria-label="Loading offer details">
-                <div className="skeleton-shimmer mx-auto h-11 w-11 rounded-xl bg-rose-100/70" />
-                <div className="skeleton-shimmer mx-auto h-4 w-44 rounded-lg bg-slate-200/80" />
-                <div className="skeleton-shimmer mx-auto h-3.5 w-60 max-w-full rounded bg-slate-200/65" />
+              <div className="space-y-3 rounded-2xl bg-white ring-1 ring-black/[0.05] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]" aria-busy="true" aria-label="Loading offer details">
+                <div className="skeleton-shimmer mx-auto h-9 w-9 rounded-[9px] bg-[#AF52DE]/20" />
+                <div className="skeleton-shimmer mx-auto h-4 w-44 rounded-lg bg-black/[0.09]" />
+                <div className="skeleton-shimmer mx-auto h-3.5 w-60 max-w-full rounded bg-black/[0.05]" />
               </div>
             ) : (
-              <div className="rounded-2xl border border-slate-200/85 bg-white px-5 py-7 text-center shadow-[0_8px_24px_-12px_rgba(15,23,42,0.08)]">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-[#D9232D]">
-                  <Tag className="h-5 w-5" />
+              <div className="rounded-2xl bg-white ring-1 ring-black/[0.05] px-5 py-7 text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                <div className="mx-auto ios-icon-tile h-9 w-9 rounded-[9px] bg-[#AF52DE] text-white">
+                  <Tag className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
-                <h2 className="mt-3 text-base font-extrabold text-slate-900">Offer details unavailable</h2>
-                <p role="status" className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-slate-600">
+                <h2 className="mt-3 text-base font-extrabold text-[#1C1C1E]">Offer details unavailable</h2>
+                <p role="status" className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[#636366]">
                   {couponDetailsError || 'This coupon is no longer active.'}
                 </p>
                 <button
                   type="button"
                   onClick={() => onOpenShop?.()}
-                  className="banner-cta-shine group/cta mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-[#D9232D] via-[#E51E35] to-[#B91822] px-5 py-2.5 text-xs font-extrabold text-white shadow-md hover:brightness-105 hover:shadow-lg active:scale-95"
+                  className="group/cta mt-4 inline-flex min-h-11 items-center gap-2 rounded-2xl bg-[#007AFF] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#0066D6] active:scale-95"
                 >
                   <span>Shop Now</span>
                   <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -721,7 +718,6 @@ export function NotificationsView({
               </div>
             )}
           </section>
-          </div>
         </main>
       );
     }
@@ -737,14 +733,14 @@ export function NotificationsView({
     }
     const detailCategory = getCustomerNotificationCategory(selectedNotification);
     return (
-      <main className="ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-[#1C1C1E]">
+      <main className="ios-glass-canvas bg-[#F2F2F7] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-[#1C1C1E]">
         <header className="ios-glass-bar sticky top-0 z-20 relative isolate overflow-hidden pt-[env(safe-area-inset-top)]">
           <div className="relative z-10 mx-auto flex min-h-[52px] w-full max-w-2xl items-center gap-2.5 px-3 py-1.5 sm:px-5">
             <button
               type="button"
               onClick={() => setSelectedNotification(null)}
               aria-label="Back to notifications"
-              className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
+              className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#007AFF] transition-colors hover:bg-white/95 active:scale-95"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
@@ -753,36 +749,34 @@ export function NotificationsView({
             </h1>
           </div>
         </header>
-        <div className="relative -mt-px">
-          <VignettePageCurtain />
-          <div className="relative z-10 mx-auto max-w-2xl px-3.5 py-3.5 sm:px-5 sm:py-4">
-          <section className="rounded-2xl border border-slate-200/85 bg-white p-4 shadow-[0_6px_20px_-12px_rgba(15,23,42,0.08)] sm:p-5">
+        <div className="mx-auto max-w-2xl px-3.5 py-3.5 sm:px-5 sm:py-4">
+          <section className="rounded-2xl bg-white ring-1 ring-black/[0.05] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
             {selectedNotification.image_url && (
               <img
                 src={selectedNotification.image_url}
                 alt={selectedNotification.title}
                 referrerPolicy="no-referrer"
-                className="mb-3.5 max-h-[210px] w-full rounded-xl border border-slate-100 object-cover"
+                className="mb-3.5 max-h-[210px] w-full rounded-xl border border-[#E5E5EA] object-cover"
               />
             )}
             <div className="flex items-center gap-3">
-              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${toneFor(selectedNotification)}`}>
+              <div className={`ios-icon-tile h-9 w-9 shrink-0 rounded-[9px] ${toneFor(selectedNotification)}`}>
                 {iconFor(selectedNotification)}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-500">
-                  <span className="font-bold text-[#D9232D]">{detailCategory}</span>
-                  <span aria-hidden="true" className="text-slate-300">·</span>
+                <p className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-[#8E8E93]">
+                  <span className="font-bold text-[#007AFF]">{detailCategory}</span>
+                  <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
                   <time dateTime={selectedNotification.created_at} className="tabular-nums">
                     {timeAgo(selectedNotification.created_at)}
                   </time>
                 </p>
-                <h2 className="mt-0.5 text-[17px] sm:text-[19px] font-extrabold leading-tight tracking-tight text-slate-900">
+                <h2 className="mt-0.5 text-[17px] sm:text-[19px] font-extrabold leading-tight tracking-tight text-[#1C1C1E]">
                   {selectedNotification.title}
                 </h2>
               </div>
             </div>
-            <p className="mt-3 border-t border-slate-100 pt-3 text-[13px] leading-relaxed text-slate-600">
+            <p className="mt-3 border-t border-[#E5E5EA] pt-3 text-[13px] leading-relaxed text-[#636366]">
               {selectedNotification.body}
             </p>
             {selectedNotification.action_url && (() => {
@@ -793,7 +787,7 @@ export function NotificationsView({
                     href={externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="banner-cta-shine group/cta mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D9232D] via-[#E51E35] to-[#B91822] px-5 text-xs font-extrabold text-white shadow-md hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
+                    className="group/cta mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#007AFF] px-5 text-xs font-bold text-white shadow-sm hover:bg-[#0066D6] active:scale-[0.98]"
                   >
                     <span>Open link</span>
                     <ExternalLink className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -804,7 +798,7 @@ export function NotificationsView({
                 <button
                   type="button"
                   onClick={() => onOpenActionUrl?.(getNotificationTargetPath(selectedNotification.action_url))}
-                  className="banner-cta-shine group/cta mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D9232D] via-[#E51E35] to-[#B91822] px-5 text-xs font-extrabold text-white shadow-md hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
+                  className="group/cta mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#007AFF] px-5 text-xs font-bold text-white shadow-sm hover:bg-[#0066D6] active:scale-[0.98]"
                 >
                   <span>View details</span>
                   <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -813,20 +807,19 @@ export function NotificationsView({
             })()}
           </section>
         </div>
-        </div>
       </main>
     );
   }
 
   return (
-    <main className="ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] text-[#1C1C1E] font-sans">
+    <main className="ios-glass-canvas bg-[#F2F2F7] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] text-[#1C1C1E] font-sans">
       <header className="ios-glass-bar sticky top-0 z-30 relative isolate overflow-hidden pt-[env(safe-area-inset-top)]">
         <div className="relative z-10 mx-auto flex min-h-[52px] w-full max-w-2xl items-center gap-2 px-3 py-1.5 sm:px-5">
           <button
             type="button"
             onClick={onBack}
             aria-label="Go back"
-            className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
+            className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#007AFF] transition-colors hover:bg-white/95 active:scale-95"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
@@ -859,7 +852,7 @@ export function NotificationsView({
             type="button"
             onClick={() => (onOpenSettingsRoute ? onOpenSettingsRoute() : setShowSettings(true))}
             aria-label="Notification settings"
-            className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
+            className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#007AFF] transition-colors hover:bg-white/95 active:scale-95"
           >
             <Settings className="h-4.5 w-4.5" />
           </button>
@@ -867,9 +860,8 @@ export function NotificationsView({
 
       </header>
 
-      <div className="relative -mt-px">
-        <VignettePageCurtain className="h-[76px] sm:h-[86px]" />
-        <div className="relative z-10 mx-auto w-full max-w-2xl pt-2.5">
+      <div className="relative">
+        <div className="mx-auto w-full max-w-2xl pt-2.5">
           <div
             role="tablist"
             aria-label="Notification categories"
@@ -923,14 +915,14 @@ export function NotificationsView({
                 aria-pressed={unreadOnly}
                 className={`inline-flex min-h-8.5 shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   unreadOnly
-                    ? 'border-rose-200 bg-rose-50 text-[#D9232D] shadow-2xs'
-                    : 'border-slate-200/90 bg-white text-slate-700 shadow-2xs hover:border-slate-300 hover:bg-slate-50'
+                    ? 'border-[#007AFF]/25 bg-[#007AFF]/[0.08] text-[#007AFF] shadow-2xs'
+                    : 'border-black/[0.06] bg-white text-[#1C1C1E] shadow-2xs hover:bg-[#F2F2F7]'
                 }`}
               >
                 <span>Unread only</span>
                 <span
                   className={`text-[10.5px] font-bold tabular-nums ${
-                    unreadOnly ? 'text-[#D9232D]' : 'text-slate-500'
+                    unreadOnly ? 'text-[#007AFF]' : 'text-[#636366]'
                   }`}
                 >
                   {categoryUnreadCount}
@@ -941,7 +933,7 @@ export function NotificationsView({
             )}
 
             {!loading && !loadError && (
-              <p className="text-xs font-semibold text-slate-700 tabular-nums">
+              <p className="text-xs font-semibold text-[#636366] tabular-nums">
                 {visible.length === 0
                   ? 'No notifications'
                   : `${visible.length} ${visible.length === 1 ? 'notification' : 'notifications'}`}
@@ -953,7 +945,7 @@ export function NotificationsView({
         <div className="relative z-10 mx-auto w-full max-w-2xl px-3 pt-1 sm:px-5">
 
         {deleteError && (
-          <p role="alert" className="mt-3 rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800">
+          <p role="alert" className="mt-3 rounded-2xl border border-[#FF3B30]/25 bg-[#FF3B30]/[0.08] px-3.5 py-2.5 text-xs font-semibold text-[#C62828]">
             {deleteError}
           </p>
         )}
@@ -961,16 +953,16 @@ export function NotificationsView({
         {loading ? (
           <NotificationsSkeleton />
         ) : loadError ? (
-          <section role="alert" className="mt-3 rounded-2xl border border-rose-200 bg-white px-4 py-7 text-center shadow-xs">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-[#D9232D]">
-              <BellOff className="h-5 w-5" />
+          <section role="alert" className="mt-3 rounded-2xl bg-white ring-1 ring-black/[0.05] px-4 py-7 text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div className="mx-auto ios-icon-tile h-9 w-9 rounded-[9px] bg-[#FF3B30] text-white">
+              <BellOff className="h-[18px] w-[18px]" strokeWidth={2} />
             </div>
-            <h2 className="mt-2.5 text-[15px] font-extrabold text-slate-900">Notifications could not be loaded</h2>
-            <p className="mx-auto mt-1 max-w-sm text-xs text-slate-600">{loadError}</p>
+            <h2 className="mt-2.5 text-[15px] font-extrabold text-[#1C1C1E]">Notifications could not be loaded</h2>
+            <p className="mx-auto mt-1 max-w-sm text-xs text-[#636366]">{loadError}</p>
             <button
               type="button"
               onClick={() => setLoadAttempt((attempt) => attempt + 1)}
-              className="banner-cta-shine mt-3.5 inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#D9232D] px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:brightness-105 active:scale-95"
+              className="mt-3.5 inline-flex min-h-10 items-center gap-1.5 rounded-2xl bg-[#007AFF] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#0066D6] active:scale-95"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Try again</span>
@@ -978,31 +970,31 @@ export function NotificationsView({
           </section>
         ) : visible.length === 0 ? (
           items.length > 0 && enabledItems.length === 0 ? (
-            <section className="mt-3 rounded-2xl border border-amber-200/90 bg-white px-4 py-7 text-center shadow-xs">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-                <BellOff className="h-5 w-5" />
+            <section className="mt-3 rounded-2xl bg-white ring-1 ring-black/[0.05] px-4 py-7 text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <div className="mx-auto ios-icon-tile h-9 w-9 rounded-[9px] bg-[#FF9500] text-white">
+                <BellOff className="h-[18px] w-[18px]" strokeWidth={2} />
               </div>
-              <h2 className="mt-2.5 text-[14.5px] font-extrabold text-slate-900">Notifications are turned off</h2>
-              <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-slate-600">
+              <h2 className="mt-2.5 text-[14.5px] font-extrabold text-[#1C1C1E]">Notifications are turned off</h2>
+              <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-[#636366]">
                 Every notification category is muted in your settings, so nothing appears here. Turn them back on to see order updates, offers and replies again.
               </p>
               <button
                 type="button"
                 onClick={() => (onOpenSettingsRoute ? onOpenSettingsRoute() : setShowSettings(true))}
-                className="banner-cta-shine mt-3.5 inline-flex min-h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:brightness-105 active:scale-95"
+                className="mt-3.5 inline-flex min-h-10 items-center gap-2 rounded-2xl bg-[#007AFF] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#0066D6] active:scale-95"
               >
                 <span>Open notification settings</span>
               </button>
             </section>
           ) : enabledItems.length > 0 ? (
-            <section className="mt-3 rounded-2xl border border-slate-200/85 bg-white px-4 py-7 text-center shadow-xs">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
-                <Bell className="h-5 w-5" />
+            <section className="mt-3 rounded-2xl bg-white ring-1 ring-black/[0.05] px-4 py-7 text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <div className="mx-auto ios-icon-tile h-9 w-9 rounded-[9px] bg-[#8E8E93] text-white">
+                <Bell className="h-[18px] w-[18px]" strokeWidth={2} />
               </div>
-              <h2 className="mt-2.5 text-[14.5px] font-extrabold text-slate-900">
+              <h2 className="mt-2.5 text-[14.5px] font-extrabold text-[#1C1C1E]">
                 {unreadOnly ? 'No unread notifications' : `No ${filter.toLowerCase()} notifications`}
               </h2>
-              <p className="mx-auto mt-1 max-w-xs text-xs text-slate-500">
+              <p className="mx-auto mt-1 max-w-xs text-xs text-[#636366]">
                 {unreadOnly
                   ? 'Every notification in this view has already been read.'
                   : 'Try switching categories or showing all notifications.'}
@@ -1013,21 +1005,21 @@ export function NotificationsView({
                   setFilter('All');
                   setUnreadOnly(false);
                 }}
-                className="mt-3.5 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 active:scale-95"
+                className="mt-3.5 inline-flex min-h-10 items-center gap-1.5 rounded-2xl bg-[#F2F2F7] px-3.5 py-1.5 text-xs font-bold text-[#007AFF] hover:bg-[#E5E5EA] active:scale-95"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset filters</span>
               </button>
             </section>
           ) : (
-            <section className="mt-3 rounded-2xl border border-slate-200/85 bg-white px-4 py-7 text-center shadow-xs">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
-                <Bell className="h-5 w-5" />
+            <section className="mt-3 rounded-2xl bg-white ring-1 ring-black/[0.05] px-4 py-7 text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <div className="mx-auto ios-icon-tile h-9 w-9 rounded-[9px] bg-[#8E8E93] text-white">
+                <Bell className="h-[18px] w-[18px]" strokeWidth={2} />
               </div>
-              <h2 className="mt-2.5 text-[14.5px] font-extrabold text-slate-900">
+              <h2 className="mt-2.5 text-[14.5px] font-extrabold text-[#1C1C1E]">
                 {isGuest ? 'Sign in to see your notifications' : 'You’re all caught up'}
               </h2>
-              <p className="mx-auto mt-1 max-w-xs text-xs text-slate-500">
+              <p className="mx-auto mt-1 max-w-xs text-xs text-[#636366]">
                 {isGuest
                   ? 'Account notifications will appear here after you sign in.'
                   : 'New updates for your account will appear here.'}
@@ -1039,10 +1031,10 @@ export function NotificationsView({
             {groupedNotifications.map((group) => (
               <section key={group.label} aria-label={`${group.label} notifications`} className="space-y-2">
                 <div className="flex items-center justify-between px-1">
-                  <h2 className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-slate-700">
+                  <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#6E6E73]">
                     {group.label}
                   </h2>
-                  <span className="text-[11px] font-semibold tabular-nums text-slate-500">
+                  <span className="text-[11px] font-semibold tabular-nums text-[#8E8E93]">
                     {group.items.length}
                   </span>
                 </div>
@@ -1054,10 +1046,10 @@ export function NotificationsView({
                     return (
                       <article
                         key={item.id}
-                        className={`relative isolate overflow-hidden rounded-xl border transition-shadow ${
+                        className={`relative isolate overflow-hidden rounded-2xl ring-1 transition-shadow ${
                           !item.read_at
-                            ? 'border-rose-200/90 shadow-[0_6px_16px_-8px_rgba(217,35,45,0.16)]'
-                            : 'border-slate-200/85 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]'
+                            ? 'ring-[#007AFF]/20 shadow-[0_2px_8px_-4px_rgba(0,122,255,0.16)]'
+                            : 'ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
                         }`}
                       >
                         <div
@@ -1076,7 +1068,7 @@ export function NotificationsView({
                             style={{ touchAction: 'pan-y' }}
                             className="flex min-w-0 flex-1 items-start gap-2.5 px-3 py-2.5 text-left sm:px-3.5"
                           >
-                            <div className={`relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl ${toneFor(item)}`}>
+                            <div className={`ios-icon-tile h-8 w-8 shrink-0 overflow-hidden rounded-[8px] ${toneFor(item)}`}>
                               {item.image_url ? (
                                 <img
                                   src={item.image_url}
@@ -1089,25 +1081,25 @@ export function NotificationsView({
                               )}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-slate-500">
-                                <span className={!item.read_at ? 'font-bold text-[#D9232D]' : 'text-slate-600'}>
+                              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#636366]">
+                                <span className={!item.read_at ? 'font-bold text-[#007AFF]' : 'text-[#636366]'}>
                                   {categoryLabel}
                                 </span>
-                                <span aria-hidden="true" className="text-slate-300">·</span>
-                                <time className="tabular-nums text-slate-400" dateTime={item.created_at}>
+                                <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
+                                <time className="tabular-nums text-[#8E8E93]" dateTime={item.created_at}>
                                   {timeAgo(item.created_at)}
                                 </time>
                                 {!item.read_at && (
                                   <>
-                                    <span aria-hidden="true" className="text-slate-300">·</span>
-                                    <span className="font-bold text-[#D9232D]">Unread</span>
+                                    <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
+                                    <span className="font-bold text-[#007AFF]">Unread</span>
                                   </>
                                 )}
                               </div>
-                              <h3 className="mt-0.5 line-clamp-2 text-[13px] font-extrabold leading-snug tracking-tight text-slate-900">
+                              <h3 className="mt-0.5 line-clamp-2 text-[13px] font-extrabold leading-snug tracking-tight text-[#1C1C1E]">
                                 {item.title}
                               </h3>
-                              <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-slate-600">
+                              <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[#636366]">
                                 {item.body}
                               </p>
                             </div>
@@ -1120,11 +1112,11 @@ export function NotificationsView({
                               aria-label={`Quick delete notification: ${item.title}`}
                               title="Delete notification"
                               onClick={(event) => void handleDeleteNotification(event, item)}
-                              className="grid h-11 w-11 place-items-center rounded-xl text-slate-400 transition-colors hover:bg-rose-100/80 hover:text-[#D9232D] active:scale-95 disabled:cursor-wait disabled:opacity-50"
+                              className="grid h-11 w-11 place-items-center rounded-xl text-[#8E8E93] transition-colors hover:bg-[#FF3B30]/10 hover:text-[#FF3B30] active:scale-95 disabled:cursor-wait disabled:opacity-50"
                             >
                               <Trash2 className="h-4 w-4" aria-hidden="true" />
                             </button>
-                            <ChevronRight className="hidden h-4 w-4 text-slate-300 sm:block" aria-hidden="true" />
+                            <ChevronRight className="hidden h-4 w-4 text-[#C7C7CC] sm:block" aria-hidden="true" />
                           </div>
                         </div>
 
@@ -1135,7 +1127,7 @@ export function NotificationsView({
                           title="Delete notification"
                           onFocus={() => setRevealedDeleteId(item.id)}
                           onClick={(event) => void handleDeleteNotification(event, item)}
-                          className={`absolute inset-y-0 right-0 z-0 flex w-[76px] flex-col items-center justify-center gap-1 bg-[#D9232D] text-white transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white disabled:cursor-wait disabled:opacity-70 ${
+                          className={`absolute inset-y-0 right-0 z-0 flex w-[76px] flex-col items-center justify-center gap-1 bg-[#FF3B30] text-white transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white disabled:cursor-wait disabled:opacity-70 ${
                             isDeleteRevealed ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
                           }`}
                         >
@@ -1165,21 +1157,21 @@ function NotificationsSkeleton() {
       className="mt-3 space-y-2.5"
     >
       <div className="flex items-center justify-between px-1">
-        <div className="skeleton-shimmer h-3 w-16 rounded bg-slate-200/80" />
-        <div className="skeleton-shimmer h-3 w-6 rounded bg-slate-200/70" />
+        <div className="skeleton-shimmer h-3 w-16 rounded bg-black/[0.08]" />
+        <div className="skeleton-shimmer h-3 w-6 rounded bg-black/[0.06]" />
       </div>
       {[0, 1, 2, 3].map((row) => (
         <div
           key={row}
-          className="flex items-start gap-2.5 rounded-xl border border-slate-200/85 bg-white p-3 shadow-2xs"
+          className="flex items-start gap-2.5 rounded-2xl bg-white ring-1 ring-black/[0.05] p-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
         >
-          <div className="skeleton-shimmer h-10 w-10 shrink-0 rounded-xl bg-slate-100" />
+          <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-[8px] bg-[#007AFF]/15" />
           <div className="min-w-0 flex-1 space-y-1.5">
-            <div className="skeleton-shimmer h-3 w-24 rounded bg-slate-200/70" />
-            <div className="skeleton-shimmer h-3.5 w-3/4 rounded-md bg-slate-200/85" />
-            <div className="skeleton-shimmer h-3 w-full rounded bg-slate-100" />
+            <div className="skeleton-shimmer h-3 w-24 rounded bg-black/[0.06]" />
+            <div className="skeleton-shimmer h-3.5 w-3/4 rounded-md bg-black/[0.09]" />
+            <div className="skeleton-shimmer h-3 w-full rounded bg-[#F2F2F7]" />
           </div>
-          <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-lg bg-slate-100" />
+          <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-lg bg-[#F2F2F7]" />
         </div>
       ))}
     </div>
@@ -1203,29 +1195,29 @@ function NotificationSettingsView({
       key: 'offers' as const,
       title: 'Festival Discounts & Coupons',
       description: 'Alerts about seasonal flash sales & discounts',
-      icon: <Tag className="h-4.5 w-4.5 text-[#D9232D]" />,
-      tone: 'bg-rose-50',
+      icon: <Tag className="h-[18px] w-[18px]" strokeWidth={2} />,
+      tone: 'bg-[#AF52DE]',
     },
     {
       key: 'orderUpdates' as const,
       title: 'Order Status & Tracking',
       description: 'Realtime updates when stitching starts or completes',
-      icon: <Truck className="h-4.5 w-4.5 text-[#D9232D]" />,
-      tone: 'bg-rose-50',
+      icon: <Truck className="h-[18px] w-[18px]" strokeWidth={2} />,
+      tone: 'bg-[#007AFF]',
     },
     {
       key: 'workshopAlerts' as const,
       title: 'Support & Workshop Replies',
       description: 'Responses to your support requests',
-      icon: <MessageCircle className="h-4.5 w-4.5 text-[#D9232D]" />,
-      tone: 'bg-rose-50',
+      icon: <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />,
+      tone: 'bg-[#5856D6]',
     },
     {
       key: 'systemUpdates' as const,
       title: 'Product & Account Updates',
       description: 'New products, profile and service notices',
-      icon: <Package className="h-4.5 w-4.5 text-slate-700" />,
-      tone: 'bg-slate-100',
+      icon: <Package className="h-[18px] w-[18px]" strokeWidth={2} />,
+      tone: 'bg-[#8E8E93]',
     },
   ];
 
@@ -1237,14 +1229,14 @@ function NotificationSettingsView({
   };
 
   return (
-    <main className="ios-glass-canvas bg-[#F8FAFC] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] text-[#1C1C1E] font-sans">
+    <main className="ios-glass-canvas bg-[#F2F2F7] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] text-[#1C1C1E] font-sans">
       <header className="ios-glass-bar sticky top-0 z-20 relative isolate overflow-hidden pt-[env(safe-area-inset-top)]">
         <div className="relative z-10 mx-auto flex min-h-[52px] w-full max-w-2xl items-center gap-2.5 px-3 py-1.5 sm:px-5">
           <button
             type="button"
             onClick={onBack}
             aria-label="Go back"
-            className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#1C1C1E] transition-colors hover:bg-white/95 active:scale-95"
+            className="ios-glass-pill grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#007AFF] transition-colors hover:bg-white/95 active:scale-95"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
@@ -1257,34 +1249,32 @@ function NotificationSettingsView({
         </div>
       </header>
 
-      <div className="relative -mt-px">
-        <VignettePageCurtain />
-        <div className="relative z-10 mx-auto max-w-2xl space-y-3 px-3 pt-3 sm:px-5">
-        <section className="flex items-center gap-3 rounded-2xl border border-rose-100 bg-gradient-to-r from-[#FFF1F2] via-white to-[#FFF7F7] p-3.5 shadow-2xs sm:p-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-100/80 text-[#D9232D]">
-            <Bell className="h-5 w-5" />
+      <div className="mx-auto max-w-2xl space-y-4 px-3 pt-4 sm:px-5">
+        <section className="flex items-center gap-3 rounded-2xl bg-white ring-1 ring-black/[0.05] p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-4">
+          <div className="ios-icon-tile h-9 w-9 shrink-0 rounded-[9px] bg-[#5856D6] text-white">
+            <Bell className="h-[18px] w-[18px]" strokeWidth={2} />
           </div>
           <div className="min-w-0">
-            <h2 className="text-[14.5px] font-extrabold leading-snug text-slate-900">Stay Updated</h2>
-            <p className="mt-0.5 text-[12px] leading-relaxed text-slate-600">
+            <h2 className="text-[14.5px] font-extrabold leading-snug text-[#1C1C1E]">Stay Updated</h2>
+            <p className="mt-0.5 text-[12px] leading-relaxed text-[#636366]">
               Get important updates about your orders, offers and more.
             </p>
           </div>
         </section>
 
-        <section className="space-y-2">
+        <section className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] divide-y divide-[#E5E5EA] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           {rows.map((row) => (
             <article
               key={row.key}
-              className="flex items-center justify-between gap-2.5 rounded-xl border border-slate-200/85 bg-white p-3 shadow-2xs"
+              className="flex items-center justify-between gap-2.5 px-3.5 py-3"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${row.tone}`}>
+                <div className={`ios-icon-tile h-8 w-8 shrink-0 rounded-[8px] text-white ${row.tone}`}>
                   {row.icon}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-[13px] font-bold text-slate-900">{row.title}</h3>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-slate-500">{row.description}</p>
+                  <h3 className="text-[13px] font-bold text-[#1C1C1E]">{row.title}</h3>
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#636366]">{row.description}</p>
                 </div>
               </div>
               <button
@@ -1301,7 +1291,7 @@ function NotificationSettingsView({
                 <span
                   aria-hidden="true"
                   className={`relative h-6 w-11 rounded-full transition-colors ${
-                    preferences[row.key] ? 'bg-[#D9232D]' : 'bg-slate-200'
+                    preferences[row.key] ? 'bg-[#34C759]' : 'bg-[#E5E5EA]'
                   }`}
                 >
                   <span
@@ -1316,23 +1306,22 @@ function NotificationSettingsView({
         </section>
 
         {saved && (
-          <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold leading-relaxed text-emerald-800">
+          <p role="status" className="rounded-xl border border-[#34C759]/25 bg-[#34C759]/[0.1] px-3 py-2 text-xs font-semibold leading-relaxed text-[#1B7A37]">
             Notification preferences saved on this device. They control which categories appear in your in-app inbox.
           </p>
         )}
 
-        <p className="px-1 text-[11px] leading-relaxed text-slate-500">
+        <p className="px-1 text-[11px] leading-relaxed text-[#636366]">
           These preferences filter your in-app inbox, unread badge, and push notifications. WhatsApp delivery is not affected.
         </p>
 
         <button
           type="button"
           onClick={save}
-          className="banner-cta-shine min-h-11 w-full rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition-all hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+          className="min-h-11 w-full rounded-2xl bg-[#007AFF] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#0066D6] active:scale-[0.98]"
         >
           Save Preferences
         </button>
-        </div>
       </div>
     </main>
   );

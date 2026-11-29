@@ -279,7 +279,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
                   }
                 }}
                 placeholder="Search by bike model, seat cover, or cushion..."
-                className={`min-h-10 w-full bg-white/75 hover:bg-white/90 focus:bg-white backdrop-blur-md border border-black/[0.08] focus:border-[#007AFF]/45 focus:ring-2 focus:ring-[#007AFF]/20 rounded-full pl-9.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] ${
+                className={`min-h-10 w-full bg-white border border-black/[0.08] focus:border-[#007AFF]/50 focus:ring-2 focus:ring-[#007AFF]/20 rounded-full pl-9.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] ${
                   searchQuery ? 'pr-20' : 'pr-11'
                 } py-1.5 text-base sm:text-[13px] font-medium text-[#1C1C1E] placeholder:text-[#8E8E93] focus:outline-hidden transition-all`}
                 enterKeyHint="search"
@@ -385,14 +385,14 @@ export const SearchView: React.FC<SearchViewProps> = ({
                 key={`${item.kind}-${item.term}`}
                 type="button"
                 onClick={() => handleSelectSearchTerm(item.term)}
-                className="inline-flex min-h-7 shrink-0 items-center gap-1 rounded-lg border border-slate-200/90 bg-white hover:border-rose-200 hover:bg-rose-50/60 px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:text-[#D9232D] transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex min-h-7 shrink-0 items-center gap-1 rounded-lg border border-[#E5E5EA] bg-white hover:border-[#007AFF]/35 hover:bg-[#007AFF]/[0.06] px-2 py-0.5 text-[11px] font-semibold text-[#1C1C1E] hover:text-[#007AFF] transition-colors whitespace-nowrap cursor-pointer"
               >
                 {item.kind === 'recent' ? (
-                  <Clock className="w-3 h-3 text-slate-400 shrink-0" />
+                  <Clock className="w-3 h-3 text-[#8E8E93] shrink-0" />
                 ) : item.kind === 'vehicle' ? (
-                  <Bike className="w-3 h-3 text-[#D9232D] shrink-0" />
+                  <Bike className="w-3 h-3 text-[#007AFF] shrink-0" />
                 ) : (
-                  <Search className="w-3 h-3 text-slate-400 shrink-0" />
+                  <Search className="w-3 h-3 text-[#8E8E93] shrink-0" />
                 )}
                 <span>{item.term}</span>
               </button>
@@ -421,16 +421,16 @@ export const SearchView: React.FC<SearchViewProps> = ({
                       }))
                     }
                     aria-pressed={isSelected}
-                    className={`min-h-8 shrink-0 px-3 py-1 rounded-lg text-[11.5px] font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 border ${
+                    className={`min-h-8 shrink-0 px-3 py-1 rounded-full text-[11.5px] font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 border ${
                       isSelected
-                        ? 'bg-[#D9232D] border-[#D9232D] text-white'
-                        : 'bg-white hover:bg-slate-50 border-slate-200/80 text-slate-700'
+                        ? 'bg-[#007AFF] border-[#007AFF] text-white shadow-2xs'
+                        : 'bg-white hover:bg-[#F2F2F7] border-[#E5E5EA] text-[#1C1C1E]'
                     }`}
                   >
                     <span>{cat.label}</span>
                     <span
                       className={`text-[10px] font-semibold tabular-nums ${
-                        isSelected ? 'text-white/90' : 'text-slate-400'
+                        isSelected ? 'text-white/90' : 'text-[#8E8E93]'
                       }`}
                     >
                       ({count})
@@ -500,8 +500,8 @@ export const SearchView: React.FC<SearchViewProps> = ({
               }
               className={`min-h-8 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap flex items-center gap-1 transition-all cursor-pointer border shrink-0 tabular-nums ${
                 filters.maxPrice === 500
-                  ? 'bg-rose-50 border-rose-300 text-[#D9232D]'
-                  : 'bg-white hover:bg-slate-50 border-slate-200/80 text-slate-600'
+                  ? 'bg-[#007AFF]/10 border-[#007AFF]/40 text-[#007AFF]'
+                  : 'bg-white hover:bg-[#F2F2F7] border-[#E5E5EA] text-[#636366]'
               }`}
             >
               <span>Under ₹500</span>
@@ -519,11 +519,11 @@ export const SearchView: React.FC<SearchViewProps> = ({
               }
               className={`min-h-8 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap flex items-center gap-1 transition-all cursor-pointer border shrink-0 tabular-nums ${
                 filters.minRating === 4.5
-                  ? 'bg-amber-50 border-amber-300 text-amber-900'
-                  : 'bg-white hover:bg-slate-50 border-slate-200/80 text-slate-600'
+                  ? 'bg-[#FF9500]/12 border-[#FF9500]/40 text-[#C93400]'
+                  : 'bg-white hover:bg-[#F2F2F7] border-[#E5E5EA] text-[#636366]'
               }`}
             >
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500 shrink-0" />
+              <Star className="w-3.5 h-3.5 fill-[#FF9500] text-[#FF9500] shrink-0" />
               <span>4.5★ &amp; above</span>
             </button>
 
@@ -539,11 +539,11 @@ export const SearchView: React.FC<SearchViewProps> = ({
               }
               className={`min-h-8 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap flex items-center gap-1 transition-all cursor-pointer border shrink-0 ${
                 filters.bestsellerOnly
-                  ? 'bg-rose-50 border-rose-300 text-[#D9232D]'
-                  : 'bg-white hover:bg-slate-50 border-slate-200/80 text-slate-600'
+                  ? 'bg-[#FF9500]/12 border-[#FF9500]/40 text-[#C93400]'
+                  : 'bg-white hover:bg-[#F2F2F7] border-[#E5E5EA] text-[#636366]'
               }`}
             >
-              <Flame className="w-3.5 h-3.5 text-[#D9232D] shrink-0" />
+              <Flame className="w-3.5 h-3.5 text-[#FF9500] shrink-0" />
               <span>Bestsellers</span>
             </button>
 
@@ -559,11 +559,11 @@ export const SearchView: React.FC<SearchViewProps> = ({
               }
               className={`min-h-8 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap flex items-center gap-1 transition-all cursor-pointer border shrink-0 ${
                 filters.customizableOnly
-                  ? 'bg-rose-50 border-rose-300 text-[#D9232D]'
-                  : 'bg-white hover:bg-slate-50 border-slate-200/80 text-slate-600'
+                  ? 'bg-[#5856D6]/10 border-[#5856D6]/40 text-[#5856D6]'
+                  : 'bg-white hover:bg-[#F2F2F7] border-[#E5E5EA] text-[#636366]'
               }`}
             >
-              <Scissors className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+              <Scissors className="w-3.5 h-3.5 text-[#5856D6] shrink-0" />
               <span>Custom Fit</span>
             </button>
           </div>
@@ -571,26 +571,28 @@ export const SearchView: React.FC<SearchViewProps> = ({
 
         {/* ===================== DISCOVERY STATE (Empty Query & No Active Filters) ===================== */}
         {!hasActiveSearchOrFilter && (
-          <div className="space-y-3.5 pb-4">
+          <div className="space-y-4 pb-4">
             {/* Unified Recent + Trending Search Panel */}
-            <div className="rounded-xl border border-slate-200/80 bg-white divide-y lg:divide-y-0 lg:divide-x divide-slate-100 grid grid-cols-1 lg:grid-cols-2">
+            <div className="rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y lg:divide-y-0 lg:divide-x divide-[#E5E5EA] grid grid-cols-1 lg:grid-cols-2">
               {recentSearches.length > 0 && (
                 <section
                   aria-label="Recent searches"
                   data-purpose="recent-searches-section"
-                  className="p-3"
+                  className="p-3.5"
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <h2 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#D9232D]" />
-                      Recent Searches
+                  <div className="flex items-center justify-between mb-2.5">
+                    <h2 className="text-[13px] font-semibold text-[#1C1C1E] flex items-center gap-2.5">
+                      <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#8E8E93]">
+                        <Clock className="h-[18px] w-[18px] stroke-[2]" />
+                      </span>
+                      <span>Recent Searches</span>
                     </h2>
                     <button
                       type="button"
                       onClick={clearAllRecentSearches}
-                      className="text-[11px] font-semibold text-slate-400 hover:text-[#D9232D] transition-colors cursor-pointer flex items-center gap-1 active:scale-95"
+                      className="text-[12px] font-medium text-[#FF3B30] hover:opacity-75 transition-opacity cursor-pointer flex items-center gap-1 active:scale-95"
                     >
-                      <Trash2 className="w-3 h-3" />
+                      <Trash2 className="w-3.5 h-3.5" />
                       Clear all
                     </button>
                   </div>
@@ -599,12 +601,12 @@ export const SearchView: React.FC<SearchViewProps> = ({
                     {recentSearches.map((term) => (
                       <div
                         key={term}
-                        className="group bg-slate-50 hover:bg-rose-50/60 border border-slate-200/80 hover:border-rose-200 text-slate-800 text-[11.5px] font-medium pl-2 pr-1 py-0.5 rounded-lg flex items-center gap-0.5 transition-all"
+                        className="group bg-[#F2F2F7] hover:bg-[#007AFF]/10 border border-transparent hover:border-[#007AFF]/25 text-[#1C1C1E] text-[12px] font-medium pl-2.5 pr-1 py-0.5 rounded-lg flex items-center gap-0.5 transition-all"
                       >
                         <button
                           type="button"
                           onClick={() => handleSelectSearchTerm(term)}
-                          className="py-0.5 text-left group-hover:text-[#D9232D] transition-colors font-medium cursor-pointer"
+                          className="py-0.5 text-left group-hover:text-[#007AFF] transition-colors font-medium cursor-pointer"
                         >
                           {term}
                         </button>
@@ -613,7 +615,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
                           onClick={(e) => removeRecentSearch(term, e)}
                           aria-label={`Remove recent search ${term}`}
                           title={`Remove "${term}"`}
-                          className="w-5 h-5 rounded-md flex items-center justify-center text-slate-400 hover:text-[#D9232D] hover:bg-rose-100/70 transition-all cursor-pointer"
+                          className="w-5 h-5 rounded-md flex items-center justify-center text-[#8E8E93] hover:text-[#FF3B30] hover:bg-[#FF3B30]/10 transition-all cursor-pointer"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -626,12 +628,14 @@ export const SearchView: React.FC<SearchViewProps> = ({
               <section
                 aria-label="Trending searches"
                 data-purpose="trending-searches-section"
-                className={`p-3 ${recentSearches.length === 0 ? 'lg:col-span-2' : ''}`}
+                className={`p-3.5 ${recentSearches.length === 0 ? 'lg:col-span-2' : ''}`}
               >
-                <div className="flex items-center justify-between mb-2">
-                  <h2 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <TrendingUp className="w-3.5 h-3.5 text-[#D9232D]" />
-                    Popular Searches
+                <div className="flex items-center justify-between mb-2.5">
+                  <h2 className="text-[13px] font-semibold text-[#1C1C1E] flex items-center gap-2.5">
+                    <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF9500]">
+                      <TrendingUp className="h-[18px] w-[18px] stroke-[2]" />
+                    </span>
+                    <span>Popular Searches</span>
                   </h2>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -640,9 +644,9 @@ export const SearchView: React.FC<SearchViewProps> = ({
                       key={item}
                       type="button"
                       onClick={() => handleSelectSearchTerm(item)}
-                      className="bg-slate-50 hover:bg-rose-50 hover:text-[#D9232D] border border-slate-200/80 hover:border-rose-200 text-slate-700 text-[11.5px] font-semibold px-2 py-1 rounded-lg flex items-center gap-1 transition-all cursor-pointer active:scale-95"
+                      className="bg-[#F2F2F7] hover:bg-[#007AFF]/10 hover:text-[#007AFF] border border-transparent hover:border-[#007AFF]/25 text-[#1C1C1E] text-[12px] font-medium px-2.5 py-1 rounded-lg flex items-center gap-1 transition-all cursor-pointer active:scale-95"
                     >
-                      <Search className="w-3 h-3 text-slate-400" />
+                      <Search className="w-3 h-3 text-[#8E8E93]" />
                       <span>{item}</span>
                     </button>
                   ))}
@@ -654,10 +658,10 @@ export const SearchView: React.FC<SearchViewProps> = ({
             {quickVehicleBrands.length > 0 && (
               <section aria-label="Browse by vehicle brand">
                 <div className="flex items-baseline justify-between gap-2 mb-1.5">
-                  <h2 className="text-[13px] font-extrabold text-slate-900">
+                  <h2 className="text-[13px] font-semibold text-[#1C1C1E]">
                     Shop by Vehicle Brand
                   </h2>
-                  <span className="text-[11px] font-medium text-slate-500">
+                  <span className="text-[11px] font-medium text-[#636366]">
                     Verified fitment models
                   </span>
                 </div>
@@ -672,18 +676,18 @@ export const SearchView: React.FC<SearchViewProps> = ({
                           vehicleBrand: brand.id,
                         }))
                       }
-                      className="group flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white px-2.5 py-2 text-left transition-all hover:border-rose-200 hover:bg-rose-50/30 cursor-pointer active:scale-[0.99]"
+                      className="group flex items-center justify-between gap-2 rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] px-3 py-2.5 text-left transition-all hover:bg-[#F2F2F7]/50 cursor-pointer active:scale-[0.99]"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-extrabold text-slate-900 group-hover:text-[#D9232D] truncate">
+                        <p className="text-[13px] font-semibold text-[#1C1C1E] group-hover:text-[#007AFF] truncate">
                           {brand.label}
                         </p>
-                        <p className="text-[10.5px] text-slate-500 truncate tabular-nums">
+                        <p className="text-[11px] text-[#636366] truncate tabular-nums">
                           {brand.matchCount} {brand.matchCount === 1 ? 'cover' : 'covers'} ·{' '}
                           {brand.subtitle}
                         </p>
                       </div>
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#D9232D] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                      <ChevronRight className="w-4 h-4 text-[#C7C7CC] group-hover:text-[#007AFF] shrink-0 transition-transform group-hover:translate-x-0.5" />
                     </button>
                   ))}
                 </div>
@@ -695,14 +699,14 @@ export const SearchView: React.FC<SearchViewProps> = ({
               <section aria-label="Popular seat covers">
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <div>
-                    <h2 className="text-[13px] font-extrabold text-slate-900">
+                    <h2 className="text-[13px] font-semibold text-[#1C1C1E]">
                       Popular Seat Covers &amp; Cushions
                     </h2>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-[#636366]">
                       Workshop-fitted bestsellers ready for pickup
                     </p>
                   </div>
-                  <div className="flex items-center bg-white p-0.5 rounded-lg border border-slate-200/80 shrink-0">
+                  <div className="flex items-center bg-white p-0.5 rounded-lg border border-[#E5E5EA] shrink-0">
                     <button
                       type="button"
                       onClick={() => setLayoutMode('grid')}
@@ -710,8 +714,8 @@ export const SearchView: React.FC<SearchViewProps> = ({
                       aria-pressed={layoutMode === 'grid'}
                       className={`min-h-8 min-w-8 grid place-items-center rounded-md transition-all cursor-pointer ${
                         layoutMode === 'grid'
-                          ? 'bg-slate-900 text-white'
-                          : 'text-slate-500 hover:text-slate-800'
+                          ? 'bg-[#007AFF] text-white'
+                          : 'text-[#636366] hover:text-[#1C1C1E]'
                       }`}
                     >
                       <LayoutGrid className="w-3.5 h-3.5" />
@@ -723,8 +727,8 @@ export const SearchView: React.FC<SearchViewProps> = ({
                       aria-pressed={layoutMode === 'list'}
                       className={`min-h-8 min-w-8 grid place-items-center rounded-md transition-all cursor-pointer ${
                         layoutMode === 'list'
-                          ? 'bg-slate-900 text-white'
-                          : 'text-slate-500 hover:text-slate-800'
+                          ? 'bg-[#007AFF] text-white'
+                          : 'text-[#636366] hover:text-[#1C1C1E]'
                       }`}
                     >
                       <List className="w-3.5 h-3.5" />
@@ -810,10 +814,10 @@ export const SearchView: React.FC<SearchViewProps> = ({
                   type="button"
                   onClick={() => setIsSortModalOpen(true)}
                   aria-label="Sort search results"
-                  className={`min-h-9 flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
+                  className={`min-h-9 flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer border ${
                     sortBy !== 'manual'
-                      ? 'bg-rose-50 border-rose-200 text-[#D9232D]'
-                      : 'bg-white hover:bg-slate-50 border-slate-200/90 text-slate-700'
+                      ? 'bg-[#007AFF]/10 border-[#007AFF]/35 text-[#007AFF]'
+                      : 'bg-white hover:bg-[#F2F2F7] border-[#E5E5EA] text-[#1C1C1E]'
                   }`}
                 >
                   <ArrowUpDown className="w-3.5 h-3.5 shrink-0" />
@@ -821,7 +825,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
                 </button>
 
                 {/* View Mode Switcher */}
-                <div className="flex items-center bg-white p-0.5 rounded-lg border border-slate-200/80">
+                <div className="flex items-center bg-white p-0.5 rounded-lg border border-[#E5E5EA]">
                   <button
                     type="button"
                     onClick={() => setLayoutMode('grid')}
@@ -829,8 +833,8 @@ export const SearchView: React.FC<SearchViewProps> = ({
                     aria-pressed={layoutMode === 'grid'}
                     className={`min-h-8 min-w-8 grid place-items-center rounded-md transition-all cursor-pointer ${
                       layoutMode === 'grid'
-                        ? 'bg-slate-900 text-white'
-                        : 'text-slate-500 hover:text-slate-800'
+                        ? 'bg-[#007AFF] text-white'
+                        : 'text-[#636366] hover:text-[#1C1C1E]'
                     }`}
                   >
                     <LayoutGrid className="w-3.5 h-3.5" />
@@ -842,8 +846,8 @@ export const SearchView: React.FC<SearchViewProps> = ({
                     aria-pressed={layoutMode === 'list'}
                     className={`min-h-8 min-w-8 grid place-items-center rounded-md transition-all cursor-pointer ${
                       layoutMode === 'list'
-                        ? 'bg-slate-900 text-white'
-                        : 'text-slate-500 hover:text-slate-800'
+                        ? 'bg-[#007AFF] text-white'
+                        : 'text-[#636366] hover:text-[#1C1C1E]'
                     }`}
                   >
                     <List className="w-3.5 h-3.5" />
@@ -859,7 +863,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
                 aria-label="Active filters"
                 className="flex flex-wrap items-center gap-1.5 mb-3"
               >
-                <span className="text-[11px] font-bold text-slate-400 mr-0.5">Active:</span>
+                <span className="text-[11px] font-semibold text-[#8E8E93] mr-0.5">Active:</span>
 
                 {activeFilterChips.map((chip) => (
                   <button
@@ -867,7 +871,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
                     type="button"
                     onClick={() => setFilters((prev) => chip.clear(prev))}
                     aria-label={`Remove filter ${chip.label}`}
-                    className="inline-flex min-h-8 items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100/80 text-[#D9232D] text-[11px] font-bold border border-rose-200 transition-colors cursor-pointer"
+                    className="inline-flex min-h-8 items-center gap-1 px-2.5 py-1 rounded-xl bg-[#007AFF]/10 hover:bg-[#007AFF]/15 text-[#007AFF] text-[11px] font-semibold border border-[#007AFF]/25 transition-colors cursor-pointer"
                   >
                     <span>{chip.label}</span>
                     <X className="w-3 h-3 shrink-0" />
@@ -879,7 +883,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
                     type="button"
                     onClick={() => setSortBy('manual')}
                     aria-label={`Reset sort ${SORT_LABELS[sortBy]?.label}`}
-                    className="inline-flex min-h-8 items-center gap-1 px-2.5 py-1 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-bold border border-slate-200 transition-colors cursor-pointer"
+                    className="inline-flex min-h-8 items-center gap-1 px-2.5 py-1 rounded-xl bg-white hover:bg-[#F2F2F7] text-[#1C1C1E] text-[11px] font-semibold border border-[#E5E5EA] transition-colors cursor-pointer"
                   >
                     <span>Sort: {activeSortShortLabel}</span>
                     <X className="w-3 h-3 shrink-0" />
@@ -889,7 +893,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="text-xs font-bold text-slate-500 hover:text-[#D9232D] ml-1 px-2 py-1 rounded-lg hover:bg-slate-100 cursor-pointer flex items-center gap-1 transition-colors"
+                  className="text-xs font-semibold text-[#636366] hover:text-[#007AFF] ml-1 px-2 py-1 rounded-lg hover:bg-black/[0.04] cursor-pointer flex items-center gap-1 transition-colors"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Reset all</span>
@@ -910,14 +914,14 @@ export const SearchView: React.FC<SearchViewProps> = ({
             {products.length > 0 &&
               (filteredProducts.length === 0 ? (
                 <div className="space-y-4 mt-1.5">
-                  <div className="bg-white rounded-xl p-5 sm:p-6 text-center border border-slate-200/80">
-                    <div className="w-10 h-10 bg-rose-50 text-[#D9232D] rounded-xl flex items-center justify-center mx-auto mb-2.5">
-                      <Search className="w-4.5 h-4.5" />
+                  <div className="bg-white rounded-2xl p-5 sm:p-6 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                    <div className="ios-icon-tile w-9 h-9 rounded-[9px] bg-[#007AFF] mx-auto mb-2.5">
+                      <Search className="w-[18px] h-[18px] stroke-[2]" />
                     </div>
-                    <h2 className="text-slate-900 font-extrabold text-[15px] mb-1">
+                    <h2 className="text-[#1C1C1E] font-bold text-[16px] mb-1">
                       No exact matches found
                     </h2>
-                    <p className="text-slate-500 text-xs max-w-md mx-auto mb-3.5">
+                    <p className="text-[#636366] text-xs max-w-md mx-auto mb-3.5">
                       {searchQuery.trim()
                         ? `We couldn't find any seat covers matching "${searchQuery.trim()}"${
                             activeFiltersCount > 0 ? ' with your selected filters' : ''
@@ -930,7 +934,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
                         <button
                           type="button"
                           onClick={resetAllFilters}
-                          className="min-h-10 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer transition-all"
+                          className="min-h-10 bg-[#F2F2F7] hover:bg-[#E5E5EA] text-[#1C1C1E] text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer transition-all"
                         >
                           Clear Filters Only ({activeFiltersCount})
                         </button>
@@ -938,15 +942,15 @@ export const SearchView: React.FC<SearchViewProps> = ({
                       <button
                         type="button"
                         onClick={resetSearchAndFilters}
-                        className="banner-cta-shine min-h-10 bg-gradient-to-r from-[#D9232D] to-[#B91822] hover:brightness-105 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer active:scale-95 transition-all"
+                        className="banner-cta-shine min-h-10 bg-[#007AFF] hover:bg-[#0066D6] text-white text-xs font-semibold px-4 py-2 rounded-xl cursor-pointer active:scale-95 transition-all"
                       >
                         Reset Search &amp; Filters
                       </button>
                     </div>
 
                     {/* Try Searching For */}
-                    <div className="mt-4 pt-3.5 border-t border-slate-100">
-                      <p className="text-[11px] font-bold text-slate-400 mb-2">
+                    <div className="mt-4 pt-3.5 border-t border-[#E5E5EA]">
+                      <p className="text-[11px] font-semibold text-[#8E8E93] mb-2">
                         Try searching for popular models:
                       </p>
                       <div className="flex flex-wrap items-center justify-center gap-1.5">
@@ -958,7 +962,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
                               resetAllFilters();
                               handleSelectSearchTerm(term);
                             }}
-                            className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:border-rose-200 hover:bg-rose-50 hover:text-[#D9232D] text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-[#F2F2F7] hover:bg-[#007AFF]/10 hover:text-[#007AFF] text-xs font-medium text-[#1C1C1E] transition-colors cursor-pointer"
                           >
                             {term}
                           </button>

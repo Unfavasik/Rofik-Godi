@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  ArrowLeft,
   Bike,
   Building2,
   Camera,
   Check,
   ChevronDown,
+  ChevronLeft,
   CloudUpload,
   EllipsisVertical,
   Eye,
@@ -18,7 +18,6 @@ import {
   X,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 import {
   deleteVehicleModel,
   loadVehicleModels,
@@ -221,15 +220,16 @@ export function AdminVehicleModelEdit({ modelId, notify }: Props) {
   const displayBrand = brand || model.brand;
 
   return (
-    <section className="ios-glass-canvas min-h-full w-full max-w-full overflow-x-hidden text-[#1C1C1E]">
+    <section className="ios-glass-canvas min-h-full w-full max-w-full overflow-x-hidden bg-[#F2F2F7] text-[#1C1C1E]">
       <header className="ios-glass-bar relative isolate overflow-hidden px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3.5 text-[#1C1C1E] sm:px-5">
         <div className="relative z-10 flex items-center gap-2 sm:gap-2.5">
           <button type="button" onClick={() => navigate('/admin/Vehicle')} aria-label="Back to vehicle models" className="-ml-1 inline-flex min-h-9 shrink-0 items-center gap-0.5 rounded-full px-1.5 text-[15px] font-medium text-[#007AFF] transition active:opacity-60">
-            <ArrowLeft className="h-5 w-5" />
+            <ChevronLeft className="h-5 w-5 stroke-[2.2]" />
+            <span>Back</span>
           </button>
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-[17px] font-bold tracking-[-0.015em] text-[#1C1C1E]">Edit Vehicle Model</h1>
-            <p className="mt-0.5 truncate text-[11px] text-[#636366]">Update model details, image and status</p>
+            <p className="mt-0.5 truncate text-[11px] text-[#6E6E73]">Update model details, image and status</p>
           </div>
           <details className="relative shrink-0">
             <summary aria-label="More options" className="grid size-9 cursor-pointer list-none place-items-center rounded-full bg-black/[0.05] text-[#1C1C1E] transition hover:bg-black/[0.08] [&::-webkit-details-marker]:hidden">
@@ -244,8 +244,7 @@ export function AdminVehicleModelEdit({ modelId, notify }: Props) {
         </div>
       </header>
 
-      <div className="relative -mt-px">
-        <VignettePageCurtain className="h-[180px]" />
+      <div className="relative">
         <div className="relative z-10 mx-auto w-full max-w-[440px] space-y-3 px-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3.5 sm:px-4">
         <section className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]" aria-label="Vehicle summary">
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-3">
@@ -269,8 +268,8 @@ export function AdminVehicleModelEdit({ modelId, notify }: Props) {
                 </label>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#636366]"><Building2 className="h-3.5 w-3.5 text-[#8E8E93]" />{displayBrand}</span>
-                <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${isActive ? 'bg-[#34C759]/12 text-[#248A3D]' : 'bg-[#F2F2F7] text-[#636366]'}`}>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6E6E73]"><Building2 className="h-3.5 w-3.5 text-[#8E8E93]" />{displayBrand}</span>
+                <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${isActive ? 'bg-[#34C759]/12 text-[#248A3D]' : 'bg-[#F2F2F7] text-[#6E6E73]'}`}>
                   <Eye className="h-3 w-3" />{isActive ? 'Visible' : 'Hidden'}
                 </span>
               </div>
@@ -280,7 +279,7 @@ export function AdminVehicleModelEdit({ modelId, notify }: Props) {
 
         <section className="space-y-3 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div className="flex items-center gap-2.5">
-            <span className="ios-icon-tile grid size-8 place-items-center rounded-[8px] bg-[#007AFF] text-white"><Pencil className="h-3.5 w-3.5" /></span>
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white"><Pencil className="h-[18px] w-[18px] stroke-[2]" /></span>
             <h3 className="text-[14px] font-bold text-[#1C1C1E]">Model Information</h3>
           </div>
           <label className="block">
@@ -328,15 +327,15 @@ export function AdminVehicleModelEdit({ modelId, notify }: Props) {
 
         <section className="space-y-2.5 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div className="flex items-center gap-2.5">
-            <span className="ios-icon-tile grid size-8 place-items-center rounded-[8px] bg-[#5856D6] text-white"><ImageIcon className="h-3.5 w-3.5" /></span>
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white"><ImageIcon className="h-[18px] w-[18px] stroke-[2]" /></span>
             <h3 className="text-[14px] font-bold text-[#1C1C1E]">Model Image</h3>
           </div>
-          <p className="text-[11px] font-medium text-[#636366]">Update the model image — any size works, auto-cropped to 800×600 WebP (Max 5MB)</p>
+          <p className="text-[11px] font-medium text-[#6E6E73]">Update the model image — any size works, auto-cropped to 800×600 WebP (Max 5MB)</p>
           <div className="flex flex-col items-stretch gap-2.5 rounded-xl border border-dashed border-[#007AFF]/30 bg-[#F2F2F7] p-2.5 sm:flex-row sm:items-center">
             {model.image ? (
               <div className="relative mx-auto aspect-[4/3] w-full max-w-[140px] shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.05] sm:mx-0 sm:h-[72px] sm:w-[96px]">
                 <img src={model.image} alt="Current model preview" className="h-full w-full object-cover" />
-                <button type="button" onClick={() => void removeImage()} disabled={removingImage} aria-label="Remove model image" className="absolute right-1 top-1 grid size-7 place-items-center rounded-full bg-white text-[#636366] shadow transition hover:text-[#FF3B30] disabled:opacity-50">
+                <button type="button" onClick={() => void removeImage()} disabled={removingImage} aria-label="Remove model image" className="absolute right-1 top-1 grid size-7 place-items-center rounded-full bg-white text-[#6E6E73] shadow transition hover:text-[#FF3B30] disabled:opacity-50">
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -354,13 +353,13 @@ export function AdminVehicleModelEdit({ modelId, notify }: Props) {
 
         <section className="space-y-2.5 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           <div className="flex items-center gap-2.5">
-            <span className="ios-icon-tile grid size-8 place-items-center rounded-[8px] bg-[#34C759] text-white"><Eye className="h-3.5 w-3.5" /></span>
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white"><Eye className="h-[18px] w-[18px] stroke-[2]" /></span>
             <h3 className="text-[14px] font-bold text-[#1C1C1E]">Visibility</h3>
           </div>
-          <p className="text-[11px] font-medium text-[#636366]">Control whether this model is visible to users.</p>
+          <p className="text-[11px] font-medium text-[#6E6E73]">Control whether this model is visible to users.</p>
           <div className="flex items-center justify-between gap-3 rounded-xl bg-[#F2F2F7] p-2.5">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="ios-icon-tile grid size-8 shrink-0 place-items-center rounded-[8px] bg-[#34C759] text-white"><Eye className="h-4 w-4" /></span>
+              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white"><Eye className="h-[18px] w-[18px] stroke-[2]" /></span>
               <div className="min-w-0">
                 <p className="truncate text-xs font-semibold text-[#1C1C1E]">Visible to Users</p>
                 <p className="mt-0.5 truncate text-[10.5px] font-medium text-[#8E8E93]">Show this model in the public catalog</p>

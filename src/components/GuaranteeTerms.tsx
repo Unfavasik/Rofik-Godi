@@ -92,12 +92,12 @@ export const GuaranteeTerms: React.FC<GuaranteeTermsProps> = ({
         aria-label="Product replacement guarantee terms"
         data-testid="product-guarantee-terms"
         data-variant="compact"
-        className={`classic-glass overflow-hidden rounded-[22px] px-4 py-3 ${className}`}
+        className={`overflow-hidden rounded-[22px] bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] px-4 py-3 ${className}`}
       >
         <div className="flex items-center justify-between gap-2.5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="ios-icon-tile grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-[#34C759] text-white">
-              <ShieldCheck className="h-4 w-4" />
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+              <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} />
             </span>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
@@ -138,7 +138,7 @@ export const GuaranteeTerms: React.FC<GuaranteeTermsProps> = ({
           </button>
         </div>
 
-        <p className="mt-2 border-t border-black/[0.06] pt-2 text-[11.5px] leading-snug text-[#636366]">
+        <p className="mt-2 border-t border-[#E5E5EA] pt-2 text-[11.5px] leading-snug text-[#636366]">
           <strong className="font-semibold text-[#1B7A37]">Covered:</strong> Natural cracking, seam
           tearing &amp; rexine peeling under normal use ·{' '}
           <strong className="font-semibold text-[#FF3B30]">Void:</strong> Cat scratches, bilet/blade
@@ -192,13 +192,13 @@ export const GuaranteeTerms: React.FC<GuaranteeTermsProps> = ({
     <section
       aria-label="Product replacement guarantee terms"
       data-testid="product-guarantee-terms"
-      className={`classic-glass overflow-hidden rounded-[24px] p-4 sm:p-5 ${className}`}
+      className={`overflow-hidden rounded-[24px] bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-4 sm:p-5 ${className}`}
     >
       {/* Header & Admin Guarantee Expiry Date */}
       <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-[#34C759] text-white">
-            <ShieldCheck className="h-5 w-5" />
+          <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#34C759] text-white">
+            <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} />
           </span>
           <div className="min-w-0">
             <p className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">

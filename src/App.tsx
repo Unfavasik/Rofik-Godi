@@ -1985,7 +1985,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
     <I18nProvider language={uiLanguage}>
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#FDFDFD] flex justify-center selection:bg-[#D9232D] selection:text-white font-sans antialiased text-[#1E232A]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">
       {/* Global Pull-to-Refresh across all pages */}
       <PullToRefresh
         onRefresh={handleGlobalPullRefresh}
@@ -1999,7 +1999,7 @@ export default function App() {
           aria-live="polite"
           className="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-[95] flex justify-center px-3 pointer-events-none"
         >
-          <div className="pointer-events-auto flex w-full max-w-md items-start gap-2.5 rounded-2xl border border-white/75 bg-white/92 p-3 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.28)] backdrop-blur-xl ring-1 ring-slate-200/80">
+          <div className="pointer-events-auto flex w-full max-w-md items-start gap-2.5 rounded-2xl bg-white/95 p-3 ring-1 ring-black/[0.06] shadow-[0_14px_34px_-12px_rgba(0,0,0,0.18)] backdrop-blur-xl">
             <button
               type="button"
               onClick={() => {
@@ -2010,28 +2010,34 @@ export default function App() {
               }}
               className="flex min-w-0 flex-1 items-start gap-2.5 text-left"
             >
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-[#D9232D] ring-1 ring-rose-100">
+              <span
+                className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white shadow-2xs ${
+                  liveNotificationToast.kind.toLowerCase().includes('order')
+                    ? 'bg-[#007AFF]'
+                    : 'bg-[#5856D6]'
+                }`}
+              >
                 {liveNotificationToast.kind.toLowerCase().includes('order') ? (
-                  <Truck className="h-4.5 w-4.5" aria-hidden="true" />
+                  <Truck className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                 ) : (
-                  <Bell className="h-4.5 w-4.5" aria-hidden="true" />
+                  <Bell className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                 )}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-extrabold tracking-tight text-slate-900">
+                <span className="block truncate text-[13.5px] font-semibold tracking-[-0.01em] text-[#1C1C1E]">
                   {liveNotificationToast.title}
                 </span>
-                <span className="mt-0.5 line-clamp-2 block text-[11.5px] leading-snug text-slate-600">
+                <span className="mt-0.5 line-clamp-2 block text-[12px] leading-snug text-[#6E6E73]">
                   {liveNotificationToast.body}
                 </span>
               </span>
-              <ChevronRight className="mt-2.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+              <ChevronRight className="mt-2.5 h-4 w-4 shrink-0 text-[#C7C7CC]" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => setLiveNotificationToast(null)}
               aria-label="Dismiss notification"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#8E8E93] transition-colors hover:bg-black/[0.05] hover:text-[#1C1C1E]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -2361,10 +2367,10 @@ export default function App() {
               <section className="px-3.5 sm:px-5 mb-4" data-purpose="popular-picks">
                 <div className="flex justify-between items-baseline mb-2.5">
                   <div>
-                    <h3 className="text-[15px] sm:text-base font-extrabold text-slate-900 tracking-tight">
+                    <h3 className="text-[16px] font-bold text-[#1C1C1E] tracking-[-0.02em]">
                       {translate(uiLanguage, 'home.popularPicks')}
                     </h3>
-                    <p className="text-[11.5px] text-slate-500 font-medium">
+                    <p className="text-[12px] text-[#6E6E73] font-medium">
                       {translate(uiLanguage, 'home.favourites')}
                     </p>
                   </div>
@@ -2411,12 +2417,12 @@ export default function App() {
             <section id="shop-section" className="px-3.5 sm:px-5 mb-5">
               <div className="mb-2.5">
                 <div>
-                  <h3 className="text-[15px] sm:text-base font-extrabold text-slate-900 tracking-tight">
+                  <h3 className="text-[16px] font-bold text-[#1C1C1E] tracking-[-0.02em]">
                     {selectedCategory === 'all'
                       ? 'All Seat Covers & Essentials'
                       : `${selectedCategory.charAt(0).toUpperCase()}${selectedCategory.slice(1)} Collection`}
                   </h3>
-                  <p className="text-[11.5px] text-slate-500 font-medium tabular-nums">
+                  <p className="text-[12px] text-[#6E6E73] font-medium tabular-nums">
                     {filteredProducts.length} {filteredProducts.length === 1 ? 'item' : 'items'}{' '}
                     available
                   </p>
@@ -2484,7 +2490,7 @@ export default function App() {
                 searchQuery ||
                 activeHomeFiltersCount > 0) && (
                 <div className="flex flex-wrap items-center gap-1.5 mb-3">
-                  <span className="text-[10.5px] font-semibold text-gray-400">Active filters:</span>
+                  <span className="text-[11px] font-semibold text-[#6E6E73]">Active filters:</span>
 
                   {(selectedCategory !== 'all' || homeFilters.category !== 'all') && (
                     <button
@@ -2492,7 +2498,7 @@ export default function App() {
                         setSelectedCategory('all');
                         setHomeFilters((prev) => ({ ...prev, category: 'all' }));
                       }}
-                      className="bg-red-50 text-[#D9232D] border border-red-200 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#007AFF]/10 text-[#007AFF] ring-1 ring-[#007AFF]/20 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>
                         Category:{' '}
@@ -2508,7 +2514,7 @@ export default function App() {
                         setVehicleFilter(null);
                         setHomeFilters((prev) => ({ ...prev, vehicleBrand: 'all' }));
                       }}
-                      className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#34C759]/12 text-[#1B7A37] ring-1 ring-[#34C759]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Vehicle: {vehicleFilter || homeFilters.vehicleBrand}</span>
                       <span>✕</span>
@@ -2518,13 +2524,13 @@ export default function App() {
                   {homeFilters.priceRange !== 'all' && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, priceRange: 'all' }))}
-                      className="bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>
                         {homeFilters.priceRange === 'under_300' && 'Under ৳300'}
                         {homeFilters.priceRange === '300_600' && '৳300 - ৳600'}
                         {homeFilters.priceRange === '600_1000' && '৳600 - ৳1000'}
-                        {homeFilters.priceRange === 'above_1000' && 'Above ��1000'}
+                        {homeFilters.priceRange === 'above_1000' && 'Above ৳1000'}
                       </span>
                       <span>✕</span>
                     </button>
@@ -2533,7 +2539,7 @@ export default function App() {
                   {homeFilters.maxPrice < 2000 && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, maxPrice: 2000 }))}
-                      className="bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Max ৳{homeFilters.maxPrice}</span>
                       <span>✕</span>
@@ -2543,7 +2549,7 @@ export default function App() {
                   {homeFilters.waterproofOnly && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, waterproofOnly: false }))}
-                      className="bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#30B0C7]/12 text-[#146E7E] ring-1 ring-[#30B0C7]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Waterproof</span>
                       <span>✕</span>
@@ -2553,7 +2559,7 @@ export default function App() {
                   {homeFilters.bestsellerOnly && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, bestsellerOnly: false }))}
-                      className="bg-orange-50 text-orange-700 border border-orange-200 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Bestseller</span>
                       <span>✕</span>
@@ -2563,7 +2569,7 @@ export default function App() {
                   {homeFilters.inStockOnly && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, inStockOnly: false }))}
-                      className="bg-green-50 text-green-700 border border-green-200 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#34C759]/12 text-[#1B7A37] ring-1 ring-[#34C759]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>In Stock</span>
                       <span>✕</span>
@@ -2575,7 +2581,7 @@ export default function App() {
                       onClick={() =>
                         setHomeFilters((prev) => ({ ...prev, customizableOnly: false }))
                       }
-                      className="bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#AF52DE]/12 text-[#8938B8] ring-1 ring-[#AF52DE]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Custom Fit</span>
                       <span>✕</span>
@@ -2585,7 +2591,7 @@ export default function App() {
                   {homeFilters.minRating > 0 && (
                     <button
                       onClick={() => setHomeFilters((prev) => ({ ...prev, minRating: 0 }))}
-                      className="bg-yellow-50 text-yellow-800 border border-yellow-200 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>{homeFilters.minRating}+ Stars</span>
                       <span>✕</span>
@@ -2595,7 +2601,7 @@ export default function App() {
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery('')}
-                      className="bg-gray-100 text-gray-700 border border-gray-200 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
+                      className="bg-white text-[#1C1C1E] ring-1 ring-black/[0.08] text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>Search: "{searchQuery}"</span>
                       <span>✕</span>
@@ -2609,7 +2615,7 @@ export default function App() {
                       setSearchQuery('');
                       setHomeFilters(INITIAL_FILTERS);
                     }}
-                    className="text-[10px] font-bold text-gray-500 hover:text-[#D9232D] underline ml-1 cursor-pointer"
+                    className="text-[11px] font-semibold text-[#007AFF] hover:underline ml-1 cursor-pointer"
                   >
                     Clear all
                   </button>
@@ -2620,8 +2626,8 @@ export default function App() {
               {catalogLoading && catalogProducts.length === 0 ? (
                 <ProductGridSkeleton count={4} layoutMode={shopLayoutMode} />
               ) : filteredProducts.length === 0 ? (
-                <div className="bg-white rounded-2xl p-8 text-center border border-gray-100 shadow-xs">
-                  <p className="text-gray-500 text-sm font-semibold mb-2">
+                <div className="bg-white rounded-2xl p-8 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                  <p className="text-[#6E6E73] text-sm font-medium mb-3">
                     No seat covers found matching your filter.
                   </p>
                   <button
@@ -2630,7 +2636,7 @@ export default function App() {
                       setVehicleFilter(null);
                       setSearchQuery('');
                     }}
-                    className="bg-[#D9232D] text-white text-xs font-bold px-4 py-2 rounded-full cursor-pointer"
+                    className="bg-[#007AFF] hover:bg-[#0066D6] text-white text-xs font-semibold px-4 py-2 rounded-full cursor-pointer transition-colors"
                   >
                     Reset Filters
                   </button>
@@ -2678,15 +2684,15 @@ export default function App() {
             <CustomerReviews onOpenOrderHistory={() => openPageRoute('/my-orders')} />
 
             {/* Footer Brand Info */}
-            <footer className="px-4 pt-4 pb-3 bg-gray-900 text-gray-300 rounded-t-2xl mt-auto">
+            <footer className="mx-3.5 sm:mx-5 mb-2 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[#636366]">
               <div className="space-y-3">
-                <div className="flex justify-between items-start">
+                <div className="flex justify-between items-start gap-3">
                   <div>
-                    <h4 className="text-base font-black text-white flex items-center">
+                    <h4 className="text-[15px] font-bold tracking-[-0.015em] text-[#1C1C1E] flex items-center">
                       <span>ROFIK</span>
-                      <span className="text-[#D9232D] ml-1.5">GODI</span>
+                      <span className="text-[#007AFF] ml-1.5">GODI</span>
                     </h4>
-                    <p className="text-[9.5px] text-gray-400 mt-0.5 tracking-wider uppercase">
+                    <p className="text-[10px] text-[#8E8E93] mt-0.5 tracking-[0.06em] uppercase font-medium">
                       CENTRE · LOCAL RIDE ESSENTIALS
                     </p>
                   </div>
@@ -2694,44 +2700,46 @@ export default function App() {
                   <div className="flex gap-2">
                     <a
                       href={`tel:${WORKSHOP_INFO.phone}`}
-                      className="w-7.5 h-7.5 rounded-full bg-gray-800 text-white hover:bg-[#D9232D] flex items-center justify-center transition-colors"
+                      aria-label="Call Us"
                       title="Call Us"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white shadow-2xs transition-opacity hover:opacity-90"
                     >
-                      <PhoneCall className="w-3.5 h-3.5" />
+                      <PhoneCall className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                     </a>
                     <a
                       href={`https://wa.me/${WORKSHOP_INFO.whatsapp.replace(/\D/g, '')}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-7.5 h-7.5 rounded-full bg-emerald-600 text-white flex items-center justify-center hover:bg-emerald-700 transition-colors"
+                      aria-label="WhatsApp"
                       title="WhatsApp"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white shadow-2xs transition-opacity hover:opacity-90"
                     >
-                      <MessageCircle className="w-3.5 h-3.5" />
+                      <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-gray-400 leading-relaxed">
+                <p className="text-[12px] text-[#6E6E73] leading-relaxed">
                   Leading seat cover manufacturer for bikes, toto e-rickshaws, and scooters.
                   Handcrafted with Japanese stitching cords, anti-fatigue memory foam, and
                   weather-proof rexine.
                 </p>
 
-                <div className="border-t border-gray-800 pt-2.5 flex flex-wrap justify-between items-center text-[10px] text-gray-500 gap-2">
+                <div className="border-t border-[#E5E5EA] pt-2.5 flex flex-wrap justify-between items-center text-[11px] text-[#8E8E93] gap-2">
                   <span>© 2026 ROFIK GODI CENTRE</span>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => openPageRoute('/privacy-policy')}
-                      className="hover:text-white transition-colors underline-offset-2 hover:underline"
+                      className="text-[#007AFF] hover:underline underline-offset-2"
                     >
                       Privacy Policy
                     </button>
-                    <span className="text-gray-700">·</span>
+                    <span className="text-[#C7C7CC]">·</span>
                     <button
                       type="button"
                       onClick={() => openPageRoute('/terms-and-conditions')}
-                      className="hover:text-white transition-colors underline-offset-2 hover:underline"
+                      className="text-[#007AFF] hover:underline underline-offset-2"
                     >
                       Terms & Conditions
                     </button>
@@ -2823,7 +2831,7 @@ export default function App() {
             setActiveTab('home');
           }}
           onAddCustomSeatToCart={(p, col, stitch, thick, emb) => {
-            handleDetailAddToCart(p, { ...col, bgClass: 'bg-slate-900' }, stitch, thick, emb);
+            handleDetailAddToCart(p, { ...col, bgClass: 'bg-[#1C1C1E]' }, stitch, thick, emb);
             setActiveTab('cart');
             setIsCartOpen(true);
           }}
@@ -2909,7 +2917,7 @@ export default function App() {
 
         {/* 📜 Privacy Policy Modal / Slide-over */}
         {isPrivacyPolicyOpen && (
-          <div className="fixed inset-0 z-50 bg-[#F8FAFC] overflow-y-auto">
+          <div className="fixed inset-0 z-50 bg-[#F2F2F7] overflow-y-auto">
             <PrivacyPolicyView
               onBack={() => navigateBackToPage('/home')}
               onOpenStoreInfo={() => openPageRoute('/store-map')}
@@ -2922,7 +2930,7 @@ export default function App() {
 
         {/* ⚖️ Terms & Conditions Modal / Slide-over */}
         {isTermsConditionsOpen && (
-          <div className="fixed inset-0 z-50 bg-[#F8FAFC] overflow-y-auto">
+          <div className="fixed inset-0 z-50 bg-[#F2F2F7] overflow-y-auto">
             <TermsConditionsView
               onBack={() => navigateBackToPage('/home')}
               onOpenStoreInfo={() => openPageRoute('/store-map')}
@@ -2934,7 +2942,7 @@ export default function App() {
 
         {/* 🔐 Personal Data Processing In-App Overlay (no splash/router loader) */}
         {isPersonalDataOpen && (
-          <div className="fixed inset-0 z-50 bg-[#F8FAFC] overflow-y-auto">
+          <div className="fixed inset-0 z-50 bg-[#F2F2F7] overflow-y-auto">
             <PersonalDataView
               onBack={() => navigateBackToPage('/settings')}
               onOpenStoreInfo={() => openPageRoute('/store-map')}
@@ -2952,7 +2960,7 @@ export default function App() {
 
         {/* 🎟️ Coupon details route (/coupons/<code>) */}
         {couponRouteCode && (
-          <div className="fixed inset-0 z-50 bg-white overflow-y-auto">
+          <div className="fixed inset-0 z-50 bg-[#F2F2F7] overflow-y-auto">
             {couponRouteOffer ? (
               <Suspense fallback={null}>
                 <CouponDetailsView
@@ -2962,15 +2970,40 @@ export default function App() {
                 />
               </Suspense>
             ) : (
-              <main className="min-h-screen w-full bg-white font-sans text-slate-800">
-                <header className="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-                  <button onClick={() => navigateBackToPage('/profile')} aria-label="Back" className="rounded-full p-1 text-slate-700">←</button>
-                  <h1 className="text-[22px] font-extrabold tracking-tight">Coupon Details</h1>
+              <main className="min-h-screen w-full bg-[#F2F2F7] font-sans text-[#1C1C1E]">
+                <header className="ios-glass-bar sticky top-0 z-10 flex items-center justify-between px-4 py-3">
+                  <button
+                    type="button"
+                    onClick={() => navigateBackToPage('/profile')}
+                    aria-label="Back"
+                    className="inline-flex min-h-9 items-center gap-0.5 text-[15px] font-normal text-[#007AFF] transition-opacity hover:opacity-75"
+                  >
+                    <span aria-hidden="true" className="text-[20px] leading-none">‹</span>
+                    <span>Back</span>
+                  </button>
+                  <h1 className="text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">Coupon Details</h1>
+                  <span className="w-12" aria-hidden="true" />
                 </header>
-                <section className="mx-auto max-w-xl px-5 py-12 text-center">
-                  <h2 className="mt-4 text-lg font-extrabold text-slate-900">{couponRouteLoading ? 'Loading offer details…' : 'Offer details unavailable'}</h2>
-                  {!couponRouteLoading && <p role="status" className="mt-2 text-sm leading-relaxed text-slate-600">This coupon is no longer active.</p>}
-                  {!couponRouteLoading && <button type="button" onClick={() => navigate('/shop')} className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-[#E51E35] px-6 py-3.5 text-sm font-extrabold text-white">Shop Now</button>}
+                <section className="mx-auto max-w-xl px-4 py-10">
+                  <div className="rounded-2xl bg-white p-6 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                    <h2 className="text-[18px] font-bold tracking-[-0.015em] text-[#1C1C1E]">
+                      {couponRouteLoading ? 'Loading offer details…' : 'Offer details unavailable'}
+                    </h2>
+                    {!couponRouteLoading && (
+                      <p role="status" className="mt-2 text-[14px] leading-relaxed text-[#6E6E73]">
+                        This coupon is no longer active.
+                      </p>
+                    )}
+                    {!couponRouteLoading && (
+                      <button
+                        type="button"
+                        onClick={() => navigate('/shop')}
+                        className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-[#007AFF] px-6 py-2.5 text-[15px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-colors hover:bg-[#0066D6]"
+                      >
+                        Shop Now
+                      </button>
+                    )}
+                  </div>
                 </section>
               </main>
             )}
@@ -3032,13 +3065,16 @@ export default function App() {
           }}
         /></Suspense>}
         {stockAlertFeedback && <div className="pointer-events-none fixed inset-x-3 top-3 z-[90] flex justify-center pt-[env(safe-area-inset-top)]">
-          <div role={stockAlertFeedback.tone === 'error' ? 'alert' : 'status'} aria-live={stockAlertFeedback.tone === 'error' ? 'assertive' : 'polite'} className={`pointer-events-auto flex w-full max-w-[440px] items-center gap-3 rounded-2xl border px-4 py-3 text-xs font-bold shadow-xl ${stockAlertFeedback.tone === 'error' ? 'border-rose-200 bg-rose-50 text-rose-950' : 'border-emerald-200 bg-emerald-50 text-emerald-950'}`}>
+          <div role={stockAlertFeedback.tone === 'error' ? 'alert' : 'status'} aria-live={stockAlertFeedback.tone === 'error' ? 'assertive' : 'polite'} className={`pointer-events-auto flex w-full max-w-[440px] items-center gap-3 rounded-2xl bg-white/95 backdrop-blur-xl px-4 py-3 text-[13px] font-medium text-[#1C1C1E] ring-1 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.18)] ${stockAlertFeedback.tone === 'error' ? 'ring-[#FF3B30]/30' : 'ring-[#34C759]/30'}`}>
+            <span className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-white ${stockAlertFeedback.tone === 'error' ? 'bg-[#FF3B30]' : 'bg-[#34C759]'}`} aria-hidden="true">
+              <Bell className="h-[18px] w-[18px]" strokeWidth={2} />
+            </span>
             <p className="min-w-0 flex-1 leading-relaxed">{stockAlertFeedback.message}</p>
             <button type="button" aria-label="Dismiss restock alert message" onClick={() => {
               if (stockAlertFeedbackTimerRef.current !== null) window.clearTimeout(stockAlertFeedbackTimerRef.current);
               stockAlertFeedbackTimerRef.current = null;
               setStockAlertFeedback(null);
-            }} className="min-h-11 shrink-0 rounded-xl px-3 text-[11px] font-extrabold hover:bg-black/5">Dismiss</button>
+            }} className="min-h-10 shrink-0 rounded-xl px-2.5 text-[12px] font-semibold text-[#007AFF] hover:bg-[#007AFF]/10">Dismiss</button>
           </div>
         </div>}
         <CartArcOverlay flights={cartArcFlights} onFlightComplete={handleCartArcComplete} />

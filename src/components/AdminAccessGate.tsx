@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, ArrowLeft, Loader2, LogIn, ShieldCheck } from 'lucide-react';
+import { AlertCircle, ChevronLeft, Loader2, LogIn, ShieldCheck } from 'lucide-react';
 import type { AuthStatus } from '../hooks/useAuth';
 
 export const AdminAccessGate: React.FC<{
@@ -40,9 +40,9 @@ export const AdminAccessGate: React.FC<{
           <button
             type="button"
             onClick={onBackToStore}
-            className="inline-flex min-h-10 items-center gap-1 justify-self-start text-[16px] font-medium text-[#007AFF] hover:opacity-75"
+            className="inline-flex min-h-10 items-center gap-0.5 justify-self-start text-[17px] font-normal text-[#007AFF] hover:opacity-75"
           >
-            <ArrowLeft className="h-4.5 w-4.5" />
+            <ChevronLeft className="h-5 w-5 -ml-1 stroke-[2.25]" />
             <span>Back</span>
           </button>
           <span className="text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">
@@ -55,14 +55,14 @@ export const AdminAccessGate: React.FC<{
       <div className="flex flex-1 items-center justify-center p-4">
         <div className="w-full max-w-sm overflow-hidden rounded-2xl bg-white p-5 ring-1 ring-black/[0.05] shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
           <span
-            className={`ios-icon-tile flex h-11 w-11 items-center justify-center rounded-[10px] text-white ${
+            className={`ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white ${
               state === 'checking' ? 'bg-[#007AFF]' : 'bg-[#FF9500]'
             }`}
           >
             {state === 'checking' ? (
-              <Loader2 className="h-5 w-5 animate-spin" />
+              <Loader2 className="h-[18px] w-[18px] animate-spin stroke-[2]" />
             ) : (
-              <AlertCircle className="h-5 w-5" />
+              <AlertCircle className="h-[18px] w-[18px] stroke-[2]" />
             )}
           </span>
           <p className="mt-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
@@ -79,22 +79,24 @@ export const AdminAccessGate: React.FC<{
                 onClick={onSignIn}
                 className="btn-squash-stretch inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#007AFF] px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6]"
               >
-                <LogIn className="h-4 w-4" />
+                <LogIn className="h-[18px] w-[18px] stroke-[2]" />
                 <span>Sign in</span>
               </button>
             )}
             <button
               type="button"
               onClick={onBackToStore}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#F2F2F7] px-4 py-2.5 text-[15px] font-semibold text-[#1C1C1E] transition hover:bg-[#E5E5EA]"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#F2F2F7] px-4 py-2.5 text-[15px] font-semibold text-[#007AFF] transition hover:bg-[#E5E5EA]"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ChevronLeft className="h-[18px] w-[18px] stroke-[2]" />
               <span>Back to storefront</span>
             </button>
-            <span className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#34C759]/12 px-3 py-2 text-[12px] font-semibold text-[#1B7A37]">
-              <ShieldCheck className="h-4 w-4" />
-              <span>Server-verified role</span>
-            </span>
+            <div className="mt-1 flex items-center gap-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2">
+              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+                <ShieldCheck className="h-[18px] w-[18px] stroke-[2]" />
+              </span>
+              <span className="text-[13px] font-semibold text-[#1C1C1E]">Server-verified role</span>
+            </div>
           </div>
         </div>
       </div>

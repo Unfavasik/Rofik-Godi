@@ -885,10 +885,12 @@ export function StoreLocationView({ onClose, startInNavigation = false, onStartN
       <div className="relative min-h-0 flex-1">
         <div ref={hostWrapperRef} className="absolute inset-0" />
         {mapError && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#E8EDF3] px-6 text-center">
-            <MapPin className="h-10 w-10 text-[#D9232D]" />
-            <p className="text-sm font-bold text-slate-800">The map could not be loaded</p>
-            <p className="max-w-[280px] text-xs leading-relaxed text-slate-500">{mapError}. Please check your connection and try again.</p>
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#F2F2F7] px-6 text-center">
+            <span className="ios-icon-tile h-10 w-10 rounded-[10px] bg-[#FF3B30] text-white">
+              <MapPin className="h-5 w-5" strokeWidth={2} />
+            </span>
+            <p className="text-sm font-bold text-[#1C1C1E]">The map could not be loaded</p>
+            <p className="max-w-[280px] text-xs leading-relaxed text-[#636366]">{mapError}. Please check your connection and try again.</p>
           </div>
         )}
 
@@ -988,7 +990,7 @@ export function StoreLocationView({ onClose, startInNavigation = false, onStartN
                 if (!next) window.speechSynthesis?.cancel();
               }}
               aria-label={voiceEnabled ? 'Mute voice guidance' : 'Unmute voice guidance'}
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors ${voiceEnabled ? 'bg-[#E51E2B]/10 text-[#E51E2B]' : 'bg-slate-100 text-slate-500'}`}
+              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors ${voiceEnabled ? 'bg-[#007AFF]/12 text-[#007AFF]' : 'bg-[#F2F2F7] text-[#8E8E93]'}`}
             >
               {voiceEnabled ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
             </button>
@@ -998,31 +1000,35 @@ export function StoreLocationView({ onClose, startInNavigation = false, onStartN
         <section className="relative z-10 -mt-5 shrink-0 rounded-t-[28px] bg-white px-4 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(0,0,0,0.12)]">
           <div className="mx-auto w-full max-w-[440px]">
             <div className="flex items-start gap-3">
-              <img src={STORE_IMAGE} alt="Rofik Godi Centre storefront" className="h-16 w-16 shrink-0 rounded-2xl border border-slate-100 object-cover" />
+              <img src={STORE_IMAGE} alt="Rofik Godi Centre storefront" className="h-16 w-16 shrink-0 rounded-2xl border border-[#E5E5EA] object-cover" />
               <div className="min-w-0">
-                <h2 className="text-base font-black tracking-tight text-slate-900">Rofik Godi Centre</h2>
-                <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-600">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  <span className="font-bold text-slate-900">{WORKSHOP_INFO.rating}</span>
-                  <span className="text-slate-400">({WORKSHOP_INFO.reviewCount} reviews)</span>
+                <h2 className="text-base font-black tracking-tight text-[#1C1C1E]">Rofik Godi Centre</h2>
+                <p className="mt-0.5 flex items-center gap-1 text-xs text-[#636366]">
+                  <Star className="h-3.5 w-3.5 fill-[#FF9500] text-[#FF9500]" />
+                  <span className="font-bold text-[#1C1C1E]">{WORKSHOP_INFO.rating}</span>
+                  <span className="text-[#8E8E93]">({WORKSHOP_INFO.reviewCount} reviews)</span>
                 </p>
-                <p className="mt-1 flex items-start gap-1 text-[11px] leading-snug text-slate-500">
-                  <MapPin className="mt-0.5 h-3 w-3 shrink-0" />
+                <p className="mt-1 flex items-start gap-1.5 text-[11px] leading-snug text-[#636366]">
+                  <span className="ios-icon-tile mt-0.5 h-4 w-4 rounded-[4px] bg-[#FF3B30] text-white">
+                    <MapPin className="h-2.5 w-2.5" strokeWidth={2.2} />
+                  </span>
                   <span>{WORKSHOP_INFO.address}</span>
                 </p>
               </div>
             </div>
 
             {(locationNeeded || routeError) && (
-              <div role="alert" className="mt-3 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3">
-                <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+              <div role="alert" className="mt-3 flex items-start gap-2.5 rounded-2xl border border-[#FF9500]/25 bg-[#FF9500]/[0.08] p-3">
+                <span className="ios-icon-tile mt-0.5 h-6 w-6 rounded-[6px] bg-[#FF9500] text-white">
+                  <TriangleAlert className="h-3.5 w-3.5" strokeWidth={2} />
+                </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-bold leading-snug text-amber-900">{routeError || 'Location is needed for turn-by-turn directions.'}</p>
+                  <p className="text-[11px] font-bold leading-snug text-[#9A5200]">{routeError || 'Location is needed for turn-by-turn directions.'}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => void handleGetDirections()}
-                      className="rounded-full bg-amber-600 px-3 py-1.5 text-[10px] font-bold text-white"
+                      className="rounded-full bg-[#FF9500] px-3 py-1.5 text-[10px] font-bold text-white"
                     >
                       Try again
                     </button>
@@ -1030,7 +1036,7 @@ export function StoreLocationView({ onClose, startInNavigation = false, onStartN
                       href={googleDirectionsUrl(activeMode, STORE_POS)}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-full border border-amber-300 bg-white px-3 py-1.5 text-[10px] font-bold text-amber-800"
+                      className="rounded-full border border-[#FF9500]/30 bg-white px-3 py-1.5 text-[10px] font-bold text-[#9A5200]"
                     >
                       Open in Google Maps
                     </a>
@@ -1050,14 +1056,14 @@ export function StoreLocationView({ onClose, startInNavigation = false, onStartN
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveMode(key)}
-                    className={`flex min-h-[76px] flex-col items-center justify-center gap-0.5 rounded-2xl px-2 py-2.5 text-center transition-colors ${selected ? 'bg-[#E51E2B] text-white shadow-[0_6px_16px_rgba(229,30,43,0.3)]' : 'border border-slate-200 bg-white text-slate-800'}`}
+                    className={`flex min-h-[76px] flex-col items-center justify-center gap-0.5 rounded-2xl px-2 py-2.5 text-center transition-colors ${selected ? 'bg-[#007AFF] text-white shadow-[0_6px_16px_rgba(0,122,255,0.28)]' : 'border border-[#E5E5EA] bg-white text-[#1C1C1E]'}`}
                   >
                     <span className="flex items-center gap-1">
-                      <Icon className={`h-4 w-4 ${selected ? 'text-white' : 'text-[#E51E2B]'}`} />
+                      <Icon className={`h-4 w-4 ${selected ? 'text-white' : 'text-[#007AFF]'}`} />
                       <span className="text-[11px] font-bold">{label}</span>
                     </span>
-                    <span className={`text-[11px] font-bold ${selected ? 'text-white' : 'text-slate-900'}`}>{leg?.durationText || '--'}</span>
-                    <span className={`text-[10px] ${selected ? 'text-white/85' : 'text-slate-400'}`}>{leg?.distanceText || '--'}</span>
+                    <span className={`text-[11px] font-bold ${selected ? 'text-white' : 'text-[#1C1C1E]'}`}>{leg?.durationText || '--'}</span>
+                    <span className={`text-[10px] ${selected ? 'text-white/85' : 'text-[#8E8E93]'}`}>{leg?.distanceText || '--'}</span>
                   </button>
                 );
               })}
@@ -1067,7 +1073,7 @@ export function StoreLocationView({ onClose, startInNavigation = false, onStartN
               type="button"
               onClick={() => void handleGetDirections()}
               disabled={routeLoading}
-              className="banner-cta-shine group/cta mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#D9232D] via-[#E51E2B] to-[#B91822] py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(229,30,43,0.3)] transition-all hover:brightness-105 hover:shadow-[0_10px_24px_rgba(229,30,43,0.4)] active:scale-[0.98] disabled:opacity-70"
+              className="group/cta mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#007AFF] py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,122,255,0.28)] transition-all hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-70"
             >
               {routeLoading ? 'Finding route…' : 'Get Directions'}
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />

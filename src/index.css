@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
-  --font-accent: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
+  --font-accent: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
   --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   :root {
-    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
-    --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
-    --font-accent: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
+    --font-accent: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Noto Sans Bengali", sans-serif;
     --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --bg-primary: #F2F2F7;
     --ios-blue: #007AFF;
@@ -294,13 +294,13 @@ canvas {
 
 @keyframes stagingFocusCard {
   0% {
-    box-shadow: 0 0 0 0 rgba(217, 35, 45, 0.42), 0 12px 26px -12px rgba(217, 35, 45, 0.25);
+    box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.36), 0 12px 26px -12px rgba(0, 122, 255, 0.22);
   }
   55% {
-    box-shadow: 0 0 0 4px rgba(217, 35, 45, 0.16), 0 14px 30px -12px rgba(217, 35, 45, 0.2);
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.14), 0 14px 30px -12px rgba(0, 122, 255, 0.18);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(217, 35, 45, 0), 0 1px 3px rgba(15, 23, 42, 0.03);
+    box-shadow: 0 0 0 0 rgba(0, 122, 255, 0), 0 1px 3px rgba(0, 0, 0, 0.04);
   }
 }
 
@@ -310,11 +310,11 @@ canvas {
 
 @keyframes voiceMicPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(217, 35, 45, 0.45);
+    box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.45);
     transform: scale(1);
   }
   50% {
-    box-shadow: 0 0 0 7px rgba(217, 35, 45, 0);
+    box-shadow: 0 0 0 7px rgba(255, 59, 48, 0);
     transform: scale(1.06);
   }
 }
@@ -433,6 +433,9 @@ canvas {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
   border-radius: 8px;
   color: #ffffff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);

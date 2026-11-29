@@ -209,9 +209,9 @@ export function AdminCategoriesManager({ products, notify }: Props) {
       </div>
 
       {tableMissing && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs font-medium leading-relaxed text-amber-800">
-          <b className="font-extrabold">Categories table is not set up yet.</b> Run migration{' '}
-          <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">20261102190000_storefront_categories.sql</code>{' '}
+        <div className="rounded-2xl bg-[#FF9500]/10 p-3.5 text-xs font-medium leading-relaxed text-[#9A5B00] ring-1 ring-[#FF9500]/25">
+          <b className="font-bold">Categories table is not set up yet.</b> Run migration{' '}
+          <code className="rounded bg-[#FF9500]/15 px-1.5 py-0.5 font-mono text-[11px]">20261102190000_storefront_categories.sql</code>{' '}
           in the Supabase SQL editor, then reload this page.
         </div>
       )}
@@ -219,8 +219,8 @@ export function AdminCategoriesManager({ products, notify }: Props) {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr] lg:items-start">
         <div className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="mb-3.5 flex items-center gap-2.5">
-            <span className="ios-icon-tile grid size-8 shrink-0 place-items-center bg-[#007AFF] text-white">
-              <Plus className="h-4 w-4" />
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+              <Plus className="h-[18px] w-[18px] stroke-[2]" />
             </span>
             <div>
               <h3 className="text-[15px] font-bold leading-tight text-[#1C1C1E]">
@@ -300,33 +300,36 @@ export function AdminCategoriesManager({ products, notify }: Props) {
 
         <div className="min-w-0">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <p className="font-display text-xs font-black text-slate-900">
+            <p className="text-[13px] font-bold text-[#1C1C1E]">
               Categories{' '}
-              <span className="text-[11px] font-semibold text-slate-400 tabular-nums">
+              <span className="text-[12px] font-medium text-[#8E8E93] tabular-nums">
                 ({categories.length} total)
               </span>
             </p>
-            <span className="text-[11px] font-medium text-slate-400">
+            <span className="text-[11px] font-medium text-[#8E8E93]">
               Manage visibility, thumbnails &amp; labels
             </span>
           </div>
           {loading ? (
-            <div className="space-y-2.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+            <div className="space-y-2.5 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               <p className="sr-only">Loading categories…</p>
               {Array.from({ length: 4 }).map((_, idx) => (
                 <div key={idx} className="flex items-center gap-3 py-1.5">
-                  <div className="h-11 w-14 shrink-0 rounded-xl bg-slate-200/80 animate-shimmer" />
+                  <div className="skeleton-shimmer h-11 w-14 shrink-0 rounded-xl bg-black/[0.08]" />
                   <div className="flex-1 space-y-1.5">
-                    <div className="h-3.5 w-36 rounded-lg bg-slate-200/80 animate-shimmer" />
-                    <div className="h-3 w-48 rounded-lg bg-slate-200/65 animate-shimmer" />
+                    <div className="skeleton-shimmer h-3.5 w-36 rounded-lg bg-black/[0.08]" />
+                    <div className="skeleton-shimmer h-3 w-48 rounded-lg bg-[#F2F2F7]" />
                   </div>
                 </div>
               ))}
             </div>
           ) : categories.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-10 text-center shadow-2xs">
-              <p className="text-sm font-extrabold text-slate-700">No categories yet</p>
-              <p className="mt-1 text-xs text-slate-400">
+            <div className="rounded-2xl bg-white px-4 py-10 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <span className="ios-icon-tile mx-auto inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white">
+                <Tag className="h-[18px] w-[18px] stroke-[2]" />
+              </span>
+              <p className="mt-3 text-sm font-bold text-[#1C1C1E]">No categories yet</p>
+              <p className="mt-1 text-xs text-[#6E6E73]">
                 Add your first category with the form on the left.
               </p>
             </div>
@@ -342,9 +345,9 @@ export function AdminCategoriesManager({ products, notify }: Props) {
                   >
                     {editing ? (
                       <div className="space-y-2.5">
-                        <div className="flex items-center gap-2">
-                          <span className="ios-icon-tile grid size-7 shrink-0 place-items-center bg-[#007AFF] text-white">
-                            <Pencil className="h-3.5 w-3.5" />
+                        <div className="flex items-center gap-2.5">
+                          <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                            <Pencil className="h-[18px] w-[18px] stroke-[2]" />
                           </span>
                           <p className="flex-1 text-[13px] font-bold text-[#1C1C1E]">Edit Category</p>
                           <button
@@ -417,28 +420,30 @@ export function AdminCategoriesManager({ products, notify }: Props) {
                           <img
                             src={category.image}
                             alt={category.name}
-                            className="h-11 w-14 shrink-0 rounded-xl bg-slate-50 object-cover shadow-2xs ring-1 ring-slate-200/70"
+                            className="h-11 w-14 shrink-0 rounded-xl bg-[#F2F2F7] object-cover ring-1 ring-black/[0.05]"
                           />
                         ) : (
-                          <div className="flex h-11 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-slate-400 ring-1 ring-slate-200/70">
-                            <Tag className="h-4 w-4" />
+                          <div className="flex h-11 w-14 shrink-0 items-center justify-center rounded-xl bg-[#F2F2F7] ring-1 ring-black/[0.05]">
+                            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                              <Tag className="h-[18px] w-[18px] stroke-[2]" />
+                            </span>
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs font-extrabold leading-snug text-slate-900 sm:text-sm">
+                          <p className="truncate text-[14px] font-semibold leading-snug text-[#1C1C1E]">
                             {category.name}
                           </p>
                           {category.description && (
-                            <p className="mt-0.5 truncate text-[11px] font-medium text-slate-500">
+                            <p className="mt-0.5 truncate text-[12px] font-normal text-[#6E6E73]">
                               {category.description}
                             </p>
                           )}
                           <div className="mt-1 flex flex-wrap items-center gap-1.5">
                             <span
-                              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-extrabold ${
+                              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                                 category.isActive
-                                  ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70'
-                                  : 'bg-slate-100 text-slate-500'
+                                  ? 'bg-[#34C759]/12 text-[#248A3D]'
+                                  : 'bg-[#F2F2F7] text-[#8E8E93]'
                               }`}
                             >
                               {category.isActive ? (
@@ -448,7 +453,7 @@ export function AdminCategoriesManager({ products, notify }: Props) {
                               )}
                               {category.isActive ? 'Visible' : 'Hidden'}
                             </span>
-                            <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[9.5px] font-bold text-slate-600 tabular-nums">
+                            <span className="inline-flex items-center rounded-full bg-[#F2F2F7] px-2 py-0.5 text-[10px] font-semibold text-[#6E6E73] tabular-nums">
                               {productCount} {productCount === 1 ? 'product' : 'products'}
                             </span>
                           </div>
@@ -458,25 +463,25 @@ export function AdminCategoriesManager({ products, notify }: Props) {
                             type="button"
                             onClick={() => startEdit(category)}
                             aria-label={`Edit ${category.name}`}
-                            className="grid size-9 place-items-center rounded-xl bg-blue-50 text-blue-600 transition hover:bg-blue-100"
+                            className="grid size-9 place-items-center rounded-xl bg-[#007AFF]/10 text-[#007AFF] transition hover:bg-[#007AFF]/15"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                           </button>
                           <details className="relative">
                             <summary
                               aria-label={`More actions for ${category.name}`}
-                              className="grid size-9 cursor-pointer list-none place-items-center rounded-xl bg-slate-50 text-slate-500 transition hover:bg-slate-100 [&::-webkit-details-marker]:hidden"
+                              className="grid size-9 cursor-pointer list-none place-items-center rounded-xl bg-[#F2F2F7] text-[#6E6E73] transition hover:bg-[#E5E5EA] [&::-webkit-details-marker]:hidden"
                             >
                               <Ellipsis className="h-4 w-4" />
                             </summary>
-                            <div className="absolute right-0 top-10 z-20 w-44 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl">
+                            <div className="absolute right-0 top-10 z-20 w-44 max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-1.5 ring-1 ring-black/[0.08] shadow-xl">
                               <button
                                 type="button"
                                 onClick={(event) => {
                                   event.currentTarget.closest('details')?.removeAttribute('open');
                                   void toggleCategory(category);
                                 }}
-                                className="flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-bold text-slate-700 hover:bg-slate-50"
+                                className="flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-semibold text-[#1C1C1E] hover:bg-[#F2F2F7]"
                               >
                                 {category.isActive ? (
                                   <EyeOff className="h-3.5 w-3.5" />
@@ -492,7 +497,7 @@ export function AdminCategoriesManager({ products, notify }: Props) {
                                     void removeCategory(category);
                                   }}
                                   disabled={deletingId === category.id}
-                                  className="flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-bold text-rose-600 hover:bg-rose-50 disabled:opacity-50"
+                                  className="flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-semibold text-[#FF3B30] hover:bg-[#FF3B30]/10 disabled:opacity-50"
                                 >
                                   {deletingId === category.id ? (
                                     <Loader2 className="h-3.5 w-3.5 animate-spin" />

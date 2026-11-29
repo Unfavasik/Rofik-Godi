@@ -82,14 +82,14 @@ export const SignupProfilePage: React.FC<SignupProfilePageProps> = ({ user, onCo
   };
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col overflow-x-hidden bg-[#fdeff1] font-sans antialiased text-[#0f1a3a]">
+    <div className="relative flex min-h-dvh w-full flex-col overflow-x-hidden bg-[#F2F2F7] font-sans antialiased text-[#1C1C1E]">
       {/* Header with illustration */}
       <div className="relative px-5 pt-[calc(env(safe-area-inset-top,0px)+18px)]">
         <button
           type="button"
           onClick={onSkip}
           aria-label="Go back"
-          className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 shadow-sm transition-transform active:scale-95"
+          className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-[#007AFF] shadow-sm backdrop-blur-md transition-transform active:scale-95"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -99,29 +99,29 @@ export const SignupProfilePage: React.FC<SignupProfilePageProps> = ({ user, onCo
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-56 w-full object-cover object-[center_top] opacity-90"
         />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-transparent via-[#fdeff1]/30 to-[#fdeff1]" />
-        <h1 className="relative z-10 mt-6 max-w-[260px] text-[clamp(26px,7.5vw,32px)] font-bold leading-[1.1] tracking-tight">
-          Tell us about <span className="text-[#e0182d]">yourself.</span>
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-transparent via-[#F2F2F7]/35 to-[#F2F2F7]" />
+        <h1 className="relative z-10 mt-6 max-w-[260px] text-[clamp(26px,7.5vw,32px)] font-bold leading-[1.1] tracking-tight text-[#1C1C1E]">
+          Tell us about <span className="text-[#007AFF]">yourself.</span>
         </h1>
-        <p className="relative z-10 mt-2 max-w-[300px] text-[13px] leading-relaxed text-[#0f1a3a]/70">
+        <p className="relative z-10 mt-2 max-w-[300px] text-[13px] leading-relaxed text-[#636366]">
           Add your personal details so orders, deliveries and support reach you faster.
         </p>
       </div>
 
       {/* Form card */}
-      <div className="relative -mt-6 min-w-0 flex-1 rounded-t-[44px] bg-white px-4 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] pt-6 shadow-[0_-6px_30px_rgba(224,24,45,0.08)]">
+      <div className="relative -mt-6 min-w-0 flex-1 rounded-t-[32px] bg-white px-4 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] pt-6 shadow-[0_-6px_28px_rgba(0,0,0,0.06)]">
         {/* Avatar picker */}
         <div className="flex flex-col items-center">
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             aria-label="Choose profile photo"
-            className="relative h-20 w-20 overflow-hidden rounded-full bg-[#fdeff1] ring-4 ring-white shadow-[0_4px_14px_rgba(224,24,45,0.15)] transition-transform active:scale-95"
+            className="relative h-20 w-20 overflow-hidden rounded-full bg-[#007AFF]/10 ring-4 ring-white shadow-[0_4px_14px_rgba(0,122,255,0.16)] transition-transform active:scale-95"
           >
             {avatarUrl ? (
               <img src={avatarUrl} alt="Your profile photo" className="h-full w-full object-cover" />
             ) : (
-              <span className="flex h-full w-full items-center justify-center text-xl font-black text-[#e0182d]">
+              <span className="flex h-full w-full items-center justify-center text-xl font-black text-[#007AFF]">
                 {(name.trim()[0] || 'R').toLocaleUpperCase()}
               </span>
             )}
@@ -131,7 +131,7 @@ export const SignupProfilePage: React.FC<SignupProfilePageProps> = ({ user, onCo
               </span>
             )}
           </button>
-          <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#fdeff1] px-3 py-1 text-[11px] font-bold text-[#e0182d]">
+          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF]/10 px-3 py-1 text-[11px] font-bold text-[#007AFF]">
             <Camera className="h-3.5 w-3.5" />
             {avatarUrl ? 'Change photo' : 'Add photo'}
           </span>
@@ -155,7 +155,7 @@ export const SignupProfilePage: React.FC<SignupProfilePageProps> = ({ user, onCo
         {/* Fields */}
         <div className="mt-6 space-y-4">
           <div>
-            <label htmlFor="signup-name" className="mb-1.5 block text-xs font-bold text-[#0f1a3a]/80">
+            <label htmlFor="signup-name" className="mb-1.5 block text-xs font-semibold text-[#636366]">
               Full name
             </label>
             <input
@@ -165,14 +165,14 @@ export const SignupProfilePage: React.FC<SignupProfilePageProps> = ({ user, onCo
               onChange={(event) => setName(event.target.value)}
               autoComplete="name"
               placeholder="Enter your full name"
-              className="min-h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm font-medium text-[#0f1a3a] outline-none transition-all placeholder:text-slate-400 focus:border-[#e0182d] focus:bg-white focus:ring-4 focus:ring-[#e0182d]/10"
+              className="min-h-12 w-full rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7]/75 px-4 py-3 text-base sm:text-sm font-medium text-[#1C1C1E] outline-none transition-all placeholder:text-[#8E8E93] focus:border-[#007AFF] focus:bg-white focus:ring-4 focus:ring-[#007AFF]/12"
             />
-            {errors.full_name && <p className="mt-1 text-[11px] font-semibold text-[#e0182d]">{errors.full_name}</p>}
+            {errors.full_name && <p className="mt-1 text-[11px] font-semibold text-[#FF3B30]">{errors.full_name}</p>}
           </div>
 
           <div>
-            <label htmlFor="signup-phone" className="mb-1.5 block text-xs font-bold text-[#0f1a3a]/80">
-              Mobile number <span className="font-medium text-slate-400">(optional)</span>
+            <label htmlFor="signup-phone" className="mb-1.5 block text-xs font-semibold text-[#636366]">
+              Mobile number <span className="font-medium text-[#8E8E93]">(optional)</span>
             </label>
             <input
               id="signup-phone"
@@ -182,13 +182,13 @@ export const SignupProfilePage: React.FC<SignupProfilePageProps> = ({ user, onCo
               autoComplete="tel"
               inputMode="tel"
               placeholder="e.g. +91 98765 43210"
-              className="min-h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm font-medium text-[#0f1a3a] outline-none transition-all placeholder:text-slate-400 focus:border-[#e0182d] focus:bg-white focus:ring-4 focus:ring-[#e0182d]/10"
+              className="min-h-12 w-full rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7]/75 px-4 py-3 text-base sm:text-sm font-medium text-[#1C1C1E] outline-none transition-all placeholder:text-[#8E8E93] focus:border-[#007AFF] focus:bg-white focus:ring-4 focus:ring-[#007AFF]/12"
             />
-            {errors.phone && <p className="mt-1 text-[11px] font-semibold text-[#e0182d]">{errors.phone}</p>}
+            {errors.phone && <p className="mt-1 text-[11px] font-semibold text-[#FF3B30]">{errors.phone}</p>}
           </div>
 
           <div>
-            <label htmlFor="signup-vehicle" className="mb-1.5 block text-xs font-bold text-[#0f1a3a]/80">
+            <label htmlFor="signup-vehicle" className="mb-1.5 block text-xs font-semibold text-[#636366]">
               Your vehicle model
             </label>
             <input
@@ -197,14 +197,14 @@ export const SignupProfilePage: React.FC<SignupProfilePageProps> = ({ user, onCo
               value={vehicle}
               onChange={(event) => setVehicle(event.target.value)}
               placeholder="e.g. Hero Splendor Plus"
-              className="min-h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm font-medium text-[#0f1a3a] outline-none transition-all placeholder:text-slate-400 focus:border-[#e0182d] focus:bg-white focus:ring-4 focus:ring-[#e0182d]/10"
+              className="min-h-12 w-full rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7]/75 px-4 py-3 text-base sm:text-sm font-medium text-[#1C1C1E] outline-none transition-all placeholder:text-[#8E8E93] focus:border-[#007AFF] focus:bg-white focus:ring-4 focus:ring-[#007AFF]/12"
             />
-            {errors.vehicle_model && <p className="mt-1 text-[11px] font-semibold text-[#e0182d]">{errors.vehicle_model}</p>}
+            {errors.vehicle_model && <p className="mt-1 text-[11px] font-semibold text-[#FF3B30]">{errors.vehicle_model}</p>}
           </div>
         </div>
 
         {formError && (
-          <p className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-[12px] font-semibold text-[#e0182d]">{formError}</p>
+          <p className="mt-4 rounded-xl bg-[#FF3B30]/[0.08] px-3 py-2 text-[12px] font-semibold text-[#FF3B30]">{formError}</p>
         )}
 
         {/* Actions */}
@@ -212,7 +212,7 @@ export const SignupProfilePage: React.FC<SignupProfilePageProps> = ({ user, onCo
           type="button"
           onClick={() => void handleSave()}
           disabled={saving || uploading}
-          className="banner-cta-shine group/cta mt-6 flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#D9232D] via-[#e0182d] to-[#B91822] py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(224,24,45,0.3)] transition-all hover:brightness-105 hover:shadow-[0_10px_24px_rgba(224,24,45,0.4)] active:scale-[0.98] disabled:opacity-60"
+          className="banner-cta-shine group/cta mt-6 flex min-h-12 w-full items-center justify-center rounded-2xl bg-[#007AFF] py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,122,255,0.28)] transition-all hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-60"
         >
           {saving ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Save & continue'}
         </button>
@@ -220,7 +220,7 @@ export const SignupProfilePage: React.FC<SignupProfilePageProps> = ({ user, onCo
           type="button"
           onClick={onSkip}
           disabled={saving || uploading}
-          className="mt-2 min-h-11 w-full py-2.5 text-center text-[13px] font-bold text-[#0f1a3a]/60 transition-colors disabled:opacity-60"
+          className="mt-2 min-h-11 w-full py-2.5 text-center text-[13px] font-semibold text-[#636366] transition-colors disabled:opacity-60"
         >
           Skip for now
         </button>

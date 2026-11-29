@@ -23,7 +23,6 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { SupportConversation } from './SupportConversation';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { AdminSupportReplyPreview } from './AdminSupportReplyPreview';
 import {
   loadAdminActivityEvents,
@@ -65,23 +64,50 @@ const eventCategory = (event: AdminActivityEvent): FeedCategory => {
 
 const categoryPresentation: Record<
   FeedCategory,
-  { label: string; color: string; icon: typeof ShoppingBag }
+  { label: string; iconBg: string; badgeTone: string; icon: typeof ShoppingBag }
 > = {
-  orders: { label: 'Order', color: 'bg-blue-50 text-blue-700 ring-blue-100', icon: ShoppingBag },
+  orders: {
+    label: 'Order',
+    iconBg: 'bg-[#007AFF]',
+    badgeTone: 'bg-[#007AFF]/12 text-[#007AFF]',
+    icon: ShoppingBag,
+  },
   support: {
     label: 'Support',
-    color: 'bg-amber-50 text-amber-800 ring-amber-100',
+    iconBg: 'bg-[#5856D6]',
+    badgeTone: 'bg-[#5856D6]/12 text-[#5856D6]',
     icon: MessageSquareText,
   },
-  reviews: { label: 'Review', color: 'bg-violet-50 text-violet-700 ring-violet-100', icon: Star },
+  reviews: {
+    label: 'Review',
+    iconBg: 'bg-[#FF9500]',
+    badgeTone: 'bg-[#FF9500]/14 text-[#B25E00]',
+    icon: Star,
+  },
   customers: {
     label: 'Customer',
-    color: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
+    iconBg: 'bg-[#34C759]',
+    badgeTone: 'bg-[#34C759]/12 text-[#1E7E34]',
     icon: UserRoundPlus,
   },
-  products: { label: 'Product', color: 'bg-indigo-50 text-indigo-700 ring-indigo-100', icon: Package },
-  coupons: { label: 'Coupon', color: 'bg-fuchsia-50 text-fuchsia-700 ring-fuchsia-100', icon: Tag },
-  campaigns: { label: 'Campaign', color: 'bg-cyan-50 text-cyan-700 ring-cyan-100', icon: Megaphone },
+  products: {
+    label: 'Product',
+    iconBg: 'bg-[#30B0C7]',
+    badgeTone: 'bg-[#30B0C7]/14 text-[#0C6E81]',
+    icon: Package,
+  },
+  coupons: {
+    label: 'Coupon',
+    iconBg: 'bg-[#AF52DE]',
+    badgeTone: 'bg-[#AF52DE]/12 text-[#8944AB]',
+    icon: Tag,
+  },
+  campaigns: {
+    label: 'Campaign',
+    iconBg: 'bg-[#FF3B30]',
+    badgeTone: 'bg-[#FF3B30]/12 text-[#D70015]',
+    icon: Megaphone,
+  },
 };
 
 const formatDate = (value: string) => {
@@ -420,20 +446,25 @@ export const AdminActivityView: React.FC<{
   return (
     <main className="mx-auto w-full max-w-[1040px] overflow-x-hidden pb-8">
       <header className="mb-4 flex flex-col gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:flex-row sm:items-center sm:justify-between sm:p-4">
-        <div className="min-w-0">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#007AFF]">
-            <Activity className="h-3.5 w-3.5" /> {supportOnly ? 'Admin support' : mode === 'log' ? 'Admin activity' : 'Admin notifications'}
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="ios-icon-tile mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white">
+            <Activity className="h-[18px] w-[18px] stroke-[2]" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#6E6E73]">
+              {supportOnly ? 'Admin support' : mode === 'log' ? 'Admin activity' : 'Admin notifications'}
+            </p>
+            <h2 className="mt-0.5 text-[22px] font-bold tracking-[-0.025em] text-[#1C1C1E] md:text-[26px]">
+              {supportOnly ? 'Support conversations' : mode === 'log' ? 'Activity log' : 'All notifications'}
+            </h2>
+            <p className="mt-0.5 max-w-2xl text-[13px] leading-relaxed text-[#6E6E73]">
+              {supportOnly
+                ? 'Open a customer conversation, reply, attach images and update its status.'
+                : mode === 'log'
+                  ? 'Every change made from the admin panel — orders, products, coupons, campaigns and customer updates.'
+                  : 'New orders, support requests, reviews and account activity from your customers.'}
+            </p>
           </div>
-          <h2 className="mt-1 text-[22px] font-bold tracking-[-0.025em] text-[#1C1C1E] md:text-[26px]">
-            {supportOnly ? 'Support conversations' : mode === 'log' ? 'Activity log' : 'All notifications'}
-          </h2>
-          <p className="mt-0.5 max-w-2xl text-[13px] leading-relaxed text-[#636366]">
-            {supportOnly
-              ? 'Open a customer conversation, reply, attach images and update its status.'
-              : mode === 'log'
-                ? 'Every change made from the admin panel — orders, products, coupons, campaigns and customer updates.'
-                : 'New orders, support requests, reviews and account activity from your customers.'}
-          </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-[#007AFF]/10 px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#007AFF]">
@@ -445,7 +476,7 @@ export const AdminActivityView: React.FC<{
             className="inline-flex min-h-9 items-center gap-1.5 rounded-[12px] bg-[#F2F2F7] px-3 py-1.5 text-xs font-semibold text-[#1C1C1E] transition hover:bg-[#E5E5EA]"
             aria-label="Refresh activity"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
+            <RefreshCw className={`h-3.5 w-3.5 text-[#007AFF] ${loading ? 'animate-spin' : ''}`} /> Refresh
           </button>
           <button
             type="button"
@@ -453,7 +484,7 @@ export const AdminActivityView: React.FC<{
             disabled={busy || unreadCount === 0}
             className="inline-flex min-h-9 items-center gap-1.5 rounded-[12px] bg-[#007AFF] px-3 py-1.5 text-xs font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <CheckCheck className="h-3.5 w-3.5" /> Mark all read
+            <CheckCheck className="h-4 w-4" /> Mark all read
           </button>
         </div>
       </header>
@@ -528,10 +559,10 @@ export const AdminActivityView: React.FC<{
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700"
+          className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-[#FF3B30]/10 px-4 py-3 text-xs font-semibold text-[#D70015] ring-1 ring-[#FF3B30]/20"
         >
           {error}
-          <button type="button" onClick={() => void refresh()} className="shrink-0 underline">
+          <button type="button" onClick={() => void refresh()} className="shrink-0 text-[#007AFF] underline">
             Retry
           </button>
         </div>
@@ -545,14 +576,14 @@ export const AdminActivityView: React.FC<{
           {[0, 1, 2].map((row) => (
             <div
               key={row}
-              className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+              className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
             >
-              <div className="flex gap-4">
-                <div className="skeleton-shimmer h-11 w-11 shrink-0 rounded-2xl bg-[#E5E5EA]" />
+              <div className="flex gap-3.5">
+                <div className="h-9 w-9 shrink-0 rounded-[9px] bg-black/[0.08] animate-shimmer" />
                 <div className="flex-1 space-y-2.5">
-                  <div className="skeleton-shimmer h-3.5 w-28 rounded-full bg-[#E5E5EA]" />
-                  <div className="skeleton-shimmer h-4 w-56 rounded-full bg-[#E5E5EA]" />
-                  <div className="skeleton-shimmer h-3 w-full max-w-md rounded-full bg-[#F2F2F7]" />
+                  <div className="h-3.5 w-28 rounded-full bg-black/[0.08] animate-shimmer" />
+                  <div className="h-4 w-56 rounded-full bg-black/[0.08] animate-shimmer" />
+                  <div className="h-3 w-full max-w-md rounded-full bg-black/[0.05] animate-shimmer" />
                 </div>
               </div>
             </div>
@@ -578,13 +609,13 @@ export const AdminActivityView: React.FC<{
             return (
               <article
                 key={event.id}
-                className={`rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition sm:p-3.5 ${event.read_at ? 'ring-1 ring-black/[0.05]' : 'ring-1 ring-[#007AFF]/35'}`}
+                className={`rounded-2xl bg-white p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition sm:p-4 ${event.read_at ? 'ring-1 ring-black/[0.05]' : 'ring-1 ring-[#007AFF]/40'}`}
               >
-                <div className="flex gap-2.5 sm:gap-3">
+                <div className="flex gap-3">
                   <div
-                    className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${category.color.split(' ')[0]} ${category.color.split(' ')[1]}`}
+                    className={`ios-icon-tile relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white ${category.iconBg}`}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className="h-[18px] w-[18px] stroke-[2]" />
                     {!event.read_at && (
                       <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#007AFF]" />
                     )}
@@ -592,7 +623,7 @@ export const AdminActivityView: React.FC<{
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ring-1 ring-inset ${category.color}`}
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${category.badgeTone}`}
                       >
                         {category.label}
                       </span>
@@ -601,19 +632,19 @@ export const AdminActivityView: React.FC<{
                           New
                         </span>
                       )}
-                      <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-medium text-[#8E8E93]">
+                      <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-medium text-[#8E8E93]">
                         <Clock3 className="h-3 w-3" />
                         {formatDate(event.created_at)}
                       </span>
                     </div>
-                    <h3 className="mt-1.5 text-xs font-black text-slate-900 sm:text-sm">
+                    <h3 className="mt-1.5 text-[14px] font-semibold text-[#1C1C1E]">
                       {event.title}
                     </h3>
-                    <p className="mt-0.5 text-xs leading-5 text-slate-600">
+                    <p className="mt-0.5 text-[12.5px] leading-5 text-[#636366]">
                       {eventDescription(event)}
                     </p>
-                    <p className="mt-1 text-[11px] text-slate-500">
-                      <span className="font-bold text-slate-700">{event.actor_name}</span>
+                    <p className="mt-1 text-[11.5px] text-[#6E6E73]">
+                      <span className="font-semibold text-[#1C1C1E]">{event.actor_name}</span>
                       {event.actor_email && <span> · {event.actor_email}</span>}
                       {event.customer_name && event.actor_user_id !== event.subject_user_id && (
                         <span> · for {event.customer_name}</span>
@@ -622,24 +653,24 @@ export const AdminActivityView: React.FC<{
                     {isSupport && event.event_type === 'support_request_message_received' && <AdminSupportReplyPreview details={event.details} />}
 
                     {isOrder && (
-                      <div className="mt-2.5 rounded-xl bg-slate-50 p-2.5">
+                      <div className="mt-2.5 rounded-xl bg-[#F2F2F7] p-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-black text-slate-800">
-                            <Package className="h-3.5 w-3.5 text-slate-500" /> Order #
+                          <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1C1C1E]">
+                            <Package className="h-3.5 w-3.5 text-[#007AFF]" /> Order #
                             {textValue(event.details.order_number, '—')}
                           </span>
-                          <span className="text-xs font-black text-slate-900">
+                          <span className="text-[13px] font-bold text-[#1C1C1E] tabular-nums">
                             {formatMoney(event.details.total)}
                           </span>
                         </div>
-                        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
+                        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-[#6E6E73]">
                           <span>
                             Order:{' '}
-                            <b className="text-slate-700">{statusLabel(event.details.status)}</b>
+                            <b className="font-semibold text-[#1C1C1E]">{statusLabel(event.details.status)}</b>
                           </span>
                           <span>
                             Payment:{' '}
-                            <b className="text-slate-700">
+                            <b className="font-semibold text-[#1C1C1E]">
                               {statusLabel(event.details.payment_status)}
                             </b>
                           </span>
@@ -650,7 +681,7 @@ export const AdminActivityView: React.FC<{
                           )}
                         </div>
                         {items.length > 0 && (
-                          <p className="mt-2 border-t border-slate-200 pt-2 text-[11px] leading-5 text-slate-600">
+                          <p className="mt-2 border-t border-[#E5E5EA] pt-2 text-[11.5px] leading-5 text-[#636366]">
                             {items
                               .map(
                                 (item) =>
@@ -660,7 +691,7 @@ export const AdminActivityView: React.FC<{
                           </p>
                         )}
                         {textValue(event.details.coupon_code) && (
-                          <p className="mt-1 text-[10px] font-semibold text-emerald-700">
+                          <p className="mt-1 text-[11px] font-semibold text-[#1E7E34]">
                             Coupon {textValue(event.details.coupon_code)} · saved{' '}
                             {formatMoney(event.details.discount)}
                           </p>
@@ -669,21 +700,21 @@ export const AdminActivityView: React.FC<{
                     )}
 
                     {isReview && (
-                      <div className="mt-2.5 rounded-xl bg-violet-50/70 p-2.5">
-                        <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-violet-900">
+                      <div className="mt-2.5 rounded-xl bg-[#F2F2F7] p-3">
+                        <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-semibold text-[#1C1C1E]">
                           <span>{textValue(event.details.product_name, 'Product review')}</span>
-                          <span className="inline-flex items-center gap-1 text-amber-600">
+                          <span className="inline-flex items-center gap-1 text-[#FF9500]">
                             <Star className="h-3.5 w-3.5 fill-current" />
                             {textValue(event.details.rating)}
                           </span>
                           <span
-                            className={`rounded-full px-2 py-0.5 text-[10px] ${event.details.is_published ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}`}
+                            className={`rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${event.details.is_published ? 'bg-[#34C759]/12 text-[#1E7E34]' : 'bg-[#FF9500]/14 text-[#B25E00]'}`}
                           >
                             {event.details.is_published ? 'Published' : 'Pending'}
                           </span>
                         </div>
                         {reviewText && (
-                          <blockquote className="mt-1.5 border-l-2 border-violet-200 pl-2.5 text-xs italic leading-5 text-slate-600">
+                          <blockquote className="mt-1.5 border-l-2 border-[#007AFF]/40 pl-2.5 text-[12px] italic leading-5 text-[#636366]">
                             “{reviewText}”
                           </blockquote>
                         )}
@@ -691,21 +722,21 @@ export const AdminActivityView: React.FC<{
                     )}
 
                     {isSupport && (
-                      <div className="mt-2.5 rounded-xl bg-amber-50/70 p-2.5">
-                        <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-800">
-                          <CircleHelp className="h-3.5 w-3.5 text-amber-700" />
+                      <div className="mt-2.5 rounded-xl bg-[#F2F2F7] p-3">
+                        <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-semibold text-[#1C1C1E]">
+                          <CircleHelp className="h-3.5 w-3.5 text-[#5856D6]" />
                           {supportSubject || 'Support request'}
-                          <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                          <span className="ml-auto rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-semibold text-[#5856D6] ring-1 ring-black/[0.05]">
                             {statusLabel(event.details.status)}
                           </span>
                         </div>
-                        <p className="mt-1.5 line-clamp-2 whitespace-pre-wrap text-xs leading-5 text-slate-600">
+                        <p className="mt-1.5 line-clamp-2 whitespace-pre-wrap text-[12px] leading-5 text-[#636366]">
                           {textValue(
                             event.event_type === 'support_request_message_received' ? event.body : event.details.message,
                             event.body,
                           )}
                         </p>
-                        <p className="mt-1.5 break-all text-[10px] text-slate-500">
+                        <p className="mt-1.5 break-all text-[11px] text-[#6E6E73]">
                           {event.customer_email}
                           {event.customer_phone ? ` · ${event.customer_phone}` : ''}
                         </p>
@@ -713,15 +744,15 @@ export const AdminActivityView: React.FC<{
                     )}
 
                     {isCustomer && (
-                      <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800">
-                        <UserRoundPlus className="h-3.5 w-3.5" />
+                      <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-[12px] font-semibold text-[#1C1C1E]">
+                        <UserRoundPlus className="h-3.5 w-3.5 text-[#34C759]" />
                         {event.customer_email || 'New customer account'}
                         {event.customer_phone ? ` · ${event.customer_phone}` : ''}
                       </p>
                     )}
 
                     {isProduct && (
-                      <p className="mt-2.5 rounded-xl bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-900">
+                      <p className="mt-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2 text-[12px] font-semibold text-[#1C1C1E]">
                         {textValue(event.details.name, 'Product')}
                         {event.details.price !== undefined && ` · ${formatMoney(event.details.price)}`}
                         {textValue(event.details.category) && ` · ${textValue(event.details.category)}`}
@@ -730,7 +761,7 @@ export const AdminActivityView: React.FC<{
                     )}
 
                     {isCoupon && (
-                      <p className="mt-2.5 rounded-xl bg-fuchsia-50 px-2.5 py-1.5 text-xs font-semibold text-fuchsia-900">
+                      <p className="mt-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2 text-[12px] font-semibold text-[#1C1C1E]">
                         {textValue(event.details.code, 'Coupon')}
                         {event.details.discount_value !== undefined && ` · ${textValue(event.details.discount_value)} ${textValue(event.details.discount_type)}`}
                         {event.details.is_enabled !== undefined && ` · ${event.details.is_enabled ? 'Enabled' : 'Disabled'}`}
@@ -739,7 +770,7 @@ export const AdminActivityView: React.FC<{
                     )}
 
                     {isCampaign && (
-                      <p className="mt-2.5 rounded-xl bg-cyan-50 px-2.5 py-1.5 text-xs font-semibold text-cyan-900">
+                      <p className="mt-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2 text-[12px] font-semibold text-[#1C1C1E]">
                         {textValue(event.details.campaign_title, event.title)} · {textValue(event.details.recipient_count, '0')} recipients
                       </p>
                     )}
@@ -748,7 +779,7 @@ export const AdminActivityView: React.FC<{
                       <button
                         type="button"
                         onClick={() => void handleView(event)}
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-[12px] bg-[#007AFF] px-3 py-1.5 text-xs font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6]"
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-[12px] bg-[#007AFF] px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6]"
                       >
                         {isOrder
                           ? 'View order'
@@ -769,9 +800,9 @@ export const AdminActivityView: React.FC<{
                         <button
                           type="button"
                           onClick={() => void markRead(event.id)}
-                          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-800 sm:text-[11px]"
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-[10px] bg-[#F2F2F7] px-3 py-1.5 text-xs font-semibold text-[#1C1C1E] hover:bg-[#E5E5EA]"
                         >
-                          <Check className="h-3.5 w-3.5" /> Mark read
+                          <Check className="h-3.5 w-3.5 text-[#007AFF]" /> Mark read
                         </button>
                       )}
                     </div>
@@ -780,15 +811,17 @@ export const AdminActivityView: React.FC<{
               </article>
             );
           })}
-          <p className="pt-2 text-center text-[11px] text-slate-400">
+          <p className="pt-2 text-center text-[11.5px] text-[#8E8E93]">
             Showing the latest {events.length} activity events.
           </p>
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center">
-          <BellRing className="mx-auto h-7 w-7 text-slate-300" />
-          <h3 className="mt-2.5 text-sm font-bold text-slate-800">No activity matches this view</h3>
-          <p className="mt-1 text-xs text-slate-500">
+        <div className="rounded-2xl bg-white px-5 py-10 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <span className="ios-icon-tile mx-auto inline-flex h-9 w-9 items-center justify-center rounded-[9px] bg-[#8E8E93] text-white">
+            <BellRing className="h-[18px] w-[18px] stroke-[2]" />
+          </span>
+          <h3 className="mt-3 text-[15px] font-semibold text-[#1C1C1E]">No activity matches this view</h3>
+          <p className="mt-1 text-[12.5px] text-[#6E6E73]">
             Try another filter or check back when a customer places an order or sends a request.
           </p>
         </div>
@@ -797,20 +830,20 @@ export const AdminActivityView: React.FC<{
       {!loading && events.length > 0 && (
         <div className="mt-4 flex flex-col items-center gap-2">
           {hasMore ? (
-            <button type="button" onClick={() => void loadOlder()} disabled={loadingOlder} className="inline-flex min-h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 disabled:opacity-50">
+            <button type="button" onClick={() => void loadOlder()} disabled={loadingOlder} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#007AFF] ring-1 ring-black/[0.08] shadow-xs hover:bg-[#F2F2F7] disabled:opacity-50">
               {loadingOlder && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />}
               {loadingOlder ? 'Loading older activity…' : 'Load older activity'}
             </button>
           ) : (
-            <p className="text-[11px] text-slate-400">All available activity loaded · {events.length} events</p>
+            <p className="text-[11.5px] text-[#8E8E93]">All available activity loaded · {events.length} events</p>
           )}
-          {query.trim() && <p className="text-[10px] text-slate-400">Search covers the activity currently loaded. Load older activity to search further back.</p>}
+          {query.trim() && <p className="text-[11px] text-[#8E8E93]">Search covers the activity currently loaded. Load older activity to search further back.</p>}
         </div>
       )}
 
       {selectedSupport && (
         <div
-          className="fixed inset-0 z-[90] flex items-end justify-center overflow-hidden bg-slate-950/45 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+          className="fixed inset-0 z-[90] flex items-end justify-center overflow-hidden bg-black/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
           role="presentation"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setSelectedSupport(null);
@@ -820,15 +853,15 @@ export const AdminActivityView: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-labelledby="support-detail-title"
-            className="ios-glass-sheet flex max-h-[92dvh] w-full max-w-full flex-col overflow-hidden rounded-t-[28px] sm:max-w-3xl sm:rounded-[28px] text-[#1C1C1E]"
+            className="flex max-h-[92dvh] w-full max-w-full flex-col overflow-hidden rounded-t-[24px] bg-[#F2F2F7] text-[#1C1C1E] ring-1 ring-black/[0.08] shadow-2xl sm:max-w-3xl sm:rounded-[24px]"
           >
-            <header className="ios-glass-bar relative isolate shrink-0 overflow-hidden px-4 py-3 text-[#1C1C1E] sm:px-5">
+            <header className="ios-glass-bar relative isolate shrink-0 border-b border-black/[0.08] px-4 py-3 text-[#1C1C1E] sm:px-5">
               <div className="relative z-10 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#007AFF]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#007AFF]">
                     Customer support · {formatDate(selectedSupport.created_at)}
                   </p>
-                  <h2 id="support-detail-title" className="mt-0.5 break-words text-base font-extrabold text-[#1C1C1E] sm:text-lg">
+                  <h2 id="support-detail-title" className="mt-0.5 break-words text-[17px] font-bold text-[#1C1C1E]">
                     {textValue(selectedSupport.details.subject, 'Support request')}
                   </h2>
                 </div>
@@ -836,45 +869,44 @@ export const AdminActivityView: React.FC<{
                   type="button"
                   onClick={() => setSelectedSupport(null)}
                   aria-label="Close support request"
-                  className="ios-glass-pill grid h-9 w-9 shrink-0 place-items-center rounded-full text-[#1C1C1E] hover:bg-white/95 active:scale-95"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-black/[0.06] text-[#1C1C1E] hover:bg-black/[0.1] active:scale-95"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </header>
-            <div className="relative -mt-px min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
-              <VignettePageCurtain className="h-[150px]" />
+            <div className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
               <div className="relative z-10 space-y-4">
-              <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2.5 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:grid-cols-2">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-wide text-[#8E8E93]">
                     Customer
                   </p>
-                  <p className="mt-0.5 break-words text-xs font-bold text-slate-900 sm:text-sm">
+                  <p className="mt-0.5 break-words text-[13px] font-semibold text-[#1C1C1E]">
                     {selectedSupport.customer_name}
                   </p>
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-wide text-[#8E8E93]">
                     Category
                   </p>
-                  <p className="mt-0.5 break-words text-xs font-bold text-slate-900 sm:text-sm">
+                  <p className="mt-0.5 break-words text-[13px] font-semibold text-[#1C1C1E]">
                     {textValue(selectedSupport.details.category)}
                   </p>
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-wide text-[#8E8E93]">
                     Email
                   </p>
-                  <p className="mt-0.5 break-all text-xs text-slate-700 sm:text-sm">
+                  <p className="mt-0.5 break-all text-[12.5px] text-[#636366]">
                     {selectedSupport.customer_email || '—'}
                   </p>
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-wide text-[#8E8E93]">
                     Phone
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-700 sm:text-sm">
+                  <p className="mt-0.5 text-[12.5px] text-[#636366]">
                     {selectedSupport.customer_phone || '—'}
                   </p>
                 </div>
@@ -889,7 +921,7 @@ export const AdminActivityView: React.FC<{
                 />
               </div>
               <label className="block max-w-xs space-y-1.5">
-                <span className="text-xs font-bold text-slate-700">Request status</span>
+                <span className="text-xs font-semibold text-[#1C1C1E]">Request status</span>
                 <span className="relative block">
                   <select
                     disabled={busy}
@@ -897,16 +929,16 @@ export const AdminActivityView: React.FC<{
                     onChange={(event) =>
                       void handleSupportStatusChange(event.target.value as SupportRequestStatus)
                     }
-                    className="min-h-9 w-full appearance-none rounded-[12px] bg-[#F2F2F7] px-3 py-2 pr-9 text-base font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 disabled:opacity-50 sm:text-xs"
+                    className="min-h-9 w-full appearance-none rounded-[12px] bg-white px-3 py-2 pr-9 text-base font-semibold text-[#1C1C1E] ring-1 ring-black/[0.06] outline-none focus:ring-2 focus:ring-[#007AFF]/35 disabled:opacity-50 sm:text-xs"
                   >
                     <option value="open">Open</option>
                     <option value="in_progress">In progress</option>
                     <option value="resolved">Resolved</option>
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 text-slate-400" />
+                  <ChevronDown className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 text-[#8E8E93]" />
                 </span>
               </label>
-              <p className="text-[11px] leading-5 text-slate-400">
+              <p className="text-[11.5px] leading-5 text-[#8E8E93]">
                 Replies appear in the customer’s private support thread and inbox. Status changes also send an in-app update and are recorded in this activity feed.
               </p>
               </div>

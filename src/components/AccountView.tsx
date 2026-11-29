@@ -33,7 +33,6 @@ import {
 import { CustomerOrderRecord, Product, UserProfile } from '../types';
 import { getMyOrderBySlug, listMyOrders } from '../lib/supabaseOrders';
 import { listMyProductReviews, type ProductReviewRecord } from '../lib/supabaseReviews';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { ReviewComposer } from './ReviewComposer';
 import { AvatarCropModal } from './AvatarCropModal';
 import { CustomerOrdersModal, type BuyAgainResult } from './CustomerOrdersModal';
@@ -869,17 +868,16 @@ export const AccountView: React.FC<AccountViewProps> = ({
         </div>
       </header>
 
-      <div className="relative -mt-px flex-1">
-        <VignettePageCurtain className="h-[180px] sm:h-[210px]" />
+      <div className="relative flex-1 bg-[#F2F2F7]">
         <main className="relative z-10 mx-auto w-full max-w-3xl px-4 sm:px-5 pt-4 space-y-5">
-        {/* BEGIN: ProfileHeroCard (Apple ID Style Inset Glass Card) */}
+        {/* BEGIN: ProfileHeroCard (Apple ID Style Inset Card) */}
         <section
-          className="classic-glass group relative overflow-hidden rounded-[22px] transition-all duration-200"
+          className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] group relative overflow-hidden rounded-[22px] transition-all duration-200"
           data-purpose="profile-hero-card"
         >
           <div className="relative p-4 space-y-3.5">
             {/* Top Row: Avatar + Name + Primary Action */}
-            <div className="flex items-center gap-3.5">
+            <div className={`flex items-center gap-3.5 ${isGuest ? 'flex-wrap sm:flex-nowrap' : ''}`}>
               {/* Interactive Avatar with Crisp iOS Ring & Camera Badge */}
               <button
                 type="button"
@@ -967,12 +965,12 @@ export const AccountView: React.FC<AccountViewProps> = ({
               </div>
 
               {/* Primary Top-Right Action Button */}
-              <div className="shrink-0">
+              <div className={isGuest ? 'w-full sm:w-auto sm:shrink-0' : 'shrink-0'}>
                 {isGuest ? (
                   <button
                     type="button"
                     onClick={onOpenLogin}
-                    className="banner-cta-shine group/cta inline-flex min-h-10 items-center gap-1 rounded-full bg-[#007AFF] hover:bg-[#0066D6] active:scale-95 px-4 py-1.5 text-[13.5px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all"
+                    className="banner-cta-shine group/cta inline-flex min-h-10 w-full items-center justify-center gap-1 rounded-full bg-[#007AFF] hover:bg-[#0066D6] active:scale-95 px-4 py-1.5 text-[13.5px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all sm:w-auto"
                   >
                     <span>{t('account.login')}</span>
                     <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" aria-hidden="true" />
@@ -1033,7 +1031,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
                     />
                   ) : (
                     <span className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#30B0C7] text-white">
-                      <Bike className="h-5 w-5" aria-hidden="true" />
+                      <Bike className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                     </span>
                   )}
                 </div>
@@ -1078,7 +1076,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
           </div>
 
           {/* Interactive 3-Column Live Metrics Footer */}
-          <div className="grid grid-cols-3 divide-x divide-black/[0.06] border-t border-black/[0.06] bg-white/45">
+          <div className="grid grid-cols-3 divide-x divide-[#E5E5EA] border-t border-[#E5E5EA] bg-[#FAFAFC]">
             <button
               type="button"
               onClick={() => handleProtectedAction('orders')}
@@ -1140,7 +1138,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             <h2 className="text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">{t('account.yourAccount')}</h2>
             <p className="text-[11.5px] font-normal text-[#8E8E93]">{t('account.manageExperience')}</p>
           </div>
-          <div className="classic-glass overflow-hidden rounded-2xl divide-y divide-black/[0.06]" data-purpose="quick-navigation-grid">
+          <div className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden rounded-2xl divide-y divide-[#E5E5EA]" data-purpose="quick-navigation-grid">
             {/* 1. My Orders */}
             <button
               type="button"
@@ -1149,7 +1147,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF9500] text-white shrink-0">
-                  <Package className="w-4 h-4" />
+                  <Package className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-medium text-[#1C1C1E] leading-tight truncate">{t('account.myOrders')}</h3>
@@ -1176,7 +1174,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF2D55] text-white shrink-0">
-                  <Heart className="w-4 h-4" />
+                  <Heart className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-medium text-[#1C1C1E] leading-tight truncate">{t('account.wishlist')}</h3>
@@ -1197,7 +1195,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#AF52DE] text-white shrink-0">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path
                       clipRule="evenodd"
                       d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a1.5 1.5 0 0 0 0 3V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a1.5 1.5 0 0 0 0-3V6zm5.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-5.2 2.7a.75.75 0 0 1 0-1.06l5-5a.75.75 0 1 1 1.06 1.06l-5 5a.75.75 0 0 1-1.06 0z"
@@ -1221,7 +1219,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="ios-icon-tile relative h-8 w-8 rounded-[8px] bg-[#8E8E93] text-white shrink-0">
-                  <SlidersHorizontal className="w-4 h-4" />
+                  <SlidersHorizontal className="h-[18px] w-[18px]" strokeWidth={2} />
                   {hasAppUpdate && (
                     <span
                       data-testid="account-settings-update-dot"
@@ -1247,7 +1245,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
         <section className="space-y-2" data-purpose="activity-services">
           <h2 className="px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">{t('account.activityServices')}</h2>
 
-          <div className="classic-glass rounded-2xl divide-y divide-black/[0.06] overflow-hidden">
+          <div className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] rounded-2xl divide-y divide-[#E5E5EA] overflow-hidden">
             {/* My reviews */}
             <button
               type="button"
@@ -1256,7 +1254,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF9500] text-white shrink-0">
-                  <Star className="w-4 h-4" />
+                  <Star className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-medium text-[#1C1C1E] leading-tight truncate">{t('account.myReviews')}</h3>
@@ -1283,8 +1281,8 @@ export const AccountView: React.FC<AccountViewProps> = ({
               className="w-full min-h-[56px] px-4 py-3 flex items-center justify-between gap-3 hover:bg-[#F2F2F7]/60 active:bg-[#E5E5EA]/70 transition-colors text-left"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FFCC00] text-white shrink-0">
-                  <Star className="w-4 h-4 fill-current" />
+                <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF9500] text-white shrink-0">
+                  <Star className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-medium text-[#1C1C1E] leading-tight truncate">{t('account.ratingStore')}</h3>
@@ -1302,7 +1300,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#5856D6] text-white shrink-0">
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-medium text-[#1C1C1E] leading-tight truncate">{t('account.supportRequests')}</h3>
@@ -1320,7 +1318,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#30B0C7] text-white shrink-0">
-                  <Wrench className="w-4 h-4" />
+                  <Wrench className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-medium text-[#1C1C1E] leading-tight truncate">{t('account.customSeat')}</h3>
@@ -1338,7 +1336,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF] text-white shrink-0">
-                  <ShoppingBag className="w-4 h-4" />
+                  <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-medium text-[#1C1C1E] leading-tight truncate">{t('account.browseShop')}</h3>
@@ -1365,10 +1363,10 @@ export const AccountView: React.FC<AccountViewProps> = ({
             </button>
           </div>
 
-          <div className="classic-glass rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="ios-icon-tile h-10 w-10 rounded-[10px] bg-[#34C759] text-white shrink-0">
-                <MessageCircle className="h-5 w-5" />
+              <div className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#34C759] text-white shrink-0">
+                <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />
               </div>
               <div className="min-w-0">
                 <h3 className="text-[15px] font-semibold text-[#1C1C1E] leading-tight truncate">{t('account.contactSupportTitle')}</h3>
@@ -1401,13 +1399,13 @@ export const AccountView: React.FC<AccountViewProps> = ({
         {/* BEGIN: VisitOurStoreSection (iOS Workshop Location Card) */}
         <section className="space-y-2" data-purpose="store-locator-card">
           <h2 className="px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">Workshop location</h2>
-          <div className="classic-glass rounded-2xl p-4 relative overflow-hidden">
+          <div className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] rounded-2xl p-4 relative overflow-hidden">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center">
             {/* Left details column */}
             <div className="min-w-0 sm:col-span-7 space-y-2">
               <div className="flex items-center gap-3">
                 <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF3B30] text-white flex-shrink-0">
-                  <MapPin className="w-4 h-4" />
+                  <MapPin className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-semibold text-[#1C1C1E] leading-tight truncate">Visit our store</h3>
@@ -1419,14 +1417,18 @@ export const AccountView: React.FC<AccountViewProps> = ({
                 Local automotive accessories &amp; fitting service
               </p>
 
-              <div className="space-y-1.5 pt-0.5 text-[12.5px] text-[#636366] font-normal">
-                <div className="flex items-center gap-2">
-                  <Clock className="w-3.5 h-3.5 text-[#FF9500] flex-shrink-0" />
-                  <span className="truncate">{WORKSHOP_INFO.workingHours}</span>
+              <div className="divide-y divide-[#E5E5EA] rounded-xl bg-[#F2F2F7]/70 px-3 text-[12.5px] text-[#1C1C1E]">
+                <div className="flex items-center gap-2.5 py-2">
+                  <span className="ios-icon-tile h-7 w-7 rounded-[7px] bg-[#FF9500] text-white shrink-0">
+                    <Clock className="h-4 w-4" strokeWidth={2} />
+                  </span>
+                  <span className="truncate font-medium">{WORKSHOP_INFO.workingHours}</span>
                 </div>
-                <div className="flex items-start gap-2">
-                  <MapPin className="mt-0.5 w-3.5 h-3.5 text-[#FF3B30] flex-shrink-0" />
-                  <span className="line-clamp-2 break-words">{WORKSHOP_INFO.address}</span>
+                <div className="flex items-start gap-2.5 py-2">
+                  <span className="ios-icon-tile h-7 w-7 rounded-[7px] bg-[#FF3B30] text-white shrink-0">
+                    <MapPin className="h-4 w-4" strokeWidth={2} />
+                  </span>
+                  <span className="line-clamp-2 break-words text-[#636366]">{WORKSHOP_INFO.address}</span>
                 </div>
               </div>
 
@@ -1501,7 +1503,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
         <section className="space-y-2" data-purpose="more-options-section">
           <h2 className="px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">More options</h2>
 
-          <div className="classic-glass rounded-2xl divide-y divide-black/[0.06] overflow-hidden">
+          <div className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] rounded-2xl divide-y divide-[#E5E5EA] overflow-hidden">
             {isAdmin && onOpenAdminPanel && (
               <button
                 type="button"
@@ -1510,7 +1512,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#5856D6] text-white shrink-0">
-                    <ShieldCheck className="w-4 h-4" />
+                    <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} />
                   </div>
                   <div className="min-w-0">
                     <h3 className="text-[15px] font-medium text-[#1C1C1E] leading-tight truncate">Go to admin panel</h3>
@@ -1529,7 +1531,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#34C759] text-white shrink-0">
-                  <ShieldCheck className="w-4 h-4" />
+                  <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-medium text-[#1C1C1E] leading-tight truncate">Privacy Policy</h3>
@@ -1547,7 +1549,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF] text-white shrink-0">
-                  <FileText className="w-4 h-4" />
+                  <FileText className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-medium text-[#1C1C1E] leading-tight truncate">Terms &amp; Conditions</h3>
@@ -1566,7 +1568,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF3B30] text-white shrink-0">
-                    <LogOut className="w-4 h-4" />
+                    <LogOut className="h-[18px] w-[18px]" strokeWidth={2} />
                   </div>
                   <div className="min-w-0">
                     <h3 className="text-[15px] font-medium text-[#FF3B30] leading-tight truncate">{t('account.logout')}</h3>
@@ -1656,8 +1658,8 @@ export const AccountView: React.FC<AccountViewProps> = ({
               <div className="ios-glass-bar relative isolate px-4 py-3 text-[#1C1C1E]">
                 <div className="relative z-10 flex justify-between items-center gap-2">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="w-8.5 h-8.5 shrink-0 rounded-[10px] bg-[#34C759] flex items-center justify-center text-white shadow-2xs">
-                      <MapPin className="w-4 h-4" />
+                    <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#34C759] flex items-center justify-center text-white shrink-0">
+                      <MapPin className="h-[18px] w-[18px]" strokeWidth={2} />
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-[15px] font-bold text-[#1C1C1E] truncate">Pickup Store</h3>
@@ -1670,9 +1672,8 @@ export const AccountView: React.FC<AccountViewProps> = ({
                 </div>
               </div>
 
-              <div className="relative -mt-px overflow-y-auto overflow-x-hidden px-4 py-3 space-y-2.5 flex-1 no-scrollbar">
-                <VignettePageCurtain className="h-[120px]" />
-                <div className="classic-glass relative z-10 rounded-2xl p-4 space-y-2">
+              <div className="relative bg-[#F2F2F7] overflow-y-auto overflow-x-hidden px-4 py-3 space-y-2.5 flex-1 no-scrollbar">
+                <div className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] relative z-10 rounded-2xl p-4 space-y-2">
                   <div className="flex justify-between items-center gap-2">
                     <span className="text-[12px] font-semibold tracking-tight text-[#248A3D]">Pickup Location</span>
                     <span className="text-[11px] font-medium text-[#248A3D]">Free store pickup</span>
@@ -1750,8 +1751,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
               </div>
             </div>
 
-            <div className="relative -mt-px overflow-y-auto overflow-x-hidden flex-1 no-scrollbar text-[#1C1C1E]">
-              <VignettePageCurtain className="h-[180px] sm:h-[210px]" />
+            <div className="relative bg-[#F2F2F7] overflow-y-auto overflow-x-hidden flex-1 no-scrollbar text-[#1C1C1E]">
               <div
                 className={`relative z-10 mx-auto w-full max-w-[540px] px-3.5 sm:px-5 pt-3.5 space-y-3 ${
                   profileDirty || profileSaving ? 'pb-20' : 'pb-6'
@@ -1762,7 +1762,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
                 ) : (
                   <>
                 {/* Live Rider Profile Card */}
-                <div className="classic-glass rounded-2xl p-4 space-y-3.5">
+                <div className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] rounded-2xl p-4 space-y-3.5">
                   <div className="flex items-center gap-3.5">
                     <div className="relative shrink-0">
                       <button
@@ -1903,14 +1903,14 @@ export const AccountView: React.FC<AccountViewProps> = ({
                 </div>
 
                 {/* Personal Information Card */}
-                <div className="classic-glass rounded-2xl p-4 space-y-3.5">
-                  <div className="flex items-center justify-between border-b border-black/[0.06] pb-3">
+                <div className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] rounded-2xl p-4 space-y-3.5">
+                  <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
                     <div>
                       <h4 className="text-[15px] font-semibold text-[#1C1C1E]">Personal Details</h4>
                       <p className="text-[12px] text-[#6E6E73]">Used on invoices, order pickup &amp; support</p>
                     </div>
                     <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF] text-white shrink-0">
-                      <User className="h-4 w-4" aria-hidden="true" />
+                      <User className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                     </div>
                   </div>
 
@@ -1985,13 +1985,13 @@ export const AccountView: React.FC<AccountViewProps> = ({
 
                 {/* Vehicle Fitment Card */}
                 <section
-                  className="classic-glass space-y-3.5 rounded-2xl p-4"
+                  className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3.5 rounded-2xl p-4"
                   aria-label="Vehicle fitment"
                 >
-                  <div className="flex items-start justify-between gap-2.5 border-b border-black/[0.06] pb-3">
+                  <div className="flex items-start justify-between gap-2.5 border-b border-[#E5E5EA] pb-3">
                     <div className="flex items-center gap-3">
                       <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#30B0C7] text-white shrink-0">
-                        <Bike className="h-4 w-4" aria-hidden="true" />
+                        <Bike className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                       </div>
                       <div>
                         <p className="text-[15px] font-semibold text-[#1C1C1E]">

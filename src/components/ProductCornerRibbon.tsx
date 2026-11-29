@@ -25,15 +25,15 @@ export function getProductBadgeInfo(
 
   const gradientClass = (() => {
     if (product.badgeColor === 'green' || (!product.badge && product.isNew)) {
-      return 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-700 text-white';
+      return 'bg-gradient-to-r from-[#34C759] to-[#28A745] text-white';
     }
     if (product.badgeColor === 'blue') {
-      return 'bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 text-white';
+      return 'bg-gradient-to-r from-[#007AFF] to-[#005EC4] text-white';
     }
     if (product.badgeColor === 'orange') {
-      return 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-600 text-white';
+      return 'bg-gradient-to-r from-[#FF9500] to-[#E07B00] text-white';
     }
-    return 'bg-gradient-to-r from-[#B91822] via-[#D9232D] to-[#E11D48] text-white';
+    return 'bg-gradient-to-r from-[#FF3B30] to-[#D92D22] text-white';
   })();
 
   return { label, gradientClass };

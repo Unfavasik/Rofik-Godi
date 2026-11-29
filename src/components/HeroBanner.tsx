@@ -10,7 +10,6 @@ import {
   type StorefrontBanner,
 } from '../lib/supabaseBanners';
 import { isSupabaseConfigured } from '../lib/supabase';
-import { VIGNETTE_FADE_STAGE_CLASS } from './VignetteBarBackdrop';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 
 interface HeroBannerProps {
@@ -220,7 +219,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
 
   return (
     <section
-      className={`relative -mt-px mb-2 px-3.5 pt-3.5 pb-6 sm:px-5 sm:pt-4 sm:pb-7 ${VIGNETTE_FADE_STAGE_CLASS}`}
+      className="relative mb-2 px-3.5 pt-3.5 pb-4 sm:px-5 sm:pt-4 sm:pb-5"
       data-purpose="promotional-banner"
       aria-roledescription="carousel"
       aria-label="Featured promotions"
@@ -239,15 +238,16 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
         className="group relative focus:outline-none"
       >
         {/* Clean Apple iOS Hero Card */}
-        <div className="classic-glass relative overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-[0_6px_18px_rgba(0,0,0,0.07)]">
-          {/* Top Stage: Crisp Uncropped Image Showcase */}
+        <div className="relative overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-[0_6px_18px_rgba(0,0,0,0.07)]">
+          {/* Top Stage: Crisp Uncropped Image Showcase (collapsed when banner has copy only) */}
+          {(hasImage || !hasCopy) && (
           <div className="relative aspect-[16/8] max-h-[240px] w-full overflow-hidden bg-[#F2F2F7] sm:aspect-[16/5.5]">
             {/* Shimmer Skeleton Backdrop while the active banner image is downloading */}
             {isImageLoading && (
               <div
                 aria-hidden="true"
                 data-testid="hero-banner-image-shimmer"
-                className="skeleton-shimmer pointer-events-none absolute inset-0 z-10 bg-[#E5E5EA]"
+                className="skeleton-shimmer pointer-events-none absolute inset-0 z-10 bg-black/[0.08]"
               />
             )}
 
@@ -324,7 +324,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     goToPrev();
                   }}
                   aria-label="Previous banner slide"
-                  className="hidden sm:flex absolute left-3.5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full bg-slate-900/40 hover:bg-slate-900/65 text-white ring-1 ring-white/50 backdrop-blur-md opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all active:scale-95"
+                  className="hidden sm:flex absolute left-3.5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full bg-[#1C1C1E]/45 hover:bg-[#1C1C1E]/65 text-white ring-1 ring-white/40 backdrop-blur-md opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all active:scale-95"
                 >
                   <ChevronLeft className="h-4.5 w-4.5" />
                 </button>
@@ -335,7 +335,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     goToNext();
                   }}
                   aria-label="Next banner slide"
-                  className="hidden sm:flex absolute right-3.5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full bg-slate-900/40 hover:bg-slate-900/65 text-white ring-1 ring-white/50 backdrop-blur-md opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all active:scale-95"
+                  className="hidden sm:flex absolute right-3.5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full bg-[#1C1C1E]/45 hover:bg-[#1C1C1E]/65 text-white ring-1 ring-white/40 backdrop-blur-md opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all active:scale-95"
                 >
                   <ChevronRight className="h-4.5 w-4.5" />
                 </button>
@@ -352,12 +352,10 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     e.stopPropagation();
                     handleActivateSlideLink();
                   }}
-                  className="banner-cta-shine pointer-events-auto group/cta font-accent shrink-0 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] pl-4 pr-1.5 py-1.5 text-[11.5px] font-semibold tracking-[-0.01em] text-white shadow-[0_6px_16px_-4px_rgba(0,122,255,0.5)] transition-all active:scale-95 sm:pl-4.5 sm:text-[12.5px]"
+                  className="banner-cta-shine pointer-events-auto group/cta font-accent shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-4 py-1.5 text-[12px] font-semibold tracking-[-0.01em] text-white shadow-[0_6px_16px_-4px_rgba(0,122,255,0.5)] transition-all active:scale-95 sm:text-[12.5px]"
                 >
                   <span>{slide.buttonLabel || 'Shop now'}</span>
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-white/20 text-white transition-transform duration-200 group-hover/cta:translate-x-0.5">
-                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" aria-hidden="true" />
                 </motion.button>
               ) : (
                 <span />
@@ -368,7 +366,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                   role="tablist"
                   aria-label="Choose banner slide"
                   onClick={(e) => e.stopPropagation()}
-                  className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-slate-900/45 px-2.5 py-1.5 shadow-[0_4px_14px_rgba(15,23,42,0.2)] ring-1 ring-white/55 backdrop-blur-md"
+                  className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-[#1C1C1E]/45 px-2.5 py-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.2)] ring-1 ring-white/45 backdrop-blur-md"
                 >
                   {activeSlides.map((s, idx) => {
                     const isActive = currentIndex === idx;
@@ -399,7 +397,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                               duration: isPaused ? 0.2 : SLIDE_DURATION_MS / 1000,
                               ease: 'linear',
                             }}
-                            className="absolute inset-y-0 left-0 rounded-full bg-[#FF4D58]"
+                            className="absolute inset-y-0 left-0 rounded-full bg-[#007AFF]"
                           />
                         )}
                       </button>
@@ -409,13 +407,16 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
               )}
             </div>
           </div>
+          )}
 
           {/* Bottom Stage: Crisp Pure White Apple iOS Panel */}
           {hasCopy && (
             <div
               onClick={handleActivateSlideLink}
               role="presentation"
-              className="relative z-20 flex cursor-pointer flex-col gap-2 border-t border-[#E5E5EA] bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3.5"
+              className={`relative z-20 flex cursor-pointer flex-col gap-2 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3.5 ${
+                hasImage ? 'border-t border-[#E5E5EA]' : ''
+              }`}
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -473,12 +474,10 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                     e.stopPropagation();
                     handleActivateSlideLink();
                   }}
-                  className="banner-cta-shine group/cta relative font-accent shrink-0 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] pl-4 pr-1.5 py-1.5 text-[12px] font-semibold tracking-[-0.01em] text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all active:scale-95 sm:pl-4.5 sm:text-[13px]"
+                  className="banner-cta-shine group/cta relative font-accent shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-4 py-1.5 text-[12px] font-semibold tracking-[-0.01em] text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all active:scale-95 sm:text-[13px]"
                 >
                   <span>{slide.buttonLabel || 'Shop now'}</span>
-                  <span className="grid h-5 w-5 sm:h-5.5 sm:w-5.5 place-items-center rounded-full bg-white/20 text-white transition-transform duration-200 group-hover/cta:translate-x-0.5">
-                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" aria-hidden="true" />
                 </motion.button>
               </div>
             </div>

@@ -45,7 +45,7 @@ export function NotificationAudiencePicker({
 
   return (
     <fieldset disabled={disabled} className="space-y-3 disabled:opacity-60">
-      <legend className="text-xs font-black text-slate-800">Who should receive it?</legend>
+      <legend className="text-xs font-bold text-[#1C1C1E]">Who should receive it?</legend>
       <div className={`grid grid-cols-1 gap-2 ${allowNone ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
         {allowNone && (
           <AudienceOption
@@ -70,20 +70,20 @@ export function NotificationAudiencePicker({
       </div>
 
       {audience === 'SELECTED' && (
-        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3">
+        <div className="min-w-0 rounded-2xl bg-[#F2F2F7] p-3 ring-1 ring-black/[0.05]">
           <div className="flex flex-col gap-2 sm:flex-row">
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by name, email or phone"
               aria-label="Search customers"
-              className="min-h-10 min-w-0 flex-1 rounded-[10px] bg-[#F2F2F7] px-3 py-2 text-base ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
+              className="min-h-10 min-w-0 flex-1 rounded-[10px] bg-white px-3 py-2 text-base text-[#1C1C1E] ring-1 ring-black/[0.06] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
             />
             <button
               type="button"
               onClick={selectVisible}
               disabled={!visibleCustomers.length}
-              className="min-h-11 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 disabled:opacity-40 sm:text-[10px]"
+              className="min-h-10 rounded-[10px] bg-[#007AFF]/10 px-3 py-2 text-xs font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15 disabled:opacity-40 sm:text-[11px]"
             >
               Select visible
             </button>
@@ -91,16 +91,16 @@ export function NotificationAudiencePicker({
               type="button"
               onClick={() => onSelectedUserIdsChange([])}
               disabled={!selectedUserIds.length}
-              className="min-h-11 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 disabled:opacity-40 sm:text-[10px]"
+              className="min-h-10 rounded-[10px] bg-white px-3 py-2 text-xs font-semibold text-[#6E6E73] ring-1 ring-black/[0.06] transition hover:text-[#1C1C1E] disabled:opacity-40 sm:text-[11px]"
             >
               Clear
             </button>
           </div>
-          <div className="mt-2 max-h-48 space-y-1 overflow-y-auto overflow-x-hidden">
+          <div className="mt-2.5 max-h-48 divide-y divide-[#E5E5EA] overflow-y-auto overflow-x-hidden rounded-xl bg-white ring-1 ring-black/[0.05]">
             {visibleCustomers.map((customer) => (
               <label
                 key={customer.id}
-                className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-slate-50"
+                className="flex min-h-11 cursor-pointer items-center gap-2.5 px-3 py-2 transition hover:bg-[#F2F2F7]/70"
               >
                 <input
                   type="checkbox"
@@ -109,22 +109,22 @@ export function NotificationAudiencePicker({
                   className="h-4 w-4 accent-[#007AFF]"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[11px] font-bold text-slate-800">
+                  <span className="block truncate text-[12px] font-semibold text-[#1C1C1E]">
                     {customer.name || 'Customer'}
                   </span>
-                  <span className="block truncate text-[10px] text-slate-500">
+                  <span className="block truncate text-[11px] text-[#6E6E73]">
                     {customer.email || customer.phone || 'Contact not available'}
                   </span>
                 </span>
               </label>
             ))}
             {!visibleCustomers.length && (
-              <p className="px-2 py-5 text-center text-[11px] text-slate-400">
+              <p className="px-3 py-5 text-center text-[11px] font-medium text-[#8E8E93]">
                 {customers.length ? 'No customers match this search.' : 'Customer accounts are loading or unavailable.'}
               </p>
             )}
           </div>
-          <p className="mt-2 text-[10px] font-semibold text-slate-500">
+          <p className="mt-2 text-[11px] font-semibold text-[#6E6E73]">
             {selectedUserIds.length} selected
           </p>
         </div>
@@ -152,7 +152,7 @@ function AudienceOption({
       className={`rounded-2xl p-3 text-left transition ${checked ? 'bg-[#007AFF]/10 ring-2 ring-[#007AFF]' : 'bg-white ring-1 ring-black/[0.06] hover:bg-[#F2F2F7]/60'}`}
     >
       <span className="block text-[12px] font-bold text-[#1C1C1E]">{label}</span>
-      <span className="mt-1 block text-[10.5px] text-[#636366]">{detail}</span>
+      <span className="mt-1 block text-[10.5px] text-[#6E6E73]">{detail}</span>
     </button>
   );
 }

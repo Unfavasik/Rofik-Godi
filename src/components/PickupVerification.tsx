@@ -102,8 +102,13 @@ export const PickupVerification: React.FC<PickupVerificationProps> = ({ onVerifi
       {isOpen && <div className="fixed inset-0 z-50 flex items-end justify-center overflow-x-hidden bg-black/40 p-0 backdrop-blur-xs sm:items-center sm:p-4">
         <div className="max-h-[92dvh] w-full max-w-full overflow-x-hidden overflow-y-auto rounded-t-[24px] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-md sm:rounded-[24px]">
           <div className="flex items-start justify-between gap-2.5">
-            <div className="min-w-0 flex-1"><h3 className="text-[16px] font-bold text-[#1C1C1E]">Verify store pickup</h3><p className="mt-0.5 text-[12px] text-[#636366]">A valid one-time QR records pickup and completes the order.</p></div>
-            <button type="button" onClick={() => { stopScanner(); setIsOpen(false); }} aria-label="Close pickup verification" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F2F2F7] text-[#636366] hover:bg-[#E5E5EA]"><X className="h-4 w-4" /></button>
+            <div className="flex min-w-0 flex-1 items-start gap-2.5">
+              <span className="ios-icon-tile mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white shadow-xs">
+                <QrCode className="h-[18px] w-[18px]" strokeWidth={2} />
+              </span>
+              <div className="min-w-0 flex-1"><h3 className="text-[16px] font-bold text-[#1C1C1E]">Verify store pickup</h3><p className="mt-0.5 text-[12px] text-[#6E6E73]">A valid one-time QR records pickup and completes the order.</p></div>
+            </div>
+            <button type="button" onClick={() => { stopScanner(); setIsOpen(false); }} aria-label="Close pickup verification" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F2F2F7] text-[#6E6E73] hover:bg-[#E5E5EA]"><X className="h-4 w-4" /></button>
           </div>
           <div className="mt-3 overflow-hidden rounded-2xl bg-[#1C1C1E]">
             <video ref={videoRef} muted playsInline className={`aspect-video w-full object-cover ${isScanning ? 'block' : 'hidden'}`} />

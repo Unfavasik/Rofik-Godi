@@ -3,7 +3,6 @@ import { Bike, CarFront, Layers, Tag, Wrench } from 'lucide-react';
 import { VehicleCategory } from '../types';
 import { useI18n, type TranslationKey } from '../lib/i18n';
 import { useStorefrontCategories } from '../lib/supabaseCategories';
-import { VIGNETTE_FADE_STAGE_CLASS } from './VignetteBarBackdrop';
 
 // Category keys are usually one of the VehicleCategory values, but admins can
 // add custom categories; the extra (string & {}) branch keeps autocomplete
@@ -29,27 +28,26 @@ const FALLBACK_CATEGORIES: Array<{ id: VehicleCategory; titleKey: TranslationKey
   { id: 'accessory', titleKey: 'home.accessories' },
 ];
 
-const renderCategoryFallbackIcon = (id: string, isActive: boolean) => {
+const getCategoryTileMeta = (id: string): { Icon: React.ComponentType<{ className?: string; strokeWidth?: number }>; bg: string } => {
   const key = id.toLowerCase();
-  const iconClass = `h-4 w-4 sm:h-4.5 sm:w-4.5 transition-colors ${
-    isActive
-      ? 'text-white'
-      : 'text-[#007AFF] group-hover:text-[#0066D6]'
-  }`;
-
   if (key.includes('bike') || key.includes('scoot')) {
-    return <Bike className={iconClass} aria-hidden="true" />;
+    return { Icon: Bike, bg: 'bg-[#007AFF]' };
   }
   if (key.includes('toto') || key.includes('rickshaw') || key.includes('car')) {
-    return <CarFront className={iconClass} aria-hidden="true" />;
+    return { Icon: CarFront, bg: 'bg-[#30B0C7]' };
   }
   if (key.includes('cushion') || key.includes('gel') || key.includes('foam')) {
-    return <Layers className={iconClass} aria-hidden="true" />;
+    return { Icon: Layers, bg: 'bg-[#5856D6]' };
   }
   if (key.includes('accessor') || key.includes('care') || key.includes('tool')) {
-    return <Wrench className={iconClass} aria-hidden="true" />;
+    return { Icon: Wrench, bg: 'bg-[#FF9500]' };
   }
-  return <Tag className={iconClass} aria-hidden="true" />;
+  return { Icon: Tag, bg: 'bg-[#AF52DE]' };
+};
+
+const renderCategoryFallbackIcon = (id: string) => {
+  const { Icon } = getCategoryTileMeta(id);
+  return <Icon className="h-[18px] w-[18px] text-white" strokeWidth={2} aria-hidden="true" />;
 };
 
 export const CategorySection: React.FC<CategorySectionProps> = ({
@@ -78,7 +76,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
     <section
       className={
         vignetteBackdrop
-          ? `relative -mt-px mb-3 px-3.5 pt-3.5 pb-5 sm:px-5 sm:pt-4 sm:pb-6 ${VIGNETTE_FADE_STAGE_CLASS}`
+          ? 'relative mb-3 px-3.5 pt-3.5 pb-4 sm:px-5 sm:pt-4 sm:pb-5'
           : 'px-3.5 sm:px-5 mb-4'
       }
       data-purpose="category-list"
@@ -127,8 +125,8 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
                     ? 'justify-end border-[#007AFF] ring-2 ring-[#007AFF]/30 shadow-[0_6px_16px_-6px_rgba(0,122,255,0.35)]'
                     : 'justify-end border-transparent ring-1 ring-black/[0.06] shadow-[0_1px_3px_rgba(0,0,0,0.05)]'
                   : isActive
-                    ? 'justify-center items-center gap-1.5 px-1.5 py-2 bg-[#007AFF]/10 border-[#007AFF] ring-2 ring-[#007AFF]/20'
-                    : 'classic-glass justify-center items-center gap-1.5 px-1.5 py-2 border-transparent hover:bg-[#FAFAFC]'
+                    ? 'justify-center items-center gap-1.5 px-1.5 py-2 bg-white border-[#007AFF] ring-2 ring-[#007AFF]/20 shadow-[0_4px_14px_-6px_rgba(0,122,255,0.3)]'
+                    : 'justify-center items-center gap-1.5 px-1.5 py-2 bg-white border-transparent ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-[#FAFAFC]'
               }`}
             >
               {hasImageUrl && (
@@ -161,13 +159,13 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
                 <>
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.03)_34%,rgba(15,23,42,0.12)_60%,rgba(15,23,42,0.68)_100%)] ring-1 ring-inset ring-white/35 rounded-2xl"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.03)_34%,rgba(28,28,30,0.12)_60%,rgba(28,28,30,0.68)_100%)] ring-1 ring-inset ring-white/35 rounded-2xl"
                   />
                   <div
                     className={`relative z-10 w-full px-1 py-1 sm:px-1.5 sm:py-1 backdrop-blur-md backdrop-saturate-150 border-t transition-colors ${
                       isActive
                         ? 'bg-[#007AFF]/88 border-white/40'
-                        : 'bg-slate-900/50 border-white/25 group-hover:bg-slate-900/62'
+                        : 'bg-[#1C1C1E]/52 border-white/25 group-hover:bg-[#1C1C1E]/65'
                     }`}
                   >
                     <span className="line-clamp-2 block text-[9.5px] sm:text-[10.5px] font-bold leading-[1.15] text-center break-words text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
@@ -178,13 +176,11 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
               ) : (
                 <>
                   <div
-                    className={`relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-[11px] transition-transform duration-200 group-hover:scale-105 ${
-                      isActive
-                        ? 'bg-[#007AFF] text-white shadow-xs'
-                        : 'bg-[#007AFF]/10 border border-white/80'
+                    className={`ios-icon-tile relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] text-white shadow-xs transition-transform duration-200 group-hover:scale-105 ${
+                      getCategoryTileMeta(cat.id).bg
                     }`}
                   >
-                    {renderCategoryFallbackIcon(cat.id, isActive)}
+                    {renderCategoryFallbackIcon(cat.id)}
                   </div>
 
                   <span

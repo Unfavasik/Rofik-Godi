@@ -12,8 +12,8 @@ export const AdminCustomerAvatar: React.FC<AdminCustomerAvatarProps> = ({
   name,
   initials,
   avatarUrl,
-  className = 'h-11 w-11 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-700 text-white shadow-2xs',
-  textClassName = 'font-mono text-xs font-black',
+  className = 'h-11 w-11 rounded-[12px] bg-[#007AFF] text-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]',
+  textClassName = 'text-xs font-bold tracking-tight',
 }) => {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const cleanUrl = typeof avatarUrl === 'string' ? avatarUrl.trim() : '';

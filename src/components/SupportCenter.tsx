@@ -262,27 +262,27 @@ export const SupportCenter: React.FC<{
 
   if (!isAuthenticated) {
     return (
-      <main className="mx-auto flex min-h-dvh w-full flex-col justify-center bg-gradient-to-br from-[#F8FAFC] via-[#F4F6FB] to-[#FFF5F6] px-3.5 py-6">
+      <main className="mx-auto flex min-h-dvh w-full flex-col justify-center bg-[#F2F2F7] px-3.5 py-6">
         <div className="mx-auto w-full max-w-md">
           <button
             type="button"
             onClick={onBack}
-            className="mb-3.5 inline-flex min-h-10 w-fit items-center gap-2 rounded-xl border border-slate-200/85 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-2xs transition-colors hover:bg-rose-50 hover:text-[#D9232D]"
+            className="mb-3.5 inline-flex min-h-10 w-fit items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#007AFF] ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors hover:bg-[#F2F2F7]"
           >
             <ArrowLeft className="h-4 w-4" /> Back to account
           </button>
-          <div className="rounded-2xl border border-amber-200/80 bg-white/95 p-5 shadow-[0_10px_28px_-16px_rgba(15,23,42,0.08)] backdrop-blur-md sm:p-6">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-200/70">
-              <CircleHelp className="h-5 w-5" />
+          <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.05] shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-6">
+            <span className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#FF9500]">
+              <CircleHelp className="h-[18px] w-[18px]" strokeWidth={2} />
             </span>
-            <h1 className="mt-3 text-lg font-black tracking-tight text-slate-900">Sign in to view support</h1>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
+            <h1 className="mt-3 text-[20px] font-bold tracking-tight text-[#1C1C1E]">Sign in to view support</h1>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#636366]">
               Support conversations are private to your account. Sign in to review your requests and reply to the workshop team. আপনার টিকিট দেখতে ও জবাব দিতে সাইন ইন করুন।
             </p>
             <button
               type="button"
               onClick={onOpenLogin}
-              className="banner-cta-shine group/cta mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-rose-600/20 transition-all hover:brightness-105 hover:shadow-md active:scale-95"
+              className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#007AFF] px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#0066D6] active:scale-95"
             >
               Sign in
             </button>
@@ -335,11 +335,11 @@ export const SupportCenter: React.FC<{
                 <ArrowLeft className="h-5 w-5" />
               </button>
             )}
-            <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-[#5856D6] text-white shadow-2xs sm:flex">
-              <Headphones className="h-4.5 w-4.5" />
+            <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white sm:flex">
+              <Headphones className="h-[18px] w-[18px]" strokeWidth={2} />
             </div>
             <div className="min-w-0">
-              <h1 className="truncate text-[18px] font-extrabold tracking-[-0.02em] text-[#1C1C1E] sm:text-xl leading-tight">
+              <h1 className="truncate text-[18px] font-bold tracking-[-0.02em] text-[#1C1C1E] sm:text-xl leading-tight">
                 {showNewRequest ? (
                   <>
                     <span className="lg:hidden">New request</span>
@@ -376,9 +376,9 @@ export const SupportCenter: React.FC<{
                 setSelectedId(null);
                 setShowNewRequest((value) => !value);
               }}
-              className="banner-cta-shine group/cta inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-3.5 text-[13px] font-semibold text-white shadow-sm shadow-[#007AFF]/25 transition-all active:scale-95 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[#007AFF] hover:bg-[#0066D6] px-3.5 text-[13px] font-semibold text-white transition-all active:scale-95 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Plus className="h-4 w-4 transition-transform duration-200 group-hover/cta:scale-110" />
+              <Plus className="h-4 w-4" />
               <span className="sm:hidden">New</span>
               <span className="hidden sm:inline">New request</span>
             </button>
@@ -391,7 +391,7 @@ export const SupportCenter: React.FC<{
         {error && (
           <div
             role="alert"
-            className="flex items-center justify-between gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[13px] font-semibold text-rose-800"
+            className="flex items-center justify-between gap-2.5 rounded-xl border border-[#FF3B30]/20 bg-[#FF3B30]/10 px-3.5 py-2.5 text-[13px] font-semibold text-[#FF3B30]"
           >
             <span>{error}</span>
             <button type="button" onClick={() => void refresh()} className="min-h-9 shrink-0 font-bold underline">
@@ -416,14 +416,14 @@ export const SupportCenter: React.FC<{
                 role="tab"
                 aria-selected={active}
                 onClick={() => setStatusFilter(tab.id)}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-3.5 py-2 text-[13px] font-bold transition-all whitespace-nowrap shrink-0 ${
+                className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-all whitespace-nowrap shrink-0 ${
                   active
-                    ? 'border-[#C81E27] bg-[#C81E27] text-white shadow-xs'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-950'
+                    ? 'bg-[#007AFF] text-white shadow-xs'
+                    : 'bg-white text-[#636366] ring-1 ring-black/[0.06] hover:text-[#1C1C1E]'
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className={`tabular-nums text-[12px] font-semibold ${active ? 'text-white/90' : 'text-slate-500'}`}>
+                <span className={`tabular-nums text-[12px] font-medium ${active ? 'text-white/90' : 'text-[#8E8E93]'}`}>
                   {count}
                 </span>
               </button>
@@ -434,24 +434,24 @@ export const SupportCenter: React.FC<{
         <div className="grid grid-cols-1 min-h-0 lg:min-h-[65vh] flex-1 gap-3 lg:grid-cols-[330px_minmax(0,1fr)]">
           {/* Left Ticket List Panel */}
           <aside
-            className={`${isMobileSubView ? 'hidden lg:flex' : 'flex'} min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_24px_-16px_rgba(15,23,42,0.08)]`}
+            className={`${isMobileSubView ? 'hidden lg:flex' : 'flex'} min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]`}
           >
-            <div className="border-b border-slate-100 p-3">
-              <label className="flex min-h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 focus-within:border-[#D9232D] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#D9232D]/10 transition-all">
-                <Search className="h-4 w-4 text-slate-500 shrink-0" />
+            <div className="border-b border-[#E5E5EA] p-3">
+              <label className="flex min-h-11 items-center gap-2.5 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3.5 py-2 focus-within:border-[#007AFF] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/15 transition-all">
+                <Search className="h-4 w-4 text-[#8E8E93] shrink-0" />
                 <input
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   aria-label="Search support requests"
                   placeholder="Search requests, orders, topics…"
-                  className="min-w-0 flex-1 bg-transparent text-[15px] sm:text-[13px] font-medium text-slate-900 outline-none placeholder:text-slate-500"
+                  className="min-w-0 flex-1 bg-transparent text-[15px] sm:text-[13px] font-medium text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Clear search"
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-500 hover:bg-slate-200/60 hover:text-slate-800"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#8E8E93] hover:bg-black/[0.06] hover:text-[#1C1C1E]"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -463,7 +463,7 @@ export const SupportCenter: React.FC<{
               {loading && requests.length === 0 ? (
                 <SupportTicketListSkeleton />
               ) : visibleRequests.length ? (
-                <div className="divide-y divide-slate-100 p-2">
+                <div className="divide-y divide-[#E5E5EA] p-2">
                   {visibleRequests.map((request) => {
                     const selected = selectedId === request.id;
                     return (
@@ -473,28 +473,28 @@ export const SupportCenter: React.FC<{
                         onClick={() => openRequest(request.id)}
                         className={`group w-full rounded-xl p-3.5 text-left transition-colors ${
                           selected
-                            ? 'bg-rose-50/90 ring-1 ring-inset ring-rose-200'
-                            : 'bg-white hover:bg-slate-50'
+                            ? 'bg-[#007AFF]/[0.08] ring-1 ring-inset ring-[#007AFF]/25'
+                            : 'bg-white hover:bg-[#F2F2F7]/70'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2.5">
-                          <span className="line-clamp-1 text-[15px] font-bold text-slate-950 leading-snug">
+                          <span className="line-clamp-1 text-[15px] font-semibold text-[#1C1C1E] leading-snug">
                             {request.subject}
                           </span>
                           <span
-                            className={`inline-flex shrink-0 items-center gap-1.5 text-[12px] font-bold ${statusTextClass(request.status)}`}
+                            className={`inline-flex shrink-0 items-center gap-1.5 text-[12px] font-semibold ${statusTextClass(request.status)}`}
                           >
                             <span className={`h-1.5 w-1.5 rounded-full ${statusDotClass(request.status)}`} aria-hidden="true" />
                             {statusLabel(request.status)}
                           </span>
                         </div>
-                        <p className="mt-1 text-[13px] font-medium text-slate-600">
+                        <p className="mt-1 text-[13px] font-normal text-[#636366]">
                           {request.category}
                           {request.order_number ? ` · Order #${request.order_number}` : ''}
                         </p>
-                        <div className="mt-2 flex items-center justify-between text-[12px] font-medium text-slate-500 tabular-nums">
+                        <div className="mt-2 flex items-center justify-between text-[12px] font-medium text-[#8E8E93] tabular-nums">
                           <span>Updated {formatDate(request.last_message_at)}</span>
-                          <ChevronRight className={`h-4 w-4 transition-transform ${selected ? 'text-[#D9232D] translate-x-0.5' : 'text-slate-400 group-hover:text-slate-700'}`} />
+                          <ChevronRight className={`h-4 w-4 transition-transform ${selected ? 'text-[#007AFF] translate-x-0.5' : 'text-[#C7C7CC] group-hover:text-[#007AFF]'}`} />
                         </div>
                       </button>
                     );
@@ -502,13 +502,13 @@ export const SupportCenter: React.FC<{
                 </div>
               ) : (
                 <div className="px-5 py-10 text-center">
-                  <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
-                    <CircleHelp className="h-5 w-5" />
+                  <span className="ios-icon-tile mx-auto h-9 w-9 rounded-[9px] bg-[#8E8E93]">
+                    <CircleHelp className="h-[18px] w-[18px]" strokeWidth={2} />
                   </span>
-                  <p className="mt-3 text-[15px] font-bold text-slate-900">
+                  <p className="mt-3 text-[15px] font-semibold text-[#1C1C1E]">
                     {requests.length > 0 ? 'No matching requests' : 'No support requests yet'}
                   </p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#636366]">
                     {requests.length > 0
                       ? 'Try clearing your search or switching status filters.'
                       : 'Create a request and we’ll keep the conversation here.'}
@@ -520,7 +520,7 @@ export const SupportCenter: React.FC<{
                         setQuery('');
                         setStatusFilter('all');
                       }}
-                      className="mt-4 min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2 text-[13px] font-bold text-slate-800 hover:bg-slate-50"
+                      className="mt-4 min-h-11 rounded-xl bg-[#007AFF]/10 px-4 py-2 text-[13px] font-semibold text-[#007AFF] hover:bg-[#007AFF]/15"
                     >
                       Reset filters
                     </button>
@@ -531,7 +531,7 @@ export const SupportCenter: React.FC<{
                         setSelectedId(null);
                         setShowNewRequest(true);
                       }}
-                      className="banner-cta-shine mt-4 min-h-11 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-4 py-2 text-[13px] font-bold text-white shadow-sm hover:brightness-105 active:scale-95"
+                      className="mt-4 min-h-11 rounded-xl bg-[#007AFF] px-4 py-2 text-[14px] font-semibold text-white hover:bg-[#0066D6] active:scale-95"
                     >
                       New request
                     </button>
@@ -545,9 +545,9 @@ export const SupportCenter: React.FC<{
                     type="button"
                     onClick={() => void loadOlder()}
                     disabled={loadingOlder}
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-[13px] font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-[13px] font-semibold text-[#007AFF] hover:bg-[#E5E5EA] disabled:opacity-50"
                   >
-                    {loadingOlder && <LoaderCircle className="h-4 w-4 animate-spin text-[#D9232D]" aria-hidden="true" />}
+                    {loadingOlder && <LoaderCircle className="h-4 w-4 animate-spin text-[#007AFF]" aria-hidden="true" />}
                     {loadingOlder ? 'Loading…' : 'Load older requests'}
                   </button>
                 </div>
@@ -581,26 +581,26 @@ export const SupportCenter: React.FC<{
               ) : (
                 <div
                   role="alert"
-                  className="rounded-2xl border border-slate-200 bg-white p-5 text-[14px] font-medium text-slate-700 shadow-2xs"
+                  className="rounded-2xl bg-white p-5 text-[14px] font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
                 >
                   This support request is not in your account.
                 </div>
               )
             ) : (
-              <div className="hidden flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center lg:flex">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-50 text-[#D9232D]">
-                  <CircleHelp className="h-6 w-6" />
+              <div className="hidden flex-1 flex-col items-center justify-center rounded-2xl bg-white p-6 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] lg:flex">
+                <span className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#5856D6]">
+                  <CircleHelp className="h-[18px] w-[18px]" strokeWidth={2} />
                 </span>
-                <h2 className="mt-3 text-base font-extrabold tracking-tight text-slate-900">Choose a request</h2>
-                <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-slate-600">
+                <h2 className="mt-3 text-[17px] font-bold tracking-tight text-[#1C1C1E]">Choose a request</h2>
+                <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-[#636366]">
                   Select a request from the list to review messages and reply, or start a new support conversation.
                 </p>
                 <button
                   type="button"
                   onClick={() => setShowNewRequest(true)}
-                  className="banner-cta-shine group/cta mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D9232D] to-[#B91822] px-4 py-2 text-[13px] font-bold text-white shadow-sm shadow-rose-600/20 hover:brightness-105 hover:shadow-md active:scale-95"
+                  className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#007AFF] px-4 py-2 text-[14px] font-semibold text-white hover:bg-[#0066D6] active:scale-95"
                 >
-                  <Plus className="h-4 w-4 transition-transform duration-200 group-hover/cta:scale-110" /> Start new request
+                  <Plus className="h-4 w-4" /> Start new request
                 </button>
               </div>
             )}

@@ -36,7 +36,6 @@ import { isOrderComplete } from '../lib/orderPresentation';
 import { GuaranteeTerms } from './GuaranteeTerms';
 import { InvoiceTemplate } from './InvoiceTemplate';
 import { StoreLocationView } from './StoreLocationView';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 import {
   ORDER_HELP_TOPICS,
   buildOrderHelpWhatsappUrl,
@@ -130,17 +129,17 @@ const renderOrderStepIcon = (step: ReturnType<typeof getOrderStepProgress>[numbe
 };
 
 const statusPillTone = (tone: 'emerald' | 'blue' | 'amber' | 'rose') => {
-  if (tone === 'rose') return 'border-rose-200/90 bg-rose-50/95 text-rose-700';
-  if (tone === 'emerald') return 'border-emerald-200/90 bg-emerald-50/95 text-emerald-700';
-  if (tone === 'blue') return 'border-blue-200/90 bg-blue-50/95 text-blue-700';
-  return 'border-amber-200/90 bg-amber-50/95 text-amber-800';
+  if (tone === 'rose') return 'border-[#FF3B30]/20 bg-[#FF3B30]/10 text-[#FF3B30]';
+  if (tone === 'emerald') return 'border-[#34C759]/25 bg-[#34C759]/10 text-[#1F7A38]';
+  if (tone === 'blue') return 'border-[#007AFF]/20 bg-[#007AFF]/10 text-[#007AFF]';
+  return 'border-[#FF9500]/25 bg-[#FF9500]/10 text-[#B26200]';
 };
 
 const statusBannerTone = (tone: 'emerald' | 'blue' | 'amber' | 'rose') => {
-  if (tone === 'rose') return 'border-rose-200/80 bg-gradient-to-r from-rose-50/90 to-white/90 text-rose-950';
-  if (tone === 'emerald') return 'border-emerald-200/80 bg-gradient-to-r from-emerald-50/90 to-white/90 text-emerald-950';
-  if (tone === 'blue') return 'border-blue-200/80 bg-gradient-to-r from-blue-50/90 to-white/90 text-blue-950';
-  return 'border-amber-200/80 bg-gradient-to-r from-amber-50/90 to-white/90 text-amber-950';
+  if (tone === 'rose') return 'border-[#FF3B30]/20 bg-[#FF3B30]/[0.06] text-[#1C1C1E]';
+  if (tone === 'emerald') return 'border-[#34C759]/25 bg-[#34C759]/[0.08] text-[#1C1C1E]';
+  if (tone === 'blue') return 'border-[#007AFF]/20 bg-[#007AFF]/[0.06] text-[#1C1C1E]';
+  return 'border-[#FF9500]/25 bg-[#FF9500]/[0.08] text-[#1C1C1E]';
 };
 
 const topicIcons: Record<
@@ -156,30 +155,30 @@ const topicIcons: Record<
 };
 
 const topicIconTone: Record<OrderHelpTopicId, string> = {
-  order_status: 'border-rose-200/80 bg-rose-50 text-[#D9232D]',
-  payment_issue: 'border-slate-200/80 bg-slate-100 text-slate-700',
-  change_order: 'border-slate-200/80 bg-slate-100 text-slate-700',
-  pickup_store: 'border-slate-200/80 bg-slate-100 text-slate-700',
-  return_exchange: 'border-slate-200/80 bg-slate-100 text-slate-700',
-  other_help: 'border-slate-200/80 bg-slate-100 text-slate-700',
+  order_status: 'bg-[#007AFF] text-white',
+  payment_issue: 'bg-[#5856D6] text-white',
+  change_order: 'bg-[#FF9500] text-white',
+  pickup_store: 'bg-[#34C759] text-white',
+  return_exchange: 'bg-[#FF3B30] text-white',
+  other_help: 'bg-[#8E8E93] text-white',
 };
 
 const ticketStatusBadge = (status: SupportRequestRecord['status']) => {
   if (status === 'resolved') {
     return {
       label: 'Resolved',
-      className: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+      className: 'border-[#34C759]/25 bg-[#34C759]/10 text-[#1F7A38]',
     };
   }
   if (status === 'in_progress') {
     return {
       label: 'In Progress',
-      className: 'border-blue-200 bg-blue-50 text-blue-700',
+      className: 'border-[#007AFF]/20 bg-[#007AFF]/10 text-[#007AFF]',
     };
   }
   return {
     label: 'Open',
-    className: 'border-amber-200 bg-amber-50 text-amber-800',
+    className: 'border-[#FF9500]/25 bg-[#FF9500]/10 text-[#B26200]',
   };
 };
 
@@ -455,15 +454,15 @@ export function OrderHelpSupportView({
             </button>
 
             <div className="ios-glass-pill flex min-w-0 flex-1 items-center gap-2 rounded-2xl py-1 pl-2 pr-2.5 sm:flex-initial sm:pr-3.5">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-[#007AFF]/12 text-[#007AFF]">
-                <Headset className="h-3.5 w-3.5" />
+              <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#5856D6]">
+                <Headset className="h-[18px] w-[18px] stroke-[2]" />
               </span>
               <div className="min-w-0 flex-1">
-                <h1 className="truncate text-xs font-extrabold leading-tight text-[#1C1C1E] sm:text-[13px]">
+                <h1 className="truncate text-xs font-bold leading-tight text-[#1C1C1E] sm:text-[13px]">
                   Help &amp; Support
                 </h1>
                 {isSkeleton ? (
-                  <div className="skeleton-shimmer mt-0.5 h-3 w-20 rounded-md bg-black/10" />
+                  <div className="skeleton-shimmer mt-0.5 h-3 w-20 rounded-md bg-[#E5E5EA]" />
                 ) : (
                   <p className="truncate font-mono text-[10px] font-bold leading-tight text-[#007AFF] tabular-nums">
                     #{safeOrder.order_number}
@@ -480,12 +479,12 @@ export function OrderHelpSupportView({
                 type="button"
                 onClick={onOpenSupportRequests}
                 aria-label="My support tickets"
-                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/80 px-2.5 text-[11px] font-bold text-[#1C1C1E] ring-1 ring-black/[0.06] transition hover:bg-white"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-2.5 text-[11px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.06] transition hover:bg-[#F2F2F7]"
               >
                 <Ticket className="h-3.5 w-3.5 text-[#007AFF]" />
                 <span className="hidden sm:inline">My Tickets</span>
                 {orderTickets.length > 0 && (
-                  <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#FF3B30] px-1 text-[9px] font-extrabold text-white tabular-nums">
+                  <span className="grid h-4 min-w-4 place-items-center rounded-full bg-[#FF3B30] px-1 text-[9px] font-bold text-white tabular-nums">
                     {orderTickets.length}
                   </span>
                 )}
@@ -494,7 +493,7 @@ export function OrderHelpSupportView({
             <a
               href={phoneHref}
               aria-label="Call workshop support desk"
-              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#34C759]/14 px-2.5 text-[11px] font-bold text-[#1B7A37] ring-1 ring-[#34C759]/30 transition hover:bg-[#34C759]/22"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#34C759]/14 px-2.5 text-[11px] font-semibold text-[#248A3D] ring-1 ring-[#34C759]/30 transition hover:bg-[#34C759]/22"
             >
               <span className="h-2 w-2 rounded-full bg-[#34C759]" />
               <span className="hidden sm:inline">Workshop Desk</span>
@@ -504,53 +503,52 @@ export function OrderHelpSupportView({
         </div>
       </header>
 
-      <div className="relative -mt-px">
-        <VignettePageCurtain className="h-[220px] sm:h-[250px]" />
+      <div className="relative">
         <div className="relative z-10">
       {isSkeleton ? (
         <div
           data-testid="order-help-skeleton"
           role="status"
           aria-label="Loading order help details"
-          className="mx-auto w-full max-w-5xl space-y-3.5 px-3.5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-3.5 sm:px-5 sm:pt-4"
+          className="mx-auto w-full max-w-5xl space-y-4 px-3.5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5"
         >
           {/* Skeleton Hero Order Snapshot Card */}
-          <section className="classic-glass overflow-hidden rounded-2xl border border-white/90 bg-gradient-to-br from-white/95 via-white/88 to-rose-50/45 p-3.5 shadow-[0_14px_34px_-20px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.96)] sm:p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 pb-2.5">
+          <section className="overflow-hidden rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5EA] pb-2.5">
               <div className="flex items-center gap-2">
-                <div className="skeleton-shimmer h-3.5 w-14 rounded-md bg-slate-200/85" />
-                <div className="skeleton-shimmer h-5 w-28 rounded-lg bg-slate-200/90" />
-                <div className="skeleton-shimmer h-6 w-12 rounded-lg bg-slate-200/75" />
+                <div className="skeleton-shimmer h-3.5 w-14 rounded-md bg-[#E5E5EA]" />
+                <div className="skeleton-shimmer h-5 w-28 rounded-lg bg-[#E5E5EA]" />
+                <div className="skeleton-shimmer h-6 w-12 rounded-lg bg-[#F2F2F7]" />
               </div>
               <div className="flex items-center gap-2">
-                <div className="skeleton-shimmer h-6 w-22 rounded-xl bg-rose-100/85" />
-                <div className="skeleton-shimmer h-6 w-20 rounded-xl bg-slate-200/75" />
+                <div className="skeleton-shimmer h-6 w-22 rounded-xl bg-[#E5E5EA]" />
+                <div className="skeleton-shimmer h-6 w-20 rounded-xl bg-[#F2F2F7]" />
               </div>
             </div>
 
             <div className="mt-3 flex items-center gap-3">
-              <div className="skeleton-shimmer h-13 w-13 shrink-0 rounded-xl bg-slate-200/85 sm:h-15 sm:w-18" />
+              <div className="skeleton-shimmer h-13 w-13 shrink-0 rounded-xl bg-[#E5E5EA] sm:h-15 sm:w-18" />
               <div className="min-w-0 flex-1 space-y-1.5">
-                <div className="skeleton-shimmer h-4 w-4/5 rounded-lg bg-slate-200/90" />
-                <div className="skeleton-shimmer h-3.5 w-3/5 rounded-md bg-slate-200/75" />
+                <div className="skeleton-shimmer h-4 w-4/5 rounded-lg bg-[#E5E5EA]" />
+                <div className="skeleton-shimmer h-3.5 w-3/5 rounded-md bg-[#F2F2F7]" />
               </div>
             </div>
 
-            <div className="mt-3 rounded-xl border border-slate-200/80 bg-slate-50/75 px-3 py-3 sm:px-4">
-              <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-slate-200/65 pb-2">
-                <div className="skeleton-shimmer skeleton-pulse h-3 w-24 rounded-md bg-slate-200/85" />
-                <div className="skeleton-shimmer skeleton-pulse h-3 w-28 rounded-md bg-slate-200/80" />
+            <div className="mt-3 rounded-xl bg-[#F2F2F7] px-3 py-3 sm:px-4">
+              <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-[#E5E5EA] pb-2">
+                <div className="skeleton-shimmer h-3 w-24 rounded-md bg-[#E5E5EA]" />
+                <div className="skeleton-shimmer h-3 w-28 rounded-md bg-[#E5E5EA]" />
               </div>
               <div className="grid grid-cols-4 gap-0">
                 {[0, 1, 2, 3].map((stepIdx) => (
                   <div key={stepIdx} className="relative flex flex-col items-center px-1">
                     <div className="relative flex w-full items-center justify-center">
                       {stepIdx < 3 && (
-                        <div className="skeleton-shimmer skeleton-pulse pointer-events-none absolute left-1/2 top-1/2 z-0 h-[2.5px] w-full -translate-y-1/2 rounded-full bg-slate-200/80" />
+                        <div className="skeleton-shimmer pointer-events-none absolute left-1/2 top-1/2 z-0 h-[2.5px] w-full -translate-y-1/2 rounded-full bg-[#E5E5EA]" />
                       )}
-                      <div className="skeleton-shimmer skeleton-pulse relative z-10 h-7 w-7 shrink-0 rounded-full bg-slate-200/95 sm:h-8 sm:w-8" />
+                      <div className="skeleton-shimmer relative z-10 h-7 w-7 shrink-0 rounded-full bg-[#E5E5EA] sm:h-8 sm:w-8" />
                     </div>
-                    <div className="skeleton-shimmer skeleton-pulse mt-2 h-3 w-14 rounded-md bg-slate-200/80" />
+                    <div className="skeleton-shimmer mt-2 h-3 w-14 rounded-md bg-[#E5E5EA]" />
                   </div>
                 ))}
               </div>
@@ -560,22 +558,22 @@ export function OrderHelpSupportView({
               {[0, 1, 2].map((tileIdx) => (
                 <div
                   key={tileIdx}
-                  className="flex items-center gap-2 rounded-xl border border-white/90 bg-white/80 px-3 py-2 shadow-2xs"
+                  className="flex items-center gap-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2"
                 >
-                  <div className="skeleton-shimmer h-7 w-7 shrink-0 rounded-lg bg-slate-200/85" />
+                  <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-[8px] bg-[#E5E5EA]" />
                   <div className="flex-1 space-y-1">
-                    <div className="skeleton-shimmer h-2.5 w-14 rounded-md bg-slate-200/75" />
-                    <div className="skeleton-shimmer h-3 w-24 rounded-md bg-slate-200/90" />
+                    <div className="skeleton-shimmer h-2.5 w-14 rounded-md bg-[#E5E5EA]" />
+                    <div className="skeleton-shimmer h-3 w-24 rounded-md bg-[#E5E5EA]" />
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-2.5 flex items-start gap-2 rounded-xl border border-rose-100/80 bg-white/85 px-3 py-2.5">
-              <div className="skeleton-shimmer mt-0.5 h-4 w-4 shrink-0 rounded-full bg-rose-200/80" />
+            <div className="mt-2.5 flex items-start gap-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2.5">
+              <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-[8px] bg-[#E5E5EA]" />
               <div className="flex-1 space-y-1.5">
-                <div className="skeleton-shimmer h-3.5 w-44 rounded-md bg-slate-200/90" />
-                <div className="skeleton-shimmer h-3 w-full rounded-md bg-slate-200/75" />
+                <div className="skeleton-shimmer h-3.5 w-44 rounded-md bg-[#E5E5EA]" />
+                <div className="skeleton-shimmer h-3 w-full rounded-md bg-[#E5E5EA]" />
               </div>
             </div>
           </section>
@@ -586,122 +584,122 @@ export function OrderHelpSupportView({
               <section className="space-y-2.5">
                 <div className="flex items-center justify-between gap-3 px-1">
                   <div className="space-y-1">
-                    <div className="skeleton-shimmer h-3 w-24 rounded-md bg-rose-200/75" />
-                    <div className="skeleton-shimmer h-4.5 w-40 rounded-lg bg-slate-200/90" />
+                    <div className="skeleton-shimmer h-3 w-24 rounded-md bg-[#E5E5EA]" />
+                    <div className="skeleton-shimmer h-4.5 w-40 rounded-lg bg-[#E5E5EA]" />
                   </div>
-                  <div className="skeleton-shimmer h-5.5 w-14 rounded-xl bg-slate-200/75" />
+                  <div className="skeleton-shimmer h-5.5 w-14 rounded-xl bg-[#E5E5EA]" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {[0, 1, 2, 3, 4, 5].map((topicIdx) => (
                     <div
                       key={topicIdx}
-                      className="classic-glass flex flex-col justify-between rounded-xl border border-white/90 bg-white/90 p-2.5 shadow-2xs"
+                      className="flex flex-col justify-between rounded-2xl bg-white p-3 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="skeleton-shimmer h-8 w-8 rounded-lg bg-slate-200/85" />
-                        <div className="skeleton-shimmer h-4 w-10 rounded-full bg-slate-200/75" />
+                        <div className="skeleton-shimmer h-8 w-8 rounded-[8px] bg-[#E5E5EA]" />
+                        <div className="skeleton-shimmer h-4 w-10 rounded-full bg-[#F2F2F7]" />
                       </div>
                       <div className="mt-2.5 space-y-1">
-                        <div className="skeleton-shimmer h-3.5 w-22 rounded-md bg-slate-200/90" />
-                        <div className="skeleton-shimmer h-2.5 w-full rounded-md bg-slate-200/75" />
+                        <div className="skeleton-shimmer h-3.5 w-22 rounded-md bg-[#E5E5EA]" />
+                        <div className="skeleton-shimmer h-2.5 w-full rounded-md bg-[#F2F2F7]" />
                       </div>
                     </div>
                   ))}
                 </div>
               </section>
 
-              <section className="classic-glass overflow-hidden rounded-2xl border border-white/90 bg-gradient-to-br from-white/95 via-white/90 to-rose-50/45 p-3.5 shadow-[0_14px_34px_-20px_rgba(15,23,42,0.14)] sm:p-4">
-                <div className="space-y-1.5 border-b border-slate-200/75 pb-3">
-                  <div className="skeleton-shimmer h-4.5 w-44 rounded-full bg-rose-100/90" />
-                  <div className="skeleton-shimmer h-4.5 w-3/4 rounded-lg bg-slate-200/90" />
-                  <div className="skeleton-shimmer h-3 w-full rounded-md bg-slate-200/75" />
+              <section className="overflow-hidden rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-4">
+                <div className="space-y-1.5 border-b border-[#E5E5EA] pb-3">
+                  <div className="skeleton-shimmer h-4.5 w-44 rounded-full bg-[#E5E5EA]" />
+                  <div className="skeleton-shimmer h-4.5 w-3/4 rounded-lg bg-[#E5E5EA]" />
+                  <div className="skeleton-shimmer h-3 w-full rounded-md bg-[#F2F2F7]" />
                 </div>
-                <div className="mt-3 space-y-1.5 rounded-xl border border-slate-200/75 bg-white/90 p-3">
-                  <div className="skeleton-shimmer h-3 w-11/12 rounded-md bg-slate-200/80" />
-                  <div className="skeleton-shimmer h-3 w-4/5 rounded-md bg-slate-200/80" />
-                  <div className="skeleton-shimmer h-3 w-5/6 rounded-md bg-slate-200/80" />
+                <div className="mt-3 space-y-1.5 rounded-xl bg-[#F2F2F7] p-3">
+                  <div className="skeleton-shimmer h-3 w-11/12 rounded-md bg-[#E5E5EA]" />
+                  <div className="skeleton-shimmer h-3 w-4/5 rounded-md bg-[#E5E5EA]" />
+                  <div className="skeleton-shimmer h-3 w-5/6 rounded-md bg-[#E5E5EA]" />
                 </div>
                 <div className="mt-3 space-y-2.5">
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    <div className="skeleton-shimmer h-10 w-full rounded-xl bg-slate-200/80" />
-                    <div className="skeleton-shimmer h-10 w-full rounded-xl bg-slate-200/80" />
+                    <div className="skeleton-shimmer h-10 w-full rounded-xl bg-[#F2F2F7]" />
+                    <div className="skeleton-shimmer h-10 w-full rounded-xl bg-[#F2F2F7]" />
                   </div>
-                  <div className="skeleton-shimmer h-20 w-full rounded-xl bg-slate-200/80" />
+                  <div className="skeleton-shimmer h-20 w-full rounded-xl bg-[#F2F2F7]" />
                   <div className="flex flex-col gap-2 sm:flex-row">
-                    <div className="skeleton-shimmer h-10 flex-1 rounded-xl bg-rose-200/80" />
-                    <div className="skeleton-shimmer h-10 w-full rounded-xl bg-emerald-100/80 sm:w-48" />
+                    <div className="skeleton-shimmer h-10 flex-1 rounded-xl bg-[#E5E5EA]" />
+                    <div className="skeleton-shimmer h-10 w-full rounded-xl bg-[#F2F2F7] sm:w-48" />
                   </div>
                 </div>
               </section>
             </div>
 
             <aside className="min-w-0 space-y-3.5 lg:col-span-5">
-              <section className="classic-glass rounded-2xl border border-white/90 bg-white/92 p-3.5 shadow-[0_12px_28px_-18px_rgba(15,23,42,0.12)] sm:p-4">
+              <section className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-4">
                 <div className="space-y-1.5">
-                  <div className="skeleton-shimmer h-3 w-22 rounded-md bg-rose-200/75" />
-                  <div className="skeleton-shimmer h-4.5 w-36 rounded-lg bg-slate-200/90" />
-                  <div className="skeleton-shimmer h-3 w-4/5 rounded-md bg-slate-200/75" />
+                  <div className="skeleton-shimmer h-3 w-22 rounded-md bg-[#E5E5EA]" />
+                  <div className="skeleton-shimmer h-4.5 w-36 rounded-lg bg-[#E5E5EA]" />
+                  <div className="skeleton-shimmer h-3 w-4/5 rounded-md bg-[#F2F2F7]" />
                 </div>
                 <div className="mt-3 space-y-2">
                   {[0, 1, 2].map((channelIdx) => (
                     <div
                       key={channelIdx}
-                      className="flex items-center justify-between gap-2.5 rounded-xl border border-slate-200/80 bg-white p-3"
+                      className="flex items-center justify-between gap-2.5 rounded-xl bg-[#F2F2F7] p-3"
                     >
                       <div className="flex items-center gap-2.5">
-                        <div className="skeleton-shimmer h-9 w-9 shrink-0 rounded-xl bg-slate-200/85" />
+                        <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-[8px] bg-[#E5E5EA]" />
                         <div className="space-y-1">
-                          <div className="skeleton-shimmer h-3.5 w-22 rounded-md bg-slate-200/90" />
-                          <div className="skeleton-shimmer h-2.5 w-32 rounded-md bg-slate-200/75" />
+                          <div className="skeleton-shimmer h-3.5 w-22 rounded-md bg-[#E5E5EA]" />
+                          <div className="skeleton-shimmer h-2.5 w-32 rounded-md bg-[#E5E5EA]" />
                         </div>
                       </div>
-                      <div className="skeleton-shimmer h-8 w-20 shrink-0 rounded-xl bg-slate-200/85" />
+                      <div className="skeleton-shimmer h-8 w-20 shrink-0 rounded-xl bg-[#E5E5EA]" />
                     </div>
                   ))}
                 </div>
               </section>
 
-              <section className="classic-glass rounded-2xl border border-white/90 bg-white/92 p-3.5 shadow-[0_12px_28px_-18px_rgba(15,23,42,0.12)] sm:p-4">
+              <section className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-4">
                 <div className="flex items-start gap-2.5">
-                  <div className="skeleton-shimmer h-9 w-9 shrink-0 rounded-xl bg-rose-100/85" />
+                  <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-[8px] bg-[#E5E5EA]" />
                   <div className="flex-1 space-y-1">
-                    <div className="skeleton-shimmer h-3.5 w-32 rounded-md bg-slate-200/90" />
-                    <div className="skeleton-shimmer h-3.5 w-40 rounded-md bg-slate-200/80" />
-                    <div className="skeleton-shimmer h-3 w-full rounded-md bg-slate-200/75" />
+                    <div className="skeleton-shimmer h-3.5 w-32 rounded-md bg-[#E5E5EA]" />
+                    <div className="skeleton-shimmer h-3.5 w-40 rounded-md bg-[#F2F2F7]" />
+                    <div className="skeleton-shimmer h-3 w-full rounded-md bg-[#F2F2F7]" />
                   </div>
                 </div>
-                <div className="skeleton-shimmer mt-3 h-10 w-full rounded-xl bg-rose-100/80" />
+                <div className="skeleton-shimmer mt-3 h-10 w-full rounded-xl bg-[#E5E5EA]" />
               </section>
             </aside>
           </div>
         </div>
       ) : (
-        <div className="mx-auto w-full max-w-5xl space-y-3.5 px-3.5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-3.5 sm:px-5 sm:pt-4">
-          {/* Top Hero: Classic Glass Order Snapshot + 4-Step Milestone Tracker */}
+        <div className="mx-auto w-full max-w-5xl space-y-4 px-3.5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5">
+          {/* Top Hero: Clean iOS Order Snapshot + 4-Step Milestone Tracker */}
           <section
             aria-label="Current Order Status"
-            className="classic-glass overflow-hidden rounded-2xl border border-white/90 bg-gradient-to-br from-white/95 via-white/88 to-rose-50/45 p-3.5 shadow-[0_14px_34px_-20px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.96)] sm:p-4"
+            className="overflow-hidden rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-4"
           >
             {/* Row 1: Order ID + Copy on Left, Status Pill + Item Specs Toggle on Right */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5EA] pb-3">
               <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#8E8E93]">
                   Order ID
                 </span>
-                <span className="font-mono text-xs font-black tracking-tight text-slate-950 tabular-nums sm:text-sm">
+                <span className="font-mono text-xs font-bold tracking-tight text-[#1C1C1E] tabular-nums sm:text-sm">
                   #{safeOrder.order_number}
                 </span>
                 <button
                   type="button"
                   onClick={() => void copyOrderId()}
                   aria-label={copied ? 'Order ID copied' : 'Copy Order ID'}
-                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-slate-200/85 bg-white/90 px-2 text-[10px] font-bold text-slate-600 shadow-2xs transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-[#D9232D]"
+                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-[#E5E5EA] bg-[#F2F2F7] px-2 text-[10px] font-semibold text-[#636366] transition-colors hover:border-[#007AFF]/35 hover:bg-[#007AFF]/10 hover:text-[#007AFF]"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3 w-3 text-emerald-600" />
-                      <span className="text-emerald-700">Copied</span>
+                      <Check className="h-3 w-3 text-[#34C759]" />
+                      <span className="text-[#248A3D]">Copied</span>
                     </>
                   ) : (
                     <>
@@ -714,7 +712,7 @@ export function OrderHelpSupportView({
 
               <div className="flex items-center gap-2">
                 <span
-                  className={`shrink-0 rounded-xl border px-2.5 py-1 text-[11px] font-extrabold shadow-2xs sm:px-3 sm:py-1.5 sm:text-xs ${statusPillTone(
+                  className={`shrink-0 rounded-xl border px-2.5 py-1 text-[11px] font-bold shadow-2xs sm:px-3 sm:py-1.5 sm:text-xs ${statusPillTone(
                     statusGuidance.tone,
                   )}`}
                 >
@@ -725,7 +723,7 @@ export function OrderHelpSupportView({
                     type="button"
                     data-testid="order-help-view-invoice"
                     onClick={() => setIsInternalInvoiceOpen(true)}
-                    className="inline-flex h-7 items-center gap-1 rounded-xl border border-rose-200/85 bg-rose-50/90 px-2.5 text-[11px] font-extrabold text-[#D9232D] transition hover:bg-rose-100/80 sm:h-8"
+                    className="inline-flex h-7 items-center gap-1 rounded-xl bg-[#007AFF]/10 px-2.5 text-[11px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15 sm:h-8"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     <span>Invoice</span>
@@ -736,7 +734,7 @@ export function OrderHelpSupportView({
                   <button
                     type="button"
                     onClick={() => setItemsExpanded((open) => !open)}
-                    className="inline-flex h-7 items-center gap-1 rounded-xl border border-slate-200/85 bg-white/90 px-2.5 text-[11px] font-bold text-slate-700 transition hover:border-rose-200 hover:text-[#D9232D] sm:h-8"
+                    className="inline-flex h-7 items-center gap-1 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-2.5 text-[11px] font-semibold text-[#1C1C1E] transition hover:border-[#007AFF]/35 hover:text-[#007AFF] sm:h-8"
                   >
                     <span>{itemsExpanded ? 'Hide items' : 'Item specs'}</span>
                     <ChevronDown
@@ -751,7 +749,7 @@ export function OrderHelpSupportView({
 
             {/* Row 2: Thumbnail + Full-Width Order Product Summary */}
             <div className="mt-3 flex items-center gap-3">
-              <div className="relative flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/95 bg-slate-100 p-1 shadow-xs sm:h-15 sm:w-18">
+              <div className="relative flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F2F2F7] p-1 ring-1 ring-black/[0.05] sm:h-15 sm:w-18">
                 {firstImage ? (
                   <img
                     src={firstImage}
@@ -759,21 +757,23 @@ export function OrderHelpSupportView({
                     className="h-full w-full rounded-lg object-cover"
                   />
                 ) : (
-                  <Package className="h-6 w-6 text-slate-600" />
+                  <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
+                    <Package className="h-[18px] w-[18px] stroke-[2]" />
+                  </span>
                 )}
                 {items.length > 1 && (
-                  <span className="absolute bottom-1 right-1 rounded-md bg-slate-900/80 px-1.5 py-0.5 text-[9px] font-extrabold text-white tabular-nums">
+                  <span className="absolute bottom-1 right-1 rounded-md bg-[#1C1C1E]/85 px-1.5 py-0.5 text-[9px] font-bold text-white tabular-nums">
                     +{items.length - 1}
                   </span>
                 )}
               </div>
 
               <div className="min-w-0 flex-1">
-                <h2 className="line-clamp-2 text-[13.5px] font-black leading-snug tracking-tight text-slate-950 sm:text-[15px]">
+                <h2 className="line-clamp-2 text-[13.5px] font-bold leading-snug tracking-tight text-[#1C1C1E] sm:text-[15px]">
                   {items.map((item) => item.product_name).join(' · ') || 'Custom Seat Cover Order'}
                 </h2>
 
-                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] font-semibold text-slate-500 tabular-nums">
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] font-medium text-[#6E6E73] tabular-nums">
                   <span className="whitespace-nowrap">{formatDate(safeOrder.created_at)}</span>
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                     <span aria-hidden="true">·</span>
@@ -781,7 +781,7 @@ export function OrderHelpSupportView({
                       {items.length} {items.length === 1 ? 'Item' : 'Items'}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-black text-slate-950">
+                    <span className="font-bold text-[#1C1C1E]">
                       ₹{Number(safeOrder.total || 0).toLocaleString('en-IN')}
                     </span>
                   </span>
@@ -803,19 +803,19 @@ export function OrderHelpSupportView({
               return (
                 <div
                   data-testid="order-help-progress-tracker"
-                  className="mt-3 rounded-xl border border-slate-200/80 bg-slate-50/75 px-3 py-3 sm:px-4"
+                  className="mt-3 rounded-xl bg-[#F2F2F7] px-3 py-3 ring-1 ring-black/[0.04] sm:px-4"
                 >
-                  <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-slate-200/65 pb-2">
-                    <span className="text-[11px] font-semibold text-slate-500">
+                  <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-[#E5E5EA] pb-2">
+                    <span className="text-[11px] font-semibold text-[#6E6E73]">
                       {isCancelledOrder ? 'Order Timeline' : 'Order Progress'}
                     </span>
                     <span
                       className={`text-[11px] font-bold tabular-nums ${
                         isCancelledOrder
-                          ? 'text-rose-700'
+                          ? 'text-[#D70015]'
                           : allDone
-                            ? 'text-emerald-700'
-                            : 'text-slate-700'
+                            ? 'text-[#248A3D]'
+                            : 'text-[#1C1C1E]'
                       }`}
                     >
                       {isCancelledOrder
@@ -842,12 +842,12 @@ export function OrderHelpSupportView({
                       const connectorClass = !nextStep
                         ? ''
                         : nextStep.state === 'cancelled'
-                          ? 'bg-gradient-to-r from-emerald-500 to-rose-500'
+                          ? 'bg-gradient-to-r from-[#34C759] to-[#FF3B30]'
                           : nextStep.state === 'done' || nextStep.state === 'current'
-                            ? 'bg-emerald-500'
+                            ? 'bg-[#34C759]'
                             : isCurrent
-                              ? 'bg-gradient-to-r from-rose-300 to-slate-200'
-                              : 'bg-slate-200';
+                              ? 'bg-gradient-to-r from-[#007AFF]/40 to-[#E5E5EA]'
+                              : 'bg-[#E5E5EA]';
 
                       return (
                         <li
@@ -865,12 +865,12 @@ export function OrderHelpSupportView({
                             <span
                               className={`relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-colors sm:h-8 sm:w-8 ${
                                 isCancelled
-                                  ? 'border-[#D9232D] bg-[#D9232D] text-white ring-4 ring-rose-100/90 shadow-xs'
+                                  ? 'border-[#FF3B30] bg-[#FF3B30] text-white ring-4 ring-[#FF3B30]/15 shadow-xs'
                                   : isDone
-                                    ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
+                                    ? 'border-[#34C759] bg-[#34C759] text-white shadow-xs'
                                     : isCurrent
-                                      ? 'border-[#D9232D] bg-[#D9232D] text-white ring-4 ring-rose-100/90 shadow-xs'
-                                      : 'border-slate-200 bg-white text-slate-400'
+                                      ? 'border-[#007AFF] bg-[#007AFF] text-white ring-4 ring-[#007AFF]/15 shadow-xs'
+                                      : 'border-[#E5E5EA] bg-white text-[#8E8E93]'
                               }`}
                             >
                               {renderOrderStepIcon(step)}
@@ -880,19 +880,19 @@ export function OrderHelpSupportView({
                           <p
                             className={`mt-2 text-[10.5px] leading-tight sm:text-xs ${
                               isCancelled
-                                ? 'font-bold text-rose-700'
+                                ? 'font-bold text-[#D70015]'
                                 : isCurrent
-                                  ? 'font-bold text-slate-950'
+                                  ? 'font-bold text-[#1C1C1E]'
                                   : isDone
-                                    ? 'font-semibold text-slate-800'
-                                    : 'font-medium text-slate-400'
+                                    ? 'font-semibold text-[#1C1C1E]'
+                                    : 'font-medium text-[#8E8E93]'
                             }`}
                           >
                             {step.label}
                           </p>
 
                           {isCancelledOrder && (
-                            <p className="mt-0.5 text-[10px] font-medium text-slate-500 tabular-nums">
+                            <p className="mt-0.5 text-[10px] font-medium text-[#6E6E73] tabular-nums">
                               {step.key === 'placed'
                                 ? placedDateLabel || 'Confirmed'
                                 : statusGuidance.isPaid
@@ -910,17 +910,17 @@ export function OrderHelpSupportView({
 
             {/* Expandable Line Item Specifications */}
             {itemsExpanded && items.length > 0 && (
-              <div className="mt-3 divide-y divide-slate-100 rounded-2xl border border-slate-200/75 bg-white/90 px-3.5 py-1">
+              <div className="mt-3 divide-y divide-[#E5E5EA] rounded-2xl bg-[#F2F2F7] px-3.5 py-1 ring-1 ring-black/[0.04]">
                 {items.map((item, idx) => (
                   <div
                     key={`${item.product_id || idx}-${idx}`}
                     className="flex items-center justify-between gap-3 py-2.5 text-xs"
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-extrabold text-slate-900">
+                      <p className="truncate font-semibold text-[#1C1C1E]">
                         {item.product_name} × {item.quantity}
                       </p>
-                      <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+                      <p className="mt-0.5 text-[11px] font-medium text-[#6E6E73]">
                         {[
                           item.color && `Colour: ${item.color}`,
                           item.selected_thickness && `Foam: ${item.selected_thickness}`,
@@ -932,7 +932,7 @@ export function OrderHelpSupportView({
                           .join(' · ') || 'Standard workshop configuration'}
                       </p>
                     </div>
-                    <span className="shrink-0 font-black text-slate-900 tabular-nums">
+                    <span className="shrink-0 font-bold text-[#1C1C1E] tabular-nums">
                       ₹{(Number(item.unit_price || 0) * Number(item.quantity || 1)).toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -942,43 +942,43 @@ export function OrderHelpSupportView({
 
             {/* Order Meta Strip: Payment + Vehicle Fitment + Fulfillment */}
             <div className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-3">
-              <div className="flex items-center gap-2 rounded-xl border border-white/90 bg-white/80 px-3 py-2 shadow-2xs">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-rose-50 text-[#D9232D]">
-                  <CreditCard className="h-3.5 w-3.5" />
+              <div className="flex items-center gap-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2">
+                <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
+                  <CreditCard className="h-[18px] w-[18px]" strokeWidth={2} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[9.5px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8E8E93]">
                     Payment
                   </p>
-                  <p className="truncate text-[11px] font-extrabold text-slate-800">
+                  <p className="truncate text-[12px] font-semibold text-[#1C1C1E]">
                     {statusGuidance.paymentStatusLabel}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 rounded-xl border border-white/90 bg-white/80 px-3 py-2 shadow-2xs">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-blue-50 text-blue-600">
-                  <Bike className="h-3.5 w-3.5" />
+              <div className="flex items-center gap-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2">
+                <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#5856D6]">
+                  <Bike className="h-[18px] w-[18px]" strokeWidth={2} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[9.5px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8E8E93]">
                     Vehicle Fitment
                   </p>
-                  <p className="truncate text-[11px] font-extrabold text-slate-800">
+                  <p className="truncate text-[12px] font-semibold text-[#1C1C1E]">
                     {safeOrder.vehicle_model || 'Standard Universal Fit'}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 rounded-xl border border-white/90 bg-white/80 px-3 py-2 shadow-2xs">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-emerald-50 text-emerald-600">
-                  <Store className="h-3.5 w-3.5" />
+              <div className="flex items-center gap-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2">
+                <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#34C759]">
+                  <Store className="h-[18px] w-[18px]" strokeWidth={2} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[9.5px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8E8E93]">
                     Fulfillment
                   </p>
-                  <p className="truncate text-[11px] font-extrabold text-slate-800">
+                  <p className="truncate text-[12px] font-semibold text-[#1C1C1E]">
                     {safeOrder.pickup_store || 'Rofik Godi Centre'}
                   </p>
                 </div>
@@ -987,14 +987,16 @@ export function OrderHelpSupportView({
 
             {/* Status-Aware Guidance Callout */}
             <div
-              className={`mt-2.5 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs ${statusBannerTone(
+              className={`mt-2.5 flex items-start gap-2.5 rounded-xl border px-3 py-2.5 text-xs ${statusBannerTone(
                 statusGuidance.tone,
               )}`}
             >
-              <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-[#D9232D]" />
+              <span className="ios-icon-tile mt-0.5 h-8 w-8 rounded-[8px] bg-[#FF9500]">
+                <Clock3 className="h-[18px] w-[18px]" strokeWidth={2} />
+              </span>
               <div className="min-w-0">
-                <p className="font-extrabold">{statusGuidance.headline}</p>
-                <p className="mt-0.5 text-[11px] leading-relaxed opacity-90">
+                <p className="font-semibold text-[#1C1C1E]">{statusGuidance.headline}</p>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-[#636366]">
                   {statusGuidance.description}
                 </p>
               </div>
@@ -1018,19 +1020,19 @@ export function OrderHelpSupportView({
               <section className="space-y-2.5">
                 <div className="flex items-center justify-between gap-3 px-1">
                   <div className="min-w-0 flex-1">
-                    <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[#D9232D]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">
                       Step 1 · Choose Topic
                     </span>
-                    <h2 className="mt-0.5 text-[15px] font-black tracking-tight text-slate-950 sm:text-base">
+                    <h2 className="mt-0.5 text-[17px] font-bold tracking-tight text-[#1C1C1E]">
                       How can we help you?
                     </h2>
                   </div>
-                  <span className="rounded-lg border border-white/90 bg-white/80 px-2 py-0.5 text-[10.5px] font-bold text-slate-500 shadow-2xs">
+                  <span className="rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#636366] ring-1 ring-black/[0.05]">
                     6 topics
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                   {ORDER_HELP_TOPICS.map((topic) => {
                     const TopicIcon = topicIcons[topic.id];
                     const isSelected = selectedTopicId === topic.id;
@@ -1041,23 +1043,21 @@ export function OrderHelpSupportView({
                         aria-pressed={isSelected}
                         data-testid={`order-help-topic-${topic.id}`}
                         onClick={() => handleSelectTopic(topic.id)}
-                        className={`classic-glass group flex min-w-0 flex-col justify-between rounded-xl border p-2.5 text-left transition-all duration-150 active:scale-[0.98] ${
+                        className={`group flex min-w-0 flex-col justify-between rounded-2xl bg-white p-3 text-left transition-all duration-150 active:scale-[0.98] ${
                           isSelected
-                            ? 'border-[#D9232D] bg-gradient-to-br from-rose-50/95 via-white to-white ring-2 ring-rose-200/80 shadow-[0_8px_20px_-14px_rgba(217,35,45,0.28)]'
-                            : 'border-white/90 bg-white/90 shadow-2xs hover:border-rose-200 hover:bg-white hover:shadow-sm'
+                            ? 'ring-2 ring-[#007AFF] shadow-[0_2px_10px_rgba(0,122,255,0.12)]'
+                            : 'ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-[#FAFAFC]'
                         }`}
                       >
                         <span className="flex w-full items-center justify-between gap-1.5">
-                          <span
-                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${topicIconTone[topic.id]}`}
-                          >
-                            <TopicIcon className="h-4 w-4" />
+                          <span className={`ios-icon-tile h-8 w-8 rounded-[8px] ${topicIconTone[topic.id]}`}>
+                            <TopicIcon className="h-[18px] w-[18px]" strokeWidth={2} />
                           </span>
                           <span
-                            className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9.5px] font-extrabold ${
+                            className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
                               isSelected
-                                ? 'bg-[#D9232D] text-white'
-                                : 'text-slate-300 group-hover:text-[#D9232D]'
+                                ? 'bg-[#007AFF] text-white'
+                                : 'text-[#C7C7CC] group-hover:text-[#007AFF]'
                             }`}
                           >
                             {isSelected ? (
@@ -1072,10 +1072,10 @@ export function OrderHelpSupportView({
                         </span>
 
                         <div className="mt-2.5">
-                          <span className="block break-words text-[11.5px] font-extrabold leading-tight text-slate-900">
+                          <span className="block break-words text-[13px] font-semibold leading-tight text-[#1C1C1E]">
                             {topic.title}
                           </span>
-                          <span className="mt-0.5 block break-words text-[10px] leading-snug text-slate-500">
+                          <span className="mt-0.5 block break-words text-[11px] leading-snug text-[#636366]">
                             {topic.hint}
                           </span>
                         </div>
@@ -1090,18 +1090,18 @@ export function OrderHelpSupportView({
                 ref={resolutionPanelRef}
                 data-testid="order-help-resolution-panel"
                 aria-label={`${resolution.topic.title} resolution and support form`}
-                className="overflow-hidden rounded-2xl border border-slate-200/85 bg-white p-3.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-4"
+                className="overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5"
               >
                 {/* Resolution Guidance Header */}
-                <div className="flex flex-col gap-3 border-b border-slate-200/75 pb-4 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex flex-col gap-3 border-b border-[#E5E5EA] pb-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#D9232D] truncate">
+                    <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">
                       Step 2 · {resolution.topic.title} ({resolution.topic.supportCategory})
                     </p>
-                    <h3 className="mt-2 text-sm font-black tracking-tight text-slate-950 sm:text-base">
+                    <h3 className="mt-1.5 text-[16px] font-bold tracking-tight text-[#1C1C1E]">
                       {resolution.heading}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-1 text-[13px] leading-relaxed text-[#636366]">
                       {resolution.summary}
                     </p>
                   </div>
@@ -1115,18 +1115,18 @@ export function OrderHelpSupportView({
                         message,
                       })
                     }
-                    className="inline-flex min-h-10 w-full shrink-0 items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs font-extrabold text-[#D9232D] shadow-2xs transition hover:bg-rose-50 sm:w-auto"
+                    className="inline-flex min-h-10 w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#007AFF]/10 px-3.5 py-2 text-[13px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15 sm:w-auto"
                   >
-                    <MessageCircle className="h-3.5 w-3.5" />
+                    <MessageCircle className="h-4 w-4" />
                     <span>Full Support Studio</span>
                   </button>
                 </div>
 
                 {/* Instant Policy / Guidance Bullets */}
-                <ul className="mt-3.5 space-y-2 rounded-2xl border border-slate-200/75 bg-white/90 p-3.5 text-xs text-slate-700">
+                <ul className="mt-3.5 space-y-2 rounded-xl bg-[#F2F2F7] p-3.5 text-[13px] text-[#1C1C1E]">
                   {resolution.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2">
-                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <li key={bullet} className="flex items-start gap-2.5">
+                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#34C759]" />
                       <span className="leading-snug">{bullet}</span>
                     </li>
                   ))}
@@ -1134,7 +1134,7 @@ export function OrderHelpSupportView({
 
                 {/* 1-Tap Quick Prompts */}
                 <div className="mt-4">
-                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#636366]">
                     1-Tap Quick Prompts for #{safeOrder.order_number}
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -1145,10 +1145,10 @@ export function OrderHelpSupportView({
                           key={prompt}
                           type="button"
                           onClick={() => handlePickPrompt(prompt)}
-                          className={`rounded-xl border px-3 py-2 text-left text-[11px] font-bold leading-snug transition active:scale-[0.99] ${
+                          className={`rounded-xl px-3 py-2 text-left text-[12px] font-medium leading-snug transition active:scale-[0.99] ${
                             isPicked
-                              ? 'border-[#D9232D] bg-rose-50 text-[#D9232D] shadow-2xs'
-                              : 'border-slate-200/90 bg-white text-slate-700 hover:border-rose-200 hover:bg-rose-50/40'
+                              ? 'bg-[#007AFF] text-white shadow-xs'
+                              : 'bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA]'
                           }`}
                         >
                           {prompt}
@@ -1163,35 +1163,35 @@ export function OrderHelpSupportView({
                   <div
                     role="status"
                     data-testid="order-help-ticket-created"
-                    className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/90 p-4 text-xs text-emerald-950"
+                    className="mt-4 rounded-2xl border border-[#34C759]/25 bg-[#34C759]/[0.08] p-4 text-xs text-[#1C1C1E]"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-600 text-white">
-                        <CheckCircle2 className="h-5 w-5" />
+                      <span className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#34C759]">
+                        <CheckCircle2 className="h-[18px] w-[18px]" strokeWidth={2} />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <h4 className="text-sm font-black text-emerald-950">
+                        <h4 className="text-[15px] font-semibold text-[#1C1C1E]">
                           Support request sent for Order #{safeOrder.order_number}
                         </h4>
-                        <p className="mt-1 text-[11.5px] leading-relaxed text-emerald-800">
+                        <p className="mt-1 text-[12.5px] leading-relaxed text-[#636366]">
                           Our Berhampore workshop team has received your message and linked it to{' '}
-                          <strong>#{safeOrder.order_number}</strong>.
+                          <strong className="text-[#1C1C1E]">#{safeOrder.order_number}</strong>.
                         </p>
                         <div className="mt-3 flex flex-wrap items-center gap-2">
                           {onOpenSupportRequest && (
                             <button
                               type="button"
                               onClick={() => onOpenSupportRequest(createdTicketId)}
-                              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-emerald-800"
+                              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#007AFF] px-3.5 py-2 text-[13px] font-semibold text-white shadow-xs transition hover:bg-[#0066D6]"
                             >
-                              <Ticket className="h-3.5 w-3.5" />
+                              <Ticket className="h-4 w-4" />
                               <span>Open Conversation</span>
                             </button>
                           )}
                           <button
                             type="button"
                             onClick={() => setCreatedTicketId(null)}
-                            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3.5 py-2 text-xs font-extrabold text-emerald-800 transition hover:bg-emerald-100"
+                            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-[13px] font-semibold text-[#007AFF] ring-1 ring-black/[0.08] transition hover:bg-[#F2F2F7]"
                           >
                             <span>Send another message</span>
                           </button>
@@ -1203,7 +1203,7 @@ export function OrderHelpSupportView({
                   <form onSubmit={handleInlineSubmit} className="mt-4 space-y-3">
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <label className="block">
-                        <span className="mb-1 block text-[11px] font-extrabold text-slate-700">
+                        <span className="mb-1 block text-[12px] font-semibold text-[#636366]">
                           Subject
                         </span>
                         <input
@@ -1212,25 +1212,25 @@ export function OrderHelpSupportView({
                           maxLength={140}
                           onChange={(event) => setSubject(event.target.value)}
                           placeholder={`Help with order #${safeOrder.order_number}`}
-                          className="min-h-11 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 py-2 text-base font-semibold text-slate-900 outline-none transition focus:border-[#D9232D] focus:ring-2 focus:ring-rose-100 sm:text-xs"
+                          className="min-h-11 w-full rounded-xl border border-[#E5E5EA] bg-[#F2F2F7]/70 px-3.5 py-2 text-base font-medium text-[#1C1C1E] outline-none transition focus:border-[#007AFF] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/15 sm:text-[13px]"
                         />
                       </label>
 
                       <div>
-                        <span className="mb-1 block text-[11px] font-extrabold text-slate-700">
+                        <span className="mb-1 block text-[12px] font-semibold text-[#636366]">
                           Attach photo or receipt{' '}
-                          <span className="font-normal text-slate-400">(optional, max 3)</span>
+                          <span className="font-normal text-[#8E8E93]">(optional, max 3)</span>
                         </span>
-                        <label className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border border-dashed border-slate-300 bg-white/90 px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:border-[#D9232D] hover:bg-rose-50/30 hover:text-[#D9232D]">
+                        <label className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border border-dashed border-[#C7C7CC] bg-[#F2F2F7]/60 px-3.5 py-2 text-[13px] font-medium text-[#636366] transition hover:border-[#007AFF] hover:bg-[#007AFF]/[0.04] hover:text-[#007AFF]">
                           <span className="flex items-center gap-2 truncate">
-                            <Paperclip className="h-4 w-4 shrink-0 text-[#D9232D]" />
+                            <Paperclip className="h-4 w-4 shrink-0 text-[#007AFF]" />
                             <span className="truncate">
                               {files.length > 0
                                 ? `${files.length} file${files.length === 1 ? '' : 's'} attached`
                                 : 'Add bike/seat photo or PDF'}
                             </span>
                           </span>
-                          <span className="shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-extrabold text-slate-700">
+                          <span className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#007AFF] ring-1 ring-black/[0.06]">
                             Browse
                           </span>
                           <input
@@ -1252,14 +1252,14 @@ export function OrderHelpSupportView({
                         {files.map((file, index) => (
                           <span
                             key={`${file.name}-${index}`}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-2.5 py-1 text-[12px] font-medium text-[#1C1C1E]"
                           >
                             <span className="max-w-[180px] truncate">{file.name}</span>
                             <button
                               type="button"
                               onClick={() => removeFile(index)}
                               aria-label={`Remove ${file.name}`}
-                              className="rounded-md p-0.5 text-slate-400 hover:bg-rose-50 hover:text-[#D9232D]"
+                              className="rounded-md p-0.5 text-[#8E8E93] hover:bg-[#FF3B30]/10 hover:text-[#FF3B30]"
                             >
                               <X className="h-3.5 w-3.5" />
                             </button>
@@ -1272,11 +1272,11 @@ export function OrderHelpSupportView({
                       <div className="mb-1 flex items-center justify-between gap-2">
                         <label
                           htmlFor="order-help-message-input"
-                          className="text-[11px] font-extrabold text-slate-700"
+                          className="text-[12px] font-semibold text-[#636366]"
                         >
                           Your message to Workshop Desk
                         </label>
-                        <span className="text-[10px] font-semibold text-slate-400 tabular-nums">
+                        <span className="text-[11px] font-medium text-[#8E8E93] tabular-nums">
                           {message.trim().length}/1000 (min 10 chars)
                         </span>
                       </div>
@@ -1288,14 +1288,14 @@ export function OrderHelpSupportView({
                         value={message}
                         onChange={(event) => setMessage(event.target.value)}
                         placeholder={`Write how we can help with Order #${safeOrder.order_number} (${resolution.topic.title})…`}
-                        className="w-full resize-y rounded-2xl border border-slate-200/90 bg-white p-3.5 text-base font-medium text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#D9232D] focus:ring-2 focus:ring-rose-100 sm:text-xs"
+                        className="w-full resize-y rounded-2xl border border-[#E5E5EA] bg-[#F2F2F7]/70 p-3.5 text-base font-medium text-[#1C1C1E] outline-none transition placeholder:text-[#8E8E93] focus:border-[#007AFF] focus:bg-white focus:ring-2 focus:ring-[#007AFF]/15 sm:text-[13px]"
                       />
                     </div>
 
                     {(fileError || submitError) && (
                       <p
                         role="alert"
-                        className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700"
+                        className="rounded-xl border border-[#FF3B30]/20 bg-[#FF3B30]/10 px-3 py-2 text-xs font-semibold text-[#FF3B30]"
                       >
                         {submitError || fileError}
                       </p>
@@ -1307,7 +1307,7 @@ export function OrderHelpSupportView({
                       <button
                         type="submit"
                         disabled={!canSubmitInline}
-                        className="banner-cta-shine group/cta flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#D9232D] via-[#E11D48] to-[#B91822] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-rose-600/20 transition-all hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55"
+                        className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#007AFF] px-4 py-2.5 text-[14px] font-semibold text-white transition-all hover:bg-[#0066D6] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
                       >
                         {submitting ? (
                           <>
@@ -1316,7 +1316,7 @@ export function OrderHelpSupportView({
                           </>
                         ) : (
                           <>
-                            <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+                            <Send className="h-4 w-4" />
                             <span>Send Tracked Support Request</span>
                           </>
                         )}
@@ -1326,11 +1326,11 @@ export function OrderHelpSupportView({
                         href={whatsappHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border border-emerald-600/90 bg-white px-4 py-2.5 text-xs font-extrabold text-emerald-700 transition-colors hover:bg-emerald-50 active:scale-[0.98]"
+                        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl bg-[#34C759] px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#2EB350] active:scale-[0.98]"
                       >
-                        <MessageCircle className="h-3.5 w-3.5" />
+                        <MessageCircle className="h-4 w-4" />
                         <span>WhatsApp with Order Details</span>
-                        <ExternalLink className="h-3 w-3" />
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     </div>
                   </form>
@@ -1344,18 +1344,18 @@ export function OrderHelpSupportView({
               {(orderTickets.length > 0 || ticketsLoading) && (
                 <section
                   aria-label="Tracked support requests for this order"
-                  className="classic-glass rounded-2xl border border-white/90 bg-white/90 p-3.5 shadow-[0_10px_28px_-18px_rgba(15,23,42,0.12)] sm:p-4"
+                  className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-4"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-rose-50 text-[#D9232D]">
-                        <Ticket className="h-4 w-4" />
+                    <div className="flex items-center gap-2.5">
+                      <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#5856D6]">
+                        <Ticket className="h-[18px] w-[18px]" strokeWidth={2} />
                       </span>
                       <div>
-                        <h2 className="text-[11.5px] font-black uppercase tracking-wider text-slate-900">
+                        <h2 className="text-[12px] font-bold uppercase tracking-wider text-[#1C1C1E]">
                           Active Threads · #{safeOrder.order_number}
                         </h2>
-                        <p className="text-[10.5px] font-medium text-slate-500">
+                        <p className="text-[11px] text-[#636366]">
                           Continue an existing support conversation
                         </p>
                       </div>
@@ -1364,7 +1364,7 @@ export function OrderHelpSupportView({
                       <button
                         type="button"
                         onClick={onOpenSupportRequests}
-                        className="text-[11px] font-extrabold text-[#D9232D] hover:underline"
+                        className="text-[12px] font-semibold text-[#007AFF] hover:underline"
                       >
                         View all
                       </button>
@@ -1380,21 +1380,21 @@ export function OrderHelpSupportView({
                       {[0, 1].map((idx) => (
                         <div
                           key={idx}
-                          className="flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/80 bg-white px-3 py-2"
+                          className="flex w-full items-center justify-between gap-2.5 rounded-xl bg-[#F2F2F7] px-3 py-2.5"
                         >
                           <div className="min-w-0 flex-1 space-y-1">
                             <div className="flex items-center gap-1.5">
-                              <div className="skeleton-shimmer h-3.5 w-14 rounded-md bg-slate-200/85" />
-                              <div className="skeleton-shimmer h-3 w-20 rounded-md bg-slate-200/75" />
+                              <div className="skeleton-shimmer h-3.5 w-14 rounded-md bg-[#E5E5EA]" />
+                              <div className="skeleton-shimmer h-3 w-20 rounded-md bg-[#E5E5EA]" />
                             </div>
-                            <div className="skeleton-shimmer h-3.5 w-3/4 rounded-md bg-slate-200/90" />
+                            <div className="skeleton-shimmer h-3.5 w-3/4 rounded-md bg-[#E5E5EA]" />
                           </div>
-                          <div className="skeleton-shimmer h-4 w-10 shrink-0 rounded-md bg-rose-100/85" />
+                          <div className="skeleton-shimmer h-4 w-10 shrink-0 rounded-md bg-[#E5E5EA]" />
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="mt-2.5 space-y-1.5">
+                    <div className="mt-2.5 divide-y divide-[#E5E5EA] overflow-hidden rounded-xl border border-[#E5E5EA] bg-white">
                       {orderTickets.slice(0, 3).map((ticket) => {
                         const badge = ticketStatusBadge(ticket.status);
                         return (
@@ -1406,26 +1406,26 @@ export function OrderHelpSupportView({
                                 ? onOpenSupportRequest(ticket.id)
                                 : onOpenLiveChat(safeOrder.id)
                             }
-                            className="flex w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-left transition hover:border-rose-200 hover:bg-rose-50/40"
+                            className="flex w-full items-center justify-between gap-2.5 px-3 py-2.5 text-left transition hover:bg-[#F2F2F7]/70"
                           >
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span
-                                  className={`rounded-md border px-1.5 py-0.5 text-[9.5px] font-extrabold ${badge.className}`}
+                                  className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${badge.className}`}
                                 >
                                   {badge.label}
                                 </span>
-                                <span className="text-[10px] font-bold text-slate-400">
+                                <span className="text-[11px] font-medium text-[#8E8E93]">
                                   {ticket.category}
                                 </span>
                               </div>
-                              <p className="mt-0.5 truncate text-xs font-extrabold text-slate-900">
+                              <p className="mt-0.5 truncate text-[13px] font-semibold text-[#1C1C1E]">
                                 {ticket.subject}
                               </p>
                             </div>
-                            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-extrabold text-[#D9232D]">
+                            <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-[#007AFF]">
                               <span>Open</span>
-                              <ChevronRight className="h-3.5 w-3.5" />
+                              <ChevronRight className="h-3.5 w-3.5 text-[#C7C7CC]" />
                             </span>
                           </button>
                         );
@@ -1436,32 +1436,30 @@ export function OrderHelpSupportView({
               )}
 
               {/* Direct Workshop Channels Card */}
-              <section className="classic-glass rounded-2xl border border-white/90 bg-white/92 p-3.5 shadow-[0_10px_28px_-18px_rgba(15,23,42,0.12)] sm:p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[#D9232D]">
-                      Instant Support
-                    </span>
-                    <h2 className="mt-0.5 text-[15px] font-black tracking-tight text-slate-950">
-                      Contact Us Directly
-                    </h2>
-                    <p className="mt-0.5 text-[11.5px] font-medium text-slate-500">
-                      Immediate pickup, fitting, or billing assistance from our Berhampore team.
-                    </p>
-                  </div>
+              <section className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                <div className="border-b border-[#E5E5EA] px-4 py-3.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">
+                    Instant Support
+                  </span>
+                  <h2 className="mt-0.5 text-[16px] font-bold tracking-tight text-[#1C1C1E]">
+                    Contact Us Directly
+                  </h2>
+                  <p className="mt-0.5 text-[12px] text-[#636366]">
+                    Immediate pickup, fitting, or billing assistance from our Berhampore team.
+                  </p>
                 </div>
 
-                <div className="mt-3 space-y-2">
+                <div className="divide-y divide-[#E5E5EA]">
                   {/* 1. Live Message Studio */}
-                  <div className="rounded-xl border border-rose-200/80 bg-gradient-to-br from-[#FFF4F5] via-white to-white p-3">
+                  <div className="p-3.5">
                     <div className="flex flex-col gap-2.5 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100/85 text-[#D9232D]">
-                          <MessageCircle className="h-4.5 w-4.5" />
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#5856D6]">
+                          <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-xs font-extrabold text-slate-900">Live Message</h4>
-                          <p className="truncate text-[10.5px] text-slate-500">
+                          <h4 className="text-[14px] font-semibold text-[#1C1C1E]">Live Message</h4>
+                          <p className="truncate text-[11.5px] text-[#636366]">
                             Tracked chat linked to #{safeOrder.order_number}
                           </p>
                         </div>
@@ -1475,7 +1473,7 @@ export function OrderHelpSupportView({
                             message,
                           })
                         }
-                        className="banner-cta-shine inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#D9232D] via-[#E11D48] to-[#B91822] px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:brightness-105 active:scale-95"
+                        className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-[#007AFF] px-3.5 py-1.5 text-[13px] font-semibold text-white transition hover:bg-[#0066D6] active:scale-95"
                       >
                         Start Chat
                       </button>
@@ -1483,23 +1481,23 @@ export function OrderHelpSupportView({
                   </div>
 
                   {/* 2. Call Us */}
-                  <div className="rounded-xl border border-slate-200/85 bg-white/95 p-3">
+                  <div className="p-3.5">
                     <div className="flex flex-col gap-2.5 min-[420px]:flex-row min-[420px]:items-start min-[420px]:justify-between">
-                      <div className="flex min-w-0 items-start gap-2.5">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
-                          <Phone className="h-4.5 w-4.5" />
+                      <div className="flex min-w-0 items-start gap-3">
+                        <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
+                          <Phone className="h-[18px] w-[18px]" strokeWidth={2} />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-xs font-extrabold text-slate-900">Call Us</h4>
-                          <p className="text-[10.5px] text-slate-500">
+                          <h4 className="text-[14px] font-semibold text-[#1C1C1E]">Call Us</h4>
+                          <p className="text-[11.5px] text-[#636366]">
                             Speak directly with our workshop counter
                           </p>
-                          <div className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-[11px] font-extrabold text-slate-700 tabular-nums">
-                            <a href={phoneHref} className="hover:text-[#D9232D]">
+                          <div className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-[12px] font-semibold text-[#1C1C1E] tabular-nums">
+                            <a href={phoneHref} className="hover:text-[#007AFF]">
                               {WORKSHOP_INFO.phone}
                             </a>
-                            <span className="text-slate-300">·</span>
-                            <a href={phoneAltHref} className="hover:text-[#D9232D]">
+                            <span className="text-[#C7C7CC]">·</span>
+                            <a href={phoneAltHref} className="hover:text-[#007AFF]">
                               {WORKSHOP_INFO.phoneAlt}
                             </a>
                           </div>
@@ -1507,7 +1505,7 @@ export function OrderHelpSupportView({
                       </div>
                       <a
                         href={phoneHref}
-                        className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl border border-[#D9232D] bg-white px-3 py-1.5 text-xs font-extrabold text-[#D9232D] transition-colors hover:bg-rose-50 active:scale-95"
+                        className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-[#007AFF]/10 px-3.5 py-1.5 text-[13px] font-semibold text-[#007AFF] transition-colors hover:bg-[#007AFF]/15 active:scale-95"
                       >
                         Call Now
                       </a>
@@ -1515,15 +1513,15 @@ export function OrderHelpSupportView({
                   </div>
 
                   {/* 3. WhatsApp Desk */}
-                  <div className="rounded-xl border border-slate-200/85 bg-white/95 p-3">
+                  <div className="p-3.5">
                     <div className="flex flex-col gap-2.5 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                          <MessageCircle className="h-4.5 w-4.5" />
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#34C759]">
+                          <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-xs font-extrabold text-slate-900">WhatsApp</h4>
-                          <p className="truncate text-[10.5px] text-slate-500">
+                          <h4 className="text-[14px] font-semibold text-[#1C1C1E]">WhatsApp</h4>
+                          <p className="truncate text-[11.5px] text-[#636366]">
                             Share bike photos or pickup updates
                           </p>
                         </div>
@@ -1532,10 +1530,10 @@ export function OrderHelpSupportView({
                         href={whatsappHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1 rounded-xl border border-emerald-600 bg-white px-3 py-1.5 text-xs font-extrabold text-emerald-700 transition-colors hover:bg-emerald-50 active:scale-95"
+                        className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1 rounded-xl bg-[#34C759]/12 px-3.5 py-1.5 text-[13px] font-semibold text-[#1F7A38] transition-colors hover:bg-[#34C759]/20 active:scale-95"
                       >
                         <span>Open WhatsApp</span>
-                        <ExternalLink className="h-3 w-3" />
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     </div>
                   </div>
@@ -1543,17 +1541,17 @@ export function OrderHelpSupportView({
               </section>
 
               {/* Store Working Hours & Maps Card */}
-              <section className="classic-glass rounded-2xl border border-white/90 bg-white/92 p-3.5 shadow-[0_10px_28px_-18px_rgba(15,23,42,0.12)] sm:p-4">
-                <div className="flex items-start gap-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-rose-100 bg-rose-50 text-[#D9232D]">
-                    <Store className="h-4.5 w-4.5" />
+              <section className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                <div className="flex items-start gap-3">
+                  <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#FF9500]">
+                    <Store className="h-[18px] w-[18px]" strokeWidth={2} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-xs font-extrabold text-slate-900">Store Working Hours</h4>
-                    <p className="mt-0.5 text-[11px] font-bold text-slate-700">
+                    <h4 className="text-[14px] font-semibold text-[#1C1C1E]">Store Working Hours</h4>
+                    <p className="mt-0.5 text-[12px] font-semibold text-[#1C1C1E]">
                       {WORKSHOP_INFO.workingHours}
                     </p>
-                    <p className="mt-0.5 text-[10.5px] leading-snug text-slate-500">
+                    <p className="mt-0.5 text-[11.5px] leading-snug text-[#636366]">
                       {WORKSHOP_INFO.address}
                     </p>
                   </div>
@@ -1563,23 +1561,23 @@ export function OrderHelpSupportView({
                   type="button"
                   data-testid="order-help-open-store-map"
                   onClick={handleOpenStoreMap}
-                  className="mt-3 flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-rose-50 px-3 py-1.5 text-xs font-extrabold text-[#D9232D] transition-colors hover:bg-rose-100 active:scale-[0.99]"
+                  className="mt-3 flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-[#007AFF]/10 px-3 py-2 text-[13px] font-semibold text-[#007AFF] transition-colors hover:bg-[#007AFF]/15 active:scale-[0.99]"
                 >
-                  <MapPin className="h-3.5 w-3.5" />
+                  <MapPin className="h-4 w-4" />
                   <span>Open in Maps</span>
-                  <ChevronRight className="h-3.5 w-3.5" />
+                  <ChevronRight className="h-4 w-4" />
                 </button>
               </section>
 
               {/* Helpful Tip */}
-              <section className="flex items-start gap-2.5 rounded-xl border border-blue-200/75 bg-blue-50/80 p-3">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
-                  <Info className="h-3.5 w-3.5" />
+              <section className="flex items-start gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
+                  <Info className="h-[18px] w-[18px]" strokeWidth={2} />
                 </div>
                 <div>
-                  <h4 className="text-xs font-extrabold text-slate-900">Before contacting</h4>
-                  <p className="mt-0.5 text-[10.5px] leading-snug text-slate-600">
-                    Your Order ID <strong>#{safeOrder.order_number}</strong> is automatically attached
+                  <h4 className="text-[13px] font-semibold text-[#1C1C1E]">Before contacting</h4>
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#636366]">
+                    Your Order ID <strong className="text-[#1C1C1E]">#{safeOrder.order_number}</strong> is automatically attached
                     to live chats and WhatsApp messages from this page.
                   </p>
                 </div>
@@ -1594,7 +1592,7 @@ export function OrderHelpSupportView({
         <StoreLocationView onClose={() => setIsInternalStoreMapOpen(false)} />
       )}
       {isInternalInvoiceOpen && order && (
-        <div className="fixed inset-0 z-[95] overflow-y-auto bg-[#EEF2F6]">
+        <div className="fixed inset-0 z-[95] overflow-y-auto bg-[#F2F2F7]">
           <InvoiceTemplate
             order={order}
             products={products}

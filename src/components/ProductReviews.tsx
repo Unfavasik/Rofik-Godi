@@ -154,7 +154,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({
         </span>
       </div>
 
-      <div className="grid grid-cols-[92px_1fr] gap-3 rounded-2xl border border-black/[0.06] bg-white/75 p-4">
+      <div className="grid grid-cols-[92px_1fr] gap-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
         <div className="text-center">
           <div className="text-[36px] font-bold leading-none tracking-[-0.03em] text-[#1C1C1E] tabular-nums">
             {summary?.average_rating.toFixed(1) || '0.0'}
@@ -297,7 +297,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({
             return (
               <article
                 key={review.id}
-                className="rounded-2xl border border-black/[0.06] bg-white/85 p-3.5"
+                className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -353,7 +353,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({
             );
           })
         ) : reviews.length > 0 ? (
-          <div className="rounded-2xl border border-dashed border-black/[0.12] bg-white/50 px-3 py-5 text-center">
+          <div className="rounded-2xl border border-dashed border-[#E5E5EA] bg-white px-3 py-5 text-center">
             <p className="text-[13px] text-[#6E6E73]">
               {ratingFilter === 'all'
                 ? 'No reviews match the selected filter yet.'
@@ -370,7 +370,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({
             )}
           </div>
         ) : (
-          <p className="rounded-2xl border border-dashed border-black/[0.12] bg-white/50 px-3 py-5 text-center text-[13px] text-[#6E6E73]">
+          <p className="rounded-2xl border border-dashed border-[#E5E5EA] bg-white px-3 py-5 text-center text-[13px] text-[#6E6E73]">
             No published reviews yet. Be the first verified customer to share your experience.
           </p>
         )}
@@ -385,7 +385,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({
         )}
       </div>
 
-      <div className="mt-4 border-t border-black/[0.06] pt-4">
+      <div className="mt-4 border-t border-[#E5E5EA] pt-4">
         {!isAuthenticated ? (
           <button
             type="button"
@@ -404,7 +404,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({
               return (
                 <div
                   key={order.id}
-                  className="flex items-center justify-between gap-2 rounded-2xl border border-black/[0.06] bg-white/80 p-3"
+                  className="flex items-center justify-between gap-2 rounded-2xl bg-white p-3 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
                 >
                   <div>
                     <a

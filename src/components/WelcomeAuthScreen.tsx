@@ -65,7 +65,7 @@ export const WelcomeAuthScreen: React.FC<WelcomeAuthScreenProps> = ({
         <div className="grid grid-cols-3 gap-2.5 pt-3">
           <div className="bg-white ring-1 ring-black/[0.05] rounded-2xl p-3 flex flex-col items-center text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div className="ios-icon-tile w-8 h-8 rounded-[8px] bg-[#007AFF] flex items-center justify-center text-white mb-1.5">
-              <Shield className="w-4 h-4 stroke-[2.2]" />
+              <Shield className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
             </div>
             <span className="text-[12px] font-semibold text-[#1C1C1E] leading-none">Durable</span>
             <span className="text-[10.5px] text-[#6E6E73] mt-0.5">Quality</span>
@@ -73,7 +73,7 @@ export const WelcomeAuthScreen: React.FC<WelcomeAuthScreenProps> = ({
 
           <div className="bg-white ring-1 ring-black/[0.05] rounded-2xl p-3 flex flex-col items-center text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div className="ios-icon-tile w-8 h-8 rounded-[8px] bg-[#34C759] flex items-center justify-center text-white mb-1.5">
-              <Truck className="w-4 h-4 stroke-[2.2]" />
+              <Truck className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
             </div>
             <span className="text-[12px] font-semibold text-[#1C1C1E] leading-none">Local</span>
             <span className="text-[10.5px] text-[#6E6E73] mt-0.5">Service</span>
@@ -81,7 +81,7 @@ export const WelcomeAuthScreen: React.FC<WelcomeAuthScreenProps> = ({
 
           <div className="bg-white ring-1 ring-black/[0.05] rounded-2xl p-3 flex flex-col items-center text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div className="ios-icon-tile w-8 h-8 rounded-[8px] bg-[#FF9500] flex items-center justify-center text-white mb-1.5">
-              <Star className="w-4 h-4 stroke-[2.2]" />
+              <Star className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
             </div>
             <span className="text-[12px] font-semibold text-[#1C1C1E] leading-none">Trusted</span>
             <span className="text-[10.5px] text-[#6E6E73] mt-0.5">Store</span>
@@ -150,38 +150,46 @@ export const WelcomeAuthScreen: React.FC<WelcomeAuthScreenProps> = ({
           <span>Continue with Google</span>
         </button>
 
-        <button
-          onClick={onContinuePhone}
-          className="w-full h-12 bg-white hover:bg-[#FAFAFC] active:scale-[0.98] text-[#1C1C1E] ring-1 ring-black/[0.06] rounded-[14px] flex items-center justify-center space-x-3 transition-all font-semibold text-[15px] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
-        >
-          <Phone className="w-4 h-4 text-[#007AFF]" />
-          <span>Continue with Phone</span>
-        </button>
+        <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
+          <button
+            onClick={onContinuePhone}
+            className="flex min-h-[50px] w-full items-center justify-between px-4 py-2.5 text-left transition-colors hover:bg-[#FAFAFC] active:bg-[#F2F2F7]"
+          >
+            <div className="flex items-center gap-3">
+              <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF] text-white">
+                <Phone className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+              </span>
+              <span className="text-[15px] font-semibold text-[#1C1C1E]">Continue with Phone</span>
+            </div>
+            <ChevronRight className="h-4 w-4 text-[#C7C7CC]" aria-hidden="true" />
+          </button>
 
-        <button
-          onClick={onContinueEmail}
-          className="w-full h-12 bg-white hover:bg-[#FAFAFC] active:scale-[0.98] text-[#1C1C1E] ring-1 ring-black/[0.06] rounded-[14px] flex items-center justify-center space-x-3 transition-all font-semibold text-[15px] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
-        >
-          <Mail className="w-4 h-4 text-[#5856D6]" />
-          <span>Continue with Email</span>
-        </button>
+          <button
+            onClick={onContinueEmail}
+            className="flex min-h-[50px] w-full items-center justify-between px-4 py-2.5 text-left transition-colors hover:bg-[#FAFAFC] active:bg-[#F2F2F7]"
+          >
+            <div className="flex items-center gap-3">
+              <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#5856D6] text-white">
+                <Mail className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+              </span>
+              <span className="text-[15px] font-semibold text-[#1C1C1E]">Continue with Email</span>
+            </div>
+            <ChevronRight className="h-4 w-4 text-[#C7C7CC]" aria-hidden="true" />
+          </button>
 
-        <div className="flex items-center space-x-3 py-0.5">
-          <div className="flex-1 h-[1px] bg-[#E5E5EA]" />
-          <span className="text-[11px] font-semibold text-[#8E8E93] tracking-wider">OR</span>
-          <div className="flex-1 h-[1px] bg-[#E5E5EA]" />
+          <button
+            onClick={onContinueGuest}
+            className="flex min-h-[50px] w-full items-center justify-between px-4 py-2.5 text-left transition-colors hover:bg-[#FAFAFC] active:bg-[#F2F2F7]"
+          >
+            <div className="flex items-center gap-3">
+              <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#8E8E93] text-white">
+                <User className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+              </span>
+              <span className="text-[15px] font-semibold text-[#007AFF]">Continue as Guest</span>
+            </div>
+            <ChevronRight className="h-4 w-4 text-[#C7C7CC]" aria-hidden="true" />
+          </button>
         </div>
-
-        <button
-          onClick={onContinueGuest}
-          className="w-full h-12 bg-[#007AFF]/10 hover:bg-[#007AFF]/16 active:scale-[0.98] text-[#007AFF] rounded-[14px] flex items-center justify-between px-5 transition-all font-semibold text-[15px]"
-        >
-          <div className="flex items-center space-x-2.5">
-            <User className="w-4 h-4 text-[#007AFF]" />
-            <span>Continue as Guest</span>
-          </div>
-          <ChevronRight className="w-4 h-4 text-[#007AFF]" />
-        </button>
 
         <p className="text-[11.5px] text-center text-[#8E8E93] pt-1 leading-normal">
           By continuing, you agree to our{' '}

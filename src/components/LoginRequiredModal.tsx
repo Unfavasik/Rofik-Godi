@@ -26,7 +26,7 @@ export const LoginRequiredModal: React.FC<LoginRequiredModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+          className="fixed inset-0 bg-black/45 backdrop-blur-xs"
         />
 
         {/* Modal Container */}
@@ -63,15 +63,15 @@ export const LoginRequiredModal: React.FC<LoginRequiredModalProps> = ({
 
           {/* Value points */}
           <div className="bg-white ring-1 ring-black/[0.05] rounded-2xl p-3.5 my-4 divide-y divide-[#E5E5EA] text-left">
-            <div className="flex items-center space-x-2.5 pb-2.5 text-[13px] font-medium text-[#1C1C1E]">
-              <span className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#34C759] text-white">
-                <ShieldCheck className="w-3.5 h-3.5" />
+            <div className="flex items-center space-x-3 pb-2.5 text-[13px] font-medium text-[#1C1C1E]">
+              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+                <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} />
               </span>
               <span>Live workshop stitching &amp; pickup tracking</span>
             </div>
-            <div className="flex items-center space-x-2.5 pt-2.5 text-[13px] font-medium text-[#1C1C1E]">
-              <span className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#FF9500] text-white">
-                <Wrench className="w-3.5 h-3.5" />
+            <div className="flex items-center space-x-3 pt-2.5 text-[13px] font-medium text-[#1C1C1E]">
+              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
+                <Wrench className="h-[18px] w-[18px]" strokeWidth={2} />
               </span>
               <span>Free on-spot fitment at our Murshidabad store</span>
             </div>

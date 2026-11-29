@@ -107,8 +107,8 @@ export function CategoriesView({
               className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
             >
               <div className="flex items-start justify-between">
-                <span className="ios-icon-tile grid h-8 w-8 place-items-center bg-[#FF9500] text-white">
-                  <Tag className="h-4 w-4" />
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
+                  <Tag className="h-[18px] w-[18px] stroke-[2]" />
                 </span>
                 <span className="rounded-full bg-[#F2F2F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#6E6E73]">
                   {rows.length} {rows.length === 1 ? 'product' : 'products'}
@@ -126,7 +126,7 @@ export function CategoriesView({
           );
         })}
       </div>
-      <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50 p-3 text-[11px] leading-relaxed text-blue-800">
+      <div className="mt-4 rounded-2xl bg-[#007AFF]/[0.06] p-3.5 text-[12px] leading-relaxed text-[#0051A8] ring-1 ring-[#007AFF]/15">
         <b>Category structure:</b> this repo uses a fixed, typed set of catalog categories shared
         with product filters and Supabase constraints. Add, rename or remove category keys only
         alongside a schema and storefront migration; existing product assignment is managed from
@@ -175,23 +175,23 @@ const SCHEDULE_BADGE_META: Record<
 > = {
   live: {
     label: 'Live',
-    badgeClass: 'bg-emerald-500/90 text-white shadow-2xs',
+    badgeClass: 'bg-[#34C759] text-white shadow-2xs',
     dotClass: 'bg-white',
   },
   scheduled: {
     label: 'Scheduled',
-    badgeClass: 'bg-sky-600/90 text-white shadow-2xs',
-    dotClass: 'bg-sky-200',
+    badgeClass: 'bg-[#007AFF] text-white shadow-2xs',
+    dotClass: 'bg-white/80',
   },
   expired: {
     label: 'Ended',
-    badgeClass: 'bg-rose-600/90 text-white shadow-2xs',
-    dotClass: 'bg-rose-200',
+    badgeClass: 'bg-[#FF3B30] text-white shadow-2xs',
+    dotClass: 'bg-white/80',
   },
   paused: {
     label: 'Paused',
-    badgeClass: 'bg-white/90 text-slate-600',
-    dotClass: 'bg-slate-400',
+    badgeClass: 'bg-white/92 text-[#6E6E73] ring-1 ring-black/[0.08]',
+    dotClass: 'bg-[#8E8E93]',
   },
 };
 
@@ -522,15 +522,15 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
             return (
               <article
                 key={banner.id}
-                className={`group min-w-0 overflow-hidden rounded-2xl border bg-white shadow-xs transition-all hover:shadow-md ${
+                className={`group min-w-0 overflow-hidden rounded-2xl bg-white ring-1 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all hover:shadow-md ${
                   scheduleState === 'live'
-                    ? 'border-slate-200/90'
+                    ? 'ring-black/[0.06]'
                     : scheduleState === 'scheduled'
-                      ? 'border-sky-200/90'
-                      : 'border-slate-200/60 opacity-85'
+                      ? 'ring-[#007AFF]/30'
+                      : 'ring-black/[0.05] opacity-90'
                 }`}
               >
-                {/* Storefront-Accurate Visual Card Preview: Unobstructed Poster + Dedicated Studio Caption Bar */}
+                {/* Storefront-Accurate Visual Card Preview */}
                 <div
                   onClick={() => {
                     setScheduleError('');
@@ -541,10 +541,10 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                     });
                   }}
                   role="presentation"
-                  className="w-full cursor-pointer overflow-hidden bg-gradient-to-br from-white via-rose-50/40 to-slate-100/80"
+                  className="w-full cursor-pointer overflow-hidden bg-[#F2F2F7]"
                 >
-                  {/* Top Stage: Smart Uncropped Image Showcase with Classic Glass Ambient Backdrop */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-b from-white via-[#FAFBFD] to-rose-50/35">
+                  {/* Top Stage: Smart Uncropped Image Showcase */}
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F2F2F7]">
                     {banner.imageUrl ? (
                       <>
                         <img
@@ -552,17 +552,17 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                           alt=""
                           aria-hidden="true"
                           referrerPolicy="no-referrer"
-                          className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-25 blur-2xl saturate-150"
+                          className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-20 blur-2xl saturate-150"
                         />
                         <img
                           src={banner.imageUrl}
                           alt={banner.title || 'Promotional banner'}
                           referrerPolicy="no-referrer"
-                          className="relative z-10 h-full w-full object-contain p-1.5 drop-shadow-[0_8px_18px_rgba(15,23,42,0.12)] transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="relative z-10 h-full w-full object-contain p-1.5 drop-shadow-[0_8px_18px_rgba(0,0,0,0.1)] transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </>
                     ) : (
-                      <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-rose-100/75 via-white to-amber-50/60 text-slate-400">
+                      <div className="absolute inset-0 grid place-items-center bg-[#F2F2F7] text-[#8E8E93]">
                         <Image className="h-10 w-10 opacity-50" />
                       </div>
                     )}
@@ -587,11 +587,9 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                     {/* Poster-Only Mode CTA Pill (when no title/subtitle is entered) */}
                     {!banner.title.trim() && !banner.subtitle.trim() && (
                       <div className="absolute inset-x-3 bottom-2.5 z-20 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] pl-2.5 pr-1 py-0.5 text-[10px] font-semibold text-white shadow-sm">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-3 py-1 text-[10.5px] font-semibold text-white shadow-sm">
                           <span>{banner.buttonLabel || 'Shop now'}</span>
-                          <span className="grid h-4 w-4 place-items-center rounded-full bg-white/20 text-white">
-                            <ArrowRight className="h-2.5 w-2.5" />
-                          </span>
+                          <ArrowRight className="h-3 w-3" />
                         </span>
                         <span className="rounded-full bg-white/92 px-2 py-0.5 text-[10px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.08]">
                           Poster only
@@ -618,11 +616,9 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                         )}
                       </div>
                       <div className="flex items-center justify-end">
-                        <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] pl-3 pr-1 py-1 text-[10.5px] font-semibold text-white shadow-[0_4px_12px_-3px_rgba(0,122,255,0.45)]">
+                        <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-3 py-1 text-[10.5px] font-semibold text-white shadow-[0_4px_12px_-3px_rgba(0,122,255,0.45)]">
                           <span>{banner.buttonLabel || 'Shop now'}</span>
-                          <span className="grid h-4 w-4 place-items-center rounded-full bg-white/20 text-white">
-                            <ArrowRight className="h-2.5 w-2.5" />
-                          </span>
+                          <ArrowRight className="h-3 w-3" />
                         </span>
                       </div>
                     </div>
@@ -631,24 +627,24 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
 
                 {/* Promotional Schedule Strip */}
                 <div
-                  className={`flex items-center justify-between gap-2 border-b px-3.5 py-2 text-[10.5px] font-semibold ${
+                  className={`flex items-center justify-between gap-2 border-y border-[#E5E5EA] px-3.5 py-2 text-[11px] font-semibold ${
                     hasSchedule
                       ? scheduleState === 'scheduled'
-                        ? 'border-sky-100 bg-sky-50/70 text-sky-900'
+                        ? 'bg-[#007AFF]/8 text-[#007AFF]'
                         : scheduleState === 'expired'
-                          ? 'border-rose-100 bg-rose-50/60 text-rose-700'
-                          : 'border-emerald-100 bg-emerald-50/50 text-emerald-800'
-                      : 'border-slate-100 bg-slate-50/70 text-slate-500'
+                          ? 'bg-[#FF3B30]/8 text-[#D70015]'
+                          : 'bg-[#34C759]/8 text-[#1E7E34]'
+                      : 'bg-[#F2F2F7] text-[#6E6E73]'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <Calendar className="h-3.5 w-3.5 shrink-0 opacity-75" aria-hidden="true" />
+                    <Calendar className="h-3.5 w-3.5 shrink-0 opacity-80" aria-hidden="true" />
                     <span className="truncate">
                       {formatBannerScheduleWindow(banner.startsAt, banner.endsAt)}
                     </span>
                   </div>
                   {hasSchedule && (
-                    <span className="shrink-0 font-extrabold uppercase tracking-wider text-[9px]">
+                    <span className="shrink-0 font-bold uppercase tracking-wider text-[9.5px]">
                       {scheduleState === 'scheduled'
                         ? 'Upcoming'
                         : scheduleState === 'expired'
@@ -668,7 +664,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                       onClick={() => move(index, -1)}
                       disabled={index === 0 || saving}
                       aria-label={`Move ${banner.title} up`}
-                      className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:bg-slate-50 disabled:opacity-30"
+                      className="grid h-8 w-8 place-items-center rounded-lg bg-[#F2F2F7] text-[#1C1C1E] transition-colors hover:bg-[#E5E5EA] disabled:opacity-30"
                     >
                       <ChevronUp className="h-3.5 w-3.5" />
                     </button>
@@ -677,7 +673,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                       onClick={() => move(index, 1)}
                       disabled={index === banners.length - 1 || saving}
                       aria-label={`Move ${banner.title} down`}
-                      className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:bg-slate-50 disabled:opacity-30"
+                      className="grid h-8 w-8 place-items-center rounded-lg bg-[#F2F2F7] text-[#1C1C1E] transition-colors hover:bg-[#E5E5EA] disabled:opacity-30"
                     >
                       <ChevronDown className="h-3.5 w-3.5" />
                     </button>
@@ -691,9 +687,9 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                           endsAt: toDatetimeLocalValue(banner.endsAt),
                         });
                       }}
-                      className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[10.5px] font-bold text-slate-700 transition-colors"
+                      className="inline-flex min-h-8 items-center gap-1 rounded-lg bg-[#F2F2F7] hover:bg-[#E5E5EA] px-2.5 py-1 text-[11px] font-semibold text-[#1C1C1E] transition-colors"
                     >
-                      <Pencil className="h-3 w-3" />
+                      <Pencil className="h-3 w-3 text-[#007AFF]" />
                       <span>Edit</span>
                     </button>
                   </div>
@@ -702,10 +698,10 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                     <button
                       type="button"
                       onClick={() => toggleActive(banner)}
-                      className={`inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 py-1 text-[10.5px] font-bold transition-colors ${
+                      className={`inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                         banner.active
-                          ? 'bg-amber-50 text-amber-800 hover:bg-amber-100'
-                          : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                          ? 'bg-[#FF9500]/12 text-[#B25E00] hover:bg-[#FF9500]/20'
+                          : 'bg-[#34C759]/12 text-[#1E7E34] hover:bg-[#34C759]/20'
                       }`}
                     >
                       {banner.active ? (
@@ -736,9 +732,9 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
         </div>
       ) : (
         <div className="rounded-2xl bg-white p-9 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-          <div className="ios-icon-tile mx-auto grid h-11 w-11 place-items-center bg-[#007AFF] text-white">
-            <Image className="h-5 w-5" />
-          </div>
+          <span className="ios-icon-tile mx-auto inline-flex h-9 w-9 items-center justify-center rounded-[9px] bg-[#007AFF] text-white">
+            <Image className="h-[18px] w-[18px] stroke-[2]" />
+          </span>
           <p className="mt-3 text-[15px] font-bold text-[#1C1C1E]">No custom banners yet</p>
           <p className="mx-auto mt-1 max-w-md text-[13px] text-[#6E6E73]">
             The home storefront is currently showing the default Rofik Godi Centre showcase banner. Create a banner to launch your own promotion.
@@ -787,14 +783,14 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
 
             <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 py-3.5 sm:px-5 sm:py-4">
             {/* Live Storefront WYSIWYG Preview — mirrors the upgraded HeroBanner */}
-            <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+            <div className="rounded-2xl bg-[#F2F2F7] p-3.5 ring-1 ring-black/[0.05]">
               <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <p className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-500">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#6E6E73]">
                     Live Storefront Preview
                   </p>
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-extrabold ${draftBadgeMeta.badgeClass}`}
+                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-semibold ${draftBadgeMeta.badgeClass}`}
                   >
                     <span className={`h-1.5 w-1.5 rounded-full ${draftBadgeMeta.dotClass}`} />
                     <span>{draftBadgeMeta.label}</span>
@@ -802,14 +798,14 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                 </div>
 
                 {/* Mobile 16:9 vs Widescreen 2:1 Viewport Switcher */}
-                <div className="inline-flex items-center gap-1 rounded-lg bg-slate-200/75 p-0.5">
+                <div className="inline-flex items-center gap-1 rounded-lg bg-[#E5E5EA] p-0.5">
                   <button
                     type="button"
                     onClick={() => setPreviewRatio('mobile')}
-                    className={`rounded-md px-2.5 py-1 text-[10px] font-bold transition-colors ${
+                    className={`rounded-md px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
                       previewRatio === 'mobile'
-                        ? 'bg-white text-slate-900 shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white text-[#1C1C1E] shadow-2xs'
+                        : 'text-[#6E6E73] hover:text-[#1C1C1E]'
                     }`}
                   >
                     Mobile 16:9
@@ -817,10 +813,10 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                   <button
                     type="button"
                     onClick={() => setPreviewRatio('desktop')}
-                    className={`rounded-md px-2.5 py-1 text-[10px] font-bold transition-colors ${
+                    className={`rounded-md px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
                       previewRatio === 'desktop'
-                        ? 'bg-white text-slate-900 shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white text-[#1C1C1E] shadow-2xs'
+                        : 'text-[#6E6E73] hover:text-[#1C1C1E]'
                     }`}
                   >
                     Widescreen 2:1
@@ -828,7 +824,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                 </div>
               </div>
 
-              <div className="classic-glass relative overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+              <div className="relative overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
                 {/* Top Stage: Smart Uncropped Image Showcase */}
                 <div
                   className={`relative w-full overflow-hidden bg-[#F2F2F7] transition-all duration-300 ${
@@ -849,11 +845,9 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                   {/* Bottom-Right Carousel Dot Indicators & Poster-Only CTA */}
                   <div className="absolute inset-x-3.5 bottom-3 z-20 flex items-center justify-between gap-3 sm:inset-x-4">
                     {!(draft.title.trim() || draft.subtitle.trim() || !draft.imageUrl) ? (
-                      <div className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] pl-3 pr-1.5 py-1 text-[10.5px] font-semibold text-white shadow-sm">
+                      <div className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-sm">
                         <span>{draft.buttonLabel.trim() || 'Shop now'}</span>
-                        <span className="grid h-5 w-5 place-items-center rounded-full bg-white/20 text-white">
-                          <ArrowRight className="h-3 w-3" />
-                        </span>
+                        <ArrowRight className="h-3 w-3" />
                       </div>
                     ) : (
                       <span />
@@ -890,11 +884,9 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                     </div>
 
                     <div className="relative flex items-center justify-end sm:shrink-0">
-                      <div className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] pl-3.5 pr-1.5 py-1 text-[11px] font-semibold text-white shadow-sm">
+                      <div className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-sm">
                         <span>{draft.buttonLabel.trim() || 'Shop now'}</span>
-                        <span className="grid h-5 w-5 place-items-center rounded-full bg-white/20 text-white">
-                          <ArrowRight className="h-3 w-3" />
-                        </span>
+                        <ArrowRight className="h-3 w-3" />
                       </div>
                     </div>
                   </div>
@@ -904,9 +896,9 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
 
             <div className="mt-4 grid gap-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-[11px] font-extrabold text-slate-800">
+                <p className="text-[12px] font-semibold text-[#1C1C1E]">
                   Banner Studio Caption{' '}
-                  <span className="font-normal text-slate-400">
+                  <span className="font-normal text-[#8E8E93]">
                     (displayed cleanly below the poster — never covers your image)
                   </span>
                 </p>
@@ -992,8 +984,8 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
               <div className="rounded-2xl bg-[#F2F2F7] p-3.5">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="ios-icon-tile grid h-7 w-7 place-items-center bg-[#5856D6] text-white">
-                      <Type className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white">
+                      <Type className="h-[18px] w-[18px] stroke-[2]" aria-hidden="true" />
                     </span>
                     <div>
                       <p className="text-[12px] font-bold text-[#1C1C1E]">
@@ -1033,7 +1025,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                 </div>
               </div>
 
-              <label className="text-[11px] font-bold text-slate-700">
+              <label className="text-[12px] font-semibold text-[#1C1C1E]">
                 Banner image
                 <div
                   className="mt-1"
@@ -1044,8 +1036,8 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
                   }}
                 >
                   {draft.imageUrl ? (
-                    <div className="relative overflow-hidden rounded-2xl border border-slate-200">
-                      <div className="aspect-[3/2] w-full bg-slate-100">
+                    <div className="relative overflow-hidden rounded-2xl ring-1 ring-black/[0.06]">
+                      <div className="aspect-[3/2] w-full bg-[#F2F2F7]">
                         <img
                           src={draft.imageUrl}
                           alt="Banner image preview"
@@ -1137,9 +1129,9 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
               <div className="rounded-2xl bg-[#F2F2F7] p-3.5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="ios-icon-tile grid h-7 w-7 place-items-center bg-[#FF9500] text-white">
-                      <Calendar className="h-4 w-4" aria-hidden="true" />
-                    </div>
+                    <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
+                      <Calendar className="h-[18px] w-[18px] stroke-[2]" aria-hidden="true" />
+                    </span>
                     <div>
                       <p className="text-[13px] font-bold text-[#1C1C1E]">
                         Promotional Schedule <span className="font-normal text-[#8E8E93]">(optional)</span>
@@ -1538,7 +1530,9 @@ export function NotificationsView({
                   {campaign.image_url ? (
                     <img src={campaign.image_url} alt="" className="h-12 w-16 shrink-0 rounded-xl object-cover shadow-2xs" />
                   ) : (
-                    <span className="ios-icon-tile grid h-10 w-10 shrink-0 place-items-center bg-[#FF3B30] text-white"><Bell className="h-4 w-4" /></span>
+                    <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#FF3B30] text-white">
+                      <Bell className="h-[18px] w-[18px] stroke-[2]" />
+                    </span>
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1556,7 +1550,9 @@ export function NotificationsView({
             </div>
           ) : (
             <div className="p-9 text-center">
-              <span className="ios-icon-tile mx-auto grid h-10 w-10 place-items-center bg-[#8E8E93] text-white"><Bell className="h-4 w-4" /></span>
+              <span className="ios-icon-tile mx-auto inline-flex h-9 w-9 items-center justify-center rounded-[9px] bg-[#8E8E93] text-white">
+                <Bell className="h-[18px] w-[18px] stroke-[2]" />
+              </span>
               <p className="mt-2.5 text-[14px] font-semibold text-[#1C1C1E]">
                 {campaigns.length > 0 && categoryFilter !== 'All'
                   ? `No ${categoryFilter.toLowerCase()} campaigns found`
@@ -1591,8 +1587,8 @@ export function NotificationsView({
               key={item.id}
               className={`flex flex-wrap items-start gap-3 border-b border-[#E5E5EA] p-4 last:border-0 sm:flex-nowrap sm:gap-3 ${item.read_at ? 'bg-white' : 'bg-[#007AFF]/[0.04]'}`}
             >
-              <span className="ios-icon-tile grid h-8 w-8 shrink-0 place-items-center bg-[#007AFF] text-white">
-                <Bell className="h-4 w-4" />
+              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                <Bell className="h-[18px] w-[18px] stroke-[2]" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="break-words text-[13px] font-semibold text-[#1C1C1E]">{item.title}</p>
@@ -1611,14 +1607,14 @@ export function NotificationsView({
             </article>
           ))
         ) : (
-          <div className="p-10 text-center text-xs font-semibold text-slate-400">
+          <div className="p-10 text-center text-[13px] font-medium text-[#8E8E93]">
             {notifications.length > 0 && categoryFilter !== 'All' ? (
               <div className="space-y-2.5">
                 <p>No {categoryFilter.toLowerCase()} notifications in your admin inbox.</p>
                 <button
                   type="button"
                   onClick={() => setCategoryFilter('All')}
-                  className="min-h-9 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                  className="min-h-9 rounded-full bg-[#F2F2F7] px-3.5 py-1.5 text-xs font-semibold text-[#007AFF] hover:bg-[#E5E5EA]"
                 >
                   Show all categories
                 </button>
@@ -1645,7 +1641,7 @@ function TopProductThumbnail({ src, alt }: { src: string | null; alt: string }) 
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const showImage = Boolean(src && failedSrc !== src);
   return (
-    <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 shadow-2xs">
+    <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#F2F2F7] ring-1 ring-black/[0.05]">
       {showImage ? (
         <img
           src={src!}
@@ -1655,7 +1651,7 @@ function TopProductThumbnail({ src, alt }: { src: string | null; alt: string }) 
           className="h-full w-full object-cover"
         />
       ) : (
-        <Package className="h-4 w-4 text-slate-300" />
+        <Package className="h-[18px] w-[18px] text-[#8E8E93]" />
       )}
     </div>
   );

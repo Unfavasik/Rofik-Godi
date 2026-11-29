@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, ChevronLeft, ExternalLink, Loader2, Search, Store, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Loader2, Search, Store, X } from 'lucide-react';
 import type { Product } from '../types';
 import { getPathForProduct } from '../lib/appRoutes';
 import { loadAdminProducts } from '../lib/supabaseProducts';
@@ -201,14 +201,15 @@ export const BannerLinkPicker: React.FC<{
             {pendingProduct ? (
               /* Colour chooser — second step for multi-colour products */
               <div>
-                <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-2">
+                <div className="flex items-center gap-2 rounded-xl bg-white p-2 ring-1 ring-black/[0.05]">
                   <button
                     type="button"
                     onClick={() => setPendingProduct(null)}
                     aria-label="Back to product list"
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                    className="inline-flex min-h-9 items-center gap-0.5 rounded-lg px-2 text-[13px] font-medium text-[#007AFF] transition-colors hover:bg-[#F2F2F7]"
                   >
-                    <ChevronLeft className="h-4 w-4" />
+                    <ChevronLeft className="h-4 w-4 stroke-[2.2]" />
+                    <span>Back</span>
                   </button>
                   <img
                     src={pendingProduct.image}
@@ -216,33 +217,33 @@ export const BannerLinkPicker: React.FC<{
                     className="h-9 w-9 shrink-0 rounded-lg object-cover"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11px] font-bold text-slate-800">{pendingProduct.title}</p>
-                    <p className="text-[10.5px] font-normal text-slate-500">
+                    <p className="truncate text-[12px] font-semibold text-[#1C1C1E]">{pendingProduct.title}</p>
+                    <p className="text-[11px] font-normal text-[#6E6E73]">
                       {isCampaign ? 'Choose a colour for the campaign link' : 'Choose a colour for the banner link'}
                     </p>
                   </div>
                 </div>
-                <div className="mt-2 max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-white">
+                <div className="mt-2 max-h-52 overflow-y-auto rounded-xl bg-white ring-1 ring-black/[0.05]">
                   {pendingProduct.colors.map((color) => (
                     <button
                       key={color.name}
                       type="button"
                       onClick={() => handleColorTap(pendingProduct, color.name)}
-                      className="flex min-h-11 w-full items-center gap-2.5 border-b border-[#E5E5EA] p-2 text-left transition-colors last:border-b-0 hover:bg-[#007AFF]/5"
+                      className="flex min-h-11 w-full items-center gap-2.5 border-b border-[#E5E5EA] px-3 py-2 text-left transition-colors last:border-b-0 hover:bg-[#007AFF]/5"
                     >
                       <span
-                        className="h-5 w-5 shrink-0 rounded-full ring-1 ring-slate-200"
+                        className="h-5 w-5 shrink-0 rounded-full ring-1 ring-black/10"
                         style={{ backgroundColor: color.hex }}
                         aria-hidden="true"
                       />
-                      <span className="min-w-0 flex-1 truncate text-[11px] font-bold text-slate-800">
+                      <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-[#1C1C1E]">
                         {color.name}
                       </span>
-                      <Check className="h-3.5 w-3.5 shrink-0 text-transparent" aria-hidden="true" />
+                      <ChevronRight className="h-4 w-4 shrink-0 text-[#C7C7CC]" aria-hidden="true" />
                     </button>
                   ))}
                 </div>
-                <p className="mt-1.5 text-[10.5px] font-normal text-slate-500">
+                <p className="mt-1.5 text-[11px] font-normal text-[#8E8E93]">
                   {isCampaign
                     ? 'The campaign opens this product with the chosen colour preselected.'
                     : 'The banner opens this product with the chosen colour preselected.'}
@@ -250,24 +251,24 @@ export const BannerLinkPicker: React.FC<{
               </div>
             ) : selectedProduct ? (
               /* Selected product summary */
-              <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-2.5">
+              <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-[#34C759]/10 p-2.5 ring-1 ring-[#34C759]/25">
                 <img
                   src={selectedProduct.image}
                   alt=""
                   className="h-10 w-10 shrink-0 rounded-lg object-cover"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[11.5px] font-bold text-slate-800">{selectedProduct.title}</p>
-                  <p className="truncate font-mono text-[10px] text-slate-600">
+                  <p className="truncate text-[12px] font-semibold text-[#1C1C1E]">{selectedProduct.title}</p>
+                  <p className="truncate font-mono text-[10.5px] text-[#6E6E73]">
                     {getPathForProduct(selectedProduct.id)}
                   </p>
                   {selectedColorName && (
-                    <p className="mt-0.5 flex items-center gap-1.5 text-[10.5px] font-bold text-slate-700">
+                    <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-semibold text-[#1C1C1E]">
                       <span
-                        className="h-2.5 w-2.5 rounded-full ring-1 ring-slate-300"
+                        className="h-2.5 w-2.5 rounded-full ring-1 ring-black/15"
                         style={{
                           backgroundColor:
-                            selectedProduct.colors?.find((color) => color.name === selectedColorName)?.hex || '#cbd5e1',
+                            selectedProduct.colors?.find((color) => color.name === selectedColorName)?.hex || '#C7C7CC',
                         }}
                         aria-hidden="true"
                       />
@@ -279,7 +280,7 @@ export const BannerLinkPicker: React.FC<{
                   <button
                     type="button"
                     onClick={() => setPendingProduct(selectedProduct)}
-                    className="min-h-10 shrink-0 rounded-[10px] bg-white px-2.5 py-1.5 text-[10.5px] font-semibold text-[#007AFF] ring-1 ring-emerald-200"
+                    className="min-h-9 shrink-0 rounded-[10px] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#007AFF] ring-1 ring-black/[0.06]"
                   >
                     Change colour
                   </button>
@@ -288,7 +289,7 @@ export const BannerLinkPicker: React.FC<{
                   type="button"
                   onClick={() => onChange('')}
                   aria-label="Clear selected product"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-white hover:text-slate-700"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#6E6E73] ring-1 ring-black/[0.06] transition-colors hover:text-[#1C1C1E]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -331,19 +332,19 @@ export const BannerLinkPicker: React.FC<{
                           className="h-9 w-9 shrink-0 rounded-lg object-cover"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[11.5px] font-bold text-slate-800">
+                          <span className="block truncate text-[12px] font-semibold text-[#1C1C1E]">
                             {product.title}
                           </span>
-                          <span className="block truncate text-[10.5px] font-normal text-slate-500">
+                          <span className="block truncate text-[11px] font-normal text-[#6E6E73]">
                             {product.categoryLabel} · ₹{product.price.toLocaleString('en-IN')}
                           </span>
                         </span>
-                        <Check className="h-3.5 w-3.5 shrink-0 text-transparent" aria-hidden="true" />
+                        <ChevronRight className="h-4 w-4 shrink-0 text-[#C7C7CC]" aria-hidden="true" />
                       </button>
                     ))
                   )}
                 </div>
-                <p className="mt-1.5 text-[10.5px] font-normal text-slate-500">
+                <p className="mt-1.5 text-[11px] font-normal text-[#8E8E93]">
                   Pick a product — products with several colours ask for a colour next.
                 </p>
               </>
@@ -354,10 +355,10 @@ export const BannerLinkPicker: React.FC<{
 
       {/* Resolved destination */}
       {mode !== 'product' && (
-        <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 ring-1 ring-slate-200">
+        <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 ring-1 ring-black/[0.05]">
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className="text-[9.5px] font-black uppercase tracking-wider text-slate-500">Opens</span>
-            <span className="truncate font-mono text-[11px] text-slate-700">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8E8E93]">Opens</span>
+            <span className="truncate font-mono text-[11.5px] text-[#1C1C1E]">
               {value.trim() || 'No link'}
             </span>
           </div>
@@ -365,7 +366,7 @@ export const BannerLinkPicker: React.FC<{
             <button
               type="button"
               onClick={() => onChange('')}
-              className="shrink-0 rounded-md px-2 py-0.5 text-[10.5px] font-bold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
+              className="shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold text-[#007AFF] transition-colors hover:bg-[#F2F2F7]"
             >
               Clear
             </button>

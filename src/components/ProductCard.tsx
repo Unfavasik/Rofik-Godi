@@ -60,7 +60,7 @@ const ProductImage: React.FC<{ src: string | null | undefined; alt: string; vari
   if (!imageSrc || hasFailed) {
     return (
       <div
-        className="absolute inset-0 z-0 flex flex-col items-center justify-center gap-1 bg-[#F4F4F6] text-slate-400"
+        className="absolute inset-0 z-0 flex flex-col items-center justify-center gap-1 bg-[#F2F2F7] text-[#8E8E93]"
         role="img"
         aria-label={`Image unavailable for ${alt}`}
       >
@@ -75,7 +75,7 @@ const ProductImage: React.FC<{ src: string | null | undefined; alt: string; vari
       {!isLoaded && (
         <div
           data-testid="product-image-skeleton"
-          className="skeleton-shimmer skeleton-pulse absolute inset-0 z-0 h-full w-full bg-slate-200/90"
+          className="skeleton-shimmer skeleton-pulse absolute inset-0 z-0 h-full w-full bg-black/[0.08]"
         />
       )}
       <motion.img
@@ -131,7 +131,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       : availability.state === 'low-stock'
         ? availability.label
         : t('product.inStock');
-  const availabilityClass = availability.state === 'in-stock' ? 'text-emerald-700' : 'text-amber-700';
+  const availabilityClass = availability.state === 'in-stock' ? 'text-[#1B7A37]' : 'text-[#FF9500]';
   const [notifySubmitting, setNotifySubmitting] = useState(false);
   const [heartPulseKey, setHeartPulseKey] = useState(0);
   const [isStagingCartFocus, setIsStagingCartFocus] = useState(false);
@@ -204,7 +204,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         animate="rest"
         whileHover={shouldReduceMotion ? undefined : 'hover'}
         data-staging-focus={isStagingCartFocus ? 'true' : 'false'}
-        className={`classic-glass w-full rounded-2xl p-2.5 md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_28px_-12px_rgba(15,23,42,0.16)] flex items-center justify-between gap-2.5 relative overflow-hidden group cursor-pointer transition-all duration-200 ease-out will-change-transform select-none ${
+        className={`w-full rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-2.5 md:hover:-translate-y-0.5 md:hover:shadow-[0_10px_24px_-12px_rgba(0,0,0,0.14)] flex items-center justify-between gap-2.5 relative overflow-hidden group cursor-pointer transition-all duration-200 ease-out will-change-transform select-none ${
           isStagingCartFocus ? 'staging-focus-card ring-2 ring-[#007AFF]/45' : ''
         }`}
       >
@@ -217,7 +217,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           />
         )}
         {/* Left: Thumbnail */}
-        <div className="relative z-10 pointer-events-none w-16 h-16 sm:w-[72px] sm:h-[72px] bg-[#F4F5F7] rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center">
+        <div className="relative z-10 pointer-events-none w-16 h-16 sm:w-[72px] sm:h-[72px] bg-[#F2F2F7] rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center ring-1 ring-black/[0.04]">
           <ProductImage src={product.image} alt={product.title} variant="list" />
         </div>
 
@@ -236,8 +236,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {/* Rating */}
           {product.reviewCount > 0 && <div className="flex items-center gap-1 mt-0.5">
-            <div className="flex items-center text-amber-600 text-[10.5px] font-bold tabular-nums">
-              <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400 mr-0.5" />
+            <div className="flex items-center text-[#FF9500] text-[10.5px] font-bold tabular-nums">
+              <Star className="w-2.5 h-2.5 fill-[#FF9500] text-[#FF9500] mr-0.5" />
               <span>{product.rating.toFixed(1)}</span>
             </div>
             <span className="text-[10px] text-[#8E8E93] font-medium tabular-nums">
@@ -314,7 +314,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       data-staging-focus={isStagingCartFocus ? 'true' : 'false'}
       className={`${
         layoutMode === 'shelf' ? 'flex-shrink-0 w-[148px] sm:w-[162px]' : 'w-full'
-      } classic-glass rounded-2xl p-2.5 md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_28px_-12px_rgba(15,23,42,0.16)] flex flex-col justify-between relative overflow-hidden group cursor-pointer transition-all duration-200 ease-out will-change-transform select-none ${
+      } rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-2.5 md:hover:-translate-y-0.5 md:hover:shadow-[0_10px_24px_-12px_rgba(0,0,0,0.14)] flex flex-col justify-between relative overflow-hidden group cursor-pointer transition-all duration-200 ease-out will-change-transform select-none ${
         isStagingCartFocus ? 'staging-focus-card ring-2 ring-[#007AFF]/45' : ''
       }`}
     >
@@ -328,7 +328,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         />
       )}
       {/* Card Image & Badges Container (1:1 800x800 ratio) */}
-      <div className="relative z-10 pointer-events-none w-full aspect-square bg-[#F2F4F8] rounded-xl overflow-hidden flex items-center justify-center mb-2 ring-1 ring-black/[0.04]">
+      <div className="relative z-10 pointer-events-none w-full aspect-square bg-[#F2F2F7] rounded-xl overflow-hidden flex items-center justify-center mb-2 ring-1 ring-black/[0.04]">
         <ProductImage src={product.image} alt={product.title} variant="grid" />
 
         {/* Wishlist Heart */}
@@ -337,7 +337,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           onClick={handleWishlistClick}
           aria-label={isWishlisted ? t('product.removeFromWishlist') : t('product.addToWishlist')}
           aria-pressed={isWishlisted}
-          className="ios-glass-pill btn-squash-stretch pointer-events-auto absolute top-1.5 right-1.5 z-10 grid h-8 w-8 place-items-center rounded-full text-slate-600 hover:text-[#FF3B30] transition-colors"
+          className="ios-glass-pill btn-squash-stretch pointer-events-auto absolute top-1.5 right-1.5 z-10 grid h-8 w-8 place-items-center rounded-full text-[#6E6E73] hover:text-[#FF3B30] transition-colors"
         >
           <Heart
             key={heartKey}
@@ -366,20 +366,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
       {/* Subtitle / Short Description */}
       {cardSubtitle && (
-        <p className="relative z-10 pointer-events-none line-clamp-1 text-[10px] text-slate-500 font-medium mb-1.5 break-words">
+        <p className="relative z-10 pointer-events-none line-clamp-1 text-[10px] text-[#6E6E73] font-medium mb-1.5 break-words">
           {cardSubtitle}
         </p>
       )}
 
       {/* Price & Action Button */}
-      <div className="relative z-10 pointer-events-none flex items-center justify-between mt-auto pt-1.5 border-t border-slate-100">
+      <div className="relative z-10 pointer-events-none flex items-center justify-between mt-auto pt-1.5 border-t border-[#E5E5EA]">
         <div className="pointer-events-none flex flex-col tabular-nums">
-          <span className="font-accent text-[13.5px] font-bold text-slate-950 leading-none">
+          <span className="font-accent text-[13.5px] font-bold text-[#1C1C1E] leading-none">
             {formatPrice(product.price)}
           </span>
           <span className="mt-1 flex items-center gap-1">
-            <span className="text-[9.5px] text-slate-400 line-through leading-none">{formatPrice(product.originalPrice)}</span>
-            {discountPercent(product) > 0 && <span className="text-[9.5px] font-semibold leading-none text-emerald-700">{t('product.savePercent', { percent: discountPercent(product) })}</span>}
+            <span className="text-[9.5px] text-[#8E8E93] line-through leading-none">{formatPrice(product.originalPrice)}</span>
+            {discountPercent(product) > 0 && <span className="text-[9.5px] font-semibold leading-none text-[#1B7A37]">{t('product.savePercent', { percent: discountPercent(product) })}</span>}
           </span>
         </div>
 

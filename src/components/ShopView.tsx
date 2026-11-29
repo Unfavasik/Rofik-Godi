@@ -5,7 +5,6 @@ import { ProductCard } from './ProductCard';
 import { ProductCardErrorBoundary } from './ProductCardErrorBoundary';
 import { CatalogStatus } from './CatalogStatus';
 import { CartBadge } from './CartBadge';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { useCartLandingStage } from '../hooks/useCartLandingStage';
 import {
   getWishlistHeartbeatEntry,
@@ -168,9 +167,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
         </p>
       </div>
 
-      <div className="relative -mt-px flex-1">
-        <VignettePageCurtain className="h-[112px] sm:h-[120px]" />
-
+      <div className="relative flex-1">
         <div className="relative z-10 pt-3">
           <nav aria-label="Product categories" className="no-scrollbar flex max-w-full gap-1.5 overflow-x-auto px-3.5 sm:px-5">
             {categories.map((item) => (
@@ -271,7 +268,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
       {error && <div className="px-3.5 sm:px-5 pt-2.5"><CatalogStatus state="error" onRetry={onRetry} /></div>}
       {isLoading && renderableProducts.length === 0 && <div className="px-3.5 sm:px-5 pt-2.5"><CatalogStatus state="loading" layoutMode={layout} /></div>}
       {!isLoading && !error && visibleProducts.length === 0 && (
-        <p className="mx-3.5 sm:mx-5 mt-3 rounded-2xl border border-slate-200 bg-white px-4 py-6 text-center text-xs text-slate-600" role="status">
+        <p className="mx-3.5 sm:mx-5 mt-3 rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] px-4 py-8 text-center text-[13px] font-medium text-[#6E6E73]" role="status">
           No products found
         </p>
       )}

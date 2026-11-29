@@ -219,8 +219,8 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr] lg:items-start">
         <div className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="mb-3.5 flex items-center gap-2.5">
-            <span className="ios-icon-tile grid size-8 shrink-0 place-items-center bg-[#007AFF] text-white">
-              <Plus className="h-4 w-4" />
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+              <Plus className="h-[18px] w-[18px] stroke-[2]" />
             </span>
             <div>
               <h3 className="text-[15px] font-bold leading-tight text-[#1C1C1E]">
@@ -319,7 +319,7 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
           {/* Search & Visibility Filter Bar */}
           <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
             <div className="relative min-w-0 flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8E8E93]" />
               <input
                 aria-label="Search vehicles"
                 value={query}
@@ -513,14 +513,14 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
 
           {/* Models List */}
           {loading ? (
-            <div className="space-y-2.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+            <div className="space-y-2.5 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               <p className="sr-only">Loading vehicle catalog…</p>
               {Array.from({ length: 4 }).map((_, idx) => (
                 <div key={idx} className="flex items-center gap-3 py-1.5">
-                  <div className="h-11 w-16 shrink-0 rounded-xl bg-slate-200/80 animate-shimmer" />
+                  <div className="skeleton-shimmer h-11 w-16 shrink-0 rounded-xl bg-black/[0.08]" />
                   <div className="flex-1 space-y-1.5">
-                    <div className="h-3 w-24 rounded-lg bg-slate-200/70 animate-shimmer" />
-                    <div className="h-3.5 w-44 rounded-lg bg-slate-200/85 animate-shimmer" />
+                    <div className="skeleton-shimmer h-3 w-24 rounded-lg bg-[#F2F2F7]" />
+                    <div className="skeleton-shimmer h-3.5 w-44 rounded-lg bg-black/[0.08]" />
                   </div>
                 </div>
               ))}
@@ -528,22 +528,25 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
           ) : (
             <div>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <p className="font-display text-xs font-black text-slate-900">
+                <p className="text-[13px] font-bold text-[#1C1C1E]">
                   03. Models{' '}
-                  <span className="text-[11px] font-semibold text-slate-400 tabular-nums">
+                  <span className="text-[12px] font-medium text-[#8E8E93] tabular-nums">
                     ({typeModels.length} total)
                   </span>
                 </p>
-                <span className="text-[11px] font-medium text-slate-400">
+                <span className="text-[11px] font-medium text-[#8E8E93]">
                   Tap a model to manage fitment or image
                 </span>
               </div>
               <UploadProgressBar state={rowUploadProgress.state} compact className="mb-2.5" />
-              <div className="divide-y divide-slate-100 overflow-visible rounded-2xl border border-slate-200/85 bg-white px-3.5 shadow-[0_8px_24px_-14px_rgba(15,23,42,0.07)] sm:px-4">
+              <div className="divide-y divide-[#E5E5EA] overflow-visible rounded-2xl bg-white px-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:px-4">
                 {filtered.length === 0 ? (
                   <div className="px-4 py-10 text-center">
-                    <p className="text-sm font-extrabold text-slate-700">No vehicle models found</p>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <span className="ios-icon-tile mx-auto inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white">
+                      <Bike className="h-[18px] w-[18px] stroke-[2]" />
+                    </span>
+                    <p className="mt-3 text-sm font-bold text-[#1C1C1E]">No vehicle models found</p>
+                    <p className="mt-1 text-xs text-[#6E6E73]">
                       Try another search or clear the current filters.
                     </p>
                     <button
@@ -576,11 +579,13 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                         />
                       ) : (
                         <div
-                          className={`flex h-11 w-16 shrink-0 items-center justify-center rounded-xl bg-[#F2F2F7] text-[#8E8E93] ring-1 ring-black/[0.06] ${
+                          className={`flex h-11 w-16 shrink-0 items-center justify-center rounded-xl bg-[#F2F2F7] ring-1 ring-black/[0.06] ${
                             model.isActive ? '' : 'opacity-60'
                           }`}
                         >
-                          <Bike className="h-5 w-5" />
+                          <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                            <Bike className="h-[18px] w-[18px] stroke-[2]" />
+                          </span>
                         </div>
                       )}
                       <div className={`min-w-0 flex-1 ${model.isActive ? '' : 'opacity-60'}`}>
@@ -660,7 +665,7 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
                                 event.currentTarget.closest('details')?.removeAttribute('open');
                                 void removeModel(model);
                               }}
-                              className="flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-bold text-rose-600 hover:bg-rose-50"
+                              className="flex min-h-9 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-xs font-semibold text-[#FF3B30] hover:bg-[#FF3B30]/10"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                               Delete model

@@ -44,7 +44,6 @@ import { AdminProductManager } from './AdminProductManager';
 import { AdminVehicleCatalogManager } from './AdminVehicleCatalogManager';
 import { AdminVehicleModelEdit } from './AdminVehicleModelEdit';
 import { CouponManagement } from './CouponManagement';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 import { AdminReviewsView } from './AdminReviewsView';
 import { InvoiceTemplate } from './InvoiceTemplate';
 import { AdminOrderDetails } from './AdminOrderDetails';
@@ -202,8 +201,8 @@ function MetricCard({
       className={`group relative overflow-hidden rounded-2xl bg-white p-4 text-left ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 ${onClick ? 'w-full cursor-pointer hover:bg-[#FAFAFC] active:scale-[0.99]' : ''}`}
     >
       <div className="flex items-start justify-between gap-2.5">
-        <div className={`ios-icon-tile flex h-8 w-8 items-center justify-center rounded-[8px] ${tone}`}>
-          <Icon className="h-4 w-4" />
+        <div className={`ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] ${tone}`}>
+          <Icon className="h-[18px] w-[18px] stroke-[2]" />
         </div>
         {change ? (
           <span
@@ -779,9 +778,9 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
                         <span
-                          className={`ios-icon-tile grid h-7 w-7 shrink-0 place-items-center rounded-[7px] text-white ${iconBg}`}
+                          className={`ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-white ${iconBg}`}
                         >
-                          <Icon className="h-3.5 w-3.5" />
+                          <Icon className="h-[18px] w-[18px] stroke-[2]" />
                         </span>
                         <span className="truncate">{label}</span>
                       </span>
@@ -810,8 +809,8 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                 : 'font-medium text-[#1C1C1E] hover:bg-[#F9F9FB]'
             }`}
           >
-            <span className="ios-icon-tile grid h-7 w-7 place-items-center rounded-[7px] bg-[#8E8E93] text-white">
-              <Settings className="h-3.5 w-3.5" />
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#8E8E93] text-white">
+              <Settings className="h-[18px] w-[18px] stroke-[2]" />
             </span>
             <span>Settings</span>
           </button>
@@ -820,8 +819,8 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
             className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition-colors hover:bg-[#F9F9FB]"
           >
             <span className="flex items-center gap-2.5">
-              <span className="ios-icon-tile grid h-7 w-7 place-items-center rounded-[7px] bg-[#007AFF] text-white">
-                <ShoppingBag className="h-3.5 w-3.5" />
+              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                <ShoppingBag className="h-[18px] w-[18px] stroke-[2]" />
               </span>
               <span>Back to storefront</span>
             </span>
@@ -926,14 +925,13 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
           </div>
         </header>
 
-        <div className="relative -mt-px">
-          <VignettePageCurtain className="h-[190px] sm:h-[220px]" />
+        <div className="relative">
           <main className="relative z-10 mx-auto w-full min-w-0 max-w-[1320px] p-3.5 pb-[max(5rem,calc(4.5rem+env(safe-area-inset-bottom)))] sm:p-5 md:p-6 md:pb-20">
           {error && (
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-white px-4 py-3 text-[13px] font-medium text-[#D70015] ring-1 ring-[#FF3B30]/25 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               <span className="flex items-center gap-2.5">
-                <span className="ios-icon-tile grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-[#FF3B30] text-white">
-                  <AlertTriangle className="h-4 w-4" />
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF3B30] text-white">
+                  <AlertTriangle className="h-[18px] w-[18px] stroke-[2]" />
                 </span>
                 {error}
               </span>
@@ -1120,8 +1118,8 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
               }}
               className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
             >
-              <span className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#FF9500] text-white">
-                <ClipboardList className="h-3.5 w-3.5" />
+              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
+                <ClipboardList className="h-[18px] w-[18px] stroke-[2]" />
               </span>
               <span>Order Queue ({activeOrderCount} active)</span>
             </button>
@@ -1133,8 +1131,8 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
               }}
               className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
             >
-              <span className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#5856D6] text-white">
-                <Package className="h-3.5 w-3.5" />
+              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white">
+                <Package className="h-[18px] w-[18px] stroke-[2]" />
               </span>
               <span>Manage Products ({products.length})</span>
             </button>
@@ -1146,8 +1144,8 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
               }}
               className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
             >
-              <span className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#AF52DE] text-white">
-                <Tag className="h-3.5 w-3.5" />
+              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#AF52DE] text-white">
+                <Tag className="h-[18px] w-[18px] stroke-[2]" />
               </span>
               <span>Create / Edit Coupons</span>
             </button>
@@ -1159,8 +1157,8 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
               }}
               className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
             >
-              <span className="ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[#34C759] text-white">
-                <Download className="h-3.5 w-3.5" />
+              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+                <Download className="h-[18px] w-[18px] stroke-[2]" />
               </span>
               <span>Export Orders CSV</span>
             </button>
@@ -1172,7 +1170,9 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
               }}
               className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/5"
             >
-              <Command className="h-4 w-4 shrink-0" />
+              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                <Command className="h-[18px] w-[18px] stroke-[2]" />
+              </span>
               <span>Command Palette (⌘K)</span>
             </button>
           </div>
@@ -1236,9 +1236,9 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
                           : 'bg-white font-medium text-[#1C1C1E] ring-1 ring-black/[0.04] hover:bg-[#FAFAFC]'
                       }`}
                     >
-                      <span className="flex min-w-0 items-center gap-2">
-                        <span className={`ios-icon-tile grid h-6 w-6 shrink-0 place-items-center rounded-[6px] text-white ${iconBg}`}>
-                          <Icon className="h-3.5 w-3.5" />
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <span className={`ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-white ${iconBg}`}>
+                          <Icon className="h-[18px] w-[18px] stroke-[2]" />
                         </span>
                         <span className="truncate">{label}</span>
                       </span>
@@ -1387,13 +1387,13 @@ function Overview({
   const maxBestsellerQty = Math.max(1, ...bestsellers.map((item) => item.quantity));
 
   const statuses: Array<{ key: OrderStatus; label: string; color: string }> = [
-    { key: 'NEW', label: 'New', color: '#f59e0b' },
-    { key: 'CONFIRMED', label: 'Confirmed', color: '#3b82f6' },
-    { key: 'PREPARING', label: 'Preparing', color: '#8b5cf6' },
-    { key: 'READY_FOR_PICKUP', label: 'Ready', color: '#06b6d4' },
-    { key: 'PICKED_UP', label: 'Picked up', color: '#10b981' },
-    { key: 'COMPLETED', label: 'Completed', color: '#16a34a' },
-    { key: 'CANCELLED', label: 'Cancelled', color: '#ef4444' },
+    { key: 'NEW', label: 'New', color: '#FF9500' },
+    { key: 'CONFIRMED', label: 'Confirmed', color: '#007AFF' },
+    { key: 'PREPARING', label: 'Preparing', color: '#5856D6' },
+    { key: 'READY_FOR_PICKUP', label: 'Ready', color: '#30B0C7' },
+    { key: 'PICKED_UP', label: 'Picked up', color: '#34C759' },
+    { key: 'COMPLETED', label: 'Completed', color: '#248A3D' },
+    { key: 'CANCELLED', label: 'Cancelled', color: '#FF3B30' },
   ];
   const statusTotal = orders.length || 1;
   let sweep = 0;
@@ -1405,7 +1405,7 @@ function Overview({
           return `${color} ${start}% ${sweep}%`;
         })
         .join(', ')
-    : '#e2e8f0 0% 100%';
+    : '#E5E5EA 0% 100%';
 
   const activeQueueCount = orders.filter(
     (order) => !isOrderComplete(order.status) && order.status !== 'CANCELLED',
@@ -1490,8 +1490,8 @@ function Overview({
           <section className="mt-4 overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-[#FF9500]/30 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div className="flex flex-wrap items-start justify-between gap-2.5">
               <div className="flex items-start gap-2.5">
-                <span className="ios-icon-tile grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-[#FF9500] text-white">
-                  <AlertTriangle className="h-4 w-4" />
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
+                  <AlertTriangle className="h-[18px] w-[18px] stroke-[2]" />
                 </span>
                 <div>
                   <h3 className="text-[14px] font-semibold text-[#1C1C1E]">Inventory alerts</h3>
@@ -1552,9 +1552,9 @@ function Overview({
         <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-2.5">
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="ios-icon-tile grid h-6 w-6 place-items-center rounded-[6px] bg-[#007AFF] text-white">
-                  <TrendingUp className="h-3.5 w-3.5" />
+              <div className="flex items-center gap-2.5">
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                  <TrendingUp className="h-[18px] w-[18px] stroke-[2]" />
                 </span>
                 <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Sales overview</h3>
               </div>
@@ -1830,8 +1830,8 @@ function Overview({
               onClick={() => onNavigate(targetSection)}
               className="group flex items-center gap-3 rounded-2xl bg-white p-3.5 text-left ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:bg-[#FAFAFC] active:scale-[0.99]"
             >
-              <span className={`ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[9px] ${tone}`}>
-                <Icon className="h-4.5 w-4.5" />
+              <span className={`ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] ${tone}`}>
+                <Icon className="h-[18px] w-[18px] stroke-[2]" />
               </span>
               <span className="min-w-0 flex-1">
                 <b className="block truncate text-[13.5px] font-semibold text-[#1C1C1E] group-hover:text-[#007AFF]">
@@ -2276,19 +2276,22 @@ function OrderActionMenu({
     <details className="relative">
       <summary
         aria-label={`Actions for order ${order.orderNumber}`}
-        className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-50 [&::-webkit-details-marker]:hidden"
+        className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-full bg-[#F2F2F7] px-3.5 py-1.5 text-[12px] font-semibold text-[#1C1C1E] transition hover:bg-[#E5E5EA] [&::-webkit-details-marker]:hidden"
       >
-        <MoreHorizontal className="h-3.5 w-3.5" /> Actions
+        <MoreHorizontal className="h-3.5 w-3.5 text-[#007AFF]" /> Actions
       </summary>
-      <div className="absolute right-0 top-full z-30 mt-1.5 w-52 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
+      <div className="absolute right-0 top-full z-30 mt-1.5 w-56 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl bg-white p-1 ring-1 ring-black/[0.08] shadow-xl">
         {nextStatus && (
           <button
             type="button"
             onClick={(event) => void applyStatus(event)}
             disabled={busyAction}
-            className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[11px] font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            className="flex min-h-10 w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left text-[12px] font-medium text-[#1C1C1E] hover:bg-[#F2F2F7] disabled:opacity-50"
           >
-            <Package className="h-3.5 w-3.5 shrink-0 text-blue-600" /> Mark {getOrderStatusLabel(nextStatus)}
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+              <Package className="h-[18px] w-[18px] stroke-[2]" />
+            </span>
+            <span>Mark {getOrderStatusLabel(nextStatus)}</span>
           </button>
         )}
         {canCompleteWithoutQr && (
@@ -2296,9 +2299,12 @@ function OrderActionMenu({
             type="button"
             onClick={(event) => void completeWithoutQr(event)}
             disabled={busyAction}
-            className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[11px] font-bold text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
+            className="flex min-h-10 w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left text-[12px] font-medium text-[#1C1C1E] hover:bg-[#F2F2F7] disabled:opacity-50"
           >
-            <Check className="h-3.5 w-3.5 shrink-0" /> Complete without QR
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+              <Check className="h-[18px] w-[18px] stroke-[2]" />
+            </span>
+            <span>Complete without QR</span>
           </button>
         )}
         {order.paymentStatus.toUpperCase() === 'PENDING' && order.status !== 'CANCELLED' && (
@@ -2306,9 +2312,12 @@ function OrderActionMenu({
             type="button"
             onClick={(event) => void verifyPayment(event)}
             disabled={busyAction}
-            className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[11px] font-bold text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
+            className="flex min-h-10 w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left text-[12px] font-medium text-[#1C1C1E] hover:bg-[#F2F2F7] disabled:opacity-50"
           >
-            <Check className="h-3.5 w-3.5 shrink-0" /> Verify payment
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+              <Check className="h-[18px] w-[18px] stroke-[2]" />
+            </span>
+            <span>Verify payment</span>
           </button>
         )}
       </div>
@@ -2556,8 +2565,8 @@ function SettingsAdmin({
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="flex items-center gap-3">
-            <span className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[#007AFF] text-white">
-              <Store className="h-4.5 w-4.5" />
+            <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white">
+              <Store className="h-[18px] w-[18px] stroke-[2]" />
             </span>
             <div className="min-w-0">
               <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Store information</h3>
@@ -2584,8 +2593,8 @@ function SettingsAdmin({
 
         <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="flex items-center gap-3">
-            <span className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[#34C759] text-white">
-              <Wallet className="h-4.5 w-4.5" />
+            <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#34C759] text-white">
+              <Wallet className="h-[18px] w-[18px] stroke-[2]" />
             </span>
             <div className="min-w-0">
               <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Payment settings</h3>
@@ -2605,8 +2614,8 @@ function SettingsAdmin({
 
         <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="flex items-center gap-3">
-            <span className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[#5856D6] text-white">
-              <ShoppingBag className="h-4.5 w-4.5" />
+            <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#5856D6] text-white">
+              <ShoppingBag className="h-[18px] w-[18px] stroke-[2]" />
             </span>
             <div className="min-w-0">
               <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Delivery settings</h3>
@@ -2633,8 +2642,8 @@ function SettingsAdmin({
 
         <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="flex items-center gap-3">
-            <span className="ios-icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[#FF3B30] text-white">
-              <Bell className="h-4.5 w-4.5" />
+            <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#FF3B30] text-white">
+              <Bell className="h-[18px] w-[18px] stroke-[2]" />
             </span>
             <div className="min-w-0">
               <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Notifications</h3>
@@ -2694,8 +2703,8 @@ function SettingsAdmin({
 
         <section className="rounded-2xl bg-white p-4 ring-1 ring-[#FF9500]/30 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
           <div className="flex items-center gap-2.5">
-            <span className="ios-icon-tile grid h-8 w-8 place-items-center rounded-[8px] bg-[#FF9500] text-white">
-              <ShieldCheck className="h-4 w-4" />
+            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
+              <ShieldCheck className="h-[18px] w-[18px] stroke-[2]" />
             </span>
             <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Security</h3>
           </div>

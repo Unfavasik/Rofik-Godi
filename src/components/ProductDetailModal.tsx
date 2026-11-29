@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
-  ArrowLeft,
   Bike,
   CarFront,
   Check,
@@ -30,7 +29,6 @@ import {
   Zap,
 } from 'lucide-react';
 import { CartItem, Product } from '../types';
-import { VignettePageCurtain } from './VignetteBarBackdrop';
 import {
   createDefaultCartItem,
   getCartItemUnitPrice,
@@ -187,7 +185,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = (props) => 
   // The colour is part of the key so opening the same product with a different
   // ?color= deep link re-initialises the selection.
   return (
-    <div className="ios-glass-canvas fixed inset-0 z-[60] flex w-full max-w-full flex-col overflow-hidden overflow-x-hidden bg-[#F8FAFC] text-[#1C1C1E] antialiased">
+    <div className="ios-glass-canvas fixed inset-0 z-[60] flex w-full max-w-full flex-col overflow-hidden overflow-x-hidden bg-[#F2F2F7] text-[#1C1C1E] antialiased">
       <ProductDetailPage
         key={`${product.id}:${props.initialColorName ?? ''}`}
         {...props}
@@ -629,7 +627,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
         {/* Edge-to-Edge Apple iOS Classic Glass Sticky Header */}
         <header
           data-testid="pdp-classic-glass-topbar"
-          className="ios-glass-bar classic-glass relative isolate z-30 shrink-0 overflow-hidden pt-[env(safe-area-inset-top)]"
+          className="ios-glass-bar relative isolate z-30 shrink-0 overflow-hidden border-b border-black/[0.08] pt-[env(safe-area-inset-top)]"
         >
           <div className="relative z-10 mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-2 px-3.5 sm:px-5">
             {/* Left: Authentic iOS Back Navigation Control */}
@@ -728,11 +726,10 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           aria-label={`${product.title} product details`}
-          className="product-scroll ios-glass-canvas relative -mt-px min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain bg-[#F8FAFC]"
+          className="product-scroll ios-glass-canvas relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain bg-[#F2F2F7]"
         >
-          <VignettePageCurtain className="h-[220px] sm:h-[250px]" />
           <div className="relative z-10 mx-auto w-full max-w-5xl space-y-4 px-3.5 pb-6 pt-3.5 sm:px-5 lg:space-y-5 lg:py-5">
-            {/* Desktop Split Grid: Sticky Classic Glass Gallery + Contiguous Purchase Module */}
+            {/* Desktop Split Grid: Sticky Gallery + Contiguous Purchase Module */}
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start lg:gap-6">
               {/* Left Gallery Column */}
               <section
@@ -741,7 +738,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                 className="mx-auto w-full max-w-[448px] lg:sticky lg:top-5 lg:col-span-6 lg:max-w-[468px]"
               >
                 <div
-                  className={`classic-glass rounded-[26px] p-2.5 transition-all duration-300 sm:p-3 ${
+                  className={`rounded-[26px] bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-2.5 transition-all duration-300 sm:p-3 ${
                     colorPreviewHighlight
                       ? 'ring-2 ring-[#007AFF]/50 shadow-[0_20px_44px_-18px_rgba(0,122,255,0.24)]'
                       : ''
@@ -931,7 +928,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                 aria-label="Configure and buy product"
                 className="lg:col-span-6"
               >
-                <div className="classic-glass space-y-4 rounded-[26px] p-4 sm:p-5">
+                <div className="space-y-4 rounded-[26px] bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-4 sm:p-5">
                   {/* Product Identity & Interactive Rating */}
                   <div>
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-medium text-[#6E6E73]">
@@ -1026,8 +1023,8 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                         className="mt-2.5 flex w-full items-center justify-between gap-2.5 rounded-2xl border border-[#34C759]/25 bg-[#34C759]/10 px-3 py-2.5 text-left text-[12.5px] font-medium text-[#1C1C1E] backdrop-blur-sm transition hover:bg-[#34C759]/15"
                       >
                         <span className="inline-flex items-center gap-2.5">
-                          <span className="ios-icon-tile grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-[#34C759] text-white">
-                            <ShieldCheck className="h-4 w-4" />
+                          <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+                            <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} />
                           </span>
                           <span>
                             Guarantee valid until{' '}
@@ -1285,8 +1282,8 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                                 {normalizedEmbroidery}
                               </p>
                             </div>
-                            <span className="ios-icon-tile grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-[#FF9500] text-white">
-                              <Scissors className="h-3.5 w-3.5" />
+                            <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
+                              <Scissors className="h-[18px] w-[18px]" strokeWidth={2} />
                             </span>
                           </div>
                         )}
@@ -1348,7 +1345,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                           <select
                             value={selectedModel}
                             onChange={(event) => setSelectedModel(event.target.value)}
-                            className="min-h-11 w-full appearance-none rounded-xl bg-[#F2F2F7]/90 pl-10 pr-9 text-[15px] font-medium text-[#1C1C1E] outline-none transition focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[14px]"
+                            className="min-h-12 w-full appearance-none rounded-xl bg-[#F2F2F7]/90 pl-13 pr-9 text-[15px] font-medium text-[#1C1C1E] outline-none transition focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[14px]"
                           >
                             <option value="">
                               Choose your {vehicleType === 'scooter' ? 'scooter' : 'vehicle'} model
@@ -1359,7 +1356,9 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                               </option>
                             ))}
                           </select>
-                          <Bike className="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#30B0C7]" />
+                          <span className="ios-icon-tile pointer-events-none absolute left-2.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-[8px] bg-[#30B0C7] text-white">
+                            <Bike className="h-[18px] w-[18px]" strokeWidth={2} />
+                          </span>
                           <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8E93]" />
                         </label>
                       )}
@@ -1477,7 +1476,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                 <section
                   id="pdp-section-description"
                   aria-labelledby="pdp-heading-description"
-                  className="classic-glass rounded-[24px] p-4 sm:p-5"
+                  className="rounded-[24px] bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-4 sm:p-5"
                 >
                   <div className="mb-3">
                     <p className="text-[11.5px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
@@ -1494,7 +1493,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                   {(['features', 'compatibility', 'materials', 'stitchPatterns'] as const).some(
                     (key) => details[key].length > 0,
                   ) && (
-                    <div className="mb-4 overflow-hidden rounded-2xl border border-black/[0.06] bg-white/75 divide-y divide-black/[0.06]">
+                    <div className="mb-4 overflow-hidden rounded-2xl border border-[#E5E5EA] bg-white divide-y divide-[#E5E5EA]">
                       {(['features', 'compatibility', 'materials', 'stitchPatterns'] as const).map(
                         (key) => {
                           if (!details[key].length) return null;
@@ -1507,9 +1506,9 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                               className="group flex min-h-[64px] w-full items-center gap-3 px-3.5 py-3 text-left transition-colors duration-150 hover:bg-[#F2F2F7]/65 active:bg-[#E5E5EA]/70"
                             >
                               <span
-                                className={`grid h-8 w-8 shrink-0 place-items-center rounded-[8px] ${accent}`}
+                                className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] ${accent}`}
                               >
-                                <Icon className="h-4 w-4" />
+                                <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
                               </span>
                               <span className="min-w-0 flex-1">
                                 <span className="flex items-baseline justify-between gap-2">
@@ -1568,7 +1567,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                 <section
                   id="pdp-section-embroidery"
                   aria-labelledby="pdp-heading-embroidery"
-                  className="classic-glass rounded-[24px] p-4 sm:p-5"
+                  className="rounded-[24px] bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-4 sm:p-5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2.5">
                     <div>
@@ -1622,8 +1621,8 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
 
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#007AFF]/18 bg-[#007AFF]/[0.07] px-3.5 py-2.5 text-[12.5px]">
                     <div className="flex items-center gap-2.5 text-[#1C1C1E]">
-                      <span className="ios-icon-tile grid h-7 w-7 shrink-0 place-items-center rounded-[7px] bg-[#FF9500] text-white">
-                        <Scissors className="h-3.5 w-3.5" />
+                      <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
+                        <Scissors className="h-[18px] w-[18px]" strokeWidth={2} />
                       </span>
                       <span>
                         Selected finish:{' '}
@@ -1648,7 +1647,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                 <section
                   id="pdp-section-specifications"
                   aria-labelledby="pdp-heading-specifications"
-                  className="classic-glass rounded-[24px] p-4 sm:p-5"
+                  className="rounded-[24px] bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-4 sm:p-5"
                 >
                   <div className="mb-2.5">
                     <p className="text-[11.5px] font-medium uppercase tracking-[0.04em] text-[#6E6E73]">
@@ -1662,7 +1661,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                     </h2>
                   </div>
 
-                  <div className="divide-y divide-black/[0.06] border-t border-black/[0.06]">
+                  <div className="divide-y divide-[#E5E5EA] border-t border-[#E5E5EA]">
                     {(
                       [
                         ['Material', details.materials.join(', '), 'bg-[#5856D6]'],
@@ -1683,17 +1682,17 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                       .map(([label, value, tileBg]) => (
                         <div
                           key={label}
-                          className="grid grid-cols-[28px_minmax(76px,0.7fr)_minmax(0,1.3fr)] items-start gap-2.5 py-2.5 text-[13px]"
+                          className="grid grid-cols-[32px_minmax(76px,0.7fr)_minmax(0,1.3fr)] items-start gap-2.5 py-2.5 text-[13px]"
                         >
-                          <span className={`ios-icon-tile mt-0.5 grid h-7 w-7 place-items-center rounded-[7px] text-white ${tileBg}`}>
+                          <span className={`ios-icon-tile mt-0.5 inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-white ${tileBg}`}>
                             {label === 'Waterproof' ? (
-                              <Droplets className="h-3.5 w-3.5" />
+                              <Droplets className="h-[18px] w-[18px]" strokeWidth={2} />
                             ) : label === 'Installation' ? (
-                              <Wrench className="h-3.5 w-3.5" />
+                              <Wrench className="h-[18px] w-[18px]" strokeWidth={2} />
                             ) : label === 'Guarantee' ? (
-                              <ShieldCheck className="h-3.5 w-3.5" />
+                              <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={2} />
                             ) : (
-                              <PackageCheck className="h-3.5 w-3.5" />
+                              <PackageCheck className="h-[18px] w-[18px]" strokeWidth={2} />
                             )}
                           </span>
                           <span className="min-w-0 font-medium text-[#6E6E73]">{label}</span>
@@ -1707,7 +1706,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
 
                 <section
                   aria-label="Workshop guarantees"
-                  className="classic-glass divide-y divide-black/[0.06] rounded-[24px] px-4 py-1.5"
+                  className="divide-y divide-[#E5E5EA] rounded-[24px] bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] px-4 py-1.5"
                 >
                   {[
                     [
@@ -1739,11 +1738,11 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                       'bg-[#5856D6]',
                     ],
                   ].map(([Icon, title, detail, tileBg]) => {
-                    const TrustIcon = Icon as React.ComponentType<{ className?: string }>;
+                    const TrustIcon = Icon as React.ComponentType<{ className?: string; strokeWidth?: number }>;
                     return (
                       <div key={title as string} className="flex items-start gap-3 py-3">
-                        <span className={`ios-icon-tile mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[8px] text-white ${tileBg as string}`}>
-                          <TrustIcon className="h-4 w-4" />
+                        <span className={`ios-icon-tile mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-white ${tileBg as string}`}>
+                          <TrustIcon className="h-[18px] w-[18px]" strokeWidth={2} />
                         </span>
                         <div>
                           <p className="text-[14px] font-semibold text-[#1C1C1E]">
@@ -1763,7 +1762,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
             {/* Verified Customer Reviews */}
             <div
               id="pdp-section-reviews"
-              className="classic-glass overflow-hidden rounded-[24px]"
+              className="overflow-hidden rounded-[24px] bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
             >
               <ProductReviews
                 productId={product.id}
@@ -1780,7 +1779,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
               <section
                 id="pdp-section-related"
                 aria-label="You may also like"
-                className="classic-glass rounded-[24px] p-4 sm:p-5"
+                className="rounded-[24px] bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-4 sm:p-5"
               >
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <div>
@@ -1813,8 +1812,8 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
           </div>
         </motion.main>
 
-        {/* Apple iOS Classic Glass Mobile Sticky Bottom Action Bar */}
-        <footer className="ios-glass-bar classic-glass z-40 shrink-0 border-x-0 border-b-0 border-t border-black/[0.08] px-3.5 py-2.5 pb-[max(10px,env(safe-area-inset-bottom))] lg:hidden">
+        {/* Apple iOS Frosted Mobile Sticky Bottom Action Bar */}
+        <footer className="ios-glass-bar z-40 shrink-0 border-x-0 border-b-0 border-t border-black/[0.08] px-3.5 py-2.5 pb-[max(10px,env(safe-area-inset-bottom))] lg:hidden">
           {sellable ? (
             <div className="mx-auto flex max-w-2xl items-center gap-2">
               <div className="min-w-0 max-w-[30%] pr-1">
@@ -1888,9 +1887,9 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                     return (
                       <section
                         key={brand}
-                        className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.04)]"
+                        className="overflow-hidden rounded-2xl border border-[#E5E5EA] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
                       >
-                        <div className="flex items-center gap-2.5 border-b border-slate-100 bg-slate-50/80 px-3.5 py-3">
+                        <div className="flex items-center gap-2.5 border-b border-[#E5E5EA] bg-[#F2F2F7]/75 px-3.5 py-3">
                           {logoUrl ? (
                             <img
                               src={logoUrl}

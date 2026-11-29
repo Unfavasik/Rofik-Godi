@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
-import { LoaderCircle } from 'lucide-react';
+import { ArrowRight, ChevronLeft, Eye, EyeOff, LoaderCircle, Lock, Mail, User } from 'lucide-react';
 import { UserProfile } from '../types';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { getAuthCallbackUrl } from '../lib/oauthRedirect';
@@ -126,26 +126,28 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
     }
   };
 
-
   return (
-    <div className="flex min-h-screen w-full justify-center overflow-x-hidden bg-[#f7d9de] font-sans text-[#0f1a3a] select-none antialiased">
-      {/* App Container matching compact phone view */}
-      <div className="relative flex min-h-full w-full min-w-0 max-w-[400px] flex-col overflow-x-hidden overflow-y-auto bg-[linear-gradient(180deg,#fdeff1_0%,#fbe0e4_40%,#fdeff1_100%)] shadow-2xl">
-        
-        {/* Decorative Background Glow Spheres */}
-        <div
-          className="pointer-events-none absolute -right-[60px] -top-[70px] h-[200px] w-[200px] rounded-full"
-          style={{ background: 'radial-gradient(circle at 35% 30%, #ff5a6b, #c4102a)' }}
-        />
-        <div
-          className="pointer-events-none absolute -right-[85px] top-[45px] h-[150px] w-[150px] rounded-full bg-[#f9b7bf] opacity-70"
-        />
-        <div
-          className="pointer-events-none absolute left-[95px] top-[72px] h-[30px] w-[30px] rounded-full bg-[#f7b9c0]"
-        />
+    <div className="flex min-h-screen w-full justify-center overflow-x-hidden bg-[#F2F2F7] font-sans text-[#1C1C1E] select-none antialiased">
+      <div className="relative flex min-h-full w-full min-w-0 max-w-[440px] flex-col overflow-x-hidden overflow-y-auto bg-[#F2F2F7]">
+        {/* Frosted iOS Back Header */}
+        <header className="ios-glass-bar sticky top-0 z-20 flex items-center justify-between px-3 py-2.5 pt-[calc(env(safe-area-inset-top,0px)+10px)]">
+          <button
+            type="button"
+            aria-label="Back"
+            onClick={onBack}
+            className="inline-flex min-h-9 items-center gap-0.5 rounded-full px-1.5 text-[16px] font-normal text-[#007AFF] transition-opacity hover:opacity-75 active:opacity-60"
+          >
+            <ChevronLeft className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
+            <span>Back</span>
+          </button>
+          <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#1C1C1E]">
+            {mode === 'signup' ? 'Create Account' : 'Sign In'}
+          </span>
+          <span className="w-14" aria-hidden="true" />
+        </header>
 
-        {/* Top Header & Back Button */}
-        <div className={`relative overflow-hidden bg-[#fdeff1] px-4 pt-[calc(env(safe-area-inset-top,0px)+14px)] ${mode === 'signup' ? 'min-h-[215px]' : 'min-h-[230px]'}`}>
+        {/* Top iOS Large Title Hero */}
+        <div className="relative overflow-hidden px-4 pb-5 pt-5">
           <img
             src={mode === 'signup' ? signupAvatar : loginAvatar}
             alt=""
@@ -153,178 +155,110 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_top]"
+            className="pointer-events-none absolute right-2 top-2 h-32 w-32 rounded-3xl object-cover opacity-20 sm:opacity-30"
           />
-          <button
-            type="button"
-            aria-label="Back"
-            onClick={onBack}
-            className="relative z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-0 bg-white text-[#111] shadow-[0_6px_16px_rgba(224,24,45,0.15)] transition-transform active:scale-95"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#111"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M19 12H5M11 6l-6 6 6 6" />
-            </svg>
-          </button>
-
-          {/* Title & Subtitle */}
-          <h1 className={`relative z-10 max-w-full font-bold tracking-tight leading-[1.08] text-[#0f1a3a] ${mode === 'signup' ? 'mt-[26px] text-[clamp(23px,7vw,30px)]' : 'mt-[36px] text-[clamp(22px,6.8vw,28px)]'}`}>
+          <h1 className="relative z-10 text-[30px] font-bold tracking-[-0.025em] leading-[1.12] text-[#1C1C1E]">
             {mode === 'signup' ? (
               <>
-                Get <span className="text-[#e0182d]">Started</span>
+                Get <span className="text-[#007AFF]">Started</span>
               </>
             ) : (
               <>
-                Welcome <span className="text-[#e0182d]">Back</span>
+                Welcome <span className="text-[#007AFF]">Back</span>
               </>
             )}
           </h1>
-          <p className="relative z-10 mt-2 max-w-[195px] text-[13.5px] font-normal leading-[1.5] text-[#3b4258]">
-            {mode === 'signup' ? (
-              <>
-                Create your account to explore
-                <br />
-                Rofik Godi Centre.
-              </>
-            ) : (
-              <>
-                Sign in to continue to
-                <br />
-                Rofik Godi Centre.
-              </>
-            )}
+          <p className="relative z-10 mt-1.5 max-w-[260px] text-[14px] font-normal leading-[1.45] text-[#6E6E73]">
+            {mode === 'signup'
+              ? 'Create your account to explore Rofik Godi Centre.'
+              : 'Sign in to continue to Rofik Godi Centre.'}
           </p>
         </div>
 
-        {/* Bottom Form Card */}
-        <div className={`relative flex-1 rounded-t-[32px] bg-white px-4 pb-[calc(env(safe-area-inset-bottom,0px)+16px)] pt-4 shadow-[0_-6px_30px_rgba(224,24,45,0.08)] ${mode === 'signup' ? '-mt-[28px]' : '-mt-[22px]'}`}>
-          <form onSubmit={handleSubmit} className="space-y-0">
-            {/* Full Name Input (Signup only) */}
-            {mode === 'signup' && (
-              <div className="mb-2">
-                <label className="flex h-[44px] items-center gap-2.5 rounded-2xl border-[1.5px] border-[#ece4e6] bg-[#fffafa] px-4 transition-all focus-within:border-[#e0182d] focus-within:shadow-[0_0_0_3px_rgba(224,24,45,0.1)]">
-                  <svg
-                    className="shrink-0"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#7a7f8e"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                  >
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" />
-                  </svg>
+        {/* Grouped Form Card */}
+        <div className="flex-1 px-4 pb-[calc(env(safe-area-inset-bottom,0px)+20px)]">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#E5E5EA]">
+              {/* Full Name Input (Signup only) */}
+              {mode === 'signup' && (
+                <label className="flex min-h-[54px] items-center gap-3 px-4 py-2 transition-colors focus-within:bg-[#007AFF]/[0.03]">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                    <User className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-medium text-[#6E6E73]">Enter Full Name</span>
+                    <input
+                      id="n"
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Full Name"
+                      autoComplete="name"
+                      className="w-full min-w-0 border-0 bg-transparent text-[15px] font-medium text-[#1C1C1E] placeholder:text-[#8E8E93] focus:outline-none"
+                    />
+                  </div>
+                </label>
+              )}
+
+              {/* Email Input */}
+              <label className="flex min-h-[54px] items-center gap-3 px-4 py-2 transition-colors focus-within:bg-[#007AFF]/[0.03]">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white">
+                  <Mail className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-medium text-[#6E6E73]">Enter Email</span>
                   <input
-                    id="n"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Full Name"
-                    autoComplete="name"
-                    className="w-full min-w-0 border-0 bg-transparent text-base sm:text-[14px] font-medium text-[#0f1a3a] placeholder:text-[#3d4358] focus:outline-none"
+                    id="e"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Email"
+                    autoComplete="email"
+                    className="w-full min-w-0 border-0 bg-transparent text-[15px] font-medium text-[#1C1C1E] placeholder:text-[#8E8E93] focus:outline-none"
+                  />
+                </div>
+              </label>
+
+              {/* Password Input */}
+              <div className="flex min-h-[54px] items-center gap-3 px-4 py-2 transition-colors focus-within:bg-[#007AFF]/[0.03]">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
+                  <Lock className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                </span>
+                <label className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-medium text-[#6E6E73]">Enter Password</span>
+                  <input
+                    id="p"
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Password"
+                    autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                    className="w-full min-w-0 border-0 bg-transparent text-[15px] font-medium text-[#1C1C1E] placeholder:text-[#8E8E93] focus:outline-none"
                   />
                 </label>
-                <div className="ml-3 mt-1 text-[12px] text-[#9aa0ad]">Enter Full Name</div>
-              </div>
-            )}
-
-            {/* Email Input */}
-            <div className="mb-2">
-              <label className="flex h-[44px] items-center gap-2.5 rounded-2xl border-[1.5px] border-[#ece4e6] bg-[#fffafa] px-4 transition-all focus-within:border-[#e0182d] focus-within:shadow-[0_0_0_3px_rgba(224,24,45,0.1)]">
-                <svg
-                  className="shrink-0"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#7a7f8e"
-                  strokeWidth="1.7"
-                  strokeLinejoin="round"
-                >
-                  <rect x="3" y="5" width="18" height="14" rx="3" />
-                  <path d="M4 7l8 6 8-6" />
-                </svg>
-                <input
-                  id="e"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email"
-                  autoComplete="email"
-                  className="w-full min-w-0 border-0 bg-transparent text-base sm:text-[14px] font-medium text-[#0f1a3a] placeholder:text-[#3d4358] focus:outline-none"
-                />
-              </label>
-              <div className="ml-3 mt-1 text-[12px] text-[#9aa0ad]">Enter Email</div>
-            </div>
-
-            {/* Password Input */}
-            <div className="mb-2">
-              <label className="flex h-[44px] items-center gap-2.5 rounded-2xl border-[1.5px] border-[#ece4e6] bg-[#fffafa] px-4 transition-all focus-within:border-[#e0182d] focus-within:shadow-[0_0_0_3px_rgba(224,24,45,0.1)]">
-                <svg
-                  className="shrink-0"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#7a7f8e"
-                  strokeWidth="1.7"
-                  strokeLinejoin="round"
-                >
-                  <rect x="4" y="10" width="16" height="11" rx="3" />
-                  <path d="M8 10V7a4 4 0 018 0v3" />
-                  <circle cx="12" cy="15.5" r="1.3" fill="#7a7f8e" />
-                </svg>
-                <input
-                  id="p"
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Password"
-                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                  className="w-full min-w-0 border-0 bg-transparent text-base sm:text-[14px] font-medium text-[#0f1a3a] placeholder:text-[#3d4358] focus:outline-none"
-                />
                 <button
                   type="button"
                   aria-label="Show password"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="-mr-2 flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-[#6b7080] focus:outline-none"
+                  className="flex min-h-10 min-w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8E8E93] transition-colors hover:bg-black/[0.04] hover:text-[#1C1C1E] focus:outline-none"
                 >
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#6b7080"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
+                  {showPassword ? (
+                    <EyeOff className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                  )}
                 </button>
-              </label>
-              <div className="ml-3 mt-1 text-[12px] text-[#9aa0ad]">Enter Password</div>
+              </div>
             </div>
 
             {/* Checkbox Rows */}
             {mode === 'signup' ? (
-              <label className="mx-1 mb-3 mt-1.5 flex cursor-pointer items-center gap-2.5 text-[13px] font-medium text-[#0f1a3a]">
+              <label className="mx-1 flex cursor-pointer items-center gap-2.5 text-[13px] font-medium text-[#1C1C1E]">
                 <input
                   type="checkbox"
                   checked={agree}
                   onChange={(e) => setAgree(e.target.checked)}
-                  className="h-[18px] w-[18px] cursor-pointer rounded-md border-2 border-[#333] accent-[#e0182d]"
+                  className="h-[18px] w-[18px] cursor-pointer rounded-md accent-[#007AFF]"
                 />
                 <span>
                   I agree to the processing of{' '}
@@ -336,27 +270,27 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       else if (onOpenTerms) onOpenTerms();
                       else if (onOpenPrivacy) onOpenPrivacy();
                     }}
-                    className="font-semibold text-[#e0182d] hover:underline"
+                    className="font-semibold text-[#007AFF] hover:underline"
                   >
                     Personal data
                   </button>
                 </span>
               </label>
             ) : (
-              <div className="mx-1 mb-3 mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[13px] font-medium">
-                <label className="flex cursor-pointer items-center gap-2 text-[#0f1a3a]">
+              <div className="mx-1 flex flex-wrap items-center justify-between gap-2 text-[13px] font-medium">
+                <label className="flex cursor-pointer items-center gap-2 text-[#1C1C1E]">
                   <input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="h-[18px] w-[18px] cursor-pointer rounded border-2 border-[#333] accent-[#e0182d]"
+                    className="h-[18px] w-[18px] cursor-pointer rounded accent-[#007AFF]"
                   />
                   <span>Remember me</span>
                 </label>
                 <button
                   type="button"
                   onClick={() => showToast('Password reset link sent to your email')}
-                  className="font-semibold text-[#e0182d] hover:underline"
+                  className="font-semibold text-[#007AFF] hover:underline"
                 >
                   Forgot password?
                 </button>
@@ -365,56 +299,42 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
             {/* Error Message */}
             {error && (
-              <div className="mb-2 ml-3 text-[12.5px] font-medium text-[#e0182d]">
+              <div className="rounded-xl bg-[#FF3B30]/10 px-3.5 py-2.5 text-[13px] font-medium text-[#D70015]">
                 {error}
               </div>
             )}
 
-            {/* Main Submit Action Button with right pill arrow icon */}
+            {/* Clean Primary CTA Button */}
             <button
               type="submit"
               id="go"
               disabled={isSubmitting}
-              className="banner-cta-shine group/cta relative flex h-12 w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-0 bg-[linear-gradient(180deg,#ea2a3d_0%,#d0132a_100%)] text-[16.5px] font-semibold text-white shadow-[0_8px_18px_rgba(224,24,45,0.3)] transition-all hover:brightness-105 hover:shadow-[0_10px_22px_rgba(224,24,45,0.4)] active:scale-[0.985] disabled:cursor-wait disabled:opacity-70"
+              className="banner-cta-shine group/cta flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[14px] border-0 bg-[#007AFF] text-[16px] font-semibold text-white shadow-[0_6px_18px_-6px_rgba(0,122,255,0.5)] transition-all hover:bg-[#0066D6] active:scale-[0.985] disabled:cursor-wait disabled:opacity-65"
             >
-              <span className="inline-flex items-center gap-2">
-                {isSubmitting && <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                {isSubmitting ? 'Connecting…' : mode === 'signup' ? 'Sign up' : 'Sign in'}
-              </span>
-              <i className="absolute bottom-0 right-0 top-0 flex w-[54px] items-center justify-center rounded-l-2xl bg-white/10">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#fff"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="transition-transform duration-200 group-hover/cta:translate-x-0.5"
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </i>
+              {isSubmitting && <LoaderCircle className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />}
+              <span>{isSubmitting ? 'Connecting…' : mode === 'signup' ? 'Sign up' : 'Sign in'}</span>
+              {!isSubmitting && (
+                <ArrowRight className="h-[18px] w-[18px] transition-transform duration-200 group-hover/cta:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
+              )}
             </button>
           </form>
 
           {/* Social Divider */}
-          <div className="mx-1 my-4 flex items-center gap-3 text-[13.5px] text-[#5b6070]">
-            <div className="h-[1px] flex-1 bg-[#d9d3d5]" />
-            <span>{mode === 'signup' ? 'Sign up with' : 'Sign in with'}</span>
-            <div className="h-[1px] flex-1 bg-[#d9d3d5]" />
+          <div className="my-5 flex items-center gap-3 text-[12px] font-medium text-[#8E8E93]">
+            <div className="h-[1px] flex-1 bg-[#E5E5EA]" />
+            <span>{mode === 'signup' ? 'Or sign up with' : 'Or sign in with'}</span>
+            <div className="h-[1px] flex-1 bg-[#E5E5EA]" />
           </div>
 
-          {/* Social Buttons — Google OAuth is the only provider configured */}
+          {/* Google OAuth Grouped Button */}
           <div className="flex justify-center">
             <button
               type="button"
               aria-label="Google"
               onClick={() => handleSocial()}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-0 bg-white shadow-[0_6px_16px_rgba(224,24,45,0.12)] transition-transform active:scale-95"
+              className="flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[14px] bg-white text-[15px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[#FAFAFC] active:scale-[0.985]"
             >
-              <svg width="24" height="24" viewBox="0 0 24 24">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="#ea4335"
                   d="M12 5c1.6 0 3 .6 4.1 1.6l3-3C17.3 1.8 14.9.8 12 .8 7.7.8 4 3.3 2.2 6.9l3.5 2.7C6.6 7.1 9 5 12 5z"
@@ -432,11 +352,12 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   d="M12 23.2c3 0 5.5-1 7.4-2.7l-3.5-2.7c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.8l-3.5 2.7C4 20.7 7.7 23.2 12 23.2z"
                 />
               </svg>
+              <span>Continue with Google</span>
             </button>
           </div>
 
           {/* Switch Mode Footer */}
-          <div className="mt-4 text-center text-[13.5px] font-medium text-[#0f1a3a]">
+          <div className="mt-5 text-center text-[13.5px] font-medium text-[#6E6E73]">
             {mode === 'signup' ? (
               <>
                 Already have an account?{' '}
@@ -446,7 +367,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     setError('');
                     setMode('login');
                   }}
-                  className="font-semibold text-[#e0182d] hover:underline"
+                  className="font-semibold text-[#007AFF] hover:underline"
                 >
                   Sign in
                 </button>
@@ -460,7 +381,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     setError('');
                     setMode('signup');
                   }}
-                  className="font-semibold text-[#e0182d] hover:underline"
+                  className="font-semibold text-[#007AFF] hover:underline"
                 >
                   Sign up
                 </button>
@@ -471,7 +392,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
         {/* Toast Component */}
         <div
-          className={`fixed left-1/2 top-[calc(env(safe-area-inset-top,0px)+14px)] z-50 -translate-x-1/2 rounded-xl bg-[#0f1a3a] px-3.5 py-2 text-[13px] font-medium text-white shadow-xl transition-all duration-350 ${
+          className={`fixed left-1/2 top-[calc(env(safe-area-inset-top,0px)+14px)] z-50 -translate-x-1/2 rounded-full bg-[#1C1C1E] px-4 py-2 text-[13px] font-medium text-white shadow-xl transition-all duration-300 ${
             toastMessage ? 'translate-y-0 opacity-100' : '-translate-y-20 opacity-0 pointer-events-none'
           }`}
         >
