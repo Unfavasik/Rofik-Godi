@@ -230,7 +230,8 @@ function isVersionAtLeast(version: string | null | undefined, minimum: string) {
   return true;
 }
 
-function inferNotificationType(kind: string, title: string, body: string) {
+function inferNotificationType(kind: string, title: string, body: string, actionUrl?: string | null) {
+  if (actionUrl?.includes('app_update=1')) return 'app_update';
   const text = `${kind} ${title} ${body}`.toLowerCase();
   if (kind.trim().toLowerCase() === 'security' || text.includes('security')) return 'account_security';
   if (text.includes('completed') || text.includes('picked up') || text.includes('picked_up')) return 'order_completed';
@@ -491,7 +492,7 @@ Deno.serve(async (request) => {
     }
 
     const styledAndroidClient = isVersionAtLeast(device.app_version, '1.1.39');
-    const notificationType = inferNotificationType(notification.kind, notification.title, notification.body);
+    const notificationType = inferNotificationType(notification.kind, notification.title, notification.body, actionUrl);
     const message: Record<string, unknown> = {
       token: device.token,
       data: {

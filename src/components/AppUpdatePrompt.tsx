@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Check, Download, Loader2, Rocket, ShieldCheck } from 'lucide-react';
 import { useAppUpdate } from '../hooks/useAppUpdate';
 import { useApkInstaller } from '../hooks/useApkInstaller';
 import { sanitizeUrl } from '../lib/security';
 import { getAppUpdateSheetMotion } from '../lib/appUpdateMotion';
+import { clearUpdateIntent, hasUpdateIntent, UPDATE_INTENT_EVENT } from '../lib/updateIntent';
 
 /** Bottom-sheet that tells Android users a new APK is available. Downloads & installs inside the app (APK 1.1.59+). */
 export const AppUpdatePrompt = () => {
@@ -19,18 +20,27 @@ export const AppUpdatePrompt = () => {
   const autoStarted = useRef(false);
   const startInstallRef = useRef<() => Promise<void>>(startInstall);
   startInstallRef.current = startInstall;
+  const [intentTick, setIntentTick] = useState(0);
 
-  // Opened from the "Download" notification button (/home?app_update=1): start downloading right away, once.
   useEffect(() => {
-    if (!update || !safeApkUrl || autoStarted.current || typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('app_update') !== '1') return;
+    const onIntent = () => setIntentTick((value) => value + 1);
+    window.addEventListener(UPDATE_INTENT_EVENT, onIntent);
+    return () => window.removeEventListener(UPDATE_INTENT_EVENT, onIntent);
+  }, []);
+
+  // Opened from the "Download" notification: start downloading right away, once.
+  useEffect(() => {
+    if (!update || !safeApkUrl || autoStarted.current || typeof window === 'undefined' || !hasUpdateIntent()) return;
     autoStarted.current = true;
-    params.delete('app_update');
-    const query = params.toString();
-    window.history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : '') + window.location.hash);
+    clearUpdateIntent();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('app_update') === '1') {
+      params.delete('app_update');
+      const query = params.toString();
+      window.history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : '') + window.location.hash);
+    }
     if (hasInAppUpdater) void startInstallRef.current();
-  }, [update, safeApkUrl, hasInAppUpdater]);
+  }, [update, safeApkUrl, hasInAppUpdater, intentTick]);
 
   useEffect(() => {
     if (!isVisible) return;

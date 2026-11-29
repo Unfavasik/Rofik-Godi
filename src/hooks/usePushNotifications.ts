@@ -6,6 +6,7 @@ import type { PluginListenerHandle } from '@capacitor/core';
 import { supabase } from '../lib/supabase';
 import { getNotificationTargetPath } from '../lib/notificationTarget';
 import { notifyCustomerNotificationsUpdated, notifyCustomerOrdersUpdated } from '../lib/localCache';
+import { markUpdateIntent } from '../lib/updateIntent';
 
 const DEFAULT_ANDROID_CHANNEL_ID = 'rofik-godi-updates';
 const STYLED_ANDROID_CHANNEL_ID = 'rofik-godi-styled-v1';
@@ -23,6 +24,7 @@ function isVersionAtLeast(version: string, minimum: string) {
 }
 
 function openNotificationTarget(navigate: (path: string) => void, actionUrl: unknown, context: { kind?: unknown; notificationId?: unknown; orderSlug?: unknown } = {}) {
+  if (typeof actionUrl === 'string' && actionUrl.includes('app_update=1')) markUpdateIntent();
   const targetPath = getNotificationTargetPath(actionUrl, SITE_ORIGIN, context);
   try {
     if (typeof actionUrl === 'string' && actionUrl.trim()) {
