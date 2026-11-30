@@ -169,7 +169,7 @@ function useScrollDirection(resetKey: string): boolean {
   return isHidden;
 }
 
-export default function App() {
+function AppContent() {
   const [hasActiveBanner, setHasActiveBanner] = useState(false);
   const location = useLocation();
   const routerNavigate = useNavigate();
@@ -3052,10 +3052,18 @@ export default function App() {
         <CartArcOverlay flights={cartArcFlights} onFlightComplete={handleCartArcComplete} />
         <AppUpdatePrompt />
         <Outlet />
-        <SplashGate />
       </div>
     </div>
     </I18nProvider>
     </MotionConfig>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <AppContent />
+      <SplashGate />
+    </>
   );
 }

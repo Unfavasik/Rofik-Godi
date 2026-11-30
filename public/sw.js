@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'rofik-godi-shell-v12';
-const RUNTIME_CACHE = 'rofik-godi-runtime-v12';
+const SHELL_CACHE = 'rofik-godi-shell-v13';
+const RUNTIME_CACHE = 'rofik-godi-runtime-v13';
 const APP_SHELL = [
   '/',
   '/index.html',
