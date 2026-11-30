@@ -21,6 +21,7 @@ import { ProductCard } from './components/ProductCard';
 import { CartArcOverlay } from './components/CartArcOverlay';
 import { PwaInstallCard } from './components/PwaInstallCard';
 import { AppUpdatePrompt } from './components/AppUpdatePrompt';
+import { SplashGate } from './components/SplashScreen';
 import { useAppUpdate } from './hooks/useAppUpdate';
 import {
   computeParabolicArcTrajectory,
@@ -3051,6 +3052,7 @@ export default function App() {
         <CartArcOverlay flights={cartArcFlights} onFlightComplete={handleCartArcComplete} />
         <AppUpdatePrompt />
         <Outlet />
+        <SplashGate />
       </div>
     </div>
     </I18nProvider>
