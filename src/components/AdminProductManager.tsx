@@ -14,6 +14,7 @@ import {
   Plus,
   Search,
   ShieldCheck,
+  Star,
   Trash2,
   Wand2,
   X,
@@ -108,6 +109,7 @@ const blankDraft = (): ProductDraft => ({
   features: [],
   isBestseller: false,
   isNew: true,
+  isPopularPick: false,
   isWaterproof: false,
   isCustomizable: false,
   inStock: true,
@@ -177,6 +179,7 @@ export const AdminProductManager: React.FC<{
   );
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'all' | VehicleCategory>('all');
+  const [popularOnly, setPopularOnly] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const [editorOpen, setEditorOpen] = useState(false);
@@ -263,16 +266,21 @@ export const AdminProductManager: React.FC<{
       /* malformed draft is ignored */
     }
   }, [loadState, notify]);
+  const popularPickCount = useMemo(
+    () => products.filter((product) => Boolean(product.isPopularPick)).length,
+    [products],
+  );
   const filtered = useMemo(
     () =>
       products.filter(
         (product) =>
           (category === 'all' || product.category === category) &&
+          (!popularOnly || Boolean(product.isPopularPick)) &&
           `${product.title} ${product.categoryLabel} ${product.slug}`
             .toLowerCase()
             .includes(query.toLowerCase()),
       ),
-    [products, category, query],
+    [products, category, popularOnly, query],
   );
   const moveProduct = async (sourceId: string, targetId: string) => {
     if (savingOrder || sourceId === targetId) return;
@@ -527,6 +535,23 @@ export const AdminProductManager: React.FC<{
     clearCatalogCache();
     notify('Inventory visibility updated');
   };
+  const togglePopularPick = async (id: string) => {
+    const previous = products;
+    const product = previous.find((item) => item.id === id);
+    if (!product) return;
+    const nextPopular = !product.isPopularPick;
+    const next = { ...product, isPopularPick: nextPopular };
+    setProducts((current) => current.map((item) => (item.id === id ? next : item)));
+    const result = await upsertSupabaseProduct(next);
+    if (result.error) {
+      setProducts(previous);
+      notify(`Popular picks update was not saved: ${result.error.message}`);
+      return;
+    }
+    setProducts((current) => current.map((item) => (item.id === id ? result.product : item)));
+    clearCatalogCache();
+    notify(nextPopular ? 'Added to Popular picks' : 'Removed from Popular picks');
+  };
 
   return (
     <section className="max-w-full overflow-x-hidden">
@@ -601,6 +626,19 @@ export const AdminProductManager: React.FC<{
             </option>
           ))}
         </select>
+        <button
+          type="button"
+          aria-pressed={popularOnly}
+          onClick={() => setPopularOnly((current) => !current)}
+          className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[13px] font-semibold transition cursor-pointer ${
+            popularOnly
+              ? 'bg-[#FF9500]/16 text-[#B25E00] ring-1 ring-[#FF9500]/35'
+              : 'bg-[#F2F2F7] text-[#1C1C1E] ring-1 ring-black/[0.05] hover:bg-[#E5E5EA]'
+          }`}
+        >
+          <Star className={`h-3.5 w-3.5 ${popularOnly ? 'fill-[#FF9500] text-[#FF9500]' : 'text-[#FF9500]'}`} />
+          <span>Popular picks ({popularPickCount})</span>
+        </button>
       </div>
       {loadState === 'loading' && (
         <p
@@ -636,6 +674,7 @@ export const AdminProductManager: React.FC<{
                 <th className="py-2.5">Price</th>
                 <th className="py-2.5">Stock</th>
                 <th className="py-2.5">Guarantee</th>
+                <th className="py-2.5">Popular picks</th>
                 <th className="py-2.5">Status</th>
                 <th className="py-2.5 pr-4 text-right">Actions</th>
               </tr>
@@ -657,6 +696,7 @@ export const AdminProductManager: React.FC<{
                       <td className="py-2.5"><div className="skeleton-shimmer h-3.5 w-14 rounded-full bg-black/[0.08]" /></td>
                       <td className="py-2.5"><div className="skeleton-shimmer h-3 w-14 rounded-full bg-[#F2F2F7]" /></td>
                       <td className="py-2.5"><div className="skeleton-shimmer h-5 w-20 rounded-full bg-[#F2F2F7]" /></td>
+                      <td className="py-2.5"><div className="skeleton-shimmer h-5 w-16 rounded-full bg-[#F2F2F7]" /></td>
                       <td className="py-2.5"><div className="skeleton-shimmer h-5 w-16 rounded-full bg-black/[0.08]" /></td>
                       <td className="py-2.5 pr-4"><div className="skeleton-shimmer ml-auto h-6 w-20 rounded-lg bg-[#F2F2F7]" /></td>
                     </tr>
@@ -718,6 +758,22 @@ export const AdminProductManager: React.FC<{
                     ) : (
                       <span className="text-[11px] font-medium text-[#8E8E93]">Not set</span>
                     )}
+                  </td>
+                  <td className="py-2.5">
+                    <button
+                      type="button"
+                      aria-pressed={Boolean(product.isPopularPick)}
+                      aria-label={`${product.isPopularPick ? 'Remove' : 'Add'} ${product.title} ${product.isPopularPick ? 'from' : 'to'} Popular picks`}
+                      onClick={() => togglePopularPick(product.id)}
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
+                        product.isPopularPick
+                          ? 'bg-[#FF9500]/16 text-[#B25E00] ring-1 ring-[#FF9500]/30 hover:bg-[#FF9500]/22'
+                          : 'bg-[#F2F2F7] text-[#6E6E73] hover:bg-[#E5E5EA] hover:text-[#1C1C1E]'
+                      }`}
+                    >
+                      <Star className={`h-3 w-3 shrink-0 ${product.isPopularPick ? 'fill-[#FF9500] text-[#FF9500]' : ''}`} />
+                      {product.isPopularPick ? 'Popular' : 'Set'}
+                    </button>
                   </td>
                   <td className="py-2.5">
                     <button
@@ -1347,6 +1403,7 @@ const ProductEditor: React.FC<{
             />
             <div className="flex flex-wrap gap-x-5 gap-y-3 rounded-2xl bg-[#F2F2F7] p-4">
               {[
+                ['isPopularPick', 'Popular picks'],
                 ['isBestseller', 'Bestseller'],
                 ['isNew', 'New arrival'],
                 ['isWaterproof', 'Waterproof'],

@@ -120,6 +120,8 @@ export const mapSupabaseProduct = (row: ProductRow): Product => {
     isBestseller:
       row.is_bestseller === undefined ? Boolean(bundled?.isBestseller) : Boolean(row.is_bestseller),
     isNew: row.is_new === undefined ? Boolean(bundled?.isNew) : Boolean(row.is_new),
+    isPopularPick:
+      row.is_featured === undefined ? Boolean(bundled?.isPopularPick) : Boolean(row.is_featured),
     isWaterproof:
       row.is_waterproof === undefined ? Boolean(bundled?.isWaterproof) : Boolean(row.is_waterproof),
     isCustomizable:
@@ -272,6 +274,7 @@ const toRow = (product: Product) => {
     updated_at: new Date().toISOString(),
     is_bestseller: Boolean(product.isBestseller),
     is_new: Boolean(product.isNew),
+    is_featured: Boolean(product.isPopularPick),
     is_waterproof: Boolean(product.isWaterproof),
     is_customizable: Boolean(product.isCustomizable),
     in_stock: Boolean(product.inStock),

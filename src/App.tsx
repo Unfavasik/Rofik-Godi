@@ -122,6 +122,7 @@ import { CloudLoader } from './components/CloudLoader';
 import { PullToRefresh } from './components/PullToRefresh';
 import { computeNextDockScrollState, type DockScrollState } from './lib/dockScrollVisibility';
 import { dispatchPullToRefresh, subscribePullToRefresh } from './lib/pullToRefresh';
+import { getPopularPickProducts } from './lib/popularPicks';
 const FilterSortModal = lazyWithRetry(() => import('./components/FilterSortModal').then((module) => ({ default: module.FilterSortModal })));
 const LAST_ROUTE_KEY = 'rofik-godi:last-route:v1';
 const SCROLL_KEY = 'rofik-godi:scroll:v1';
@@ -1423,6 +1424,11 @@ function AppContent() {
     [catalogProducts],
   );
 
+  const popularPickProducts = useMemo(
+    () => getPopularPickProducts(catalogProducts),
+    [catalogProducts],
+  );
+
   // Quick cart actions toggle the default product configuration.
   const handleToggleDefaultCartItem = (p: Product) => {
     if (!p.inStock) return;
@@ -2331,7 +2337,11 @@ function AppContent() {
             />
 
             {/* Popular Picks Horizontal Scroll */}
-            {selectedCategory === 'all' && !searchQuery && !vehicleFilter && (
+            {selectedCategory === 'all' &&
+              !searchQuery &&
+              !vehicleFilter &&
+              (popularPickProducts.length > 0 ||
+                ((catalogLoading || Boolean(catalogError)) && catalogProducts.length === 0)) && (
               <section className="px-3.5 sm:px-5 mb-4" data-purpose="popular-picks">
                 <div className="flex justify-between items-baseline mb-2.5">
                   <div>
@@ -2357,11 +2367,9 @@ function AppContent() {
                   <CatalogStatus state="error" onRetry={retryCatalog} compact />
                 ) : catalogLoading && catalogProducts.length === 0 ? (
                   <CatalogStatus state="loading" compact />
-                ) : catalogProducts.length === 0 ? (
-                  <CatalogStatus state="empty" compact />
                 ) : (
                   <div className="flex space-x-2.5 overflow-x-auto no-scrollbar pb-2.5 pt-0.5 -mx-3.5 px-3.5 sm:-mx-5 sm:px-5">
-                    {catalogProducts.slice(0, 4).map((prod) => (
+                    {popularPickProducts.map((prod) => (
                       <ProductCard
                         key={prod.id}
                         product={prod}

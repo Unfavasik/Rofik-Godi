@@ -26,6 +26,7 @@ export interface Product {
   features: string[];
   isBestseller?: boolean;
   isNew?: boolean;
+  isPopularPick?: boolean;
   isWaterproof?: boolean;
   isCustomizable?: boolean;
   inStock: boolean;
