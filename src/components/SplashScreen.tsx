@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 
 // Animated "rofik GODI CENTRE" splash: Dot Slingshot & Kinetic Roll.
-// Inline SVG + CSS keyframes (transform/opacity; the subtitle also eases letter-spacing). No animation package, no network image.
-// Needs the Red Hat Display 600 font link in index.html (see PROMPT).
-const css = `.rg-splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#0B5ED7;user-select:none;-webkit-user-select:none;transition:opacity .4s ease-out;will-change:opacity}
-.rg-splash.rg-out{opacity:0;pointer-events:none}
+// CSS is duplicated in index.html so the boot animation starts before React loads.
+const css = `.rg-splash{--rg-s:1.4;position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#0B5ED7;user-select:none;-webkit-user-select:none;transition:opacity .45s ease-out;will-change:opacity}
+.rg-splash.rg-out,#rg-boot.rg-boot-out{opacity:0;pointer-events:none}
 .rg-svg{width:min(78vw,420px);height:auto;overflow:visible}
 .rg-svg *{transform-box:fill-box;transform-origin:center;backface-visibility:hidden}
 @keyframes rgDot{
@@ -21,12 +20,12 @@ const css = `.rg-splash{position:fixed;inset:0;z-index:2147483000;display:flex;a
 100%{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}}
 @keyframes rgPulse{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
 @keyframes rgSub{from{opacity:0;letter-spacing:2px}to{opacity:1;letter-spacing:8px}}
-.rg-dot{opacity:0;animation:rgDot .9s linear 0s both}
-.rg-l{opacity:0;animation:rgLetter .4s cubic-bezier(.34,1.56,.64,1) both}
-.rg-stem{animation-delay:.65s}.rg-f{animation-delay:.7s}.rg-k{animation-delay:.75s}.rg-o{animation-delay:.8s}.rg-r{animation-delay:.85s}
-.rg-pulse{opacity:0;animation:rgPulse .6s ease-out 1.15s forwards}
-.rg-sub{opacity:0;animation:rgSub .5s cubic-bezier(.22,1,.36,1) 1.15s both}
-@media (prefers-reduced-motion:reduce){.rg-dot,.rg-l,.rg-pulse,.rg-sub{animation-duration:.01s;animation-delay:0s}.rg-pulse{display:none}}`;
+.rg-dot{opacity:0;animation:rgDot calc(.9s * var(--rg-s)) linear calc(0s * var(--rg-s)) both}
+.rg-l{opacity:0;animation:rgLetter calc(.4s * var(--rg-s)) cubic-bezier(.34,1.56,.64,1) both}
+.rg-stem{animation-delay:calc(.65s * var(--rg-s))}.rg-f{animation-delay:calc(.7s * var(--rg-s))}.rg-k{animation-delay:calc(.75s * var(--rg-s))}.rg-o{animation-delay:calc(.8s * var(--rg-s))}.rg-r{animation-delay:calc(.85s * var(--rg-s))}
+.rg-pulse{opacity:0;animation:rgPulse calc(.6s * var(--rg-s)) ease-out calc(1.15s * var(--rg-s)) forwards}
+.rg-sub{opacity:0;animation:rgSub calc(.5s * var(--rg-s)) cubic-bezier(.22,1,.36,1) calc(1.15s * var(--rg-s)) both}
+@media (prefers-reduced-motion:reduce){.rg-dot,.rg-l,.rg-pulse,.rg-sub{animation-duration:calc(.01s * var(--rg-s));animation-delay:calc(0s * var(--rg-s))}.rg-pulse{display:none}}`;
 
 const LogoSvg = () => (
   <svg viewBox="55 110 395 235" className="rg-svg" aria-hidden="true">
@@ -51,22 +50,30 @@ export const SplashScreen: React.FC = () => (
   </div>
 );
 
-let alreadyShown = false;
+/** Removes the HTML-first boot splash after 3.5 s from navigation start, with a React fallback for development. */
+export const SplashGate: React.FC<{ durationMs?: number }> = ({ durationMs = 3500 }) => {
+  const [phase, setPhase] = useState<'show' | 'out' | 'done'>('show');
+  const [hasBootSplash] = useState(() => typeof document !== 'undefined' && document.getElementById('rg-boot') !== null);
 
-/**
- * Mount ONCE at the app root (App.tsx), above the router. Plays the animation on every cold start for 2.5 s,
- * then fades out to whatever screen is already rendered underneath (Home). The app keeps loading behind it.
- */
-export const SplashGate: React.FC<{ durationMs?: number }> = ({ durationMs = 2500 }) => {
-  const [phase, setPhase] = useState<'show' | 'out' | 'done'>(alreadyShown ? 'done' : 'show');
   useEffect(() => {
-    if (alreadyShown) return;
-    alreadyShown = true;
-    const fade = window.setTimeout(() => setPhase('out'), durationMs);
-    const end = window.setTimeout(() => setPhase('done'), durationMs + 450);
-    return () => { window.clearTimeout(fade); window.clearTimeout(end); };
+    const bootSplash = document.getElementById('rg-boot');
+    const remainingMs = Math.max(0, durationMs - performance.now());
+    const fade = window.setTimeout(() => {
+      if (bootSplash) bootSplash.classList.add('rg-boot-out');
+      else setPhase('out');
+    }, remainingMs);
+    const remove = window.setTimeout(() => {
+      if (bootSplash) bootSplash.remove();
+      document.documentElement.classList.add('rg-page-ready');
+      if (!bootSplash) setPhase('done');
+    }, remainingMs + 450);
+    return () => {
+      window.clearTimeout(fade);
+      window.clearTimeout(remove);
+    };
   }, [durationMs]);
-  if (phase === 'done') return null;
+
+  if (hasBootSplash || phase === 'done') return null;
   return (
     <div className={`rg-splash${phase === 'out' ? ' rg-out' : ''}`} data-purpose="splash-gate" aria-hidden="true">
       <style>{css}</style>
