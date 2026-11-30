@@ -1840,13 +1840,6 @@ export const AccountView: React.FC<AccountViewProps> = ({
                           className="sr-only"
                           onChange={handleAvatarFile}
                         />
-                        {pendingCropFile && (
-                          <AvatarCropModal
-                            file={pendingCropFile}
-                            onCancel={() => setPendingCropFile(null)}
-                            onConfirm={handleCroppedAvatar}
-                          />
-                        )}
                         <button
                           type="button"
                           aria-label="Upload profile photo"
@@ -2252,6 +2245,13 @@ export const AccountView: React.FC<AccountViewProps> = ({
           onLogout?.();
         }}
       />
+      {pendingCropFile && (
+        <AvatarCropModal
+          file={pendingCropFile}
+          onCancel={() => setPendingCropFile(null)}
+          onConfirm={handleCroppedAvatar}
+        />
+      )}
     </div>
   );
 };
