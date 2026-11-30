@@ -115,7 +115,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
         </button>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-4 gap-2 sm:gap-3" data-testid="category-grid">
         {cards.map((cat) => {
           const isActive = selectedCategory === cat.id;
           const trimmedImage = cat.image?.trim() || '';
@@ -129,13 +129,14 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
               key={cat.id}
               type="button"
               aria-pressed={isActive}
+              aria-label={cat.subtitle ? `${cat.title} — ${cat.subtitle}` : cat.title}
               onClick={() => onSelectCategory(isActive ? 'all' : cat.id)}
               data-has-category-image={isImageReady ? 'true' : 'false'}
-              className={`group relative flex flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl px-3 py-3.5 text-center transition-all duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] active:scale-[0.98] ${
+              className={`group relative flex aspect-[4/4.6] w-full flex-col justify-end overflow-hidden rounded-[18px] text-center transition-all duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] active:scale-[0.96] ${
                 isActive
-                  ? 'bg-[#007AFF]/[0.07] ring-2 ring-[#007AFF] shadow-[0_6px_16px_-6px_rgba(0,122,255,0.28)]'
-                  : 'bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-[#FAFAFC]'
-              }`}
+                  ? 'ring-2 ring-[#007AFF] ring-offset-2 ring-offset-[#F2F2F7] shadow-[0_8px_18px_-6px_rgba(0,122,255,0.34)]'
+                  : 'ring-1 ring-black/[0.06] shadow-[0_2px_8px_-3px_rgba(0,0,0,0.07)] hover:shadow-[0_6px_14px_-4px_rgba(0,0,0,0.12)]'
+              } ${isImageReady ? 'bg-[#1C1C1E]' : isActive ? 'bg-[#EDF5FF]' : 'bg-white hover:bg-[#FAFAFC]'}`}
             >
               {hasImageUrl && !isImageReady && (
                 <img
@@ -165,43 +166,56 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-2 right-2 inline-flex h-4.5 w-4.5 items-center justify-center rounded-full bg-[#007AFF] text-white"
+                  className="absolute top-1.5 right-1.5 z-20 inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#007AFF] text-white ring-1 ring-white/90 shadow-sm"
                 >
                   <Check className="h-2.5 w-2.5 stroke-[2.75]" />
                 </span>
               )}
 
               {isImageReady ? (
-                <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-[10px] bg-[#F2F2F7] ring-1 ring-black/[0.06]">
+                <>
                   <img
                     src={trimmedImage}
                     alt=""
                     aria-hidden="true"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                   />
-                </span>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 transition-opacity duration-200 ${
+                      isActive
+                        ? 'bg-gradient-to-t from-[#003A7A]/90 via-[#003A7A]/30 to-transparent'
+                        : 'bg-gradient-to-t from-black/80 via-black/22 to-black/[0.03]'
+                    }`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/20"
+                  />
+                </>
               ) : (
-                <span
-                  className={`ios-icon-tile h-9 w-9 rounded-[9px] transition-transform duration-200 group-hover:scale-105 ${bg}`}
-                >
-                  <Icon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-                </span>
+                <div className="flex flex-1 items-center justify-center pt-2">
+                  <span
+                    className={`ios-icon-tile h-9 w-9 sm:h-10 sm:w-10 rounded-[11px] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_10px_-3px_rgba(0,0,0,0.18)] transition-transform duration-200 group-hover:scale-105 ${bg}`}
+                  >
+                    <Icon className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={2} aria-hidden="true" />
+                  </span>
+                </div>
               )}
 
-              <div className="min-w-0 w-full">
+              <div className={`relative z-10 flex min-h-[30px] sm:min-h-[34px] w-full items-center justify-center px-1.5 pb-2 ${isImageReady ? 'pt-3' : 'pt-0.5'}`}>
                 <span
-                  className={`block truncate text-[15px] font-semibold tracking-[-0.01em] leading-tight transition-colors ${
-                    isActive ? 'text-[#007AFF]' : 'text-[#1C1C1E] group-hover:text-[#007AFF]'
+                  className={`block line-clamp-2 text-[11px] sm:text-[12.5px] font-semibold tracking-[-0.01em] leading-[1.15] transition-colors ${
+                    isImageReady
+                      ? 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]'
+                      : isActive
+                        ? 'text-[#007AFF]'
+                        : 'text-[#1C1C1E] group-hover:text-[#007AFF]'
                   }`}
                 >
                   {cat.title}
                 </span>
-                {cat.subtitle && (
-                  <span className="mt-0.5 block truncate text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">
-                    {cat.subtitle}
-                  </span>
-                )}
               </div>
             </button>
           );
