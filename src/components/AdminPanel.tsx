@@ -88,6 +88,7 @@ import { getAdminCouponIdFromPath, getAdminCustomerIdFromPath, getAdminOrderIdFr
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 import { signOutCurrentDevice } from '../lib/authLogout';
+import { getAdminProductsBadge } from '../lib/productAvailability';
 
 type AdminWorkspaceCache = {
   orders: AdminOrderRecord[];
@@ -651,26 +652,12 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
       ).length,
     [orders],
   );
-  const lowOrOutOfStockCount = useMemo(
-    () =>
-      products.filter(
-        (product) =>
-          !product.inStock ||
-          (product.stockQuantity != null &&
-            product.stockQuantity <= (product.lowStockThreshold ?? 5)),
-      ).length,
-    [products],
-  );
-
   const getNavBadge = (id: AdminSection): { count: number | string; tone: string } | null => {
     if (id === 'orders' && activeOrderCount > 0) {
       return { count: activeOrderCount, tone: 'bg-[#FF9500]/15 text-[#B25E00]' };
     }
     if (id === 'products') {
-      if (lowOrOutOfStockCount > 0) {
-        return { count: `${products.length} · !`, tone: 'bg-[#FF3B30]/12 text-[#FF3B30]' };
-      }
-      return { count: products.length, tone: 'bg-[#F2F2F7] text-[#6E6E73]' };
+      return getAdminProductsBadge(products);
     }
     if (id === 'customers' && customers.length > 0) {
       return { count: customers.length, tone: 'bg-[#F2F2F7] text-[#6E6E73]' };
@@ -1107,7 +1094,8 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
               notify={notify}
               productCount={products.length}
               onSignOut={async () => {
-                await signOutCurrentDevice(supabase ? (options) => supabase.auth.signOut(options) : null);
+                const client = supabase;
+                await signOutCurrentDevice(client ? (options) => client.auth.signOut(options) : null);
                 onBackToStore?.();
               }}
             />

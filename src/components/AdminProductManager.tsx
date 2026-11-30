@@ -4,7 +4,6 @@ import {
   ArrowDown,
   ArrowUp,
   Check,
-  CheckCircle2,
   Copy,
   Eye,
   GripVertical,
@@ -22,7 +21,8 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { Product, VehicleCategory } from '../types';
 import { getPathForAdminProduct, getPathForProduct } from '../lib/appRoutes';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { isSupabaseConfigured } from '../lib/supabase';
+import { getProductAvailability, isProductLowOrOutOfStock } from '../lib/productAvailability';
 import {
   cleanupSupabaseProductImages,
   deleteSupabaseProduct,
@@ -550,7 +550,6 @@ export const AdminProductManager: React.FC<{
           Add product
         </button>
       </div>
-      <AdminConnectionPanel notify={notify} />
       {loadState === 'ready' && products.length > 1 && (
         <ProductOrderList products={filtered} saving={savingOrder} onMove={moveProduct} />
       )}
@@ -575,7 +574,7 @@ export const AdminProductManager: React.FC<{
           icon={<AlertTriangle className="h-[18px] w-[18px] stroke-[2]" />}
           iconBg="bg-[#FF9500]"
           label="Low / out of stock"
-          value={products.filter((product) => !product.inStock).length.toString()}
+          value={products.filter(isProductLowOrOutOfStock).length.toString()}
           tone="text-[#FF3B30]"
           loading={loadState === 'loading'}
         />
@@ -698,7 +697,17 @@ export const AdminProductManager: React.FC<{
                     </p>
                   </td>
                   <td className="py-2.5 font-medium text-[#6E6E73]">
-                    {product.inStock ? 'Available' : 'Hidden'}
+                    {(() => {
+                      const availability = getProductAvailability(product);
+                      if (!product.inStock) return 'Hidden';
+                      if (availability.state === 'out-of-stock') {
+                        return <span className="font-semibold text-[#D70015]">Out of stock</span>;
+                      }
+                      if (availability.state === 'low-stock') {
+                        return <span className="font-semibold text-[#B25E00]">{availability.label}</span>;
+                      }
+                      return product.stockQuantity != null ? `${product.stockQuantity} in stock` : 'Available';
+                    })()}
                   </td>
                   <td className="py-2.5">
                     {normalizeGuaranteeDate(product.guaranteeValidUntil) ? (
@@ -897,100 +906,6 @@ const Summary: React.FC<{
     </div>
   </div>
 );
-
-const AdminConnectionPanel: React.FC<{ notify: (message: string) => void }> = ({ notify }) => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [sessionEmail, setSessionEmail] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  useEffect(() => {
-    if (!supabase) return;
-    supabase.auth
-      .getSession()
-      .then(({ data }) => setSessionEmail(data.session?.user.email || null));
-    const { data } = supabase.auth.onAuthStateChange((_event, next) =>
-      setSessionEmail(next?.user.email || null),
-    );
-    return () => data.subscription.unsubscribe();
-  }, []);
-  const client = supabase;
-  if (!isSupabaseConfigured || !client) return null;
-  const signIn = async (event: React.FormEvent) => {
-    event.preventDefault();
-    setBusy(true);
-    const { error } = await client.auth.signInWithPassword({ email, password });
-    setBusy(false);
-    if (error) notify(error.message);
-    else {
-      setPassword('');
-      notify('Supabase session connected');
-    }
-  };
-  if (sessionEmail)
-    return (
-      <div className="mb-4 flex flex-col justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-xs ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:flex-row sm:items-center">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
-            <CheckCircle2 className="h-[18px] w-[18px] stroke-[2]" />
-          </span>
-          <p className="min-w-0 break-words font-semibold text-[#1C1C1E]">
-            Supabase connected as <span className="break-all text-[#248A3D]">{sessionEmail}</span>
-            <span className="ml-2 block text-[11px] font-normal text-[#6E6E73] sm:inline">
-              RLS admin access depends on the admin_users row
-            </span>
-          </p>
-        </div>
-        <button
-          onClick={() => client.auth.signOut()}
-          className="min-h-9 shrink-0 self-start rounded-full bg-[#F2F2F7] px-3.5 py-1.5 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#E5E5EA] sm:self-auto"
-        >
-          Sign out
-        </button>
-      </div>
-    );
-  return (
-    <form onSubmit={signIn} className="mb-4 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-      <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
-        <div className="flex min-w-0 items-start gap-3">
-          <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
-            <ShieldCheck className="h-[18px] w-[18px] stroke-[2]" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-[13px] font-bold text-[#1C1C1E]">Connect admin account for shared sync</p>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-[#6E6E73]">
-              Sign in with a Supabase Auth user that has a matching row in{' '}
-              <code>public.admin_users</code>. Without it, the UI stays in local fallback mode.
-            </p>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
-          <Input
-            required
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="admin@email.com"
-          />
-          <Input
-            required
-            minLength={8}
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            placeholder="Password"
-          />
-          <button
-            disabled={busy}
-            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-[12px] bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#0066D6] disabled:opacity-60"
-          >
-            {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
-            {busy ? 'Connecting...' : 'Sign in'}
-          </button>
-        </div>
-      </div>
-    </form>
-  );
-};
 
 const ProductEditor: React.FC<{
   draft: ProductDraft;
