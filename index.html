@@ -9,6 +9,7 @@
       .rg-splash.rg-out, #rg-boot.rg-boot-out { opacity: 0; pointer-events: none; }
       .rg-svg { width: min(78vw, 420px); height: auto; overflow: visible; }
       .rg-svg * { transform-box: fill-box; transform-origin: center; backface-visibility: hidden; }
+      .rg-svg .rg-dot, .rg-svg .rg-l, .rg-svg .rg-pulse, .rg-svg .rg-sub { will-change: transform, opacity; }
       @keyframes rgDot {
         0% { opacity: 0; transform: translate3d(-160px, 8.5px, 0) rotate(0deg); animation-timing-function: ease-out; }
         6% { opacity: 1; }
