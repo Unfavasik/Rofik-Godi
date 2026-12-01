@@ -42,7 +42,7 @@ import { ContactSupportView } from './ContactSupportView';
 import { OrderHelpSupportView } from './OrderHelpSupportView';
 import { PrivacyPolicyView } from './PrivacyPolicyView';
 import { TermsConditionsView } from './TermsConditionsView';
-import { WORKSHOP_INFO } from '../data/products';
+import { VEHICLE_BRANDS, WORKSHOP_INFO } from '../data/products';
 import type { SettingsSectionRoute } from '../lib/appRoutes';
 import {
   getCheckoutVehicleCompanies,
@@ -62,7 +62,7 @@ import { deleteMyAvatar, getMyAuthEmail, getMyProfile, saveMyProfile, uploadMyAv
 import { validateProfileFields } from '../lib/profileValidation';
 import { ConfirmDialog } from './ConfirmDialog';
 import { PhoneNumberField } from './PhoneNumberField';
-import { VehicleModelPicker } from './VehicleModelPicker';
+import { ProfileVehicleFitmentCard } from './ProfileVehicleFitmentCard';
 import { Avatar } from './ui/components-primitives-avatar';
 import { UploadProgressBar } from './UploadProgressBar';
 import { useUploadProgress } from '../lib/useUploadProgress';
@@ -227,6 +227,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
   });
   const [heroAvatarLoaded, setHeroAvatarLoaded] = useState(() => isImageLoaded(currentUser?.avatar));
   const [vehicleCatalog, setVehicleCatalog] = useState<VehicleCatalogModel[]>(() => getCachedVehicleModels());
+  const [vehicleCatalogSettled, setVehicleCatalogSettled] = useState(() => getCachedVehicleModels().length > 0);
   const [garageImgError, setGarageImgError] = useState(false);
   const [reviewComposer, setReviewComposer] = useState<{ productId: string; orderId: string; orderNumber: string; productTitle: string; review?: ProductReviewRecord } | null>(null);
   const avatarUploadProgress = useUploadProgress('profile photo');
@@ -238,9 +239,13 @@ export const AccountView: React.FC<AccountViewProps> = ({
   useEffect(() => {
     let active = true;
     const syncCatalog = () =>
-      loadVehicleModels().then(({ data }) => {
-        if (active && data.length) setVehicleCatalog(data);
-      });
+      loadVehicleModels()
+        .then(({ data }) => {
+          if (active && data.length) setVehicleCatalog(data);
+        })
+        .finally(() => {
+          if (active) setVehicleCatalogSettled(true);
+        });
     void syncCatalog();
     const unsubscribePtr = subscribePullToRefresh(syncCatalog);
     if (typeof window === 'undefined') {
@@ -435,21 +440,44 @@ export const AccountView: React.FC<AccountViewProps> = ({
   const [confirmLogout, setConfirmLogout] = useState(false);
   const profileSavingRef = useRef(false);
   const avatarFileInputRef = useRef<HTMLInputElement>(null);
+  const effectiveVehicleCatalog = useMemo<VehicleCatalogModel[]>(() => {
+    if (vehicleCatalog.length > 0) return vehicleCatalog;
+    if (!vehicleCatalogSettled) return vehicleCatalog;
+    const fallbackBikes: VehicleCatalogModel[] = VEHICLE_BRANDS.bike.flatMap((group) =>
+      group.models.map((name) => ({
+        id: `fallback-bike-${group.brand}-${name}`,
+        brand: group.brand,
+        name,
+        type: 'bike' as const,
+        image: '',
+      })),
+    );
+    const fallbackScooters: VehicleCatalogModel[] = VEHICLE_BRANDS.scooter.flatMap((group) =>
+      group.models.map((name) => ({
+        id: `fallback-scooter-${group.brand}-${name}`,
+        brand: group.brand,
+        name,
+        type: 'scooter' as const,
+        image: '',
+      })),
+    );
+    return [...fallbackBikes, ...fallbackScooters];
+  }, [vehicleCatalog, vehicleCatalogSettled]);
   const profileVehicleCompanies = useMemo(
-    () => getCheckoutVehicleCompanies(profileVehicleType, vehicleCatalog),
-    [profileVehicleType, vehicleCatalog],
+    () => getCheckoutVehicleCompanies(profileVehicleType, effectiveVehicleCatalog),
+    [profileVehicleType, effectiveVehicleCatalog],
   );
   const profileVehicleModels = useMemo(
-    () => getCheckoutVehicleModels(profileVehicleType, profileVehicleCompany, vehicleCatalog),
-    [profileVehicleType, profileVehicleCompany, vehicleCatalog],
+    () => getCheckoutVehicleModels(profileVehicleType, profileVehicleCompany, effectiveVehicleCatalog),
+    [profileVehicleType, profileVehicleCompany, effectiveVehicleCatalog],
   );
   const hydrateProfileVehicle = useCallback((value: string) => {
-    const parsed = parseVehicleFitmentValue(value, vehicleCatalog);
+    const parsed = parseVehicleFitmentValue(value, effectiveVehicleCatalog);
     setProfileVehicle(value);
     setProfileVehicleType(parsed.type);
     setProfileVehicleCompany(parsed.company);
     setProfileVehicleModel(parsed.model);
-  }, [vehicleCatalog]);
+  }, [effectiveVehicleCatalog]);
   const garageFitment = useMemo(
     () => (currentUser?.vehicle?.trim() ? resolveVehicleFitment(currentUser.vehicle, vehicleCatalog) : null),
     [currentUser?.vehicle, vehicleCatalog],
@@ -935,33 +963,52 @@ export const AccountView: React.FC<AccountViewProps> = ({
               </button>
 
               {/* Identity Headline + Contact Subline (Apple ID flow) */}
-              <div className="min-w-0 flex-1">
-                <h2 className="truncate text-[17px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-tight">
+              <div className="min-w-0 flex-1" data-testid="account-identity-block">
+                <h2 className="truncate text-[19px] sm:text-[20px] font-bold tracking-[-0.02em] text-[#1C1C1E] leading-tight">
                   {currentUser?.name?.trim() || (isGuest ? t('account.guestTitle') : 'Rider')}
                 </h2>
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
+                <div className="mt-1.5 flex flex-col gap-1">
                   {currentUser?.email?.trim() && (
-                    <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
-                      <Mail className="h-3.5 w-3.5 shrink-0 text-[#6B7280]" aria-hidden="true" />
-                      <span className="break-all sm:truncate">{currentUser.email.trim()}</span>
-                    </span>
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-[5px] bg-[#007AFF]/12 text-[#007AFF]"
+                      >
+                        <Mail className="h-2.5 w-2.5 stroke-[2.25]" />
+                      </span>
+                      <span className="min-w-0 truncate text-[13px] font-medium text-[#6E6E73]">
+                        {currentUser.email.trim()}
+                      </span>
+                    </div>
                   )}
                   {currentUser?.phone?.trim() ? (
-                    <span className="inline-flex items-center gap-1.5 tabular-nums font-medium text-[#1C1C1E] whitespace-nowrap">
-                      <Phone className="h-3.5 w-3.5 shrink-0 text-[#6B7280]" aria-hidden="true" />
-                      <span>{currentUser.phone.trim()}</span>
-                    </span>
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-[5px] bg-[#34C759]/14 text-[#248A3D]"
+                      >
+                        <Phone className="h-2.5 w-2.5 stroke-[2.25]" />
+                      </span>
+                      <span className="truncate text-[13px] font-semibold tracking-[-0.005em] text-[#1C1C1E] tabular-nums">
+                        {currentUser.phone.trim()}
+                      </span>
+                    </div>
                   ) : !isGuest ? (
                     <button
                       type="button"
                       onClick={() => handleProtectedAction('profile')}
-                      className="inline-flex items-center gap-1 text-[14px] font-medium tracking-normal text-[#007AFF] hover:opacity-75"
+                      className="inline-flex w-fit items-center gap-1.5 text-[13px] font-semibold text-[#007AFF] hover:opacity-75 cursor-pointer"
                     >
-                      <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-[5px] bg-[#007AFF]/12 text-[#007AFF]"
+                      >
+                        <Phone className="h-2.5 w-2.5 stroke-[2.25]" />
+                      </span>
                       <span>+ Add phone</span>
                     </button>
                   ) : (
-                    <span className="text-[14px] text-[#6B7280] leading-[1.45]">{t('account.loginHint')}</span>
+                    <span className="text-[13px] text-[#6E6E73] leading-[1.4]">{t('account.loginHint')}</span>
                   )}
                 </div>
               </div>
@@ -982,7 +1029,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
                     type="button"
                     onClick={() => handleProtectedAction('profile')}
                     aria-label={t('account.editProfile')}
-                    className="ios-glass-pill inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full text-[#007AFF] hover:bg-white px-3 py-1.5 text-[14px] font-semibold tracking-normal transition-all active:scale-95"
+                    className="inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full bg-[#007AFF]/10 text-[#007AFF] ring-1 ring-[#007AFF]/15 hover:bg-[#007AFF]/16 px-3 py-1.5 text-[13px] font-semibold tracking-normal transition-all active:scale-95 cursor-pointer"
                   >
                     <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                     <span className="hidden sm:inline">{t('account.editProfile')}</span>
@@ -1983,181 +2030,59 @@ export const AccountView: React.FC<AccountViewProps> = ({
                 </div>
 
                 {/* Vehicle Fitment Card */}
-                <section
-                  className="bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3.5 rounded-2xl p-4"
-                  aria-label="Vehicle fitment"
-                >
-                  <div className="flex items-start justify-between gap-2.5 border-b border-[#E5E5EA] pb-3">
-                    <div className="flex items-center gap-3">
-                      <div className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#30B0C7] text-white shrink-0">
-                        <Bike className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-                      </div>
-                      <div>
-                        <p className="text-[15px] font-semibold text-[#1C1C1E]">
-                          Vehicle for fitment <span className="font-normal text-[#8E8E93]">(optional)</span>
-                        </p>
-                        <p className="text-[12px] leading-snug text-[#6E6E73]">
-                          Choose vehicle type &amp; brand for compatible covers.
-                        </p>
-                      </div>
-                    </div>
-                    {profileVehicle.trim() && (
-                      <button
-                        type="button"
-                        disabled={profileLoading || profileSaving}
-                        onClick={() => {
-                          setProfileVehicleCompany('');
-                          setProfileVehicleModel('');
-                          setProfileVehicle('');
-                          setProfileMessage('');
-                        }}
-                        className="shrink-0 h-8 rounded-full bg-black/[0.06] hover:bg-black/[0.1] px-3 text-[12px] font-medium text-[#007AFF] transition-colors"
-                      >
-                        Clear
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Quick Vehicle Category Pills (iOS Segmented Control) */}
-                  <div className="ios-segmented-track grid grid-cols-5 gap-1" role="group" aria-label="Quick vehicle category selector">
-                    {(['Bike', 'Scooter', 'Toto / E-rickshaw', 'Car', 'Other'] as CheckoutVehicleType[]).map((type) => {
-                      const active = profileVehicleType === type;
-                      const shortLabel =
-                        type === 'Toto / E-rickshaw' ? 'Toto' : type;
-                      return (
-                        <button
-                          key={type}
-                          type="button"
-                          disabled={profileLoading || profileSaving}
-                          onClick={() => {
-                            if (profileVehicleType === type) return;
-                            setProfileVehicleType(type);
-                            setProfileVehicleCompany('');
-                            setProfileVehicleModel('');
-                            setProfileVehicle('');
-                            setProfileMessage('');
-                          }}
-                          className={`h-8 rounded-[9px] px-1.5 text-[11.5px] font-semibold transition-all ${
-                            active
-                              ? 'ios-segmented-pill-active text-[#1C1C1E]'
-                              : 'text-[#636366] hover:text-[#1C1C1E]'
-                          }`}
-                        >
-                          {shortLabel}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <label htmlFor="profile-vehicle-type" className="block text-[13px] font-medium text-[#636366]">
-                    {t('checkout.vehicleType')}
-                    <select
-                      id="profile-vehicle-type"
-                      value={profileVehicleType}
-                      onChange={(event) => {
-                        setProfileVehicleType(event.target.value as CheckoutVehicleType);
-                        setProfileVehicleCompany('');
-                        setProfileVehicleModel('');
-                        setProfileVehicle('');
-                        setProfileMessage('');
-                      }}
-                      disabled={profileLoading || profileSaving}
-                      className="mt-1.5 min-h-11 w-full rounded-xl bg-[#F2F2F7]/85 px-3.5 py-2 text-[15px] font-medium text-[#1C1C1E] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35"
-                    >
-                      {(['Bike', 'Scooter', 'Toto / E-rickshaw', 'Car', 'Other'] as CheckoutVehicleType[]).map((type) => (
-                        <option key={type} value={type}>
-                          {type === 'Bike'
-                            ? t('checkout.vehicleBike')
-                            : type === 'Scooter'
-                              ? t('checkout.vehicleScooter')
-                              : type === 'Toto / E-rickshaw'
-                                ? t('checkout.vehicleToto')
-                                : type === 'Car'
-                                  ? t('checkout.vehicleCar')
-                                  : t('checkout.vehicleOther')}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-
-                  {profileVehicleCompanies.length > 0 ? (
-                    <div className="grid gap-3">
-                      <label htmlFor="profile-vehicle-company" className="block min-w-0 text-[13px] font-medium text-[#636366]">
-                        {t('checkout.vehicleCompany')}
-                        <select
-                          id="profile-vehicle-company"
-                          value={profileVehicleCompany}
-                          onChange={(event) => {
-                            setProfileVehicleCompany(event.target.value);
-                            setProfileVehicleModel('');
-                            setProfileVehicle('');
-                            setProfileMessage('');
-                          }}
-                          disabled={profileLoading || profileSaving}
-                          className="mt-1.5 min-h-11 w-full rounded-xl bg-[#F2F2F7]/85 px-3.5 py-2 text-[15px] font-medium text-[#1C1C1E] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35"
-                        >
-                          <option value="">{t('checkout.chooseCompany')}</option>
-                          {profileVehicleCompanies.map((company) => (
-                            <option key={company} value={company}>
-                              {company}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <div className="block min-w-0 text-[13px] font-medium text-[#636366]">
-                        <span>
-                          {t('checkout.vehicleModel')} <span className="font-normal text-[#8E8E93]">(optional)</span>
-                        </span>
-                        {!profileVehicleCompany ? (
-                          <p className="mt-1.5 rounded-xl border border-dashed border-black/[0.12] bg-[#F2F2F7]/70 px-3.5 py-2.5 text-[12.5px] font-normal text-[#8E8E93]">
-                            {t('checkout.chooseCompany')}
-                          </p>
-                        ) : (
-                          <VehicleModelPicker
-                            models={profileVehicleModels}
-                            selectedModel={profileVehicleModel}
-                            onSelect={(model) => {
-                              setProfileVehicleModel(model);
-                              setProfileVehicle(model ? `${profileVehicleType} · ${profileVehicleCompany} · ${model}` : '');
-                              setProfileMessage('');
-                            }}
-                            selectedLabel={t('checkout.selectedVehicle')}
-                            changeLabel={t('checkout.changeModel')}
-                            ariaLabel={t('checkout.vehicleModel')}
-                            disabled={profileLoading || profileSaving}
-                            compact
-                          />
-                        )}
-                      </div>
-                    </div>
-                  ) : (
-                    <div>
-                      <label htmlFor="profile-vehicle" className="mb-1.5 block text-[13px] font-medium text-[#636366]">
-                        Vehicle Model <span className="font-normal text-[#8E8E93]">(optional)</span>
-                      </label>
-                      <input
-                        id="profile-vehicle"
-                        type="text"
-                        maxLength={60}
-                        value={profileVehicle}
-                        onChange={(event) => {
-                          setProfileVehicle(event.target.value);
-                          setProfileMessage('');
-                        }}
-                        aria-invalid={Boolean(profileFieldErrors.vehicle_model)}
-                        aria-describedby={profileFieldErrors.vehicle_model ? 'profile-vehicle-error' : undefined}
-                        disabled={profileLoading || profileSaving}
-                        placeholder={t('checkout.exampleVehicle')}
-                        className="min-h-11 w-full rounded-xl bg-[#F2F2F7]/85 px-3.5 py-2 text-[15px] font-medium text-[#1C1C1E] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35"
-                      />
-                    </div>
-                  )}
-                  {profileFieldErrors.vehicle_model && (
-                    <p id="profile-vehicle-error" role="alert" className="text-[12px] font-medium text-[#FF3B30]">
-                      {profileFieldErrors.vehicle_model}
-                    </p>
-                  )}
-                </section>
+                <ProfileVehicleFitmentCard
+                  vehicleType={profileVehicleType}
+                  vehicleCompany={profileVehicleCompany}
+                  vehicleModel={profileVehicleModel}
+                  vehicleValue={profileVehicle}
+                  companies={profileVehicleCompanies}
+                  models={profileVehicleModels}
+                  catalog={effectiveVehicleCatalog}
+                  disabled={profileLoading || profileSaving}
+                  error={profileFieldErrors.vehicle_model}
+                  labels={{
+                    vehicleCompany: t('checkout.vehicleCompany'),
+                    vehicleModel: t('checkout.vehicleModel'),
+                    selectedVehicle: t('checkout.selectedVehicle'),
+                    changeModel: t('checkout.changeModel'),
+                    exampleVehicle: t('checkout.exampleVehicle'),
+                  }}
+                  onTypeChange={(type) => {
+                    if (profileVehicleType === type) return;
+                    setProfileVehicleType(type);
+                    setProfileVehicleCompany('');
+                    setProfileVehicleModel('');
+                    setProfileVehicle('');
+                    setProfileMessage('');
+                  }}
+                  onSelectCompany={(company) => {
+                    setProfileVehicleCompany(company);
+                    setProfileVehicleModel('');
+                    setProfileVehicle('');
+                    setProfileMessage('');
+                  }}
+                  onSelectModel={(model) => {
+                    setProfileVehicleModel(model);
+                    setProfileVehicle(model ? `${profileVehicleType} · ${profileVehicleCompany} · ${model}` : '');
+                    setProfileMessage('');
+                  }}
+                  onSelectCompanyAndModel={(company, model) => {
+                    setProfileVehicleCompany(company);
+                    setProfileVehicleModel(model);
+                    setProfileVehicle(model ? `${profileVehicleType} · ${company} · ${model}` : '');
+                    setProfileMessage('');
+                  }}
+                  onManualVehicleChange={(value) => {
+                    setProfileVehicle(value);
+                    setProfileMessage('');
+                  }}
+                  onClear={() => {
+                    setProfileVehicleCompany('');
+                    setProfileVehicleModel('');
+                    setProfileVehicle('');
+                    setProfileMessage('');
+                  }}
+                />
 
                 {profileMessage && (
                   <p
