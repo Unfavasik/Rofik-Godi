@@ -1,5 +1,7 @@
 import { supabase } from './supabase';
 import { convertImageToWebP } from './imagePipeline';
+import { readSwrCache, writeSwrCache } from './swrCache';
+import { clearServiceWorkerCatalogCache, warmServiceWorkerCatalogMedia } from './swCatalogSync';
 
 export type VehicleCatalogType = 'bike' | 'scooter';
 
@@ -26,6 +28,7 @@ type VehicleRow = {
 };
 
 export const VEHICLE_CATALOG_CHANGED_EVENT = 'rofik:vehicle-catalog-changed';
+const VEHICLE_MODELS_SWR_KEY = 'public:vehicle-models';
 let cachedModels: VehicleCatalogModel[] = [];
 
 export function slugifyVehicleModelName(value: string) {
@@ -60,15 +63,22 @@ function mapRow(row: VehicleRow): VehicleCatalogModel {
 }
 
 function emitChanged() {
+  clearServiceWorkerCatalogCache();
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(VEHICLE_CATALOG_CHANGED_EVENT));
 }
 
 export function getCachedVehicleModels() {
+  if (cachedModels.length > 0) return cachedModels;
+  const stored = readSwrCache<VehicleCatalogModel[]>(VEHICLE_MODELS_SWR_KEY);
+  if (Array.isArray(stored) && stored.length > 0) {
+    cachedModels = stored;
+  }
   return cachedModels;
 }
 
 export async function loadVehicleModels(options: { includeHidden?: boolean } = {}) {
-  if (!supabase) return { data: [] as VehicleCatalogModel[], error: new Error('Supabase is not configured') };
+  const cachedFallback = !options.includeHidden ? getCachedVehicleModels() : [];
+  if (!supabase) return { data: cachedFallback, error: new Error('Supabase is not configured') };
   const runQuery = async (columns: string) => {
     let query = supabase!
       .from('vehicle_models')
@@ -83,9 +93,13 @@ export async function loadVehicleModels(options: { includeHidden?: boolean } = {
     extraColumnsAvailable = false;
     ({ data, error } = await runQuery(MODEL_BASE_COLUMNS));
   }
-  if (error) return { data: [] as VehicleCatalogModel[], error };
+  if (error) return { data: cachedFallback, error };
   const models = (data as unknown as VehicleRow[]).map(mapRow);
-  if (!options.includeHidden) cachedModels = models;
+  if (!options.includeHidden) {
+    cachedModels = models;
+    writeSwrCache(VEHICLE_MODELS_SWR_KEY, models);
+    warmServiceWorkerCatalogMedia(models.map((model) => model.image).filter(Boolean));
+  }
   return { data: models, error: null };
 }
 

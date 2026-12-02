@@ -8,6 +8,7 @@ import {
   normalizeGuaranteeDate,
   saveLocalProductGuaranteeDate,
 } from './productGuarantee';
+import { readSwrCache, writeSwrCache } from './swrCache';
 
 const categoryLabels: Record<VehicleCategory, string> = {
   bike: 'Bike Covers',
@@ -187,15 +188,37 @@ const applyReviewSummaries = (rows: ProductRow[], summaryRows: RatingSummaryRow[
   });
 };
 
+const RATING_SUMMARY_SWR_KEY = 'public:product-rating-summaries';
+
 const mapProductsWithReviewSummaries = async (rows: ProductRow[]): Promise<Product[]> => {
   if (!supabase || !rows.length) return rows.map(mapSupabaseProduct);
+  const cachedSummaries = readSwrCache<RatingSummaryRow[]>(RATING_SUMMARY_SWR_KEY) || [];
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return applyReviewSummaries(rows, cachedSummaries);
+  }
   const ids = rows.map((row) => String(row.id)).filter((id) => /^[0-9a-f-]{36}$/i.test(id));
   if (!ids.length) return rows.map(mapSupabaseProduct);
-  const { data } = await supabase
-    .from('product_rating_summary')
-    .select('product_id,average_rating,review_count')
-    .in('product_id', ids);
-  return applyReviewSummaries(rows, (data || []) as RatingSummaryRow[]);
+
+  const summaryPromise = Promise.resolve(
+    supabase
+      .from('product_rating_summary')
+      .select('product_id,average_rating,review_count')
+      .in('product_id', ids),
+  )
+    .then(({ data }) => {
+      if (Array.isArray(data)) {
+        return writeSwrCache(RATING_SUMMARY_SWR_KEY, data as RatingSummaryRow[]);
+      }
+      return cachedSummaries;
+    })
+    .catch(() => cachedSummaries);
+
+  const timeoutPromise = new Promise<RatingSummaryRow[]>((resolve) => {
+    setTimeout(() => resolve(cachedSummaries), 1500);
+  });
+
+  const summaryRows = await Promise.race([summaryPromise, timeoutPromise]);
+  return applyReviewSummaries(rows, summaryRows);
 };
 
 export const loadPublicProducts = async (): Promise<Product[]> => {

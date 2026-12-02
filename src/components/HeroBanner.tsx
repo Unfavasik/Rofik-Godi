@@ -4,6 +4,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   getBannerFontClass,
   getBannerTitleSizeClass,
+  getCachedStorefrontBanners,
   isBannerCurrentlyActive,
   loadActiveStorefrontBanners,
   STOREFRONT_BANNERS_CHANGED_EVENT,
@@ -47,10 +48,14 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
 }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [slides, setSlides] = useState<StorefrontBanner[]>(
-    () => initialBanners ?? cachedStorefrontBanners ?? [],
+    () => initialBanners ?? cachedStorefrontBanners ?? getCachedStorefrontBanners() ?? [],
   );
   const [bannersLoaded, setBannersLoaded] = useState(
-    () => initialBanners !== undefined || cachedStorefrontBanners !== null || !isSupabaseConfigured,
+    () =>
+      initialBanners !== undefined ||
+      cachedStorefrontBanners !== null ||
+      getCachedStorefrontBanners() !== undefined ||
+      !isSupabaseConfigured,
   );
   const [imageFailed, setImageFailed] = useState(false);
   const [loadedImageUrls, setLoadedImageUrls] = useState<Record<string, boolean>>({});

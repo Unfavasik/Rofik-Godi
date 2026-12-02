@@ -4,6 +4,8 @@ import { PRODUCTS } from '../data/products';
 import { loadPublicProducts } from '../lib/supabaseProducts';
 import { fetchPublicProductGuaranteePolicy } from '../lib/productGuarantee';
 import { CATALOG_CHANGED_EVENT, readPublicCatalogCache, writePublicCatalogCache } from '../lib/localCache';
+import { collectCatalogMediaUrls } from '../lib/swCatalogStrategy';
+import { SW_CATALOG_READY_EVENT, warmServiceWorkerCatalogMedia } from '../lib/swCatalogSync';
 import { supabase } from '../lib/supabase';
 import type { Product } from '../types';
 const REFRESH_THROTTLE_MS = 20_000;
@@ -21,13 +23,14 @@ export function useCatalog(pathname = '/') {
   const load = useCallback((throttled = false): Promise<void> => {
     const now = Date.now();
     if (throttled && now - lastThrottledRefreshRef.current < REFRESH_THROTTLE_MS) return Promise.resolve();
-    if (throttled) lastThrottledRefreshRef.current = now;
+    lastThrottledRefreshRef.current = now;
     const requestId = ++requestIdRef.current;
     setIsLoading(false);
     const guaranteeTask = fetchPublicProductGuaranteePolicy().catch(() => undefined);
     const productsTask = loadPublicProducts().then((loadedProducts) => {
       if (requestId !== requestIdRef.current) return;
       setProducts(loadedProducts); productsRef.current = loadedProducts; writePublicCatalogCache(loadedProducts); setError(null);
+      warmServiceWorkerCatalogMedia(collectCatalogMediaUrls({ products: loadedProducts }));
     }).catch((loadError: unknown) => {
       if (requestId !== requestIdRef.current) return;
       if (!readPublicCatalogCache() && productsRef.current.length === 0) setError(loadError instanceof Error ? loadError : new Error('Unable to load the product catalog.'));
@@ -39,15 +42,20 @@ export function useCatalog(pathname = '/') {
   const retry = useCallback(() => { setError(null); return load(false); }, [load]);
   useEffect(() => {
     load(false);
+    warmServiceWorkerCatalogMedia(collectCatalogMediaUrls({ products: productsRef.current }));
     const refresh = () => load(true);
+    const onOnline = () => load(false);
+    const onSwReady = () => load(false);
     const onVisibility = () => { if (document.visibilityState === 'visible') refresh(); };
     const onCatalogChanged = () => load(false);
     window.addEventListener(CATALOG_CHANGED_EVENT, onCatalogChanged);
+    window.addEventListener('online', onOnline);
+    window.addEventListener(SW_CATALOG_READY_EVENT, onSwReady);
     window.addEventListener('focus', refresh); window.addEventListener('pageshow', refresh); document.addEventListener('visibilitychange', onVisibility);
     let removeResume: (() => void) | null = null;
     void CapacitorApp.addListener('appStateChange', ({ isActive }) => { if (isActive) refresh(); }).then((listener) => { removeResume = () => { void listener.remove(); }; }).catch(() => {});
     const channel = supabase?.channel('public-products-catalog').on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => load(false)).subscribe();
-    return () => { window.removeEventListener(CATALOG_CHANGED_EVENT, onCatalogChanged); window.removeEventListener('focus', refresh); window.removeEventListener('pageshow', refresh); document.removeEventListener('visibilitychange', onVisibility); removeResume?.(); if (channel) void supabase?.removeChannel(channel); };
+    return () => { window.removeEventListener(CATALOG_CHANGED_EVENT, onCatalogChanged); window.removeEventListener('online', onOnline); window.removeEventListener(SW_CATALOG_READY_EVENT, onSwReady); window.removeEventListener('focus', refresh); window.removeEventListener('pageshow', refresh); document.removeEventListener('visibilitychange', onVisibility); removeResume?.(); if (channel) void supabase?.removeChannel(channel); };
   }, [load]);
   useEffect(() => { if (isRefreshRoute(pathname)) load(true); }, [pathname, load]);
   return { products, isLoaded, isFresh, isLoading, error, retry };

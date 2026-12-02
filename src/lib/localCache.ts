@@ -1,9 +1,13 @@
 import type { Product } from '../types';
 import { safeJsonParse, sanitizeUrl } from './security';
+import { clearServiceWorkerCatalogCache } from './swCatalogSync';
 
 const PUBLIC_CATALOG_KEY = 'rofik-godi:public-catalog:v2';
 export const CATALOG_CHANGED_EVENT = 'rofik-godi:catalog-changed';
-export const notifyCatalogChanged = () => window.dispatchEvent(new Event(CATALOG_CHANGED_EVENT));
+export const notifyCatalogChanged = () => {
+  clearServiceWorkerCatalogCache();
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(CATALOG_CHANGED_EVENT));
+};
 export const CUSTOMER_NOTIFICATIONS_UPDATED_EVENT = 'rofik-godi:customer-notifications-updated';
 export const CUSTOMER_ORDERS_UPDATED_EVENT = 'rofik-godi:customer-orders-updated';
 export const notifyCustomerNotificationsUpdated = (userId?: string) => {

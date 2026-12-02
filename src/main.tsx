@@ -5,9 +5,11 @@ import App from './App.tsx';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import './index.css';
 import { APP_ROUTE_PATHS } from './lib/appRoutes';
+import { initServiceWorkerCatalogSync } from './lib/swCatalogSync';
 
 if ('serviceWorker' in navigator) {
   if (import.meta.env.PROD) {
+    initServiceWorkerCatalogSync();
     window.addEventListener('load', () => {
       void navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((registration) => registration.update());
     });

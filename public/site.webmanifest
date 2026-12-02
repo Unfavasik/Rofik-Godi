@@ -1,11 +1,13 @@
 {
-  "name": "Rofik Godi Center",
-  "short_name": "Rofik Godi Center",
+  "id": "/",
+  "name": "Rofik Godi Centre",
+  "short_name": "Rofik Godi",
   "description": "Comfort for every ride.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#6B0A1A",
-  "theme_color": "#D9232D",
+  "background_color": "#0B5ED7",
+  "theme_color": "#0B5ED7",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -23,7 +25,7 @@
       "src": "/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "maskable"
     }
   ]
 }

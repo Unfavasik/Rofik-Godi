@@ -20,6 +20,7 @@ import { VehicleFinderSheet, VehicleFitmentTriggerBar } from './components/Vehic
 import { ProductCard } from './components/ProductCard';
 import { CartArcOverlay } from './components/CartArcOverlay';
 import { PwaInstallCard } from './components/PwaInstallCard';
+import { OfflineCatalogBanner } from './components/OfflineCatalogBanner';
 import { AppUpdatePrompt } from './components/AppUpdatePrompt';
 import { SplashGate } from './components/SplashScreen';
 import { useAppUpdate } from './hooks/useAppUpdate';
@@ -103,6 +104,8 @@ import { I18nProvider, translate } from './lib/i18n';
 import { useAuth } from './hooks/useAuth';
 import { useCart } from './hooks/useCart';
 import { useCatalog } from './hooks/useCatalog';
+import { useOnlineStatus } from './hooks/useOnlineStatus';
+import { warmServiceWorkerRuntimeAssets } from './lib/swCatalogSync';
 import { usePwaInstallPrompt } from './hooks/usePwaInstallPrompt';
 import { usePushNotifications } from './hooks/usePushNotifications';
 import { getMyProfile, listMyNotifications, listMyWishlist, toggleWishlist } from './lib/supabaseCustomer';
@@ -378,6 +381,7 @@ function AppContent() {
     return () => window.removeEventListener(CUSTOMER_PREFERENCES_CHANGED_EVENT, syncLanguage);
   }, [currentUser.id]);
   const pwaInstall = usePwaInstallPrompt();
+  const isOnline = useOnlineStatus();
   const adminStorefrontRequested = useRef(false);
   const protectedRouteAfterAuth = useRef<string | null>(null);
   const handledNativeOAuthCallbacksRef = useRef(new Set<string>());
@@ -972,6 +976,34 @@ function AppContent() {
     error: catalogError,
     retry: retryCatalog,
   } = useCatalog(location.pathname);
+
+  useEffect(() => {
+    if (!import.meta.env.PROD || typeof window === 'undefined') return;
+    let cancelled = false;
+    const runPreload = () => {
+      if (cancelled || navigator.onLine === false) return;
+      void Promise.allSettled([
+        import('./components/ProductDetailModal'),
+        import('./components/FilterSortModal'),
+        import('./components/VehicleModelPicker'),
+      ]).then(() => {
+        if (!cancelled) warmServiceWorkerRuntimeAssets();
+      });
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(runPreload, { timeout: 1500 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(idleId);
+      };
+    }
+    const timer = window.setTimeout(runPreload, 400);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   const { cart, setCart, clearCart } = useCart(
     currentUser,
     catalogProducts,
@@ -1952,7 +1984,7 @@ function AppContent() {
   if (authStatus !== 'AUTHENTICATED' && appPhase === 'auth') {
     return (
       <Suspense fallback={null}>
-      <div className="min-h-screen bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">
+      <div className="min-h-screen w-full bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">
         <AuthScreen
           initialMode={authInitialMode}
           onSuccess={handleLoginSuccess}
@@ -2144,6 +2176,7 @@ function AppContent() {
             onOpenFilter={() => setIsHomeFilterOpen(true)}
             activeVehicleFilter={vehicleFilter}
             onOpenVehicleFinder={() => setIsVehicleFinderOpen(true)}
+            isOffline={!isOnline}
           />
         ) : activeTab === 'search' ? (
           <motion.main
@@ -2316,6 +2349,8 @@ function AppContent() {
             />
 
             {pwaInstall.visible && <div className="mb-3 px-3.5 sm:px-5"><PwaInstallCard visible={pwaInstall.visible} canInstall={pwaInstall.canInstall} isIOSSafari={pwaInstall.isIOSSafari} isInstalling={pwaInstall.isInstalling} installError={pwaInstall.installError} onInstall={pwaInstall.install} onDismiss={pwaInstall.dismiss} /></div>}
+
+            {!isOnline && <div className="mb-3 px-3.5 sm:px-5"><OfflineCatalogBanner visible={!isOnline} /></div>}
 
             {/* Categories Section */}
             <CategorySection

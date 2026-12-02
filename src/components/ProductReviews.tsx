@@ -77,18 +77,30 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({
 
   const refresh = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
     const [nextSummary, nextReviews, context] = await Promise.all([
       getProductRatingSummary(productId),
       listPublishedReviews(productId, showAll ? 100 : 25),
       isAuthenticated ? getMyReviewContext(productId, customerId) : Promise.resolve({ orders: [], reviews: [] }),
     ]);
-    setSummary(nextSummary);
-    setReviews(nextReviews);
-    setOrders(context.orders);
-    setMyReviews(context.reviews);
-    writeSwrCache(publicCacheKey, { summary: nextSummary, reviews: nextReviews });
-    if (userCacheKey) {
-      writeSwrCache(userCacheKey, context);
+    const existingPublic = readSwrCache<{ summary: ProductRatingSummary | null; reviews: ProductReviewRecord[] }>(publicCacheKey);
+    const shouldKeepCachedPublic =
+      offline &&
+      existingPublic &&
+      nextReviews.length === 0 &&
+      nextSummary.review_count === 0 &&
+      (existingPublic.reviews.length > 0 || (existingPublic.summary?.review_count ?? 0) > 0);
+    if (!shouldKeepCachedPublic) {
+      setSummary(nextSummary);
+      setReviews(nextReviews);
+      writeSwrCache(publicCacheKey, { summary: nextSummary, reviews: nextReviews });
+    }
+    if (!offline || context.orders.length > 0 || context.reviews.length > 0) {
+      setOrders(context.orders);
+      setMyReviews(context.reviews);
+      if (userCacheKey) {
+        writeSwrCache(userCacheKey, context);
+      }
     }
     setLoading(false);
   }, [productId, isAuthenticated, customerId, showAll, publicCacheKey, userCacheKey]);

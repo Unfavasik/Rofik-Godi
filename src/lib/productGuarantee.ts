@@ -78,7 +78,7 @@ export async function fetchProductGuaranteeDateFromDb(params: {
   const initial =
     localOverride !== undefined ? localOverride : normalizeGuaranteeDate(fallbackDate);
 
-  if (!supabase || (!productId && !productSlug)) {
+  if (!supabase || (!productId && !productSlug) || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
     return initial;
   }
 

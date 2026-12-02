@@ -5,7 +5,9 @@ import { ProductCard } from './ProductCard';
 import { ProductCardErrorBoundary } from './ProductCardErrorBoundary';
 import { CatalogStatus } from './CatalogStatus';
 import { CartBadge } from './CartBadge';
+import { OfflineCatalogBanner } from './OfflineCatalogBanner';
 import { useCartLandingStage } from '../hooks/useCartLandingStage';
+import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import {
   getWishlistHeartbeatEntry,
   type WishlistHeartbeatMap,
@@ -33,6 +35,7 @@ interface ShopViewProps {
   onOpenFilter: () => void;
   activeVehicleFilter?: string | null;
   onOpenVehicleFinder?: () => void;
+  isOffline?: boolean;
 }
 
 const isRenderableProduct = (value: unknown): value is Product => {
@@ -72,10 +75,13 @@ export const ShopView: React.FC<ShopViewProps> = ({
   onOpenFilter,
   activeVehicleFilter,
   onOpenVehicleFinder,
+  isOffline,
 }) => {
   const [category, setCategory] = useState('All');
   const [layout, setLayout] = useState<'grid' | 'list'>('grid');
   const { stagePulse: cartStagePulse, isStaged: isCartStaged } = useCartLandingStage();
+  const isOnline = useOnlineStatus();
+  const effectiveOffline = isOffline ?? !isOnline;
 
   const renderableProducts = useMemo(
     () => (Array.isArray(products) ? products : []).filter(isRenderableProduct),
@@ -265,7 +271,8 @@ export const ShopView: React.FC<ShopViewProps> = ({
         </div>
       </div>
 
-      {error && <div className="px-3.5 sm:px-5 pt-2.5"><CatalogStatus state="error" onRetry={onRetry} /></div>}
+      <OfflineCatalogBanner visible={effectiveOffline} className="mx-3.5 mt-2.5 sm:mx-5" />
+      {error && renderableProducts.length === 0 && <div className="px-3.5 sm:px-5 pt-2.5"><CatalogStatus state="error" onRetry={onRetry} /></div>}
       {isLoading && renderableProducts.length === 0 && <div className="px-3.5 sm:px-5 pt-2.5"><CatalogStatus state="loading" layoutMode={layout} /></div>}
       {!isLoading && !error && visibleProducts.length === 0 && (
         <p className="mx-3.5 sm:mx-5 mt-3 rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] px-4 py-8 text-center text-[14px] font-normal leading-[1.45] text-[#6B7280]" role="status">

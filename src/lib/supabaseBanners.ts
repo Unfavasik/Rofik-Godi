@@ -1,7 +1,11 @@
 import { supabase } from './supabase';
 import { convertImageToWebP } from './imagePipeline';
+import { readSwrCache, writeSwrCache } from './swrCache';
+import { collectCatalogMediaUrls } from './swCatalogStrategy';
+import { warmServiceWorkerCatalogMedia } from './swCatalogSync';
 
 export const STOREFRONT_BANNERS_CHANGED_EVENT = 'rgc:storefront-banners-changed';
+const BANNERS_SWR_KEY = 'public:storefront-banners';
 
 export type BannerFontStyle = 'outfit' | 'syne' | 'serif' | 'tech';
 
@@ -213,11 +217,19 @@ export function mapStorefrontBannerRows(
     .map((entry) => entry.publicBanner);
 }
 
+export function getCachedStorefrontBanners(): StorefrontBanner[] | undefined {
+  return readSwrCache<StorefrontBanner[]>(BANNERS_SWR_KEY);
+}
+
 export async function loadActiveStorefrontBanners() {
-  if (!supabase) return { data: [] as StorefrontBanner[], error: null };
+  const cached = getCachedStorefrontBanners();
+  if (!supabase) return { data: cached ?? ([] as StorefrontBanner[]), error: null };
   const { data, error } = await supabase.rpc('get_active_storefront_banners');
-  if (error) return { data: [] as StorefrontBanner[], error };
-  return { data: mapStorefrontBannerRows(data), error: null };
+  if (error) return { data: cached ?? ([] as StorefrontBanner[]), error };
+  const banners = mapStorefrontBannerRows(data);
+  writeSwrCache(BANNERS_SWR_KEY, banners);
+  warmServiceWorkerCatalogMedia(collectCatalogMediaUrls({ banners }));
+  return { data: banners, error: null };
 }
 
 export async function uploadStorefrontBannerImage(file: File) {

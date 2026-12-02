@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import { convertImageToWebP } from './imagePipeline';
+import { readSwrCache, writeSwrCache } from './swrCache';
+import { collectCatalogMediaUrls } from './swCatalogStrategy';
+import { clearServiceWorkerCatalogCache, warmServiceWorkerCatalogMedia } from './swCatalogSync';
 
 export interface StorefrontCategory {
   id: string;
@@ -34,13 +37,20 @@ export const DEFAULT_STOREFRONT_CATEGORIES: StorefrontCategory[] = [
   { id: 'accessory', key: 'accessory', name: 'Accessories', description: 'Additional products and add-ons.', image: '', isActive: true, sortOrder: 5 },
 ];
 
+const CATEGORIES_SWR_KEY = 'public:storefront-categories';
 let cachedCategories: StorefrontCategory[] = [];
 
 export function getCachedStorefrontCategories() {
+  if (cachedCategories.length > 0) return cachedCategories;
+  const stored = readSwrCache<StorefrontCategory[]>(CATEGORIES_SWR_KEY);
+  if (Array.isArray(stored) && stored.length > 0) {
+    cachedCategories = stored;
+  }
   return cachedCategories;
 }
 
 function emitChanged() {
+  clearServiceWorkerCatalogCache();
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(STOREFRONT_CATEGORIES_CHANGED_EVENT));
 }
 
@@ -76,7 +86,11 @@ export async function loadStorefrontCategories(options: { includeHidden?: boolea
   const { data, error } = await query;
   if (error) return { data: [] as StorefrontCategory[], error };
   const categories = (data as CategoryRow[]).map(mapRow);
-  if (!options.includeHidden) cachedCategories = categories;
+  if (!options.includeHidden) {
+    cachedCategories = categories;
+    writeSwrCache(CATEGORIES_SWR_KEY, categories);
+    warmServiceWorkerCatalogMedia(collectCatalogMediaUrls({ categories }));
+  }
   return { data: categories, error: null };
 }
 
@@ -152,6 +166,7 @@ export function useStorefrontCategories(): { categories: StorefrontCategory[]; r
     const apply = (result: { data: StorefrontCategory[]; error: unknown }) => {
       if (!active) return;
       if (result.error) {
+        if (getCachedStorefrontCategories().length > 0) return;
         setReady(false);
         return;
       }
