@@ -2388,6 +2388,16 @@ function OrderDetails({
   );
 }
 
+const CUSTOMER_SORTS = [
+  { id: 'newest', label: 'Newest first' },
+  { id: 'oldest', label: 'Oldest first' },
+  { id: 'top-spend', label: 'Top spend' },
+  { id: 'low-spend', label: 'Low spend' },
+  { id: 'most-orders', label: 'Most orders' },
+] as const;
+
+type CustomerSortId = (typeof CUSTOMER_SORTS)[number]['id'];
+
 function CustomersView({
   customers,
   isLoading,
@@ -2401,6 +2411,24 @@ function CustomersView({
 }) {
   const totalLifetimeSpend = customers.reduce((sum, item) => sum + Number(item.totalSpent || 0), 0);
   const returningCount = customers.filter((item) => item.orderCount > 1).length;
+
+  const [customerSort, setCustomerSort] = useState<CustomerSortId>('newest');
+  const sortedCustomers = useMemo(() => {
+    const list = [...customers];
+    switch (customerSort) {
+      case 'oldest':
+        return list.sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));
+      case 'top-spend':
+        return list.sort((a, b) => Number(b.totalSpent || 0) - Number(a.totalSpent || 0));
+      case 'low-spend':
+        return list.sort((a, b) => Number(a.totalSpent || 0) - Number(b.totalSpent || 0));
+      case 'most-orders':
+        return list.sort((a, b) => Number(b.orderCount || 0) - Number(a.orderCount || 0));
+      case 'newest':
+      default:
+        return list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+    }
+  }, [customers, customerSort]);
 
   return (
     <>
@@ -2446,15 +2474,35 @@ function CustomersView({
         </div>
       </div>
 
+      <div className="mb-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Sort customers">
+        <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">Sort</span>
+        {CUSTOMER_SORTS.map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            onClick={() => setCustomerSort(option.id)}
+            aria-pressed={customerSort === option.id}
+            className={`inline-flex min-h-8 items-center rounded-full px-3 py-1 text-[12px] font-semibold transition active:scale-95 ${
+              customerSort === option.id
+                ? 'bg-[#007AFF] text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)]'
+                : 'bg-white text-[#6E6E73] ring-1 ring-black/[0.06] hover:text-[#1C1C1E]'
+            }`}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+
       <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-left text-[13px]">
+          <table className="w-full min-w-[800px] text-left text-[13px]">
             <thead className="border-b border-[#E5E5EA] bg-[#F9F9FB] text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
               <tr>
                 <th className="px-4 py-3">Customer</th>
                 <th className="py-3">Phone/email</th>
                 <th className="py-3">Orders</th>
                 <th className="py-3">Spent</th>
+                <th className="py-3">Joined</th>
                 <th className="py-3">Last order</th>
                 <th className="py-3 pr-4 text-right">Profile</th>
               </tr>
@@ -2483,7 +2531,7 @@ function CustomersView({
                       </td>
                     </tr>
                   ))
-                : customers.map((customer) => {
+                : sortedCustomers.map((customer) => {
                     const initials = customer.name
                       .split(/\s+/)
                       .map((part) => part[0])
@@ -2516,6 +2564,9 @@ function CustomersView({
                         </td>
                         <td className="py-3 font-semibold text-[#1C1C1E] tabular-nums">
                           {money(customer.totalSpent)}
+                        </td>
+                        <td className="py-3 text-[12px] font-normal text-[#6E6E73]">
+                          {dateLabel(customer.createdAt)}
                         </td>
                         <td className="py-3 text-[12px] font-normal text-[#6E6E73]">
                           {dateLabel(customer.lastOrder)}
