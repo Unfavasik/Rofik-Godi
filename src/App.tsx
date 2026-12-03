@@ -2001,7 +2001,14 @@ function AppContent() {
   // Maintenance gate: customers and guests see the closure screen; admins keep
   // full access (and /admin paths above stay reachable for sign-in).
   if (maintenanceMode && isAdmin === false && !isAdminPath(location.pathname)) {
-    return <MaintenanceView />;
+    return (
+      <MaintenanceView
+        onAdminLogin={() => {
+          adminStorefrontRequested.current = true;
+          navigate('/admin');
+        }}
+      />
+    );
   }
 
   // Public info pages (privacy, terms, store, signup consent) must stay reachable

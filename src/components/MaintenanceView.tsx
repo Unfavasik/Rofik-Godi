@@ -4,10 +4,11 @@ import { WORKSHOP_INFO } from '../data/products';
 
 /**
  * Full-screen storefront closure shown to customers while the admin has
- * enabled maintenance mode. Frosted-glass iOS presentation with light and
- * dark appearance; admins reach the panel directly through /admin.
+ * enabled maintenance mode. Full-bleed ambient video with floating glass
+ * elements; no card. Admins reach the panel through /admin, or by tapping
+ * the footer wordmark five times — deliberately undiscoverable to customers.
  */
-export const MaintenanceView: React.FC = () => {
+export const MaintenanceView: React.FC<{ onAdminLogin: () => void }> = ({ onAdminLogin }) => {
   const [theme, setTheme] = useState<'light' | 'dark'>(() =>
     typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
       ? 'dark'
@@ -17,6 +18,7 @@ export const MaintenanceView: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const toastTimer = useRef<number | undefined>(undefined);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const secretTaps = useRef<number[]>([]);
 
   useEffect(() => () => window.clearTimeout(toastTimer.current), []);
 
@@ -51,6 +53,16 @@ export const MaintenanceView: React.FC = () => {
     }, 2200);
   };
 
+  // Hidden staff entrance: five taps on the footer wordmark within 2.5s.
+  const handleSecretTap = () => {
+    const now = Date.now();
+    secretTaps.current = [...secretTaps.current.filter((t) => now - t < 2500), now];
+    if (secretTaps.current.length >= 5) {
+      secretTaps.current = [];
+      onAdminLogin();
+    }
+  };
+
   const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${WORKSHOP_INFO.name}, ${WORKSHOP_INFO.address}`,
   )}`;
@@ -61,7 +73,7 @@ export const MaintenanceView: React.FC = () => {
       aria-live="polite"
       data-testid="maintenance-view"
       data-theme={theme}
-      className="maintenance-scene relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-5 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] text-[#1C1C1E]"
+      className="maintenance-scene relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] text-[#1C1C1E]"
     >
       <style>{`
         .maintenance-scene {
@@ -81,12 +93,6 @@ export const MaintenanceView: React.FC = () => {
             #060608;
           color: #F5F5F7;
         }
-        .maintenance-scene[data-theme='dark'] .m-glass {
-          background: rgba(32, 32, 36, 0.55);
-          --m-ring: rgba(255, 255, 255, 0.12);
-          --m-secondary: rgba(245, 245, 247, 0.62);
-          --m-fill: rgba(255, 255, 255, 0.08);
-        }
         .m-glass {
           background: rgba(255, 255, 255, 0.62);
           -webkit-backdrop-filter: blur(28px) saturate(180%);
@@ -94,6 +100,12 @@ export const MaintenanceView: React.FC = () => {
           --m-ring: rgba(0, 0, 0, 0.08);
           --m-secondary: #6E6E73;
           --m-fill: rgba(255, 255, 255, 0.55);
+        }
+        .maintenance-scene[data-theme='dark'] .m-glass {
+          background: rgba(32, 32, 36, 0.55);
+          --m-ring: rgba(255, 255, 255, 0.12);
+          --m-secondary: rgba(245, 245, 247, 0.62);
+          --m-fill: rgba(255, 255, 255, 0.08);
         }
         .m-icon-tile {
           background: linear-gradient(180deg, #FFB340 0%, #FF9F0A 46%, #FF7A00 100%);
@@ -122,8 +134,8 @@ export const MaintenanceView: React.FC = () => {
           object-fit: cover;
           pointer-events: none;
         }
-        .m-veil { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.28); pointer-events: none; }
-        .maintenance-scene[data-theme='dark'] .m-veil { background: rgba(0, 0, 0, 0.45); }
+        .m-veil { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.5); pointer-events: none; }
+        .maintenance-scene[data-theme='dark'] .m-veil { background: rgba(0, 0, 0, 0.5); }
 
         /* Staggered entrance */
         .m-rise {
@@ -160,8 +172,8 @@ export const MaintenanceView: React.FC = () => {
         }
         .m-halo {
           position: absolute;
-          inset: -12px;
-          border-radius: 28px;
+          inset: -14px;
+          border-radius: 32px;
           background: radial-gradient(circle, rgba(255, 159, 10, 0.38), transparent 70%);
           animation: m-halo 3.4s ease-out 1.2s infinite;
           pointer-events: none;
@@ -187,6 +199,10 @@ export const MaintenanceView: React.FC = () => {
           0% { transform: translateX(-130%) skewX(-22deg); }
           45%, 100% { transform: translateX(320%) skewX(-22deg); }
         }
+
+        /* Hidden staff entrance feedback */
+        .m-secret { transition: opacity 150ms ease; }
+        .m-secret:active { opacity: 0.4; }
 
         @media (prefers-reduced-motion: reduce) {
           .m-dot-ping { animation: none; }
@@ -244,9 +260,9 @@ export const MaintenanceView: React.FC = () => {
         )}
       </button>
 
-      <section className="m-glass m-rise w-full max-w-sm rounded-[28px] p-6 text-center shadow-[0_24px_60px_-24px_rgba(0,0,0,0.28)] ring-1 ring-[var(--m-ring)]">
+      <div className="w-full max-w-sm text-center">
         {/* Live status pill */}
-        <span className="m-rise m-d1 inline-flex items-center gap-2 rounded-full bg-[var(--m-fill)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--m-secondary)] ring-1 ring-[var(--m-ring)]">
+        <span className="m-glass m-rise m-d1 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--m-secondary)] ring-1 ring-[var(--m-ring)]">
           <span className="relative flex h-2 w-2">
             <span className="m-dot-ping absolute inline-flex h-full w-full rounded-full bg-[#FF9F0A]" aria-hidden="true" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF9F0A]" aria-hidden="true" />
@@ -255,15 +271,17 @@ export const MaintenanceView: React.FC = () => {
         </span>
 
         {/* App icon */}
-        <div className="m-float relative mx-auto mt-5 w-fit">
+        <div className="m-float relative mx-auto mt-7 w-fit">
           <span className="m-halo" aria-hidden="true" />
-          <div className="m-icon-tile m-pop relative grid h-[72px] w-[72px] place-items-center rounded-[20px]">
-            <Wrench className="h-8 w-8 text-white" strokeWidth={2.2} aria-hidden="true" />
+          <div className="m-icon-tile m-pop relative grid h-[84px] w-[84px] place-items-center rounded-[24px]">
+            <Wrench className="h-10 w-10 text-white" strokeWidth={2.2} aria-hidden="true" />
           </div>
         </div>
 
-        <h1 className="m-rise m-d3 mt-4 text-[24px] font-bold tracking-[-0.02em]">We&apos;ll be back soon</h1>
-        <p className="m-rise m-d4 mx-auto mt-2 max-w-[32ch] text-[14px] leading-relaxed text-[var(--m-secondary)]">
+        <h1 className="m-rise m-d3 mt-6 text-[32px] font-bold leading-tight tracking-[-0.03em]">
+          We&apos;ll be back soon
+        </h1>
+        <p className="m-rise m-d4 mx-auto mt-3 max-w-[34ch] text-[15px] leading-relaxed text-[var(--m-secondary)]">
           The store is temporarily closed for maintenance. Orders and browsing will be available
           again shortly — please check back in a little while.
         </p>
@@ -271,7 +289,7 @@ export const MaintenanceView: React.FC = () => {
         {/* Primary CTA */}
         <a
           href={`tel:${WORKSHOP_INFO.phone.replace(/[^+\d]/g, '')}`}
-          className="m-rise m-d5 m-shine mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[#007AFF] text-[16px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(0,122,255,0.6)] transition-transform duration-150 ease-out hover:bg-[#0066D6] active:scale-[0.97]"
+          className="m-rise m-d5 m-shine mt-7 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[16px] bg-[#007AFF] text-[16px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(0,122,255,0.6)] transition-transform duration-150 ease-out hover:bg-[#0066D6] active:scale-[0.97]"
         >
           <Phone className="h-[18px] w-[18px]" aria-hidden="true" />
           Call the workshop
@@ -282,7 +300,7 @@ export const MaintenanceView: React.FC = () => {
           <button
             type="button"
             onClick={() => void copyNumber()}
-            className="flex min-h-11 items-center justify-center gap-1.5 rounded-[14px] bg-[var(--m-fill)] text-[14px] font-semibold text-[#007AFF] ring-1 ring-[var(--m-ring)] transition-transform duration-150 ease-out active:scale-[0.97]"
+            className="m-glass flex min-h-12 items-center justify-center gap-1.5 rounded-[16px] text-[14px] font-semibold text-[#007AFF] ring-1 ring-[var(--m-ring)] transition-transform duration-150 ease-out active:scale-[0.97]"
           >
             {copied ? (
               <Check className="h-4 w-4" aria-hidden="true" />
@@ -295,7 +313,7 @@ export const MaintenanceView: React.FC = () => {
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 items-center justify-center gap-1.5 rounded-[14px] bg-[var(--m-fill)] text-[14px] font-semibold text-[#007AFF] ring-1 ring-[var(--m-ring)] transition-transform duration-150 ease-out active:scale-[0.97]"
+            className="m-glass flex min-h-12 items-center justify-center gap-1.5 rounded-[16px] text-[14px] font-semibold text-[#007AFF] ring-1 ring-[var(--m-ring)] transition-transform duration-150 ease-out active:scale-[0.97]"
           >
             <Navigation className="h-4 w-4" aria-hidden="true" />
             Directions
@@ -303,7 +321,7 @@ export const MaintenanceView: React.FC = () => {
         </div>
 
         {/* Grouped inset info */}
-        <div className="m-rise m-d7 mt-4 overflow-hidden rounded-[14px] bg-[var(--m-fill)] text-left ring-1 ring-[var(--m-ring)]">
+        <div className="m-glass m-rise m-d7 mt-4 overflow-hidden rounded-[16px] text-left ring-1 ring-[var(--m-ring)]">
           <div className="flex items-center justify-between gap-3 px-4 py-3">
             <span className="shrink-0 text-[13px] text-[var(--m-secondary)]">Phone</span>
             <a
@@ -320,11 +338,17 @@ export const MaintenanceView: React.FC = () => {
             </span>
           </div>
         </div>
-      </section>
+      </div>
 
-      <p className="m-rise m-d8 mt-5 text-center text-[11px] font-medium tracking-wide text-[var(--m-secondary)]">
+      {/* Hidden staff entrance: five quick taps opens admin login */}
+      <button
+        type="button"
+        onClick={handleSecretTap}
+        aria-label={`${WORKSHOP_INFO.name} — open hours`}
+        className="m-secret m-rise m-d8 mt-8 select-none px-4 py-2 text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--m-secondary)]"
+      >
         {WORKSHOP_INFO.name} · {WORKSHOP_INFO.workingHours}
-      </p>
+      </button>
     </main>
   );
 };
