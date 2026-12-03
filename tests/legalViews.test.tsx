@@ -23,8 +23,8 @@ describe('Privacy Policy & Terms & Conditions content and UI/UX upgrade', () => 
       />,
     );
 
-    expect(html).toContain('bg-[#F8FAFC]');
-    expect(html).toContain('text-[#D9232D]');
+    expect(html).toContain('bg-[#F2F2F7]');
+    expect(html).toContain('text-[#007AFF]');
     expect(html).toContain('select-text');
     expect(html).not.toContain('#065F46');
     expect(html).not.toContain('Updated Oct 2026');
@@ -81,7 +81,7 @@ describe('Privacy Policy & Terms & Conditions content and UI/UX upgrade', () => 
       />,
     );
 
-    expect(html).toContain('bg-[#F8FAFC]');
+    expect(html).toContain('bg-[#F2F2F7]');
     expect(html).toContain('select-text');
     expect(html).not.toContain('select-none');
     expect(html).not.toContain('1 September 2025');
@@ -174,7 +174,7 @@ describe('Privacy Policy & Terms & Conditions content and UI/UX upgrade', () => 
       />,
     );
 
-    expect(html).toContain('bg-[#F8FAFC]');
+    expect(html).toContain('bg-[#F2F2F7]');
     expect(html).toContain('select-text');
     expect(html).toContain('Updated November 2026');
     expect(html).toContain('6 sections');

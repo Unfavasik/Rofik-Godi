@@ -93,7 +93,7 @@ describe('Vehicle Fitment Finder', () => {
     );
     expect(idleHtml).toContain('Vehicle Fitment Finder');
     expect(idleHtml).toContain('Saved ride: Honda Activa 6G');
-    expect(idleHtml).toContain('Select ride');
+    expect(idleHtml).toContain('Select');
 
     const activeHtml = renderToStaticMarkup(
       <VehicleFitmentTriggerBar

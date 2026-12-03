@@ -55,7 +55,7 @@ describe('admin order details drawer', () => {
     expect(html).toContain('Order completed');
     expect(html.match(/Order completed/g)).toHaveLength(1);
     expect(html).toContain('Invoice ready');
-    expect(html).toContain('Order ID');
+    expect(html).toContain('<span class="shrink-0">Order</span>');
     expect(html).toContain(`#${order.orderNumber}`);
     expect(html).not.toContain('Rofik Godi Centre · Order');
     expect(html).toContain('Open invoice');

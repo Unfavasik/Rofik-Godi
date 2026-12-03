@@ -37,7 +37,7 @@ describe('customer notification categories', () => {
   });
 
   it('keeps the unread row surface opaque so the hidden delete tray cannot bleed through', () => {
-    expect(getNotificationRowSurfaceClass(true)).toBe('bg-rose-50');
+    expect(getNotificationRowSurfaceClass(true)).toBe('bg-[#007AFF]/[0.05]');
     expect(getNotificationRowSurfaceClass(false)).toBe('bg-white');
   });
 });

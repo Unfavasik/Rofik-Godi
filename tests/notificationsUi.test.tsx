@@ -33,7 +33,7 @@ describe('Notifications center & detail screen redesign', () => {
 
     expect(html).toContain('data-testid="notifications-skeleton"');
     expect(html).toContain('skeleton-shimmer');
-    expect(html).toContain('bg-[#F8FAFC]');
+    expect(html).toContain('bg-[#F2F2F7]');
   });
 
   it('renders Mark all read, top category filter tabs, Unread only toggle, Today/Earlier groups, and quick delete button', () => {
@@ -68,7 +68,7 @@ describe('Notifications center & detail screen redesign', () => {
       <NotificationsView userId="user-active" isGuest={false} onBack={() => undefined} />,
     );
 
-    expect(html).toContain('bg-[#F8FAFC]');
+    expect(html).toContain('bg-[#F2F2F7]');
     expect(html).toContain('role="tablist"');
     expect(html).toContain('role="tab"');
     expect(html).toContain('aria-selected="true"');
@@ -77,7 +77,7 @@ describe('Notifications center & detail screen redesign', () => {
     expect(html).toContain('Unread only');
     expect(html).toContain('>Today<');
     expect(html).toContain('>Earlier<');
-    expect(html).toContain('bg-rose-50');
+    expect(html).toContain('bg-[#007AFF]/[0.05]');
     expect(html).toContain('bg-white');
     expect(html).toContain('Quick delete notification: Order #RGC-2026 is ready for pickup');
     expect(html).toContain('Delete notification: Order #RGC-2026 is ready for pickup');
@@ -138,9 +138,9 @@ describe('Notifications center & detail screen redesign', () => {
     );
 
     expect(html).toContain('Notification Settings');
-    expect(html).toContain('bg-[#F8FAFC]');
+    expect(html).toContain('bg-[#F2F2F7]');
     expect(html).toContain('Save Preferences');
-    expect(html).toContain('banner-cta-shine');
+    expect(html).toContain('active:scale-[0.98]');
   });
 
   it('renders SupportNotificationDetails and NewProductNotificationDetails with cohesive light slate cards', () => {
@@ -180,14 +180,14 @@ describe('Notifications center & detail screen redesign', () => {
       />,
     );
 
-    expect(supportHtml).toContain('bg-[#F8FAFC]');
+    expect(supportHtml).toContain('bg-[#F2F2F7]');
     expect(supportHtml).toContain('View Conversation');
-    expect(supportHtml).toContain('banner-cta-shine');
+    expect(supportHtml).toContain('group/cta');
 
-    expect(productHtml).toContain('bg-[#F8FAFC]');
+    expect(productHtml).toContain('bg-[#F2F2F7]');
     expect(productHtml).toContain('Bike Seat Cover');
     expect(productHtml).toContain('In Stock');
     expect(productHtml).toContain('View product');
-    expect(productHtml).toContain('banner-cta-shine');
+    expect(productHtml).toContain('group/cta');
   });
 });

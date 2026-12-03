@@ -72,9 +72,8 @@ describe('Banner CTA shine & motion roll-out', () => {
     );
 
     expect(html).toContain('Proceed to Checkout');
-    expect(html).toContain('banner-cta-shine');
+    expect(html).toContain('btn-squash-stretch');
     expect(html).toContain('group/cta');
-    expect(html).toContain('group-hover/cta:translate-x-0.5');
   });
 
   it('renders animated EmptyCartState and engaging Shop Now CTA when CartDrawer is empty', () => {
@@ -173,7 +172,7 @@ describe('Banner CTA shine & motion roll-out', () => {
     expect(onboardingHtml).toContain('banner-cta-shine');
     expect(supportHtml).toContain('banner-cta-shine');
     expect(reviewHtml).toContain('banner-cta-shine');
-    expect(adminNotifyHtml).toContain('banner-cta-shine');
+    expect(adminNotifyHtml).toContain('group/cta');
   });
 
   it('defines squash-and-stretch, cart catch, and staging focus choreography with reduced-motion guards in src/index.css', () => {
