@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v15';
+const CACHE_VERSION = 'v16';
 const SHELL_CACHE = `rofik-godi-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `rofik-godi-runtime-${CACHE_VERSION}`;
 const CATALOG_DATA_CACHE = `rofik-godi-catalog-data-${CACHE_VERSION}`;
@@ -10,6 +10,10 @@ const MAX_CATALOG_MEDIA_ENTRIES = 160;
 const MAX_PREWARM_MEDIA_URLS = 40;
 
 const APP_SHELL = [
+  '/',
+  '/index.html',
+  '/splash-skip.js',
+  '/site.webmanifest',
   '/',
   '/index.html',
   '/site.webmanifest',
