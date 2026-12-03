@@ -2,9 +2,22 @@
 <html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Splash plays only on the first open of a browsing session (new tab / app launch).
+      // Refreshes and in-session navigations skip it entirely for a fast reopen.
+      try {
+        if (sessionStorage.getItem('rg-splash-seen') === '1') {
+          document.documentElement.classList.add('rg-skip-splash');
+        } else {
+          sessionStorage.setItem('rg-splash-seen', '1');
+        }
+      } catch (e) {}
+    </script>
     <style>
       html, body, #root { background: #0B5ED7; margin: 0; }
       html.rg-page-ready, html.rg-page-ready body, html.rg-page-ready #root { background: #F2F2F7; }
+      html.rg-skip-splash, html.rg-skip-splash body, html.rg-skip-splash #root { background: #F2F2F7; }
+      html.rg-skip-splash #rg-boot { display: none; }
       .rg-splash { --rg-s: 1.4; position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; background: #0B5ED7; user-select: none; -webkit-user-select: none; transition: opacity .45s ease-out; will-change: opacity; }
       .rg-splash.rg-out, #rg-boot.rg-boot-out { opacity: 0; pointer-events: none; }
       .rg-svg { width: min(78vw, 420px); height: auto; overflow: visible; }
