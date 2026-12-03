@@ -98,8 +98,29 @@ export const AdminSupportInbox: React.FC<AdminSupportInboxProps> = ({
   const [markAllBusy, setMarkAllBusy] = useState(false);
   const [showInfoStrip, setShowInfoStrip] = useState(false);
   const [error, setError] = useState('');
+  const [tabScroll, setTabScroll] = useState({ left: false, right: false });
+  const tabStripRef = useRef<HTMLDivElement | null>(null);
+  const activeTabRef = useRef<HTMLButtonElement | null>(null);
   const customersRef = useRef(customers);
   customersRef.current = customers;
+
+  const syncTabScroll = useCallback(() => {
+    const el = tabStripRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setTabScroll({ left: el.scrollLeft > 4, right: maxScroll - el.scrollLeft > 4 });
+  }, []);
+
+  useEffect(() => {
+    syncTabScroll();
+    const onResize = () => syncTabScroll();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [syncTabScroll, threads.length]);
+
+  useEffect(() => {
+    activeTabRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }, [filter]);
 
   const orderNumbersHint = useMemo(() => {
     const map: Record<string, string> = {};
@@ -333,41 +354,62 @@ export const AdminSupportInbox: React.FC<AdminSupportInboxProps> = ({
             </button>
           </div>
 
-          <div
-            className="ios-segmented-track flex items-center gap-0.5 p-[3px]"
-            role="tablist"
-            aria-label="Filter support chats"
-          >
-            {FILTER_TABS.map((tab) => {
-              const active = filter === tab.id;
-              const tabCount = counts[tab.id];
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(tab.id)}
-                  className={`inline-flex min-h-7 min-w-0 flex-auto items-center justify-center gap-1 whitespace-nowrap rounded-[8px] px-1 py-1 text-[11px] leading-none transition ${
-                    active
-                      ? 'ios-segmented-pill-active font-semibold text-[#007AFF]'
-                      : 'font-medium text-[#6E6E73] hover:text-[#1C1C1E]'
-                  }`}
-                >
-                  <span className="truncate">
-                    <span className="hidden sm:inline">{tab.label}</span>
-                    <span className="sm:hidden">{tab.shortLabel ?? tab.label}</span>
-                  </span>
-                  <span
-                    className={`shrink-0 tabular-nums text-[10px] ${
-                      active ? 'text-[#007AFF]' : 'text-[#8E8E93]'
-                    }`}
-                  >
-                    {tabCount}
-                  </span>
-                </button>
-              );
-            })}
+          <div className="relative">
+            <div
+              ref={tabStripRef}
+              onScroll={syncTabScroll}
+              className="no-scrollbar overflow-x-auto"
+            >
+              <div
+                className="ios-segmented-track flex w-max items-center gap-0.5 p-[3px]"
+                role="tablist"
+                aria-label="Filter support chats"
+              >
+                {FILTER_TABS.map((tab) => {
+                  const active = filter === tab.id;
+                  const tabCount = counts[tab.id];
+                  return (
+                    <button
+                      key={tab.id}
+                      ref={active ? activeTabRef : undefined}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setFilter(tab.id)}
+                      className={`inline-flex min-h-7 flex-none items-center justify-center gap-1 whitespace-nowrap rounded-[8px] px-2.5 py-1 text-[11px] leading-none transition ${
+                        active
+                          ? 'ios-segmented-pill-active font-semibold text-[#007AFF]'
+                          : 'font-medium text-[#6E6E73] hover:text-[#1C1C1E]'
+                      }`}
+                    >
+                      <span>
+                        <span className="hidden sm:inline">{tab.label}</span>
+                        <span className="sm:hidden">{tab.shortLabel ?? tab.label}</span>
+                      </span>
+                      <span
+                        className={`shrink-0 tabular-nums text-[10px] ${
+                          active ? 'text-[#007AFF]' : 'text-[#8E8E93]'
+                        }`}
+                      >
+                        {tabCount}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-y-0 left-0 w-6 rounded-l-[12px] bg-gradient-to-r from-[#F2F2F7] to-transparent transition-opacity ${
+                tabScroll.left ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-y-0 right-0 w-6 rounded-r-[12px] bg-gradient-to-l from-[#F2F2F7] to-transparent transition-opacity ${
+                tabScroll.right ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
           </div>
         </div>
 
