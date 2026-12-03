@@ -198,11 +198,13 @@ export const MaintenanceView: React.FC<{ onAdminLogin: () => void }> = ({ onAdmi
         }
       `}</style>
 
-      {/* Ambient background video */}
+      {/* Ambient background video — preloaded fully so it plays instantly */}
       <video
         ref={videoRef}
         className="m-video"
         src="/videos/maintenance-bg.mp4"
+        poster="/videos/maintenance-bg-poster.jpg"
+        preload="auto"
         autoPlay
         muted
         loop
