@@ -2545,9 +2545,13 @@ function CustomersView({
                       >
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">
-                            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#007AFF]/12 font-mono text-[11px] font-bold text-[#007AFF]">
-                              {initials || 'CU'}
-                            </span>
+                            <AdminCustomerAvatar
+                              name={customer.name}
+                              initials={initials || 'CU'}
+                              avatarUrl={customer.avatarUrl}
+                              className="h-8 w-8 shrink-0 rounded-full bg-[#007AFF]/12"
+                              textClassName="font-mono text-[11px] font-bold text-[#007AFF]"
+                            />
                             <div>
                               <p className="text-[13px] font-semibold text-[#1C1C1E]">{customer.name}</p>
                               <span className="inline-block text-[11px] font-normal text-[#8E8E93]">

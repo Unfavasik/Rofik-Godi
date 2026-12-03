@@ -16,6 +16,7 @@ const customer: AdminCustomer = {
   lastOrder: '2026-10-14T18:59:00+05:30',
   createdAt: '2026-10-14T18:16:00+05:30',
   status: 'Returning',
+  avatarUrl: null,
 };
 
 const products = [
