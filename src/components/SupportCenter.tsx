@@ -602,6 +602,7 @@ export const SupportCenter: React.FC<{
                 requestId={selectedRequest.id}
                 currentUserId={currentUserId}
                 customerName={customerName}
+                variant="ios"
                 onChanged={() => void refresh(true)}
               />
             ) : loading ? (
