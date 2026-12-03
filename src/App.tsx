@@ -47,6 +47,7 @@ import {
   AccountProfileEditorSkeleton,
   AdminWorkspaceSkeleton,
   ContactSupportPageSkeleton,
+  NotificationsPageSkeleton,
   ProductGridSkeleton,
   SettingsPageSkeleton,
   SupportCenterPageSkeleton,
@@ -2121,6 +2122,10 @@ function AppContent() {
                 ) : (
                   <AccountPageSkeleton />
                 )}
+              </main>
+            ) : activeTab === 'notifications' ? (
+              <main className="flex-1 flex flex-col">
+                <NotificationsPageSkeleton />
               </main>
             ) : (
               <main className="flex min-h-[50vh] flex-1 items-center justify-center bg-[#F2F2F7]">
