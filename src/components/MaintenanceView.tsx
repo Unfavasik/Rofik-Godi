@@ -1,19 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Moon, Navigation, Phone, Sun, Wrench } from 'lucide-react';
+import { Check, Copy, Navigation, Phone, Wrench } from 'lucide-react';
 import { WORKSHOP_INFO } from '../data/products';
 
 /**
  * Full-screen storefront closure shown to customers while the admin has
  * enabled maintenance mode. Full-bleed ambient video with floating glass
- * elements; no card. Admins reach the panel through /admin, or by tapping
- * the footer wordmark five times — deliberately undiscoverable to customers.
+ * elements; no card. Always dark. Admins reach the panel through /admin, or
+ * by tapping the footer wordmark five times — deliberately undiscoverable
+ * to customers.
  */
 export const MaintenanceView: React.FC<{ onAdminLogin: () => void }> = ({ onAdminLogin }) => {
-  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light',
-  );
   const [toastVisible, setToastVisible] = useState(false);
   const [copied, setCopied] = useState(false);
   const toastTimer = useRef<number | undefined>(undefined);
@@ -72,20 +68,12 @@ export const MaintenanceView: React.FC<{ onAdminLogin: () => void }> = ({ onAdmi
       role="status"
       aria-live="polite"
       data-testid="maintenance-view"
-      data-theme={theme}
-      className="maintenance-scene relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] text-[#1C1C1E]"
+      data-theme="dark"
+      className="maintenance-scene relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] text-[#F5F5F7]"
     >
       <style>{`
         .maintenance-scene {
           font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-          background:
-            radial-gradient(52rem 36rem at 8% -6%, rgba(255, 159, 10, 0.20), transparent 62%),
-            radial-gradient(44rem 32rem at 108% 12%, rgba(0, 122, 255, 0.14), transparent 60%),
-            radial-gradient(40rem 30rem at 50% 118%, rgba(255, 122, 0, 0.12), transparent 62%),
-            #F5F5F7;
-          color: #1C1C1E;
-        }
-        .maintenance-scene[data-theme='dark'] {
           background:
             radial-gradient(52rem 36rem at 8% -6%, rgba(255, 159, 10, 0.16), transparent 62%),
             radial-gradient(44rem 32rem at 108% 12%, rgba(10, 132, 255, 0.13), transparent 60%),
@@ -94,15 +82,9 @@ export const MaintenanceView: React.FC<{ onAdminLogin: () => void }> = ({ onAdmi
           color: #F5F5F7;
         }
         .m-glass {
-          background: rgba(255, 255, 255, 0.62);
+          background: rgba(32, 32, 36, 0.55);
           -webkit-backdrop-filter: blur(28px) saturate(180%);
           backdrop-filter: blur(28px) saturate(180%);
-          --m-ring: rgba(0, 0, 0, 0.08);
-          --m-secondary: #6E6E73;
-          --m-fill: rgba(255, 255, 255, 0.55);
-        }
-        .maintenance-scene[data-theme='dark'] .m-glass {
-          background: rgba(32, 32, 36, 0.55);
           --m-ring: rgba(255, 255, 255, 0.12);
           --m-secondary: rgba(245, 245, 247, 0.62);
           --m-fill: rgba(255, 255, 255, 0.08);
@@ -134,8 +116,7 @@ export const MaintenanceView: React.FC<{ onAdminLogin: () => void }> = ({ onAdmi
           object-fit: cover;
           pointer-events: none;
         }
-        .m-veil { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.5); pointer-events: none; }
-        .maintenance-scene[data-theme='dark'] .m-veil { background: rgba(0, 0, 0, 0.5); }
+        .m-veil { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); pointer-events: none; }
 
         /* Staggered entrance */
         .m-rise {
@@ -245,20 +226,6 @@ export const MaintenanceView: React.FC<{ onAdminLogin: () => void }> = ({ onAdmi
           Number copied
         </div>
       </div>
-
-      {/* Appearance toggle */}
-      <button
-        type="button"
-        onClick={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
-        aria-label={theme === 'light' ? 'Switch to dark appearance' : 'Switch to light appearance'}
-        className="m-glass m-rise m-d1 absolute right-5 top-[max(1.25rem,env(safe-area-inset-top))] grid h-10 w-10 place-items-center rounded-full text-[#1C1C1E] shadow-[0_2px_10px_rgba(0,0,0,0.06)] ring-1 ring-[var(--m-ring)] transition-transform duration-200 active:scale-90"
-      >
-        {theme === 'light' ? (
-          <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
-        ) : (
-          <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
-        )}
-      </button>
 
       <div className="w-full max-w-sm text-center">
         {/* Live status pill */}
