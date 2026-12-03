@@ -135,6 +135,20 @@ export async function markNotificationRead(id: string, expectedUserId?: string) 
   return supabase.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', id).eq('user_id', userData.user.id);
 }
 
+export async function markNotificationsRead(ids: string[], expectedUserId?: string) {
+  if (!supabase) return { error: new Error('Service configuration unavailable. Please try again.') };
+  const validIds = [...new Set(ids.filter((id) => isValidUuid(id)))];
+  if (!validIds.length) return { error: new Error('Invalid notification reference.') };
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user || (expectedUserId && expectedUserId !== userData.user.id)) return { error: new Error('Sign in required') };
+  return supabase
+    .from('notifications')
+    .update({ read_at: new Date().toISOString() })
+    .in('id', validIds)
+    .eq('user_id', userData.user.id)
+    .is('read_at', null);
+}
+
 export async function markAllNotificationsRead(expectedUserId?: string) {
   if (!supabase) return { error: new Error('Service configuration unavailable. Please try again.') };
   const { data: userData } = await supabase.auth.getUser();
@@ -152,6 +166,15 @@ export async function deleteMyNotification(id: string, expectedUserId?: string) 
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user || (expectedUserId && expectedUserId !== userData.user.id)) return { error: new Error('Sign in required') };
   return supabase.from('notifications').delete().eq('id', id).eq('user_id', userData.user.id);
+}
+
+export async function deleteMyNotifications(ids: string[], expectedUserId?: string) {
+  if (!supabase) return { error: new Error('Service configuration unavailable. Please try again.') };
+  const validIds = [...new Set(ids.filter((id) => isValidUuid(id)))];
+  if (!validIds.length) return { error: new Error('Invalid notification reference.') };
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user || (expectedUserId && expectedUserId !== userData.user.id)) return { error: new Error('Sign in required') };
+  return supabase.from('notifications').delete().in('id', validIds).eq('user_id', userData.user.id);
 }
 
 export async function listMyOrders() {

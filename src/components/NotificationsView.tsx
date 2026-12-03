@@ -19,9 +19,11 @@ import {
 import { supabase } from '../lib/supabase';
 import {
   deleteMyNotification,
+  deleteMyNotifications,
   listMyNotifications,
   markAllNotificationsRead,
   markNotificationRead,
+  markNotificationsRead,
 } from '../lib/supabaseCustomer';
 import { getNotificationOrderNumber } from '../lib/orderPresentation';
 import { listMyOrders } from '../lib/supabaseOrders';
@@ -56,11 +58,18 @@ import {
   type CachedCustomerNotification,
 } from '../lib/localCache';
 import { getNotificationTargetPath, getSafeExternalNotificationUrl } from '../lib/notificationTarget';
+import {
+  groupCustomerNotifications,
+  NOTIFICATION_GROUP_REPLY_PREVIEW_LIMIT,
+  type GroupedNotificationItem,
+} from '../lib/notificationGrouping';
 
 type NotificationItem = CachedCustomerNotification & {
   orderNumber?: string | null;
   orderRecord?: CustomerOrderRecord | null;
 };
+
+type GroupedNotificationRow = GroupedNotificationItem<NotificationItem>;
 
 const readCachedNotificationItems = (userId: string): NotificationItem[] =>
   readCustomerNotificationCache(userId).map((item) => ({
@@ -163,7 +172,7 @@ export function NotificationsView({
   const [unreadOnly, setUnreadOnly] = useState(false);
   const [markingAllRead, setMarkingAllRead] = useState(false);
   const [autoBuyAgain] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('buyAgain') === '1');
-  const [selectedNotification, setSelectedNotification] = useState<NotificationItem | null>(null);
+  const [selectedNotification, setSelectedNotification] = useState<GroupedNotificationRow | null>(null);
   const [couponOffer, setCouponOffer] = useState<CustomerCouponOffer | null>(null);
   const [couponDetailsLoading, setCouponDetailsLoading] = useState(false);
   const [couponDetailsError, setCouponDetailsError] = useState('');
@@ -366,17 +375,21 @@ export function NotificationsView({
     () => items.filter((item) => isNotificationEnabledByPreferences(notificationPreferences, item)),
     [items, notificationPreferences],
   );
+  const groupedEnabledItems = useMemo(
+    () => groupCustomerNotifications(enabledItems, NOTIFICATION_GROUP_REPLY_PREVIEW_LIMIT),
+    [enabledItems],
+  );
   const categoryItems = useMemo(
-    () => enabledItems.filter((item) => matchesCustomerNotificationFilter(item, filter)),
-    [enabledItems, filter],
+    () => groupedEnabledItems.filter((item) => matchesCustomerNotificationFilter(item, filter)),
+    [groupedEnabledItems, filter],
   );
   const visible = useMemo(
-    () => (unreadOnly ? categoryItems.filter((item) => !item.read_at) : categoryItems),
+    () => (unreadOnly ? categoryItems.filter((item) => item.unreadCount > 0) : categoryItems),
     [categoryItems, unreadOnly],
   );
   const groupedNotifications = useMemo(() => {
-    const today: NotificationItem[] = [];
-    const earlier: NotificationItem[] = [];
+    const today: GroupedNotificationRow[] = [];
+    const earlier: GroupedNotificationRow[] = [];
     for (const item of visible) {
       if (getNotificationDayGroup(item.created_at) === 'Today') {
         today.push(item);
@@ -405,22 +418,37 @@ export function NotificationsView({
   }, [selectedNotification, products]);
 
   const counts = useMemo(() => ({
-    All: enabledItems.length,
-    Orders: enabledItems.filter((item) => getCustomerNotificationCategory(item) === 'Orders').length,
-    Offers: enabledItems.filter((item) => getCustomerNotificationCategory(item) === 'Offers').length,
-    Support: enabledItems.filter((item) => getCustomerNotificationCategory(item) === 'Support').length,
-    System: enabledItems.filter((item) => getCustomerNotificationCategory(item) === 'System').length,
-  }), [enabledItems]);
-  const totalUnreadCount = useMemo(() => enabledItems.filter((item) => !item.read_at).length, [enabledItems]);
-  const categoryUnreadCount = useMemo(() => categoryItems.filter((item) => !item.read_at).length, [categoryItems]);
-  const hasUnreadSupport = enabledItems.some((item) => !item.read_at && getCustomerNotificationCategory(item) === 'Support');
+    All: groupedEnabledItems.length,
+    Orders: groupedEnabledItems.filter((item) => getCustomerNotificationCategory(item) === 'Orders').length,
+    Offers: groupedEnabledItems.filter((item) => getCustomerNotificationCategory(item) === 'Offers').length,
+    Support: groupedEnabledItems.filter((item) => getCustomerNotificationCategory(item) === 'Support').length,
+    System: groupedEnabledItems.filter((item) => getCustomerNotificationCategory(item) === 'System').length,
+  }), [groupedEnabledItems]);
+  const totalUnreadCount = useMemo(
+    () => groupedEnabledItems.filter((item) => item.unreadCount > 0).length,
+    [groupedEnabledItems],
+  );
+  const categoryUnreadCount = useMemo(
+    () => categoryItems.filter((item) => item.unreadCount > 0).length,
+    [categoryItems],
+  );
+  const hasUnreadSupport = groupedEnabledItems.some(
+    (item) => item.unreadCount > 0 && getCustomerNotificationCategory(item) === 'Support',
+  );
 
-  const openNotification = useCallback((item: NotificationItem) => {
+  const openNotification = useCallback((item: GroupedNotificationRow) => {
     setSelectedNotification(item);
-    if (!item.read_at && !isGuest) {
+    const idsToMarkRead = item.unreadIds.length > 0 ? item.unreadIds : (!item.read_at ? [item.id] : []);
+    if (idsToMarkRead.length > 0 && !isGuest) {
+      const idSet = new Set(idsToMarkRead);
       const readAt = new Date().toISOString();
-      setItems((current) => current.map((entry) => (entry.id === item.id ? { ...entry, read_at: readAt } : entry)));
-      void markNotificationRead(item.id, userId).then(() => onNotificationsChanged?.());
+      setItems((current) =>
+        current.map((entry) => (idSet.has(entry.id) ? { ...entry, read_at: readAt } : entry)),
+      );
+      const markPromise = idsToMarkRead.length > 1
+        ? markNotificationsRead(idsToMarkRead, userId)
+        : markNotificationRead(idsToMarkRead[0], userId);
+      void markPromise.then(() => onNotificationsChanged?.());
     }
   }, [isGuest, onNotificationsChanged, userId]);
 
@@ -459,7 +487,7 @@ export function NotificationsView({
     if (handledOrderDeepLinkRef.current === deepLinkKey) return;
     handledOrderDeepLinkRef.current = deepLinkKey;
     const matchingByOrder = requestedOrder
-      ? items.find((item) => item.orderNumber?.toUpperCase() === requestedOrder)
+      ? groupedEnabledItems.find((item) => item.orderNumber?.toUpperCase() === requestedOrder)
       : null;
     const orderSlug = matchingByOrder?.orderRecord?.order_slug;
     if (orderSlug && /^[0-9a-f]{32}$/i.test(orderSlug) && onOpenMyOrders) {
@@ -468,7 +496,9 @@ export function NotificationsView({
       return;
     }
     if (requestedNotificationId) {
-      const matchingById = items.find((item) => item.id === requestedNotificationId);
+      const matchingById = groupedEnabledItems.find(
+        (item) => item.id === requestedNotificationId || item.groupedIds.includes(requestedNotificationId),
+      );
       if (matchingById) {
         const notificationOrderSlug = matchingById.orderRecord?.order_slug;
         if (notificationOrderSlug && /^[0-9a-f]{32}$/i.test(notificationOrderSlug) && onOpenMyOrders) {
@@ -510,10 +540,18 @@ export function NotificationsView({
       expires_at: null,
       orderNumber: requestedOrder,
       orderRecord: null,
+      groupedIds: [`order-deep-link-${requestedOrder}`],
+      unreadIds: [],
+      totalCount: 1,
+      unreadCount: 0,
+      supportRequestId: null,
+      isSupportGroup: false,
+      displayTitle: 'Order update',
+      recentReplies: [],
     });
-  }, [items, loading, onOpenActionUrl, onOpenMyOrders, openNotification, orderLookupReady, userId]);
+  }, [groupedEnabledItems, loading, onOpenActionUrl, onOpenMyOrders, openNotification, orderLookupReady, userId]);
 
-  const handleNotificationRowClick = (item: NotificationItem) => {
+  const handleNotificationRowClick = (item: GroupedNotificationRow) => {
     if (suppressRowClickRef.current) {
       suppressRowClickRef.current = false;
       return;
@@ -581,24 +619,28 @@ export function NotificationsView({
     pointerGestureRef.current = null;
   };
 
-  const handleDeleteNotification = async (event: React.MouseEvent, item: NotificationItem) => {
+  const handleDeleteNotification = async (event: React.MouseEvent, item: GroupedNotificationRow) => {
     event.stopPropagation();
     setDeleteError('');
     setDeletingId(item.id);
+    const idsToDelete = item.groupedIds.length > 0 ? item.groupedIds : [item.id];
+    const idSet = new Set(idsToDelete);
     try {
-      const result = await deleteMyNotification(item.id, userId);
+      const result = idsToDelete.length > 1
+        ? await deleteMyNotifications(idsToDelete, userId)
+        : await deleteMyNotification(idsToDelete[0], userId);
       if (supabase && result.error) {
         setDeleteError('Could not delete this notification. Please try again.');
         return;
       }
-      setItems((current) => current.filter((entry) => entry.id !== item.id));
+      setItems((current) => current.filter((entry) => !idSet.has(entry.id)));
       setRevealedDeleteId(null);
       onNotificationsChanged?.();
     } catch {
       if (supabase) {
         setDeleteError('Could not delete this notification. Please try again.');
       } else {
-        setItems((current) => current.filter((entry) => entry.id !== item.id));
+        setItems((current) => current.filter((entry) => !idSet.has(entry.id)));
         setRevealedDeleteId(null);
       }
     } finally {
@@ -628,7 +670,8 @@ export function NotificationsView({
           isAuthenticated={!isGuest}
           notificationBody={selectedNotification.body}
           notificationCreatedAt={selectedNotification.created_at}
-          isUnread={!selectedNotification.read_at}
+          fallbackReplies={selectedNotification.recentReplies}
+          isUnread={selectedNotification.unreadCount > 0}
           onBack={() => setSelectedNotification(null)}
           onViewConversation={(requestId) => {
             setSelectedNotification(null);
@@ -1043,18 +1086,22 @@ export function NotificationsView({
                   {group.items.map((item) => {
                     const isDeleteRevealed = revealedDeleteId === item.id;
                     const categoryLabel = getCustomerNotificationCategory(item);
+                    const isUnread = item.unreadCount > 0;
+                    const olderReplyCount = Math.max(0, item.totalCount - item.recentReplies.length);
                     return (
                       <article
                         key={item.id}
+                        data-testid={item.isSupportGroup ? 'grouped-support-notification' : 'notification-row'}
+                        data-reply-group-count={item.totalCount}
                         className={`relative isolate overflow-hidden rounded-2xl ring-1 transition-shadow ${
-                          !item.read_at
+                          isUnread
                             ? 'ring-[#007AFF]/20 shadow-[0_2px_8px_-4px_rgba(0,122,255,0.16)]'
                             : 'ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
                         }`}
                       >
                         <div
                           style={{ transform: isDeleteRevealed ? 'translateX(-76px)' : 'translateX(0)' }}
-                          className={`relative z-10 flex w-full items-center transition-transform duration-200 ${getNotificationRowSurfaceClass(!item.read_at)}`}
+                          className={`relative z-10 flex w-full items-center transition-transform duration-200 ${getNotificationRowSurfaceClass(isUnread)}`}
                         >
                           <button
                             type="button"
@@ -1063,45 +1110,102 @@ export function NotificationsView({
                             onPointerMove={moveNotificationGesture}
                             onPointerUp={finishNotificationGesture}
                             onPointerCancel={finishNotificationGesture}
-                            aria-label={`Open notification: ${item.title}. Press and hold or swipe left to reveal delete.`}
+                            aria-label={`Open notification: ${item.displayTitle}. Press and hold or swipe left to reveal delete.`}
                             aria-expanded={isDeleteRevealed}
                             style={{ touchAction: 'pan-y' }}
                             className="flex min-w-0 flex-1 items-start gap-2.5 px-3 py-2.5 text-left sm:px-3.5"
                           >
-                            <div className={`ios-icon-tile h-8 w-8 shrink-0 overflow-hidden rounded-[8px] ${toneFor(item)}`}>
-                              {item.image_url ? (
-                                <img
-                                  src={item.image_url}
-                                  alt=""
-                                  referrerPolicy="no-referrer"
-                                  className="h-full w-full object-cover"
-                                />
-                              ) : (
-                                iconFor(item)
+                            <div className="relative shrink-0">
+                              <div className={`ios-icon-tile h-9 w-9 overflow-hidden rounded-[10px] ${toneFor(item)}`}>
+                                {item.image_url ? (
+                                  <img
+                                    src={item.image_url}
+                                    alt=""
+                                    referrerPolicy="no-referrer"
+                                    className="h-full w-full object-cover"
+                                  />
+                                ) : (
+                                  iconFor(item)
+                                )}
+                              </div>
+                              {item.isSupportGroup && (
+                                <span
+                                  aria-hidden="true"
+                                  className={`absolute -bottom-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold tabular-nums text-white ring-2 ring-white ${
+                                    isUnread ? 'bg-[#007AFF]' : 'bg-[#636366]'
+                                  }`}
+                                >
+                                  {item.totalCount > 9 ? '9+' : item.totalCount}
+                                </span>
                               )}
                             </div>
+
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1.5 text-[12px] font-medium tracking-[0.04em] text-[#6B7280]">
-                                <span className={!item.read_at ? 'font-semibold text-[#007AFF]' : 'text-[#6B7280]'}>
+                              <div className="flex flex-wrap items-center gap-1.5 text-[12px] font-medium tracking-[0.02em] text-[#6B7280]">
+                                <span className={isUnread ? 'font-semibold text-[#007AFF]' : 'text-[#6B7280]'}>
                                   {categoryLabel}
                                 </span>
                                 <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
                                 <time className="tabular-nums text-[#6B7280]" dateTime={item.created_at}>
                                   {timeAgo(item.created_at)}
                                 </time>
-                                {!item.read_at && (
+                                {isUnread && (
                                   <>
                                     <span aria-hidden="true" className="text-[#C7C7CC]">·</span>
-                                    <span className="font-semibold text-[#007AFF]">Unread</span>
+                                    <span className="font-semibold text-[#007AFF] tabular-nums">
+                                      {item.unreadCount > 1 ? `${item.unreadCount} new` : 'Unread'}
+                                    </span>
                                   </>
                                 )}
                               </div>
+
                               <h3 className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[#1C1C1E]">
-                                {item.title}
+                                {item.displayTitle}
                               </h3>
-                              <p className="mt-0.5 line-clamp-2 text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
-                                {item.body}
-                              </p>
+
+                              {item.isSupportGroup && item.recentReplies.length > 0 ? (
+                                <div
+                                  data-testid="grouped-notification-replies"
+                                  className={`mt-2 overflow-hidden rounded-xl ring-1 ring-black/[0.05] ${
+                                    isUnread ? 'bg-white/90' : 'bg-[#F2F2F7]/85'
+                                  }`}
+                                >
+                                  {olderReplyCount > 0 && (
+                                    <div className="border-b border-black/[0.05] px-2.5 py-1 text-[11px] font-medium tabular-nums text-[#8E8E93]">
+                                      +{olderReplyCount} earlier {olderReplyCount === 1 ? 'reply' : 'replies'}
+                                    </div>
+                                  )}
+                                  <div className="divide-y divide-black/[0.05]">
+                                    {item.recentReplies.map((reply) => (
+                                      <div
+                                        key={reply.id}
+                                        data-testid="grouped-notification-reply-line"
+                                        className="flex items-baseline justify-between gap-2.5 px-2.5 py-1.5"
+                                      >
+                                        <p
+                                          className={`min-w-0 flex-1 truncate text-[13px] leading-[1.38] ${
+                                            reply.isUnread
+                                              ? 'font-semibold text-[#1C1C1E]'
+                                              : 'font-normal text-[#636366]'
+                                          }`}
+                                        >
+                                          {reply.body}
+                                        </p>
+                                        <time
+                                          dateTime={reply.created_at}
+                                          className="shrink-0 text-[11px] font-medium tabular-nums text-[#8E8E93]"
+                                        >
+                                          {timeAgo(reply.created_at)}
+                                        </time>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              ) : (
+                                <p className="mt-0.5 line-clamp-2 text-[14px] font-normal leading-[1.45] text-[#3C3C43]">
+                                  {item.body}
+                                </p>
+                              )}
                             </div>
                           </button>
 
@@ -1109,7 +1213,7 @@ export function NotificationsView({
                             <button
                               type="button"
                               disabled={deletingId === item.id}
-                              aria-label={`Quick delete notification: ${item.title}`}
+                              aria-label={`Quick delete notification: ${item.displayTitle}`}
                               title="Delete notification"
                               onClick={(event) => void handleDeleteNotification(event, item)}
                               className="grid h-11 w-11 place-items-center rounded-xl text-[#8E8E93] transition-colors hover:bg-[#FF3B30]/10 hover:text-[#FF3B30] active:scale-95 disabled:cursor-wait disabled:opacity-50"
@@ -1123,7 +1227,7 @@ export function NotificationsView({
                         <button
                           type="button"
                           disabled={deletingId === item.id}
-                          aria-label={`Delete notification: ${item.title}`}
+                          aria-label={`Delete notification: ${item.displayTitle}`}
                           title="Delete notification"
                           onFocus={() => setRevealedDeleteId(item.id)}
                           onClick={(event) => void handleDeleteNotification(event, item)}

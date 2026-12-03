@@ -53,6 +53,7 @@ import { AdminAppUpdate } from './AdminAppUpdate';
 import { AdminCategoriesManager } from './AdminCategoriesManager';
 import { AdminCustomerProfile } from './AdminCustomerProfile';
 import { AdminCustomerAvatar } from './AdminCustomerAvatar';
+import { AdminSupportInbox } from './AdminSupportInbox';
 import { IosToast } from './IosToast';
 import {
   loadAdminOrderById,
@@ -113,7 +114,7 @@ const navGroups = [
       { id: 'categories' as AdminSection, label: 'Categories', icon: Tag, iconBg: 'bg-[#FF2D55]' },
       { id: 'customers' as AdminSection, label: 'Customers', icon: Users, iconBg: 'bg-[#34C759]' },
       { id: 'activity' as AdminSection, label: 'Notifications', icon: Activity, iconBg: 'bg-[#FF3B30]' },
-      { id: 'support' as AdminSection, label: 'Support', icon: MessageSquareText, iconBg: 'bg-[#007AFF]' },
+      { id: 'support' as AdminSection, label: 'Support', icon: MessageSquareText, iconBg: 'bg-[#34C759]' },
     ],
   },
   {
@@ -830,8 +831,14 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
       </aside>
 
       {/* Main Content Area */}
-      <div className="min-w-0 lg:pl-[248px]">
-        <header className="sticky top-0 z-30 border-b border-black/[0.08] bg-[#F2F2F7]/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+      <div
+        className={
+          section === 'support'
+            ? 'flex h-[100dvh] min-w-0 flex-col overflow-hidden lg:pl-[248px]'
+            : 'min-w-0 lg:pl-[248px]'
+        }
+      >
+        <header className="sticky top-0 z-30 shrink-0 border-b border-black/[0.08] bg-[#F2F2F7]/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
           <div className="flex min-h-[54px] items-center justify-between gap-2 px-3.5 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             <button
@@ -925,10 +932,20 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
           </div>
         </header>
 
-        <div className="relative">
-          <main className="relative z-10 mx-auto w-full min-w-0 max-w-[1320px] p-3.5 pb-[max(5rem,calc(4.5rem+env(safe-area-inset-bottom)))] sm:p-5 md:p-6 md:pb-20">
+        <div className={section === 'support' ? 'relative flex min-h-0 flex-1 flex-col' : 'relative'}>
+          <main
+            className={
+              section === 'support'
+                ? 'relative z-10 flex min-h-0 w-full min-w-0 flex-1 flex-col p-0'
+                : 'relative z-10 mx-auto w-full min-w-0 max-w-[1320px] p-3.5 pb-[max(5rem,calc(4.5rem+env(safe-area-inset-bottom)))] sm:p-5 md:p-6 md:pb-20'
+            }
+          >
           {error && (
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-white px-4 py-3 text-[13px] font-medium text-[#D70015] ring-1 ring-[#FF3B30]/25 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div
+              className={`${
+                section === 'support' ? 'm-3' : 'mb-4'
+              } flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-white px-4 py-3 text-[13px] font-medium text-[#D70015] ring-1 ring-[#FF3B30]/25 shadow-[0_1px_2px_rgba(0,0,0,0.03)]`}
+            >
               <span className="flex items-center gap-2.5">
                 <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF3B30] text-white">
                   <AlertTriangle className="h-[18px] w-[18px] stroke-[2]" />
@@ -1001,17 +1018,28 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
             />
           )}
           {section === 'support' && (
-            <AdminActivityView
-              onViewOrder={openActivityOrder}
-              onViewReview={openActivityReview}
-              onViewCustomer={openActivityCustomer}
-              onViewProduct={openActivityProduct}
-              onViewCoupon={openActivityCoupon}
-              onViewCampaign={openActivityCampaign}
+            <AdminSupportInbox
               adminUserId={adminUserId}
-              notify={notify}
-              supportOnly
+              customers={customers}
+              orders={orders}
               initialSupportRequestId={getAdminSupportRequestIdFromPath(location.pathname)}
+              onSelectRequest={(requestId) => {
+                const nextPath = requestId
+                  ? `${getPathForAdminSection('support')}/${encodeURIComponent(requestId)}`
+                  : getPathForAdminSection('support');
+                if (location.pathname !== nextPath) navigate(nextPath);
+              }}
+              onOpenCustomer={(customerId) => {
+                setSelectedCustomerId(customerId);
+                navigate(getPathForAdminCustomer(customerId));
+              }}
+              onOpenOrder={(orderNumber) => {
+                const normalized = orderNumber.replace(/^#/, '').toLowerCase();
+                const found = orders.find((item) => item.orderNumber.toLowerCase() === normalized);
+                if (found) openOrder(found);
+                else navigate(getPathForAdminOrder(orderNumber));
+              }}
+              notify={notify}
             />
           )}
           {section === 'customers' &&
@@ -1105,89 +1133,91 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
       </div>
 
       {/* Floating Apple iOS Quick-Action Menu */}
-      <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex flex-col items-end gap-2 sm:right-5">
-        {quickDockOpen && (
-          <div className="mb-1 flex w-60 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.08] shadow-[0_12px_36px_-8px_rgba(0,0,0,0.18)] divide-y divide-[#E5E5EA]">
-            <p className="bg-[#F2F2F7] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
-              Quick Actions
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setQuickDockOpen(false);
-                goTo('orders');
-              }}
-              className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
-            >
-              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
-                <ClipboardList className="h-[18px] w-[18px] stroke-[2]" />
-              </span>
-              <span>Order Queue ({activeOrderCount} active)</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setQuickDockOpen(false);
-                goTo('products');
-              }}
-              className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
-            >
-              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white">
-                <Package className="h-[18px] w-[18px] stroke-[2]" />
-              </span>
-              <span>Manage Products ({products.length})</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setQuickDockOpen(false);
-                goTo('marketing');
-              }}
-              className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
-            >
-              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#AF52DE] text-white">
-                <Tag className="h-[18px] w-[18px] stroke-[2]" />
-              </span>
-              <span>Create / Edit Coupons</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setQuickDockOpen(false);
-                exportOrders();
-              }}
-              className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
-            >
-              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
-                <Download className="h-[18px] w-[18px] stroke-[2]" />
-              </span>
-              <span>Export Orders CSV</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setQuickDockOpen(false);
-                setCommandOpen(true);
-              }}
-              className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/5"
-            >
-              <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
-                <Command className="h-[18px] w-[18px] stroke-[2]" />
-              </span>
-              <span>Command Palette (⌘K)</span>
-            </button>
-          </div>
-        )}
-        <button
-          type="button"
-          onClick={() => setQuickDockOpen((prev) => !prev)}
-          aria-label="Toggle quick actions toolbar"
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_18px_-4px_rgba(0,122,255,0.5)] transition hover:bg-[#0066D6] active:scale-95"
-        >
-          {quickDockOpen ? <X className="h-4 w-4" /> : <Zap className="h-4 w-4" />}
-          <span className="hidden sm:inline">{quickDockOpen ? 'Close' : 'Quick Actions'}</span>
-        </button>
-      </div>
+      {section !== 'support' && (
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex flex-col items-end gap-2 sm:right-5">
+          {quickDockOpen && (
+            <div className="mb-1 flex w-60 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.08] shadow-[0_12px_36px_-8px_rgba(0,0,0,0.18)] divide-y divide-[#E5E5EA]">
+              <p className="bg-[#F2F2F7] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6E6E73]">
+                Quick Actions
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuickDockOpen(false);
+                  goTo('orders');
+                }}
+                className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
+              >
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#FF9500] text-white">
+                  <ClipboardList className="h-[18px] w-[18px] stroke-[2]" />
+                </span>
+                <span>Order Queue ({activeOrderCount} active)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuickDockOpen(false);
+                  goTo('products');
+                }}
+                className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
+              >
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white">
+                  <Package className="h-[18px] w-[18px] stroke-[2]" />
+                </span>
+                <span>Manage Products ({products.length})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuickDockOpen(false);
+                  goTo('marketing');
+                }}
+                className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
+              >
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#AF52DE] text-white">
+                  <Tag className="h-[18px] w-[18px] stroke-[2]" />
+                </span>
+                <span>Create / Edit Coupons</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuickDockOpen(false);
+                  exportOrders();
+                }}
+                className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-medium text-[#1C1C1E] transition hover:bg-[#F9F9FB]"
+              >
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+                  <Download className="h-[18px] w-[18px] stroke-[2]" />
+                </span>
+                <span>Export Orders CSV</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuickDockOpen(false);
+                  setCommandOpen(true);
+                }}
+                className="flex min-h-10 items-center gap-2.5 px-3.5 py-2 text-left text-[13px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/5"
+              >
+                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
+                  <Command className="h-[18px] w-[18px] stroke-[2]" />
+                </span>
+                <span>Command Palette (⌘K)</span>
+              </button>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => setQuickDockOpen((prev) => !prev)}
+            aria-label="Toggle quick actions toolbar"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_6px_18px_-4px_rgba(0,122,255,0.5)] transition hover:bg-[#0066D6] active:scale-95"
+          >
+            {quickDockOpen ? <X className="h-4 w-4" /> : <Zap className="h-4 w-4" />}
+            <span className="hidden sm:inline">{quickDockOpen ? 'Close' : 'Quick Actions'}</span>
+          </button>
+        </div>
+      )}
 
       {/* Command Palette Modal (Ctrl+K / Cmd+K) */}
       {commandOpen && (

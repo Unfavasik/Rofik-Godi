@@ -120,6 +120,7 @@ import {
   type CachedCustomerNotification,
 } from './lib/localCache';
 import { getCustomerNotificationCategory } from './lib/notificationCategory';
+import { countUnreadGroupedNotifications } from './lib/notificationGrouping';
 import { invalidateSwrCache, invalidateSwrCachePrefix, readSwrCache, writeSwrCache } from './lib/swrCache';
 import { CloudLoader } from './components/CloudLoader';
 import { PullToRefresh } from './components/PullToRefresh';
@@ -523,9 +524,9 @@ function AppContent() {
     const targetUserId = currentUser.id;
     return listMyNotifications(targetUserId).then((notifications) => {
       const preferences = readCustomerAppPreferences(targetUserId).notifications;
-      const count = notifications.filter((notification) =>
-        !notification.read_at && isNotificationEnabledByPreferences(preferences, notification),
-      ).length;
+      const count = countUnreadGroupedNotifications(notifications, (notification) =>
+        isNotificationEnabledByPreferences(preferences, notification),
+      );
       setNotificationCount(count);
       writeCustomerNotificationCountCache(targetUserId, count);
       writeCustomerNotificationCache(targetUserId, notifications as CachedCustomerNotification[]);
@@ -578,9 +579,9 @@ function AppContent() {
       void listMyNotifications(userId).then((notifications) => {
         if (active) {
           const preferences = readCustomerAppPreferences(userId).notifications;
-          const count = notifications.filter((notification) =>
-            !notification.read_at && isNotificationEnabledByPreferences(preferences, notification),
-          ).length;
+          const count = countUnreadGroupedNotifications(notifications, (notification) =>
+            isNotificationEnabledByPreferences(preferences, notification),
+          );
           setNotificationCount(count);
           writeCustomerNotificationCountCache(userId, count);
           writeCustomerNotificationCache(userId, notifications as CachedCustomerNotification[]);
@@ -657,11 +658,13 @@ function AppContent() {
           readCustomerAppPreferences(userId).notifications,
           { kind, title, body, action_url: actionUrl },
         )) {
-          setNotificationCount((current) => {
-            const count = current + 1;
-            writeCustomerNotificationCountCache(userId, count);
-            return count;
-          });
+          const preferences = readCustomerAppPreferences(userId).notifications;
+          const updatedCache = readCustomerNotificationCache(userId);
+          const count = countUnreadGroupedNotifications(updatedCache, (notification) =>
+            isNotificationEnabledByPreferences(preferences, notification),
+          );
+          setNotificationCount(count);
+          writeCustomerNotificationCountCache(userId, count);
           const orderNumMatch = `${title} ${body}`.match(/\bRGC-[A-Z0-9]{8,32}\b/i)?.[0]?.toUpperCase();
           if (orderNumMatch) {
             lastOrderUpdateToastKeyRef.current = { key: `${orderNumMatch}:${title.toUpperCase()}`, at: Date.now() };

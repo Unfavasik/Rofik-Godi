@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Bell,
@@ -10,6 +10,7 @@ import {
   Headphones,
   MessageCircle,
   Package,
+  Paperclip,
 } from 'lucide-react';
 import {
   getSupportRequest,
@@ -18,6 +19,11 @@ import {
   type SupportRequestRecord,
 } from '../lib/supabaseSupport';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
+import { subscribePullToRefresh } from '../lib/pullToRefresh';
+import {
+  DEFAULT_RECENT_REPLY_PREVIEW_LIMIT,
+  getRecentSupportRepliesPreview,
+} from '../lib/supportReplyPreview';
 
 type SupportNotificationDetailsProps = {
   requestId: string | null;
@@ -25,10 +31,18 @@ type SupportNotificationDetailsProps = {
   isAuthenticated: boolean;
   notificationBody: string;
   notificationCreatedAt: string;
+  fallbackReplies?: Array<{ id: string; body: string; created_at: string }>;
   isUnread: boolean;
   onBack: () => void;
   onViewConversation: (requestId: string) => void;
   onContactSupport: () => void;
+};
+
+type SupportNotifCachePayload = {
+  request: SupportRequestRecord | null;
+  messages?: SupportMessageRecord[];
+  latestReply?: SupportMessageRecord | null;
+  latestMessageIsWorkshopReply?: boolean;
 };
 
 const statusLabel = (status: string) =>
@@ -57,79 +71,159 @@ const relativeTime = (value: string) => {
   return hours < 24 ? `${hours} hr${hours === 1 ? '' : 's'} ago` : `${Math.floor(hours / 24)} days ago`;
 };
 
+const readCachedSupportNotif = (
+  notifCacheKey: string,
+  threadCacheKey: string,
+): {
+  request: SupportRequestRecord | null;
+  messages: SupportMessageRecord[];
+  hasCache: boolean;
+} => {
+  if (!notifCacheKey && !threadCacheKey) {
+    return { request: null, messages: [], hasCache: false };
+  }
+  const notifCached = notifCacheKey ? readSwrCache<SupportNotifCachePayload>(notifCacheKey) : undefined;
+  const threadCached = threadCacheKey
+    ? readSwrCache<{ request?: SupportRequestRecord | null; messages?: SupportMessageRecord[] }>(threadCacheKey)
+    : undefined;
+
+  if (notifCached) {
+    const messages = Array.isArray(notifCached.messages)
+      ? notifCached.messages
+      : Array.isArray(threadCached?.messages)
+        ? threadCached.messages
+        : notifCached.latestReply
+          ? [notifCached.latestReply]
+          : [];
+    return {
+      request: notifCached.request ?? threadCached?.request ?? null,
+      messages,
+      hasCache: true,
+    };
+  }
+
+  if (threadCached && Array.isArray(threadCached.messages)) {
+    return {
+      request: threadCached.request ?? null,
+      messages: threadCached.messages,
+      hasCache: true,
+    };
+  }
+
+  return { request: null, messages: [], hasCache: false };
+};
+
 export function SupportNotificationDetails({
   requestId,
   userId,
   isAuthenticated,
   notificationBody,
   notificationCreatedAt,
+  fallbackReplies,
   isUnread,
   onBack,
   onViewConversation,
   onContactSupport,
 }: SupportNotificationDetailsProps) {
   const notifCacheKey = requestId && isAuthenticated && userId ? `user:${userId}:support-notif:${requestId}` : '';
-  const initialCachedNotif = notifCacheKey
-    ? readSwrCache<{ request: SupportRequestRecord | null; latestReply: SupportMessageRecord | null; latestMessageIsWorkshopReply: boolean }>(notifCacheKey)
-    : undefined;
-  const [request, setRequest] = useState<SupportRequestRecord | null>(() => initialCachedNotif?.request ?? null);
-  const [latestReply, setLatestReply] = useState<SupportMessageRecord | null>(() => initialCachedNotif?.latestReply ?? null);
-  const [latestMessageIsWorkshopReply, setLatestMessageIsWorkshopReply] = useState(() => initialCachedNotif?.latestMessageIsWorkshopReply ?? false);
-  const [loading, setLoading] = useState(() => Boolean(requestId && isAuthenticated && !initialCachedNotif));
+  const threadCacheKey = requestId && isAuthenticated && userId ? `user:${userId}:support-thread:${requestId}` : '';
+  const initialCached = readCachedSupportNotif(notifCacheKey, threadCacheKey);
+  const [request, setRequest] = useState<SupportRequestRecord | null>(() => initialCached.request);
+  const [messages, setMessages] = useState<SupportMessageRecord[]>(() => initialCached.messages);
+  const [loading, setLoading] = useState(() => Boolean(requestId && isAuthenticated && !initialCached.hasCache));
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    let active = true;
-    if (!requestId || !isAuthenticated || !userId) {
-      setRequest(null);
-      setLatestReply(null);
-      setLatestMessageIsWorkshopReply(false);
-      setLoading(false);
-      return () => { active = false; };
-    }
-    const cached = notifCacheKey
-      ? readSwrCache<{ request: SupportRequestRecord | null; latestReply: SupportMessageRecord | null; latestMessageIsWorkshopReply: boolean }>(notifCacheKey)
-      : undefined;
-    if (cached) {
-      setRequest(cached.request);
-      setLatestReply(cached.latestReply);
-      setLatestMessageIsWorkshopReply(cached.latestMessageIsWorkshopReply);
-      setLoading(false);
-    } else {
-      setLoading(true);
-      setRequest(null);
-      setLatestReply(null);
-      setLatestMessageIsWorkshopReply(false);
-    }
-    setError('');
-    void Promise.all([getSupportRequest(requestId, userId), listSupportMessages(requestId, userId)])
-      .then(([requestResult, messageResult]) => {
-        if (!active) return;
+  const loadSupportDetails = useCallback(
+    async (hasWarmCache: boolean, isMounted: () => boolean) => {
+      if (!requestId || !isAuthenticated || !userId) return;
+      try {
+        const [requestResult, messageResult] = await Promise.all([
+          getSupportRequest(requestId, userId),
+          listSupportMessages(requestId, userId),
+        ]);
+        if (!isMounted()) return;
         if (requestResult.error) throw requestResult.error;
         if (messageResult.error) throw messageResult.error;
         const thread = messageResult.data;
         const isWorkshopReply = thread.at(-1)?.sender_role === 'admin';
         const reply = [...thread].reverse().find((message) => message.sender_role === 'admin') || null;
         setRequest(requestResult.data);
-        setLatestMessageIsWorkshopReply(isWorkshopReply);
-        setLatestReply(reply);
+        setMessages(thread);
+        setError('');
         if (notifCacheKey) {
-          writeSwrCache(notifCacheKey, {
+          writeSwrCache<SupportNotifCachePayload>(notifCacheKey, {
             request: requestResult.data,
+            messages: thread,
             latestReply: reply,
             latestMessageIsWorkshopReply: isWorkshopReply,
           });
         }
-      })
-      .catch((loadError) => {
-        if (active && !cached) setError(loadError instanceof Error ? loadError.message : 'Support ticket details could not be loaded.');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => { active = false; };
-  }, [isAuthenticated, notifCacheKey, requestId, userId]);
+      } catch (loadError) {
+        if (isMounted() && !hasWarmCache) {
+          setError(loadError instanceof Error ? loadError.message : 'Support ticket details could not be loaded.');
+        }
+      } finally {
+        if (isMounted()) setLoading(false);
+      }
+    },
+    [isAuthenticated, notifCacheKey, requestId, userId],
+  );
 
+  useEffect(() => {
+    let active = true;
+    const isMounted = () => active;
+    if (!requestId || !isAuthenticated || !userId) {
+      setRequest(null);
+      setMessages([]);
+      setLoading(false);
+      setError('');
+      return () => { active = false; };
+    }
+    const cached = readCachedSupportNotif(notifCacheKey, threadCacheKey);
+    if (cached.hasCache) {
+      setRequest(cached.request);
+      setMessages(cached.messages);
+      setLoading(false);
+    } else {
+      setLoading(true);
+      setRequest(null);
+      setMessages([]);
+    }
+    setError('');
+    void loadSupportDetails(cached.hasCache, isMounted);
+    const unsubscribePtr = subscribePullToRefresh(() => loadSupportDetails(true, isMounted));
+    return () => {
+      active = false;
+      unsubscribePtr();
+    };
+  }, [isAuthenticated, loadSupportDetails, notifCacheKey, requestId, threadCacheKey, userId]);
+
+  const effectiveMessages = useMemo<SupportMessageRecord[]>(() => {
+    if (messages.length > 0) return messages;
+    if (!fallbackReplies?.length) return [];
+    return fallbackReplies.map((reply) => ({
+      id: reply.id,
+      request_id: requestId || 'support',
+      sender_user_id: 'workshop',
+      sender_role: 'admin',
+      message: reply.body,
+      attachments: [],
+      is_initial: false,
+      created_at: reply.created_at,
+    }));
+  }, [fallbackReplies, messages, requestId]);
+
+  const preview = useMemo(
+    () =>
+      getRecentSupportRepliesPreview(effectiveMessages, {
+        limit: DEFAULT_RECENT_REPLY_PREVIEW_LIMIT,
+        fallbackBody: notificationBody,
+        fallbackCreatedAt: notificationCreatedAt,
+      }),
+    [effectiveMessages, notificationBody, notificationCreatedAt],
+  );
+
+  const latestMessageIsWorkshopReply = messages.length > 0 ? preview.latestIsWorkshopReply : false;
   const statusTone =
     request?.status === 'resolved' || latestMessageIsWorkshopReply
       ? 'text-emerald-700'
@@ -144,8 +238,7 @@ export function SupportNotificationDetails({
         : request
           ? statusLabel(request.status)
           : '';
-  const replyText = latestReply?.message?.trim() || notificationBody || 'The workshop team has sent a new update.';
-  const replyTime = latestReply?.created_at || notificationCreatedAt;
+  const replyTime = preview.latestTimestamp || notificationCreatedAt;
 
   return (
     <main className="ios-glass-canvas bg-[#F2F2F7] min-h-dvh w-full max-w-full overflow-x-hidden pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-[#1C1C1E]">
@@ -289,14 +382,103 @@ export function SupportNotificationDetails({
                 <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />
               </span>
               <h3 className="text-[14px] font-extrabold text-[#1C1C1E]">
-                Latest reply <span className="font-medium text-[#8E8E93]">(preview)</span>
+                {preview.items.length > 1 ? 'Latest replies' : 'Latest reply'}{' '}
+                <span className="font-medium text-[#8E8E93] tabular-nums">
+                  ({preview.items.length > 1 ? `last ${preview.items.length}` : 'preview'})
+                </span>
               </h3>
             </div>
             <span className="text-[11px] font-medium tabular-nums text-[#8E8E93]">{relativeTime(replyTime)}</span>
           </div>
-          <div className="mt-3 rounded-2xl bg-[#F2F2F7] px-3.5 py-3 text-[13px] leading-relaxed text-[#1C1C1E]">
-            {replyText}
-          </div>
+
+          {loading ? (
+            <div
+              role="status"
+              aria-label="Loading recent replies"
+              className="mt-3 space-y-2.5 rounded-2xl bg-[#F2F2F7] p-3"
+            >
+              <div className="flex flex-col items-start">
+                <div className="skeleton-shimmer h-12 w-3/4 rounded-2xl rounded-bl-[5px] bg-white/90" />
+              </div>
+              <div className="flex flex-col items-end">
+                <div className="skeleton-shimmer h-10 w-2/3 rounded-2xl rounded-br-[5px] bg-[#007AFF]/20" />
+              </div>
+              <div className="flex flex-col items-start">
+                <div className="skeleton-shimmer h-11 w-4/5 rounded-2xl rounded-bl-[5px] bg-white/90" />
+              </div>
+            </div>
+          ) : (
+            <div
+              data-testid="latest-replies-preview"
+              data-reply-count={preview.items.length}
+              className="mt-3 rounded-2xl bg-[#F2F2F7] p-3"
+            >
+              {preview.hiddenCount > 0 && (
+                <p className="mb-2.5 text-center text-[11px] font-medium tabular-nums text-[#8E8E93]">
+                  Showing last {preview.items.length} of {preview.totalCount} messages
+                </p>
+              )}
+              <div>
+                {preview.items.map((item, index) => {
+                  const isCustomer = item.senderRole === 'customer';
+                  const timeText = relativeTime(item.createdAt);
+                  return (
+                    <article
+                      key={item.id}
+                      data-testid="reply-preview-item"
+                      data-sender-role={item.senderRole}
+                      className={`flex flex-col ${isCustomer ? 'items-end' : 'items-start'} ${
+                        index === 0 ? '' : item.isConsecutive ? 'mt-1.5' : 'mt-3'
+                      }`}
+                    >
+                      {item.showSenderLabel && (
+                        <span
+                          className={`mb-1 px-1 text-[11px] font-semibold ${
+                            isCustomer ? 'text-[#007AFF]' : 'text-[#636366]'
+                          }`}
+                        >
+                          {item.senderLabel}
+                        </span>
+                      )}
+                      <div
+                        className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-[1.45] sm:max-w-[82%] ${
+                          isCustomer
+                            ? 'rounded-br-[5px] bg-[#007AFF] text-white shadow-[0_1px_3px_rgba(0,122,255,0.22)]'
+                            : 'rounded-bl-[5px] bg-white text-[#1C1C1E] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
+                        }`}
+                      >
+                        {item.text && (
+                          <p className="whitespace-pre-wrap break-words line-clamp-4">{item.text}</p>
+                        )}
+                        {item.attachmentLabel && (
+                          <p
+                            className={`flex items-center gap-1.5 text-[12px] font-medium ${
+                              item.text ? 'mt-1.5' : ''
+                            } ${isCustomer ? 'text-white/90' : 'text-[#636366]'}`}
+                          >
+                            <Paperclip className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span className="truncate">{item.attachmentLabel}</span>
+                          </p>
+                        )}
+                        {timeText && (
+                          <div className="mt-1 flex justify-end">
+                            <time
+                              dateTime={item.createdAt}
+                              className={`text-[10.5px] font-medium tabular-nums ${
+                                isCustomer ? 'text-white/80' : 'text-[#8E8E93]'
+                              }`}
+                            >
+                              {timeText}
+                            </time>
+                          </div>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </section>
 
         <div className="space-y-2.5 pt-1">

@@ -1,4 +1,12 @@
 import { supabase } from './supabase';
+import { loadAdminCustomers, type AdminCustomer } from './supabaseAdmin';
+import {
+  buildAdminSupportThreads,
+  type AdminSupportThread,
+  type RawAdminSupportRequest,
+  type RawSupportMessageSnippet,
+  type RawSupportProfile,
+} from './adminSupportInbox';
 
 export type ActivityEntityType = 'order' | 'review' | 'customer' | 'support_request' | 'product' | 'coupon' | 'campaign';
 export type SupportRequestStatus = 'open' | 'in_progress' | 'resolved';
@@ -108,4 +116,109 @@ export async function updateAdminSupportRequestStatus(
     p_status: status,
   });
   return { error: toError(error) };
+}
+
+export async function loadAdminSupportInbox(options?: {
+  customersHint?: AdminCustomer[];
+  orderNumbersHint?: Record<string, string>;
+}): Promise<{
+  data: AdminSupportThread[];
+  error: Error | null;
+}> {
+  if (!supabase) return { data: [], error: new Error('Supabase is not configured.') };
+
+  const [requestsResult, activityResult, customersResult] = await Promise.all([
+    supabase
+      .from('customer_support_requests')
+      .select(
+        'id,user_id,category,subject,message,status,created_at,updated_at,last_message_at,related_order_id,attachment_count',
+      )
+      .order('last_message_at', { ascending: false })
+      .order('id', { ascending: false })
+      .limit(250),
+    loadAdminActivityEvents(200, undefined, 'customer'),
+    options?.customersHint?.length
+      ? Promise.resolve({ data: options.customersHint, error: null })
+      : loadAdminCustomers(),
+  ]);
+
+  if (requestsResult.error && activityResult.error) {
+    return {
+      data: [],
+      error: toError(requestsResult.error) || activityResult.error,
+    };
+  }
+
+  const requests = (requestsResult.data || []) as RawAdminSupportRequest[];
+  const activityEvents = activityResult.error ? [] : activityResult.data;
+  const customers = customersResult.error ? options?.customersHint || [] : customersResult.data;
+
+  const userIds = [
+    ...new Set([
+      ...requests.map((row) => row.user_id).filter(Boolean),
+      ...activityEvents
+        .filter((event) => event.entity_type === 'support_request')
+        .map((event) => event.subject_user_id || event.actor_user_id || '')
+        .filter(Boolean),
+    ]),
+  ];
+  const requestIds = [
+    ...new Set([
+      ...requests.map((row) => row.id).filter(Boolean),
+      ...activityEvents
+        .filter((event) => event.entity_type === 'support_request')
+        .map((event) => event.entity_id)
+        .filter(Boolean),
+    ]),
+  ];
+  const orderNumbersById: Record<string, string> = { ...(options?.orderNumbersHint || {}) };
+  const missingOrderIds = [
+    ...new Set(
+      requests
+        .map((row) => row.related_order_id)
+        .filter((id): id is string => Boolean(id && !orderNumbersById[id])),
+    ),
+  ];
+
+  const [profilesResult, messagesResult, ordersResult] = await Promise.all([
+    userIds.length
+      ? supabase
+          .from('profiles')
+          .select('id,full_name,phone,avatar_url')
+          .in('id', userIds)
+      : Promise.resolve({ data: [], error: null }),
+    requestIds.length
+      ? supabase
+          .from('customer_support_messages')
+          .select('id,request_id,sender_role,message,attachments,created_at')
+          .in('request_id', requestIds)
+          .order('created_at', { ascending: false })
+          .limit(Math.min(Math.max(requestIds.length * 4, 80), 600))
+      : Promise.resolve({ data: [], error: null }),
+    missingOrderIds.length
+      ? supabase
+          .from('orders')
+          .select('id,order_number')
+          .in('id', missingOrderIds)
+      : Promise.resolve({ data: [], error: null }),
+  ]);
+
+  if (!ordersResult.error && Array.isArray(ordersResult.data)) {
+    for (const order of ordersResult.data) {
+      if (order?.id && order?.order_number) {
+        orderNumbersById[String(order.id)] = String(order.order_number);
+      }
+    }
+  }
+
+  const threads = buildAdminSupportThreads({
+    requests,
+    profiles: (profilesResult.error ? [] : profilesResult.data || []) as RawSupportProfile[],
+    customers,
+    messages: (messagesResult.error ? [] : messagesResult.data || []) as RawSupportMessageSnippet[],
+    activityEvents,
+    orderNumbersById,
+  });
+
+  return { data: threads, error: null };
 }
