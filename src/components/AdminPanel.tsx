@@ -39,6 +39,14 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import {
+  loadOnboardingConfig,
+  saveOnboardingConfig,
+  uploadOnboardingSlideImage,
+} from '../lib/onboardingConfig';
+import slide1Thumb from '../assets/onboarding/slide-1.webp';
+import slide2Thumb from '../assets/onboarding/slide-2.webp';
+import slide3Thumb from '../assets/onboarding/slide-3.webp';
 import { AdminActivityView } from './AdminActivityView';
 import { AdminProductManager } from './AdminProductManager';
 import { AdminVehicleCatalogManager } from './AdminVehicleCatalogManager';
@@ -2618,6 +2626,11 @@ function SettingsAdmin({
   });
   const [saving, setSaving] = useState(false);
   const [adminEmail, setAdminEmail] = useState('');
+  const [onboarding, setOnboarding] = useState<{ enabled: boolean; slides: (string | null)[] }>({
+    enabled: true,
+    slides: [null, null, null],
+  });
+  const [onboardingBusy, setOnboardingBusy] = useState<number | null>(null);
   useEffect(() => {
     const syncAdminSettings = () =>
       Promise.all([
@@ -2625,6 +2638,12 @@ function SettingsAdmin({
           if (result.data) setSettings((current) => ({ ...current, ...result.data }));
         }),
         supabase?.auth.getUser().then(({ data }) => setAdminEmail(data.user?.email || '')) ?? Promise.resolve(),
+        loadOnboardingConfig().then((value) =>
+          setOnboarding({
+            enabled: value.enabled,
+            slides: [0, 1, 2].map((k) => value.slides[k]?.image_url ?? null),
+          }),
+        ),
       ]);
     void syncAdminSettings();
     return subscribePullToRefresh(syncAdminSettings);
@@ -2634,6 +2653,35 @@ function SettingsAdmin({
     const result = await saveAdminSettings(settings);
     setSaving(false);
     notify(result.error ? result.error.message : 'Settings saved to Supabase');
+  };
+  const persistOnboarding = async (
+    next: { enabled: boolean; slides: (string | null)[] },
+    message: string,
+  ) => {
+    const result = await saveOnboardingConfig({
+      enabled: next.enabled,
+      slides: next.slides.map((url) => ({ image_url: url })),
+    });
+    notify(result.error ? result.error.message : message);
+    if (!result.error) setOnboarding(next);
+  };
+  const toggleOnboarding = () => {
+    const next = { ...onboarding, enabled: !onboarding.enabled };
+    setOnboarding(next);
+    void persistOnboarding(next, next.enabled ? 'Onboarding enabled' : 'Onboarding disabled');
+  };
+  const changeSlideImage = async (index: number, file?: File) => {
+    if (!file) return;
+    setOnboardingBusy(index);
+    const { url, error } = await uploadOnboardingSlideImage(file, index);
+    if (error || !url) {
+      notify(error?.message || 'Image upload failed');
+      setOnboardingBusy(null);
+      return;
+    }
+    const next = { ...onboarding, slides: onboarding.slides.map((s, k) => (k === index ? url : s)) };
+    await persistOnboarding(next, `Slide ${index + 1} image updated`);
+    setOnboardingBusy(null);
   };
   return (
     <>
@@ -2768,6 +2816,65 @@ function SettingsAdmin({
                   className="h-4 w-4 shrink-0 rounded accent-[#007AFF]"
                 />
               </label>
+            ))}
+          </div>
+        </section>
+
+        <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <div className="flex items-center gap-3">
+            <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#FF9500] text-white">
+              <Image className="h-[18px] w-[18px] stroke-[2]" />
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Onboarding screen</h3>
+              <p className="mt-0.5 text-[12px] font-normal text-[#6E6E73]">
+                Welcome slides shown to new visitors before they sign in.
+              </p>
+            </div>
+          </div>
+          <div className="mt-3 divide-y divide-[#E5E5EA]">
+            <label className="flex min-h-11 cursor-pointer items-center justify-between gap-4 py-2 text-[13.5px] font-medium text-[#1C1C1E]">
+              <span>Show onboarding to new visitors</span>
+              <input
+                type="checkbox"
+                checked={onboarding.enabled}
+                onChange={toggleOnboarding}
+                className="h-4 w-4 shrink-0 rounded accent-[#007AFF]"
+              />
+            </label>
+            {[0, 1, 2].map((index) => (
+              <div key={index} className="flex items-center gap-3 py-2.5">
+                <img
+                  src={onboarding.slides[index] || [slide1Thumb, slide2Thumb, slide3Thumb][index]}
+                  alt={`Onboarding slide ${index + 1}`}
+                  className="h-12 w-20 shrink-0 rounded-lg object-cover ring-1 ring-black/[0.06]"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="min-w-0 flex-1">
+                  <b className="block text-[13.5px] font-semibold text-[#1C1C1E]">Slide {index + 1}</b>
+                  <small className="text-[11.5px] font-normal text-[#8E8E93]">
+                    {onboarding.slides[index] ? 'Custom image' : 'Default image'}
+                  </small>
+                </div>
+                <label className="relative inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-full bg-[#F2F2F7] px-3.5 py-1.5 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/10">
+                  {onboardingBusy === index ? (
+                    <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    'Change image'
+                  )}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      event.target.value = '';
+                      void changeSlideImage(index, file);
+                    }}
+                  />
+                </label>
+              </div>
             ))}
           </div>
         </section>

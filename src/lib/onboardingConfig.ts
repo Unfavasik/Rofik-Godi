@@ -1,0 +1,81 @@
+/**
+ * Onboarding configuration shared between the admin panel and the storefront
+ * welcome flow. The config lives in app_settings (key 'onboarding_config'),
+ * which is admin-only under RLS — clients read it through the public
+ * get_onboarding_config() RPC, admins write it directly.
+ */
+import { supabase } from './supabase';
+
+export type OnboardingSlideOverride = {
+  image_url?: string | null;
+};
+
+export type OnboardingConfig = {
+  enabled: boolean;
+  /** Index-aligned with the three bundled slides; null entries keep the default image. */
+  slides: (OnboardingSlideOverride | null)[];
+};
+
+const SETTINGS_KEY = 'onboarding_config';
+
+export const DEFAULT_ONBOARDING_CONFIG: OnboardingConfig = { enabled: true, slides: [] };
+
+function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('Request timed out')), ms);
+    promise.then(
+      (value) => { clearTimeout(timer); resolve(value); },
+      (error) => { clearTimeout(timer); reject(error); },
+    );
+  });
+}
+
+/** Public read. Fails open to the bundled defaults so the store never gets stuck. */
+export async function loadOnboardingConfig(): Promise<OnboardingConfig> {
+  if (!supabase) return DEFAULT_ONBOARDING_CONFIG;
+  try {
+    const { data, error } = await withTimeout(supabase.rpc('get_onboarding_config'), 4000);
+    if (error || !data) return DEFAULT_ONBOARDING_CONFIG;
+    const value = (typeof data === 'string' ? JSON.parse(data) : data) as Partial<OnboardingConfig>;
+    return {
+      enabled: value.enabled !== false,
+      slides: Array.isArray(value.slides) ? value.slides : [],
+    };
+  } catch {
+    return DEFAULT_ONBOARDING_CONFIG;
+  }
+}
+
+/** Admin-only write — app_settings RLS rejects non-admin sessions. */
+export async function saveOnboardingConfig(config: OnboardingConfig) {
+  if (!supabase) return { error: new Error('Supabase is not configured') };
+  const { data: userData, error: userError } = await supabase.auth.getUser();
+  if (userError || !userData.user) return { error: new Error('Administrator sign-in required') };
+  const { error } = await supabase.from('app_settings').upsert({
+    key: SETTINGS_KEY,
+    value: config,
+    updated_by: userData.user.id,
+    updated_at: new Date().toISOString(),
+  });
+  return { error };
+}
+
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
+/**
+ * Uploads a replacement slide image to the public app-releases bucket
+ * (admin-writable storage policies) and returns its public URL.
+ */
+export async function uploadOnboardingSlideImage(file: File, slideIndex: number) {
+  if (!supabase) return { url: null, error: new Error('Supabase is not configured') };
+  if (!file.type.startsWith('image/')) return { url: null, error: new Error('Choose an image file') };
+  if (file.size > MAX_IMAGE_BYTES) return { url: null, error: new Error('Image must be 5 MB or smaller') };
+  const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+  const path = `onboarding/slide-${slideIndex + 1}-${Date.now()}.${ext}`;
+  const { error: uploadError } = await supabase.storage
+    .from('app-releases')
+    .upload(path, file, { cacheControl: '31536000', contentType: file.type, upsert: false });
+  if (uploadError) return { url: null, error: uploadError };
+  const { data } = supabase.storage.from('app-releases').getPublicUrl(path);
+  return { url: data.publicUrl, error: null };
+}

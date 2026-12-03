@@ -16,6 +16,7 @@ import type { PointerEvent } from "react";
 import slide1 from "../assets/onboarding/slide-1.webp";
 import slide2 from "../assets/onboarding/slide-2.webp";
 import slide3 from "../assets/onboarding/slide-3.webp";
+import { loadOnboardingConfig, type OnboardingConfig } from "../lib/onboardingConfig";
 
 type Slide = { image: string; alt: string; title: string; text: string; cta: string };
 
@@ -70,7 +71,29 @@ export default function Onboarding({ onFinish }: Props) {
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
   const drag = useRef({ on: false, x0: 0, dx: 0 });
-  const last = SLIDES.length - 1;
+  const [config, setConfig] = useState<OnboardingConfig | null>(null);
+
+  // Admin-managed onboarding: slide images can be replaced and the whole flow
+  // can be switched off from the admin panel. Fails open to bundled defaults.
+  const onFinishRef = useRef(onFinish);
+  onFinishRef.current = onFinish;
+  useEffect(() => {
+    let active = true;
+    loadOnboardingConfig().then((value) => {
+      if (!active) return;
+      setConfig(value);
+      if (!value.enabled) onFinishRef.current?.();
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const slides = SLIDES.map((base, k) => {
+    const override = config?.slides[k];
+    return override?.image_url ? { ...base, image: override.image_url } : base;
+  });
+  const last = slides.length - 1;
 
   const go = (n: number) => setI(Math.min(last, Math.max(0, n)));
   const next = () => (i < last ? go(i + 1) : onFinish?.());
@@ -111,6 +134,18 @@ export default function Onboarding({ onFinish }: Props) {
   const trackStyle = { transform: `translate3d(calc(${-i * 100}% + ${dx}px),0,0)` };
   const ease = dragging ? "" : EASE;
 
+  // Hold a blank screen until the admin config resolves, so a disabled
+  // onboarding never flashes the first slide.
+  if (!config) {
+    return (
+      <main
+        aria-busy="true"
+        aria-label="Loading welcome"
+        className="mx-auto h-[100dvh] w-full max-w-[400px] bg-white sm:my-4 sm:h-[min(calc(100dvh_-_2rem),820px)] sm:rounded-3xl"
+      />
+    );
+  }
+
   return (
     <main
       aria-roledescription="carousel"
@@ -124,7 +159,7 @@ export default function Onboarding({ onFinish }: Props) {
       {/* Illustration */}
       <div className="relative min-h-0 flex-1 overflow-hidden">
         <div className={`absolute inset-0 flex ${ease}`} style={trackStyle}>
-          {SLIDES.map((s, k) => (
+          {slides.map((s, k) => (
             <div key={s.title} className="relative w-full shrink-0" aria-hidden={k !== i}>
               <img
                 src={s.image}
@@ -151,7 +186,7 @@ export default function Onboarding({ onFinish }: Props) {
 
       {/* Dots */}
       <div className="flex justify-center gap-2 pb-3 pt-0.5" role="tablist" aria-label="Onboarding steps">
-        {SLIDES.map((s, k) => (
+        {slides.map((s, k) => (
           <button
             key={s.title}
             type="button"
@@ -169,7 +204,7 @@ export default function Onboarding({ onFinish }: Props) {
       {/* Title + text */}
       <div className="overflow-hidden" aria-live="polite">
         <div className={`flex ${ease}`} style={trackStyle}>
-          {SLIDES.map((s, k) => (
+          {slides.map((s, k) => (
             <div key={s.title} className="w-full shrink-0 px-5 text-center" aria-hidden={k !== i}>
               <h1 className="mb-2 text-[clamp(22px,6.5vw,27px)] font-bold leading-[1.15] tracking-[-0.025em] text-[#1C1C1E] [text-wrap:balance]">
                 {s.title}
@@ -189,7 +224,7 @@ export default function Onboarding({ onFinish }: Props) {
           onClick={() => onFinish?.()}
           tabIndex={i === 0 ? -1 : 0}
           aria-hidden={i === 0}
-          className={`overflow-hidden text-[15px] font-medium text-[#007AFF] transition-all duration-300 hover:opacity-75 ${
+          className={`overflow-hidden text-[16px] font-medium text-[#007AFF] transition-all duration-300 hover:opacity-75 ${
             i === 0 ? "pointer-events-none max-w-0 px-0 opacity-0" : "max-w-[84px] px-2.5 py-2.5"
           }`}
         >
@@ -198,12 +233,12 @@ export default function Onboarding({ onFinish }: Props) {
         <button
           type="button"
           onClick={next}
-          className={`banner-cta-shine group/cta relative h-12 rounded-full bg-[#007AFF] text-[16px] font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,122,255,0.55)] transition-all duration-[400ms] hover:bg-[#0066D6] active:scale-[0.97] ${
+          className={`banner-cta-shine group/cta relative h-[52px] rounded-full bg-[#007AFF] text-[18px] font-bold text-white shadow-[0_8px_20px_-6px_rgba(0,122,255,0.55)] transition-all duration-[400ms] hover:bg-[#0066D6] active:scale-[0.97] ${
             i === 0 ? "w-full" : "w-3/5"
           }`}
         >
-          {SLIDES[i].cta}
-          <Arrow className="absolute right-5 top-3.5 h-[18px] w-[18px] transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+          {slides[i].cta}
+          <Arrow className="absolute right-5 top-[17px] h-5 w-5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
         </button>
       </div>
     </main>
