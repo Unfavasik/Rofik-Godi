@@ -37,8 +37,8 @@ const payload = {
 };
 
 const customers: AdminCustomer[] = [
-  { id: 'user-1', name: 'Amina Rider', email: 'amina@example.test', phone: '9000000001', orderCount: 2, totalSpent: 500, lastOrder: null, createdAt: '2026-10-01T00:00:00Z', status: 'Active' },
-  { id: 'user-2', name: 'Bikash Das', email: 'bikash@example.test', phone: '9000000002', orderCount: 0, totalSpent: 0, lastOrder: null, createdAt: '2026-10-02T00:00:00Z', status: 'New' },
+  { id: 'user-1', name: 'Amina Rider', email: 'amina@example.test', phone: '9000000001', orderCount: 2, totalSpent: 500, lastOrder: null, createdAt: '2026-10-01T00:00:00Z', status: 'Active', avatarUrl: null },
+  { id: 'user-2', name: 'Bikash Das', email: 'bikash@example.test', phone: '9000000002', orderCount: 0, totalSpent: 0, lastOrder: null, createdAt: '2026-10-02T00:00:00Z', status: 'New', avatarUrl: null },
 ];
 
 describe('admin customer notifications', () => {

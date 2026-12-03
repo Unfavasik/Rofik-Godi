@@ -11,6 +11,7 @@ export type AdminCustomer = {
   lastOrder: string | null;
   createdAt: string;
   status: string;
+  avatarUrl: string | null;
 };
 
 export type AdminNotification = {
@@ -108,20 +109,33 @@ export async function loadAdminCustomers(): Promise<{
   if (!supabase) return { data: [], error: new Error('Supabase is not configured') };
   const { data, error } = await supabase.rpc('admin_customer_summary');
   if (error) return { data: [], error };
-  return {
-    data: (data || []).map((row: Record<string, unknown>) => ({
-      id: String(row.id),
-      name: String(row.name || 'Customer'),
-      email: String(row.email || ''),
-      phone: String(row.phone || ''),
-      orderCount: Number(row.order_count || 0),
-      totalSpent: Number(row.total_spent || 0),
-      lastOrder: row.last_order ? String(row.last_order) : null,
-      createdAt: String(row.created_at),
-      status: String(row.status || 'New'),
-    })),
-    error: null,
-  };
+  const rows: AdminCustomer[] = (data || []).map((row: Record<string, unknown>) => ({
+    id: String(row.id),
+    name: String(row.name || 'Customer'),
+    email: String(row.email || ''),
+    phone: String(row.phone || ''),
+    orderCount: Number(row.order_count || 0),
+    totalSpent: Number(row.total_spent || 0),
+    lastOrder: row.last_order ? String(row.last_order) : null,
+    createdAt: String(row.created_at),
+    status: String(row.status || 'New'),
+    avatarUrl: null,
+  }));
+  const ids = rows.map((row) => row.id);
+  if (ids.length) {
+    const { data: profiles } = await supabase
+      .from('profiles')
+      .select('id,avatar_url')
+      .in('id', ids);
+    const avatarById = new Map<string, string>(
+      (profiles || []).map((profile: Record<string, unknown>) => [
+        String(profile.id),
+        typeof profile.avatar_url === 'string' ? profile.avatar_url.trim() : '',
+      ]),
+    );
+    for (const row of rows) row.avatarUrl = avatarById.get(row.id) || null;
+  }
+  return { data: rows, error: null };
 }
 
 export async function loadAdminCustomerAvatar(customerId: string): Promise<{

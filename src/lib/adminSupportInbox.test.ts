@@ -70,6 +70,7 @@ test('buildAdminSupportThreads merges requests, avatars, emails, latest replies,
       lastOrder: '2026-12-01T12:00:00Z',
       createdAt: '2026-10-01T12:00:00Z',
       status: 'Active',
+      avatarUrl: null,
     },
   ];
   const activityEvents: AdminActivityEvent[] = [
