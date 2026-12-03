@@ -27,7 +27,7 @@ describe('admin workspace', () => {
       'Order status',
       'Recent orders',
       'Top products',
-      'Quick actions',
+      'Quick Actions',
     ]) {
       expect(html).toContain(panel);
     }
@@ -48,7 +48,7 @@ describe('admin workspace', () => {
     expect(html).toContain('Customers</h1>');
     expect(html).toContain('Loading customer profile');
     expect(html).not.toContain(' / Profile');
-    expect(html).toContain('Back to customers');
+    expect(html).toContain('Back</span>');
     expect(html).not.toContain('fixed inset-0 z-50 flex justify-end bg-slate-950/40');
   });
 });

@@ -1,6 +1,5 @@
 import React from 'react';
 import { AlertCircle, PackageSearch, RotateCw } from 'lucide-react';
-import { CloudLoader } from './CloudLoader';
 import { ProductGridSkeleton } from './AccountPageSkeleton';
 
 export type CatalogStatusKind = 'loading' | 'error' | 'empty';
@@ -23,11 +22,9 @@ export const CatalogStatus: React.FC<CatalogStatusProps> = ({
 
   if (state === 'loading') {
     return (
-      <div className="space-y-4">
-        <div className={baseClass} role="status" aria-live="polite">
-          <CloudLoader label="Loading products…" />
-        </div>
-        {!compact && <ProductGridSkeleton count={4} layoutMode={layoutMode} />}
+      <div role="status" aria-live="polite" aria-busy="true" aria-label="Loading products">
+        <span className="sr-only">Loading products…</span>
+        <ProductGridSkeleton count={compact ? 2 : 6} layoutMode={layoutMode} />
       </div>
     );
   }

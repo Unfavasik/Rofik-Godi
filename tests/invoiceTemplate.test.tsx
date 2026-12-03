@@ -255,10 +255,8 @@ describe('InvoiceTemplate', () => {
       />,
     );
 
-    expect(html).toContain('bg-[#F6F7FA]');
-    expect(html).toContain('bg-[#F8FAFC]');
-    expect(html).toContain('bg-[#F0FDF4]');
-    expect(html).toContain('bg-[#FFF5F6]');
+    expect(html).toContain('bg-[#F2F2F7]');
+    expect(html).toContain('bg-[#007AFF]');
     expect(html).toContain('rounded-full');
     expect(html).not.toContain('bg-slate-900');
     expect(html).not.toContain('border-l-4');

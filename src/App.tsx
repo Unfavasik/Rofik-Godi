@@ -47,12 +47,15 @@ import {
   AccountProfileEditorSkeleton,
   AdminWorkspaceSkeleton,
   ContactSupportPageSkeleton,
+  NotificationsPageSkeleton,
   ProductGridSkeleton,
   SettingsPageSkeleton,
+  ShopPageSkeleton,
   SupportCenterPageSkeleton,
 } from './components/AccountPageSkeleton';
 const CustomerReviews = lazyWithRetry(() => import('./components/CustomerReviews').then((module) => ({ default: module.CustomerReviews })));
 import { BottomNav } from './components/BottomNav';
+import { MaintenanceView } from './components/MaintenanceView';
 import Onboarding from './components/Onboarding';
 const RofikOnboarding = lazyWithRetry(() => import('./components/RofikOnboarding'));
 const AuthScreen = lazyWithRetry(() => import('./components/AuthScreen').then((module) => ({ default: module.AuthScreen })));
@@ -122,7 +125,6 @@ import {
 import { getCustomerNotificationCategory } from './lib/notificationCategory';
 import { countUnreadGroupedNotifications } from './lib/notificationGrouping';
 import { invalidateSwrCache, invalidateSwrCachePrefix, readSwrCache, writeSwrCache } from './lib/swrCache';
-import { CloudLoader } from './components/CloudLoader';
 import { PullToRefresh } from './components/PullToRefresh';
 import { computeNextDockScrollState, type DockScrollState } from './lib/dockScrollVisibility';
 import { dispatchPullToRefresh, subscribePullToRefresh } from './lib/pullToRefresh';
@@ -247,6 +249,35 @@ function AppContent() {
     checkIsAdmin,
   } = useAuth();
   usePushNotifications(currentUser.isGuest ? null : currentUser.id, navigate);
+
+  // Storefront closure: poll the admin maintenance flag (public RPC) so the
+  // gate reacts within a minute of the admin toggling it. Fails open — if the
+  // RPC is unreachable the store stays browsable rather than locking everyone out.
+  const [maintenanceMode, setMaintenanceMode] = useState(false);
+  useEffect(() => {
+    const client = supabase;
+    if (!client) return;
+    let cancelled = false;
+    const check = async () => {
+      try {
+        const { data, error } = await client.rpc('is_maintenance_mode');
+        if (!cancelled) setMaintenanceMode(!error && data === true);
+      } catch {
+        if (!cancelled) setMaintenanceMode(false);
+      }
+    };
+    void check();
+    const interval = window.setInterval(check, 60000);
+    const recheck = () => { if (document.visibilityState === 'visible') void check(); };
+    window.addEventListener('focus', recheck);
+    document.addEventListener('visibilitychange', recheck);
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+      window.removeEventListener('focus', recheck);
+      document.removeEventListener('visibilitychange', recheck);
+    };
+  }, []);
   const launchPathRef = useRef(location.pathname);
   const restoredRouteRef = useRef(false);
   useEffect(() => {
@@ -1967,6 +1998,19 @@ function AppContent() {
     );
   }
 
+  // Maintenance gate: customers and guests see the closure screen; admins keep
+  // full access (and /admin paths above stay reachable for sign-in).
+  if (maintenanceMode && isAdmin === false && !isAdminPath(location.pathname)) {
+    return (
+      <MaintenanceView
+        onAdminLogin={() => {
+          adminStorefrontRequested.current = true;
+          navigate('/admin');
+        }}
+      />
+    );
+  }
+
   // Public info pages (privacy, terms, store, signup consent) must stay reachable
   // for unauthenticated deep links — the guest welcome funnel only gates app tabs.
   const gateRouteKind = resolveAppRoute(location.pathname).kind;
@@ -2122,9 +2166,13 @@ function AppContent() {
                   <AccountPageSkeleton />
                 )}
               </main>
+            ) : activeTab === 'notifications' ? (
+              <main className="flex-1 flex flex-col">
+                <NotificationsPageSkeleton />
+              </main>
             ) : (
-              <main className="flex min-h-[50vh] flex-1 items-center justify-center bg-[#F2F2F7]">
-                <CloudLoader label="Loading view…" />
+              <main className="flex-1 flex flex-col">
+                <ShopPageSkeleton />
               </main>
             )
           }

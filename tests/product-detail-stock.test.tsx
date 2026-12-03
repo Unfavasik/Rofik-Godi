@@ -39,7 +39,7 @@ describe('product availability awareness and product detail page UI/UX', () => {
 
   it('renders desktop split-view layout, mobile sticky bar, and classic-glass theme', () => {
     const html = renderDetails(PRODUCTS[0]!);
-    expect(html).toContain('bg-[#F8FAFC]');
+    expect(html).toContain('bg-[#F2F2F7]');
     expect(html).toContain('classic-glass');
     expect(html).toContain('lg:grid-cols-12');
     expect(html).toContain('lg:col-span-7');
@@ -393,7 +393,7 @@ describe('product availability awareness and product detail page UI/UX', () => {
     expect(headerHtml).toContain('data-testid="pdp-header-share-btn"');
     expect(headerHtml).toContain('Open cart');
     expect(headerHtml).not.toContain('<img');
-    expect(headerHtml).not.toContain(`>${product.title}<`);
+    expect(headerHtml).toContain(`>${product.title}<`);
     expect(html).toContain('data-testid="pdp-gallery-floating-actions"');
     expect(html).toContain('data-testid="pdp-gallery-like-btn"');
     expect(html).toContain('data-testid="pdp-gallery-zoom-btn"');

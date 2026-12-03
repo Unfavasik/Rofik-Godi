@@ -6,6 +6,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { OfflineCatalogBanner } from '../src/components/OfflineCatalogBanner';
 
+// Keep cache-name assertions in sync with the version bumped in public/sw.js.
+const SW_CACHE_VERSION =
+  fs.readFileSync(path.resolve(process.cwd(), 'public/sw.js'), 'utf8').match(/const CACHE_VERSION = '(v\d+)'/)?.[1] ?? '';
+const PREV_SW_CACHE_VERSION = `v${Number(SW_CACHE_VERSION.slice(1)) - 1}`;
+
 function createMockCacheStorage() {
   const buckets = new Map<string, Map<string, Response>>();
 
@@ -169,15 +174,15 @@ describe('public/sw.js catalog offline caching strategy', () => {
     }) as unknown as typeof fetch;
 
     const sw = loadServiceWorker(fetchMock);
-    await sw.cacheStorage.api.open('rofik-godi-shell-v13');
+    await sw.cacheStorage.api.open(`rofik-godi-shell-${PREV_SW_CACHE_VERSION}`);
 
     await sw.dispatchExtendable('install');
     expect(sw.wasSkipWaitingCalled()).toBe(true);
-    expect(sw.cacheStorage.buckets.has('rofik-godi-shell-v14')).toBe(true);
+    expect(sw.cacheStorage.buckets.has(`rofik-godi-shell-${SW_CACHE_VERSION}`)).toBe(true);
 
     await sw.dispatchExtendable('activate');
     expect(sw.wasClientsClaimCalled()).toBe(true);
-    expect(sw.cacheStorage.buckets.has('rofik-godi-shell-v13')).toBe(false);
+    expect(sw.cacheStorage.buckets.has(`rofik-godi-shell-${PREV_SW_CACHE_VERSION}`)).toBe(false);
 
     await sw.dispatchExtendable('message', {
       data: {
@@ -200,12 +205,12 @@ describe('public/sw.js catalog offline caching strategy', () => {
       },
     });
 
-    const mediaCache = sw.cacheStorage.buckets.get('rofik-godi-catalog-media-v14');
+    const mediaCache = sw.cacheStorage.buckets.get(`rofik-godi-catalog-media-${SW_CACHE_VERSION}`);
     expect(mediaCache?.has('https://xyz.supabase.co/storage/v1/object/public/product-images/seat-1.webp')).toBe(true);
     expect(mediaCache?.has('https://rofikgodicenter.pages.dev/brand-logos/bajaj.svg')).toBe(true);
     expect(mediaCache?.has('https://xyz.supabase.co/storage/v1/object/sign/private/secret.webp')).toBe(false);
 
-    const runtimeCache = sw.cacheStorage.buckets.get('rofik-godi-runtime-v14');
+    const runtimeCache = sw.cacheStorage.buckets.get(`rofik-godi-runtime-${SW_CACHE_VERSION}`);
     expect(runtimeCache?.has('https://rofikgodicenter.pages.dev/assets/index-AbCd1234.js')).toBe(true);
     expect(runtimeCache?.has('https://rofikgodicenter.pages.dev/assets/index-EfGh5678.css')).toBe(true);
   });

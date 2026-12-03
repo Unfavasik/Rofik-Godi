@@ -102,6 +102,114 @@ export const AccountPageSkeleton: React.FC = () => {
 };
 
 /**
+ * Full-page light iOS shimmer skeleton for the Notifications route.
+ * Mirrors NotificationsView's frosted nav bar, category filter pills
+ * and notification cards so the lazy chunk swap is seamless.
+ */
+export const NotificationsPageSkeleton: React.FC = () => {
+  return (
+    <div
+      data-testid="notifications-page-skeleton"
+      aria-busy="true"
+      aria-label="Loading notifications"
+      className="min-h-dvh w-full flex-1 flex flex-col bg-[#F2F2F7] pb-12"
+    >
+      {/* Frosted iOS Navigation Bar Skeleton */}
+      <div className="sticky top-0 z-20 border-b border-black/[0.08] bg-[#F2F2F7]/85 px-3 pt-[max(0.6rem,env(safe-area-inset-top))] pb-2.5 backdrop-blur-xl sm:px-5">
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="skeleton-shimmer ios-glass-pill h-10 w-10 shrink-0 rounded-full" />
+            <div className="min-w-0 space-y-1.5">
+              <div className="skeleton-shimmer h-5 w-32 rounded-md bg-black/[0.1]" />
+              <div className="skeleton-shimmer h-3 w-44 max-w-full rounded bg-black/[0.05]" />
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="skeleton-shimmer ios-glass-pill h-10 w-28 rounded-full" />
+            <div className="skeleton-shimmer ios-glass-pill h-10 w-10 rounded-full" />
+          </div>
+        </div>
+      </div>
+
+      {/* Category filter pills skeleton */}
+      <div className="mx-auto w-full max-w-2xl pt-2.5">
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-hidden px-3 sm:px-5">
+          {[0, 1, 2, 3, 4].map((pill) => (
+            <div
+              key={pill}
+              className={`skeleton-shimmer h-9 shrink-0 rounded-full ${pill === 0 ? 'w-16 bg-[#007AFF]/25' : 'w-20 ios-glass-pill'}`}
+            />
+          ))}
+        </div>
+
+        {/* Unread toggle row skeleton */}
+        <div className="mt-2.5 flex items-center justify-between px-3 sm:px-5">
+          <div className="skeleton-shimmer h-8 w-28 rounded-full ios-glass-pill" />
+          <div className="skeleton-shimmer h-3 w-24 rounded bg-black/[0.06]" />
+        </div>
+
+        {/* Notification cards skeleton */}
+        <div className="mt-3 space-y-2.5 px-3 sm:px-5">
+          {[0, 1, 2, 3, 4].map((row) => (
+            <div
+              key={row}
+              className="flex items-start gap-2.5 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] ring-1 ring-black/[0.05]"
+            >
+              <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-[8px] bg-[#007AFF]/15" />
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="skeleton-shimmer h-3 w-24 rounded bg-black/[0.06]" />
+                <div className="skeleton-shimmer h-3.5 w-3/4 rounded-md bg-black/[0.09]" />
+                <div className="skeleton-shimmer h-3 w-full rounded bg-[#F2F2F7]" />
+              </div>
+              <div className="skeleton-shimmer h-8 w-8 shrink-0 rounded-lg bg-[#F2F2F7]" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Full-page light iOS shimmer skeleton for the Shop & Search routes.
+ * Mirrors the storefront layout: frosted nav bar, search field,
+ * category chips and the product grid.
+ */
+export const ShopPageSkeleton: React.FC = () => {
+  return (
+    <div
+      data-testid="shop-page-skeleton"
+      aria-busy="true"
+      aria-label="Loading shop"
+      className="min-h-dvh w-full flex-1 flex flex-col bg-[#F2F2F7] pb-12"
+    >
+      {/* Frosted iOS Navigation Bar Skeleton */}
+      <div className="sticky top-0 z-20 border-b border-black/[0.08] bg-[#F2F2F7]/85 px-4 pt-[max(0.6rem,env(safe-area-inset-top))] pb-2.5 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
+          <div className="skeleton-shimmer h-5 w-14 rounded-md bg-[#007AFF]/20" />
+          <div className="skeleton-shimmer h-9 w-48 max-w-[50%] rounded-xl bg-white ring-1 ring-black/[0.05]" />
+          <div className="skeleton-shimmer h-9 w-9 rounded-full bg-white ring-1 ring-black/[0.05]" />
+        </div>
+      </div>
+
+      <div className="mx-auto w-full max-w-6xl px-4 pt-4 space-y-4">
+        {/* Category chips skeleton */}
+        <div className="flex gap-2 overflow-hidden">
+          {[0, 1, 2, 3, 4].map((chip) => (
+            <div
+              key={chip}
+              className={`skeleton-shimmer h-8 shrink-0 rounded-full ${chip === 0 ? 'w-20 bg-[#007AFF]/25' : 'w-24 bg-white ring-1 ring-black/[0.05]'}`}
+            />
+          ))}
+        </div>
+
+        <ProductGridSkeleton count={10} />
+      </div>
+    </div>
+  );
+};
+
+/**
  * Light iOS shimmer skeleton for the Rider Profile Editor drawer.
  */
 export const AccountProfileEditorSkeleton: React.FC = () => {

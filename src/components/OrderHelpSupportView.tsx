@@ -255,7 +255,6 @@ export function OrderHelpSupportView({
   );
 
   const phoneHref = `tel:${WORKSHOP_INFO.phone.replace(/[^+\d]/g, '')}`;
-  const phoneAltHref = `tel:${WORKSHOP_INFO.phoneAlt.replace(/[^+\d]/g, '')}`;
   const whatsappHref = useMemo(
     () => buildOrderHelpWhatsappUrl(WORKSHOP_INFO.whatsapp, safeOrder, selectedTopicId, message),
     [safeOrder, selectedTopicId, message],
@@ -473,8 +472,8 @@ export function OrderHelpSupportView({
           </div>
 
           {/* Right: Frosted Action Dock */}
-          <div className="ios-glass-pill flex shrink-0 items-center gap-1.5 rounded-full p-1">
-            {onOpenSupportRequests && (
+          {onOpenSupportRequests && (
+            <div className="ios-glass-pill flex shrink-0 items-center gap-1.5 rounded-full p-1">
               <button
                 type="button"
                 onClick={onOpenSupportRequests}
@@ -489,17 +488,8 @@ export function OrderHelpSupportView({
                   </span>
                 )}
               </button>
-            )}
-            <a
-              href={phoneHref}
-              aria-label="Call workshop support desk"
-              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#34C759]/14 px-2.5 text-[11px] font-semibold text-[#248A3D] ring-1 ring-[#34C759]/30 transition hover:bg-[#34C759]/22"
-            >
-              <span className="h-2 w-2 rounded-full bg-[#34C759]" />
-              <span className="hidden sm:inline">Workshop Desk</span>
-              <Phone className="h-3.5 w-3.5 sm:hidden" />
-            </a>
-          </div>
+            </div>
+          )}
         </div>
       </header>
 
@@ -1093,33 +1083,16 @@ export function OrderHelpSupportView({
                 className="overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5"
               >
                 {/* Resolution Guidance Header */}
-                <div className="flex flex-col gap-3 border-b border-[#E5E5EA] pb-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">
-                      Step 2 · {resolution.topic.title} ({resolution.topic.supportCategory})
-                    </p>
-                    <h3 className="mt-1.5 text-[16px] font-bold tracking-tight text-[#1C1C1E]">
-                      {resolution.heading}
-                    </h3>
-                    <p className="mt-1 text-[13px] leading-relaxed text-[#636366]">
-                      {resolution.summary}
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenLiveChat(safeOrder.id, {
-                        category: resolution.topic.supportCategory,
-                        subject,
-                        message,
-                      })
-                    }
-                    className="inline-flex min-h-10 w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#007AFF]/10 px-3.5 py-2 text-[13px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15 sm:w-auto"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Full Support Studio</span>
-                  </button>
+                <div className="border-b border-[#E5E5EA] pb-4">
+                  <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">
+                    Step 2 · {resolution.topic.title} ({resolution.topic.supportCategory})
+                  </p>
+                  <h3 className="mt-1.5 text-[16px] font-bold tracking-tight text-[#1C1C1E]">
+                    {resolution.heading}
+                  </h3>
+                  <p className="mt-1 text-[13px] leading-relaxed text-[#636366]">
+                    {resolution.summary}
+                  </p>
                 </div>
 
                 {/* Instant Policy / Guidance Bullets */}
@@ -1303,35 +1276,27 @@ export function OrderHelpSupportView({
 
                     <UploadProgressBar state={attachmentUploadProgress.state} compact />
 
-                    <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:items-center">
+                    <div className="pt-1">
                       <button
                         type="submit"
                         disabled={!canSubmitInline}
-                        className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#007AFF] px-4 py-2.5 text-[14px] font-semibold text-white transition-all hover:bg-[#0066D6] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+                        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#007AFF] px-4 py-2.5 text-[14px] font-semibold text-white transition-all hover:bg-[#0066D6] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
                       >
                         {submitting ? (
                           <>
                             <LoaderCircle className="h-4 w-4 animate-spin" />
-                            <span>Sending Tracked Ticket…</span>
+                            <span>Sending Support Request…</span>
                           </>
                         ) : (
                           <>
                             <Send className="h-4 w-4" />
-                            <span>Send Tracked Support Request</span>
+                            <span>Send Support Request</span>
                           </>
                         )}
                       </button>
-
-                      <a
-                        href={whatsappHref}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl bg-[#34C759] px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#2EB350] active:scale-[0.98]"
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        <span>WhatsApp with Order Details</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
+                      <p className="mt-2 text-center text-[11px] text-[#8E8E93]">
+                        Need it right now? Use the Chat, Call, or WhatsApp shortcuts in the direct channels panel.
+                      </p>
                     </div>
                   </form>
                 )}
@@ -1435,109 +1400,63 @@ export function OrderHelpSupportView({
                 </section>
               )}
 
-              {/* Direct Workshop Channels Card */}
-              <section className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                <div className="border-b border-[#E5E5EA] px-4 py-3.5">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">
-                    Instant Support
+              {/* Direct Workshop Channels — single compact row */}
+              <section
+                aria-label="Direct workshop channels"
+                className="rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-4"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#5856D6]">
+                    <Headset className="h-[18px] w-[18px]" strokeWidth={2} />
                   </span>
-                  <h2 className="mt-0.5 text-[16px] font-bold tracking-tight text-[#1C1C1E]">
-                    Contact Us Directly
-                  </h2>
-                  <p className="mt-0.5 text-[12px] text-[#636366]">
-                    Immediate pickup, fitting, or billing assistance from our Berhampore team.
-                  </p>
-                </div>
-
-                <div className="divide-y divide-[#E5E5EA]">
-                  {/* 1. Live Message Studio */}
-                  <div className="p-3.5">
-                    <div className="flex flex-col gap-2.5 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#5856D6]">
-                          <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <h4 className="text-[14px] font-semibold text-[#1C1C1E]">Live Message</h4>
-                          <p className="truncate text-[11.5px] text-[#636366]">
-                            Tracked chat linked to #{safeOrder.order_number}
-                          </p>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenLiveChat(safeOrder.id, {
-                            category: resolution.topic.supportCategory,
-                            subject,
-                            message,
-                          })
-                        }
-                        className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-[#007AFF] px-3.5 py-1.5 text-[13px] font-semibold text-white transition hover:bg-[#0066D6] active:scale-95"
-                      >
-                        Start Chat
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* 2. Call Us */}
-                  <div className="p-3.5">
-                    <div className="flex flex-col gap-2.5 min-[420px]:flex-row min-[420px]:items-start min-[420px]:justify-between">
-                      <div className="flex min-w-0 items-start gap-3">
-                        <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#007AFF]">
-                          <Phone className="h-[18px] w-[18px]" strokeWidth={2} />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <h4 className="text-[14px] font-semibold text-[#1C1C1E]">Call Us</h4>
-                          <p className="text-[11.5px] text-[#636366]">
-                            Speak directly with our workshop counter
-                          </p>
-                          <div className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-[12px] font-semibold text-[#1C1C1E] tabular-nums">
-                            <a href={phoneHref} className="hover:text-[#007AFF]">
-                              {WORKSHOP_INFO.phone}
-                            </a>
-                            <span className="text-[#C7C7CC]">·</span>
-                            <a href={phoneAltHref} className="hover:text-[#007AFF]">
-                              {WORKSHOP_INFO.phoneAlt}
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <a
-                        href={phoneHref}
-                        className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-[#007AFF]/10 px-3.5 py-1.5 text-[13px] font-semibold text-[#007AFF] transition-colors hover:bg-[#007AFF]/15 active:scale-95"
-                      >
-                        Call Now
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* 3. WhatsApp Desk */}
-                  <div className="p-3.5">
-                    <div className="flex flex-col gap-2.5 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span className="ios-icon-tile h-8 w-8 rounded-[8px] bg-[#34C759]">
-                          <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <h4 className="text-[14px] font-semibold text-[#1C1C1E]">WhatsApp</h4>
-                          <p className="truncate text-[11.5px] text-[#636366]">
-                            Share bike photos or pickup updates
-                          </p>
-                        </div>
-                      </div>
-                      <a
-                        href={whatsappHref}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1 rounded-xl bg-[#34C759]/12 px-3.5 py-1.5 text-[13px] font-semibold text-[#1F7A38] transition-colors hover:bg-[#34C759]/20 active:scale-95"
-                      >
-                        <span>Open WhatsApp</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
+                  <div className="min-w-0">
+                    <h2 className="text-[12px] font-bold uppercase tracking-wider text-[#1C1C1E]">
+                      Need it faster?
+                    </h2>
+                    <p className="truncate text-[11px] text-[#636366]">
+                      Reach the Berhampore workshop desk directly
+                    </p>
                   </div>
                 </div>
+
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    data-testid="order-help-channel-chat"
+                    onClick={() =>
+                      onOpenLiveChat(safeOrder.id, {
+                        category: resolution.topic.supportCategory,
+                        subject,
+                        message,
+                      })
+                    }
+                    className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl bg-[#007AFF] px-2 py-2 text-[12px] font-semibold text-white transition hover:bg-[#0066D6] active:scale-95"
+                  >
+                    <MessageCircle className="h-4.5 w-4.5" strokeWidth={2} />
+                    <span>Chat</span>
+                  </button>
+                  <a
+                    href={phoneHref}
+                    data-testid="order-help-channel-call"
+                    className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl bg-[#007AFF]/10 px-2 py-2 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15 active:scale-95"
+                  >
+                    <Phone className="h-4.5 w-4.5" strokeWidth={2} />
+                    <span>Call</span>
+                  </a>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-testid="order-help-channel-whatsapp"
+                    className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl bg-[#34C759]/12 px-2 py-2 text-[12px] font-semibold text-[#1F7A38] transition hover:bg-[#34C759]/20 active:scale-95"
+                  >
+                    <MessageCircle className="h-4.5 w-4.5" strokeWidth={2} />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+                <p className="mt-2 text-center text-[11px] text-[#8E8E93]">
+                  Chat keeps a tracked thread; Call and WhatsApp open outside the app.
+                </p>
               </section>
 
               {/* Store Working Hours & Maps Card */}
@@ -1578,7 +1497,7 @@ export function OrderHelpSupportView({
                   <h4 className="text-[13px] font-semibold text-[#1C1C1E]">Before contacting</h4>
                   <p className="mt-0.5 text-[11.5px] leading-snug text-[#636366]">
                     Your Order ID <strong className="text-[#1C1C1E]">#{safeOrder.order_number}</strong> is automatically attached
-                    to live chats and WhatsApp messages from this page.
+                    to support requests, chats, and WhatsApp messages from this page.
                   </p>
                 </div>
               </section>
