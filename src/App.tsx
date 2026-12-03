@@ -50,6 +50,7 @@ import {
   NotificationsPageSkeleton,
   ProductGridSkeleton,
   SettingsPageSkeleton,
+  ShopPageSkeleton,
   SupportCenterPageSkeleton,
 } from './components/AccountPageSkeleton';
 const CustomerReviews = lazyWithRetry(() => import('./components/CustomerReviews').then((module) => ({ default: module.CustomerReviews })));
@@ -123,7 +124,6 @@ import {
 import { getCustomerNotificationCategory } from './lib/notificationCategory';
 import { countUnreadGroupedNotifications } from './lib/notificationGrouping';
 import { invalidateSwrCache, invalidateSwrCachePrefix, readSwrCache, writeSwrCache } from './lib/swrCache';
-import { CloudLoader } from './components/CloudLoader';
 import { PullToRefresh } from './components/PullToRefresh';
 import { computeNextDockScrollState, type DockScrollState } from './lib/dockScrollVisibility';
 import { dispatchPullToRefresh, subscribePullToRefresh } from './lib/pullToRefresh';
@@ -2128,8 +2128,8 @@ function AppContent() {
                 <NotificationsPageSkeleton />
               </main>
             ) : (
-              <main className="flex min-h-[50vh] flex-1 items-center justify-center bg-[#F2F2F7]">
-                <CloudLoader label="Loading view…" />
+              <main className="flex-1 flex flex-col">
+                <ShopPageSkeleton />
               </main>
             )
           }
