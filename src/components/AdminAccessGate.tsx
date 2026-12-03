@@ -6,9 +6,10 @@ export const AdminAccessGate: React.FC<{
   children: React.ReactNode;
   onBackToStore: () => void;
   onSignIn: () => void;
+  onSwitchAccount: () => void;
   authStatus: AuthStatus;
   isAdmin: boolean | null;
-}> = ({ children, onBackToStore, onSignIn, authStatus, isAdmin }) => {
+}> = ({ children, onBackToStore, onSignIn, onSwitchAccount, authStatus, isAdmin }) => {
   const [state, setState] = useState<'checking' | 'allowed' | 'denied'>('checking');
   const [message, setMessage] = useState('Verifying administrator access…');
   const [needsSignIn, setNeedsSignIn] = useState(false);
@@ -81,6 +82,16 @@ export const AdminAccessGate: React.FC<{
               >
                 <LogIn className="h-[18px] w-[18px] stroke-[2]" />
                 <span>Sign in</span>
+              </button>
+            )}
+            {!needsSignIn && (
+              <button
+                type="button"
+                onClick={onSwitchAccount}
+                className="btn-squash-stretch inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#007AFF] px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6]"
+              >
+                <LogIn className="h-[18px] w-[18px] stroke-[2]" />
+                <span>Sign in with another account</span>
               </button>
             )}
             <button
