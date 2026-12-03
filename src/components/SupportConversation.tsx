@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowUp,
@@ -131,6 +132,20 @@ export const SupportConversation: React.FC<{
   const sendTimersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
   const [error, setError] = useState('');
   const [previewAttachment, setPreviewAttachment] = useState<SupportMessageRecord['attachments'][number] | null>(null);
+
+  useEffect(() => {
+    if (!previewAttachment?.signed_url) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPreviewAttachment(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [previewAttachment?.signed_url]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const messageScrollRef = useRef<HTMLDivElement>(null);
   const pendingScrollRef = useRef<{ height: number; top: number } | null>(null);
@@ -824,46 +839,48 @@ export const SupportConversation: React.FC<{
         )}
       </form>
 
-      {previewAttachment?.signed_url && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Preview ${previewAttachment.name}`}
-          className="fixed inset-0 z-[100] flex flex-col bg-slate-950/95 p-3 text-white sm:p-6"
-          onClick={() => setPreviewAttachment(null)}
-        >
-          <div className="flex items-center justify-between gap-3 pb-3" onClick={(event) => event.stopPropagation()}>
-            <p className="min-w-0 truncate text-xs font-bold">{previewAttachment.name}</p>
-            <div className="flex shrink-0 items-center gap-2">
-              <a
-                href={previewAttachment.signed_url}
-                download={previewAttachment.name}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-white px-3 text-xs font-bold text-slate-900"
-              >
-                <Download className="h-4 w-4" />
-                Download
-              </a>
-              <button
-                type="button"
-                onClick={() => setPreviewAttachment(null)}
-                aria-label="Close image preview"
-                className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-white hover:bg-white/20"
-              >
-                <X className="h-5 w-5" />
-              </button>
+      {previewAttachment?.signed_url &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Preview ${previewAttachment.name}`}
+            className="fixed inset-0 z-[100] flex flex-col bg-slate-950/95 p-3 text-white sm:p-6"
+            onClick={() => setPreviewAttachment(null)}
+          >
+            <div className="flex items-center justify-between gap-3 pb-3" onClick={(event) => event.stopPropagation()}>
+              <p className="min-w-0 truncate text-xs font-bold">{previewAttachment.name}</p>
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={previewAttachment.signed_url}
+                  download={previewAttachment.name}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-white px-3 text-xs font-bold text-slate-900"
+                >
+                  <Download className="h-4 w-4" />
+                  Download
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setPreviewAttachment(null)}
+                  aria-label="Close image preview"
+                  className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-white hover:bg-white/20"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
             </div>
-          </div>
-          <div className="flex min-h-0 flex-1 items-center justify-center" onClick={(event) => event.stopPropagation()}>
-            <img
-              src={previewAttachment.signed_url}
-              alt={previewAttachment.name}
-              className="max-h-full max-w-full rounded-xl object-contain"
-            />
-          </div>
-        </div>
-      )}
+            <div className="flex min-h-0 flex-1 items-center justify-center" onClick={(event) => event.stopPropagation()}>
+              <img
+                src={previewAttachment.signed_url}
+                alt={previewAttachment.name}
+                className="max-h-full max-w-full rounded-xl object-contain"
+              />
+            </div>
+          </div>,
+          document.body,
+        )}
     </section>
   );
 };
