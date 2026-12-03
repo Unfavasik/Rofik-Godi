@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v14';
+const CACHE_VERSION = 'v15';
 const SHELL_CACHE = `rofik-godi-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `rofik-godi-runtime-${CACHE_VERSION}`;
 const CATALOG_DATA_CACHE = `rofik-godi-catalog-data-${CACHE_VERSION}`;
@@ -292,7 +292,12 @@ const handleNavigationRequest = (event, request, url) => {
   event.waitUntil(networkPromise.then(() => undefined).catch(() => {}));
 
   event.respondWith((async () => {
+    // RUNTIME_CACHE is refreshed on every successful navigation, so prefer it
+    // over the install-time SHELL precache which can hold a stale app shell.
+    const runtimeCache = await caches.open(RUNTIME_CACHE);
     const cached =
+      (await runtimeCache.match(request, { ignoreVary: true })) ||
+      (await runtimeCache.match('/index.html', { ignoreVary: true })) ||
       (await caches.match(request, { ignoreVary: true })) ||
       (await caches.match('/index.html', { ignoreVary: true })) ||
       (await caches.match('/', { ignoreVary: true }));
