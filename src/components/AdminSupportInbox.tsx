@@ -40,11 +40,11 @@ import { SupportConversation } from './SupportConversation';
 
 const SUPPORT_CACHE_KEY = 'admin:support:inbox:v1';
 
-const FILTER_TABS: Array<{ id: AdminSupportFilter; label: string }> = [
+const FILTER_TABS: Array<{ id: AdminSupportFilter; label: string; shortLabel?: string }> = [
   { id: 'all', label: 'All' },
   { id: 'unread', label: 'Unread' },
   { id: 'open', label: 'Open' },
-  { id: 'in_progress', label: 'In progress' },
+  { id: 'in_progress', label: 'In progress', shortLabel: 'Active' },
   { id: 'resolved', label: 'Resolved' },
 ];
 
@@ -284,18 +284,31 @@ export const AdminSupportInbox: React.FC<AdminSupportInboxProps> = ({
           hasActiveChat ? 'hidden lg:flex' : 'flex'
         } min-h-0 w-full shrink-0 flex-col border-[#E5E5EA] bg-white lg:w-[376px] xl:w-[404px] lg:border-r`}
       >
-        {/* Top iOS List Header */}
-        <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[#E5E5EA] bg-[#F9F9FB]/92 px-4 py-3 backdrop-blur-xl">
-          <div className="min-w-0">
-            <h2 className="truncate text-[19px] font-bold tracking-[-0.025em] text-[#1C1C1E]">
-              Support Chats
-            </h2>
-            <p className="mt-0.5 text-[12px] font-medium text-[#8E8E93] tabular-nums">
-              {counts.all} {counts.all === 1 ? 'chat' : 'chats'}
-              {counts.unread > 0 ? ` · ${counts.unread} unread` : ''}
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-1.5">
+        {/* iOS Search + Actions Strip (replaces the old "Support Chats" title header) */}
+        <div className="shrink-0 space-y-2.5 border-b border-[#E5E5EA] bg-white px-3.5 py-2.5">
+          <div className="flex items-center gap-2">
+            <label className="flex min-h-9 min-w-0 flex-1 items-center gap-2 rounded-[11px] bg-[#767680]/[0.12] px-3 py-1.5 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/35">
+              <Search className="h-4 w-4 shrink-0 text-[#8E8E93]" />
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search name, Gmail, phone, subject…"
+                aria-label="Search support chats"
+                className="min-w-0 flex-1 bg-transparent text-[14px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
+                  className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#8E8E93]/30 text-white transition hover:bg-[#8E8E93]/50"
+                >
+                  <X className="h-3 w-3 stroke-[2.5]" />
+                </button>
+              )}
+            </label>
+
             {counts.unread > 0 && (
               <button
                 type="button"
@@ -303,10 +316,9 @@ export const AdminSupportInbox: React.FC<AdminSupportInboxProps> = ({
                 disabled={markAllBusy}
                 title="Mark all support chats as read"
                 aria-label="Mark all chats read"
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#007AFF] ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition hover:bg-[#007AFF]/[0.08] active:scale-[0.97] disabled:opacity-50"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#007AFF] ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition hover:bg-[#007AFF]/[0.08] active:scale-[0.96] disabled:opacity-50"
               >
-                <CheckCheck className="h-4 w-4" />
-                <span className="hidden sm:inline">Read all</span>
+                <CheckCheck className={`h-4 w-4 ${markAllBusy ? 'animate-pulse' : ''}`} />
               </button>
             )}
             <button
@@ -315,39 +327,14 @@ export const AdminSupportInbox: React.FC<AdminSupportInboxProps> = ({
               disabled={refreshing}
               aria-label="Refresh support chats"
               title="Refresh support chats"
-              className="grid h-9 w-9 place-items-center rounded-full bg-white text-[#007AFF] ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition hover:bg-[#007AFF]/[0.08] active:scale-[0.96] disabled:opacity-50"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#007AFF] ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition hover:bg-[#007AFF]/[0.08] active:scale-[0.96] disabled:opacity-50"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
             </button>
           </div>
-        </header>
-
-        {/* iOS Search + Segmented Filter Strip */}
-        <div className="shrink-0 space-y-2.5 border-b border-[#E5E5EA] bg-white px-3.5 py-2.5">
-          <label className="flex min-h-9 items-center gap-2 rounded-[11px] bg-[#767680]/[0.12] px-3 py-1.5 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/35">
-            <Search className="h-4 w-4 shrink-0 text-[#8E8E93]" />
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search name, Gmail, phone, subject…"
-              aria-label="Search support chats"
-              className="min-w-0 flex-1 bg-transparent text-[14px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label="Clear search"
-                className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#8E8E93]/30 text-white transition hover:bg-[#8E8E93]/50"
-              >
-                <X className="h-3 w-3 stroke-[2.5]" />
-              </button>
-            )}
-          </label>
 
           <div
-            className="ios-segmented-track flex flex-wrap items-center gap-1 p-[3px]"
+            className="ios-segmented-track flex items-center gap-0.5 p-[3px]"
             role="tablist"
             aria-label="Filter support chats"
           >
@@ -361,15 +348,18 @@ export const AdminSupportInbox: React.FC<AdminSupportInboxProps> = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`inline-flex min-h-7 flex-auto items-center justify-center gap-1 whitespace-nowrap rounded-[8px] px-2 py-1 text-[11.5px] transition ${
+                  className={`inline-flex min-h-7 min-w-0 flex-auto items-center justify-center gap-1 whitespace-nowrap rounded-[8px] px-1 py-1 text-[11px] leading-none transition ${
                     active
                       ? 'ios-segmented-pill-active font-semibold text-[#007AFF]'
                       : 'font-medium text-[#6E6E73] hover:text-[#1C1C1E]'
                   }`}
                 >
-                  <span>{tab.label}</span>
+                  <span className="truncate">
+                    <span className="hidden sm:inline">{tab.label}</span>
+                    <span className="sm:hidden">{tab.shortLabel ?? tab.label}</span>
+                  </span>
                   <span
-                    className={`tabular-nums text-[10.5px] ${
+                    className={`shrink-0 tabular-nums text-[10px] ${
                       active ? 'text-[#007AFF]' : 'text-[#8E8E93]'
                     }`}
                   >

@@ -79,7 +79,6 @@ describe('AdminSupportInbox WhatsApp layout', () => {
       />,
     );
 
-    expect(html).toContain('Support Chats');
     expect(html).toContain('Rahul Das');
     expect(html).toContain('rahul.das@gmail.com');
     expect(html).toContain('https://cdn.example.test/avatars/rahul.jpg');
