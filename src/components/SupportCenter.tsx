@@ -36,15 +36,15 @@ const statusLabel = (status: string) =>
   status.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 const statusDotClass = (status: string) => {
-  if (status === 'resolved') return 'bg-emerald-600';
-  if (status === 'in_progress') return 'bg-blue-600';
-  return 'bg-amber-600';
+  if (status === 'resolved') return 'bg-[#248A3D]';
+  if (status === 'in_progress') return 'bg-[#007AFF]';
+  return 'bg-[#C96A00]';
 };
 
 const statusTextClass = (status: string) => {
-  if (status === 'resolved') return 'text-emerald-800';
-  if (status === 'in_progress') return 'text-blue-800';
-  return 'text-amber-900';
+  if (status === 'resolved') return 'text-[#248A3D]';
+  if (status === 'in_progress') return 'text-[#007AFF]';
+  return 'text-[#C96A00]';
 };
 
 const formatDate = (value: string) => {
@@ -304,7 +304,7 @@ export const SupportCenter: React.FC<{
     <main className="ios-glass-canvas mx-auto flex min-h-dvh w-full max-w-full flex-1 flex-col overflow-x-hidden pb-[max(1rem,env(safe-area-inset-bottom))]">
       {/* Apple iOS Classic Glass Sticky Header */}
       <header className="ios-glass-bar sticky top-0 z-20 relative isolate px-3 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:px-5">
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-2.5">
+        <div className="relative z-10 flex w-full items-center justify-between gap-2.5">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
             {isMobileSubView ? (
               <>
@@ -386,227 +386,253 @@ export const SupportCenter: React.FC<{
         </div>
       </header>
 
-      <div className="flex flex-1 flex-col">
-        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col space-y-3 px-3 pt-3 sm:px-5 sm:pt-4">
-        {error && (
-          <div
-            role="alert"
-            className="flex items-center justify-between gap-2.5 rounded-xl border border-[#FF3B30]/20 bg-[#FF3B30]/10 px-3.5 py-2.5 text-[13px] font-semibold text-[#FF3B30]"
-          >
-            <span>{error}</span>
-            <button type="button" onClick={() => void refresh()} className="min-h-9 shrink-0 font-bold underline">
-              Retry
-            </button>
-          </div>
-        )}
-
-        {/* Status Filter Tabs — visible on list view and desktop split view */}
-        <div
-          className={`${isMobileSubView ? 'hidden lg:flex' : 'flex'} items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar`}
-          role="tablist"
-          aria-label="Filter support requests by status"
+      {/* Full-bleed split layout — matches the admin support inbox */}
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+        {/* Left Ticket List Panel */}
+        <aside
+          aria-label="My support requests"
+          className={`${
+            isMobileSubView ? 'hidden lg:flex' : 'flex'
+          } min-h-0 w-full max-w-full flex-1 flex-col border-[#E5E5EA] bg-white lg:w-[376px] xl:w-[404px] lg:flex-none lg:shrink-0 lg:border-r`}
         >
-          {STATUS_TABS.map((tab) => {
-            const active = statusFilter === tab.id;
-            const count = statusCounts[tab.id];
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setStatusFilter(tab.id)}
-                className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[14px] font-medium tracking-normal transition-all whitespace-nowrap shrink-0 ${
-                  active
-                    ? 'bg-[#007AFF] text-white font-semibold shadow-xs'
-                    : 'bg-white text-[#6B7280] ring-1 ring-black/[0.06] hover:text-[#1C1C1E]'
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span className={`tabular-nums text-[12px] font-medium ${active ? 'text-white/90' : 'text-[#6B7280]'}`}>
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+          {/* Search + Status Filter Strip */}
+          <div className="shrink-0 space-y-2.5 border-b border-[#E5E5EA] bg-white px-3.5 py-2.5">
+            <label className="flex min-h-9 min-w-0 flex-1 items-center gap-2 rounded-[11px] bg-[#767680]/[0.12] px-3 py-1.5 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/35">
+              <Search className="h-4 w-4 shrink-0 text-[#8E8E93]" />
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                aria-label="Search support requests"
+                placeholder="Search requests, orders, topics…"
+                className="min-w-0 flex-1 bg-transparent text-[14px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93]"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
+                  className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#8E8E93]/30 text-white transition hover:bg-[#8E8E93]/50"
+                >
+                  <X className="h-3 w-3 stroke-[2.5]" />
+                </button>
+              )}
+            </label>
 
-        <div className="grid grid-cols-1 min-h-0 lg:min-h-[65vh] flex-1 gap-3 lg:grid-cols-[330px_minmax(0,1fr)]">
-          {/* Left Ticket List Panel */}
-          <aside
-            className={`${isMobileSubView ? 'hidden lg:flex' : 'flex'} min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]`}
-          >
-            <div className="border-b border-[#E5E5EA] p-3">
-              <label className="flex min-h-11 items-center gap-2.5 rounded-xl border border-[#E5E5EA] bg-[#F2F2F7] px-3.5 py-2 focus-within:border-[#007AFF] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007AFF]/15 transition-all">
-                <Search className="h-4 w-4 text-[#8E8E93] shrink-0" />
-                <input
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  aria-label="Search support requests"
-                  placeholder="Search requests, orders, topics…"
-                  className="min-w-0 flex-1 bg-transparent text-[15px] sm:text-[14px] font-normal leading-[1.45] text-[#1C1C1E] outline-none placeholder:text-[#6B7280]"
-                />
-                {query && (
+            <div
+              className="ios-segmented-track flex items-center gap-0.5 p-[3px]"
+              role="tablist"
+              aria-label="Filter support requests by status"
+            >
+              {STATUS_TABS.map((tab) => {
+                const active = statusFilter === tab.id;
+                const count = statusCounts[tab.id];
+                return (
                   <button
+                    key={tab.id}
                     type="button"
-                    onClick={() => setQuery('')}
-                    aria-label="Clear search"
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#8E8E93] hover:bg-black/[0.06] hover:text-[#1C1C1E]"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setStatusFilter(tab.id)}
+                    className={`inline-flex min-h-7 min-w-0 flex-auto items-center justify-center gap-1 whitespace-nowrap rounded-[8px] px-1 py-1 text-[11px] leading-none transition ${
+                      active
+                        ? 'ios-segmented-pill-active font-semibold text-[#007AFF]'
+                        : 'font-medium text-[#6E6E73] hover:text-[#1C1C1E]'
+                    }`}
                   >
-                    <X className="h-4 w-4" />
+                    <span className="truncate">{tab.label}</span>
+                    <span
+                      className={`shrink-0 tabular-nums text-[10px] ${
+                        active ? 'text-[#007AFF]' : 'text-[#8E8E93]'
+                      }`}
+                    >
+                      {count}
+                    </span>
                   </button>
-                )}
-              </label>
+                );
+              })}
             </div>
+          </div>
 
-            <div className="min-h-0 flex-1 overflow-y-auto">
-              {loading && requests.length === 0 ? (
-                <SupportTicketListSkeleton />
-              ) : visibleRequests.length ? (
-                <div className="divide-y divide-[#E5E5EA] p-2">
-                  {visibleRequests.map((request) => {
-                    const selected = selectedId === request.id;
-                    return (
-                      <button
-                        key={request.id}
-                        type="button"
-                        onClick={() => openRequest(request.id)}
-                        className={`group w-full rounded-xl p-3.5 text-left transition-colors ${
-                          selected
-                            ? 'bg-[#007AFF]/[0.08] ring-1 ring-inset ring-[#007AFF]/25'
-                            : 'bg-white hover:bg-[#F2F2F7]/70'
-                        }`}
-                      >
-                        <div className="flex items-start justify-between gap-2.5">
+          {error && (
+            <div
+              role="alert"
+              className="mx-3.5 mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-[#FF3B30]/10 px-3 py-2 text-[12.5px] font-semibold text-[#D70015]"
+            >
+              <span className="min-w-0 truncate">{error}</span>
+              <button
+                type="button"
+                onClick={() => void refresh()}
+                className="shrink-0 font-semibold text-[#007AFF] hover:underline"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
+          <div className="min-h-0 flex-1 overflow-y-auto pb-[env(safe-area-inset-bottom)]">
+            {loading && requests.length === 0 ? (
+              <SupportTicketListSkeleton />
+            ) : visibleRequests.length ? (
+              <div className="divide-y divide-[#E5E5EA]/90">
+                {visibleRequests.map((request) => {
+                  const selected = selectedId === request.id;
+                  return (
+                    <button
+                      key={request.id}
+                      type="button"
+                      onClick={() => openRequest(request.id)}
+                      aria-current={selected ? 'true' : undefined}
+                      className={`group relative flex w-full items-start gap-3 px-3.5 py-3 text-left transition-colors ${
+                        selected
+                          ? 'bg-[#007AFF]/[0.10]'
+                          : 'bg-white hover:bg-[#F2F2F7]/75 active:bg-[#E5E5EA]/65'
+                      }`}
+                    >
+                      <div className="min-w-0 flex-1">
+                        {/* Row 1: Subject + Status */}
+                        <div className="flex items-center justify-between gap-2">
                           <span className="line-clamp-1 text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-snug">
                             {request.subject}
                           </span>
                           <span
-                            className={`inline-flex shrink-0 items-center gap-1.5 text-[12px] font-medium tracking-[0.04em] ${statusTextClass(request.status)}`}
+                            className={`inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium ${statusTextClass(request.status)}`}
                           >
-                            <span className={`h-1.5 w-1.5 rounded-full ${statusDotClass(request.status)}`} aria-hidden="true" />
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${statusDotClass(request.status)}`}
+                              aria-hidden="true"
+                            />
                             {statusLabel(request.status)}
                           </span>
                         </div>
-                        <p className="mt-1 text-[14px] font-normal leading-[1.45] text-[#6B7280]">
+
+                        {/* Row 2: Category + Order */}
+                        <p className="mt-0.5 truncate text-[12px] leading-4 text-[#6E6E73]">
                           {request.category}
                           {request.order_number ? ` · Order #${request.order_number}` : ''}
                         </p>
-                        <div className="mt-2 flex items-center justify-between text-[12px] font-medium tracking-[0.04em] text-[#6B7280] tabular-nums">
-                          <span>Updated {formatDate(request.last_message_at)}</span>
-                          <ChevronRight className={`h-4 w-4 transition-transform ${selected ? 'text-[#007AFF] translate-x-0.5' : 'text-[#C7C7CC] group-hover:text-[#007AFF]'}`} />
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="px-5 py-10 text-center">
-                  <span className="ios-icon-tile mx-auto h-9 w-9 rounded-[9px] bg-[#8E8E93]">
-                    <CircleHelp className="h-[18px] w-[18px]" strokeWidth={2} />
-                  </span>
-                  <p className="mt-3 text-[15px] font-semibold text-[#1C1C1E]">
-                    {requests.length > 0 ? 'No matching requests' : 'No support requests yet'}
-                  </p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#636366]">
-                    {requests.length > 0
-                      ? 'Try clearing your search or switching status filters.'
-                      : 'Create a request and we’ll keep the conversation here.'}
-                  </p>
-                  {requests.length > 0 ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setQuery('');
-                        setStatusFilter('all');
-                      }}
-                      className="mt-4 min-h-11 rounded-xl bg-[#007AFF]/10 px-4 py-2 text-[13px] font-semibold text-[#007AFF] hover:bg-[#007AFF]/15"
-                    >
-                      Reset filters
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedId(null);
-                        setShowNewRequest(true);
-                      }}
-                      className="mt-4 min-h-11 rounded-xl bg-[#007AFF] px-4 py-2 text-[14px] font-semibold text-white hover:bg-[#0066D6] active:scale-95"
-                    >
-                      New request
-                    </button>
-                  )}
-                </div>
-              )}
 
-              {!loading && hasMore && (
-                <div className="p-3 pt-1">
+                        {/* Row 3: Updated + Disclosure Chevron */}
+                        <div className="mt-1 flex items-center justify-between text-[12px] font-medium tabular-nums text-[#8E8E93]">
+                          <span>Updated {formatDate(request.last_message_at)}</span>
+                          <ChevronRight
+                            className={`h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 ${
+                              selected ? 'text-[#007AFF]' : 'text-[#C7C7CC]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-[#F2F2F7] text-[#8E8E93]">
+                  <CircleHelp className="h-6 w-6" />
+                </span>
+                <p className="mt-3 text-[15px] font-semibold text-[#1C1C1E]">
+                  {requests.length > 0 ? 'No matching requests' : 'No support requests yet'}
+                </p>
+                <p className="mt-1 max-w-xs text-[13px] leading-relaxed text-[#6E6E73]">
+                  {requests.length > 0
+                    ? 'Try clearing your search or switching status filters.'
+                    : 'Create a request and we’ll keep the conversation here.'}
+                </p>
+                {requests.length > 0 ? (
                   <button
                     type="button"
-                    onClick={() => void loadOlder()}
-                    disabled={loadingOlder}
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-[13px] font-semibold text-[#007AFF] hover:bg-[#E5E5EA] disabled:opacity-50"
+                    onClick={() => {
+                      setQuery('');
+                      setStatusFilter('all');
+                    }}
+                    className="mt-4 inline-flex min-h-9 items-center rounded-full bg-[#007AFF] px-4 py-1.5 text-[13px] font-semibold text-white transition hover:bg-[#0066D6]"
                   >
-                    {loadingOlder && <LoaderCircle className="h-4 w-4 animate-spin text-[#007AFF]" aria-hidden="true" />}
-                    {loadingOlder ? 'Loading…' : 'Load older requests'}
+                    Reset filters
                   </button>
-                </div>
-              )}
-            </div>
-          </aside>
-
-          {/* Right Conversation / New Request Pane */}
-          <section
-            className={`${isMobileSubView ? 'flex' : 'hidden lg:flex'} min-h-0 lg:min-h-[65vh] min-w-0 flex-1 flex-col`}
-          >
-            {showNewRequest ? (
-              <div className="mx-auto w-full max-w-2xl">
-                <CustomerSupportRequestForm
-                  isAuthenticated
-                  onOpenLogin={onOpenLogin}
-                  expectedUserId={currentUserId}
-                  onOpenSupportRequest={(id) => void handleRequestCreated(id)}
-                />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedId(null);
+                      setShowNewRequest(true);
+                    }}
+                    className="mt-4 inline-flex min-h-9 items-center rounded-full bg-[#007AFF] px-4 py-1.5 text-[13px] font-semibold text-white transition hover:bg-[#0066D6]"
+                  >
+                    New request
+                  </button>
+                )}
               </div>
-            ) : selectedId ? (
-              selectedRequest ? (
-                <SupportConversation
-                  requestId={selectedRequest.id}
-                  currentUserId={currentUserId}
-                  customerName={customerName}
-                  onChanged={() => void refresh(true)}
-                />
-              ) : loading ? (
-                <SupportTicketListSkeleton />
-              ) : (
-                <div
-                  role="alert"
-                  className="rounded-2xl bg-white p-5 text-[14px] font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
-                >
-                  This support request is not in your account.
-                </div>
-              )
-            ) : (
-              <div className="hidden flex-1 flex-col items-center justify-center rounded-2xl bg-white p-6 text-center ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] lg:flex">
-                <span className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#5856D6]">
-                  <CircleHelp className="h-[18px] w-[18px]" strokeWidth={2} />
-                </span>
-                <h2 className="mt-3 text-[17px] font-bold tracking-tight text-[#1C1C1E]">Choose a request</h2>
-                <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-[#636366]">
-                  Select a request from the list to review messages and reply, or start a new support conversation.
-                </p>
+            )}
+
+            {!loading && hasMore && (
+              <div className="p-3">
                 <button
                   type="button"
-                  onClick={() => setShowNewRequest(true)}
-                  className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#007AFF] px-4 py-2 text-[14px] font-semibold text-white hover:bg-[#0066D6] active:scale-95"
+                  onClick={() => void loadOlder()}
+                  disabled={loadingOlder}
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#F2F2F7] px-3.5 py-2 text-[13px] font-semibold text-[#007AFF] hover:bg-[#E5E5EA] disabled:opacity-50"
                 >
-                  <Plus className="h-4 w-4" /> Start new request
+                  {loadingOlder && <LoaderCircle className="h-4 w-4 animate-spin text-[#007AFF]" aria-hidden="true" />}
+                  {loadingOlder ? 'Loading…' : 'Load older requests'}
                 </button>
               </div>
             )}
-          </section>
-        </div>
-        </div>
+          </div>
+        </aside>
+
+        {/* Right Conversation / New Request Pane */}
+        <section
+          className={`${
+            isMobileSubView ? 'flex' : 'hidden lg:flex'
+          } min-h-0 min-w-0 flex-1 flex-col bg-[#F2F2F7]`}
+        >
+          {showNewRequest ? (
+            <div className="mx-auto w-full max-w-2xl flex-1 overflow-y-auto p-3 sm:p-4">
+              <CustomerSupportRequestForm
+                isAuthenticated
+                onOpenLogin={onOpenLogin}
+                expectedUserId={currentUserId}
+                onOpenSupportRequest={(id) => void handleRequestCreated(id)}
+              />
+            </div>
+          ) : selectedId ? (
+            selectedRequest ? (
+              <SupportConversation
+                requestId={selectedRequest.id}
+                currentUserId={currentUserId}
+                customerName={customerName}
+                onChanged={() => void refresh(true)}
+              />
+            ) : loading ? (
+              <SupportTicketListSkeleton />
+            ) : (
+              <div
+                role="alert"
+                className="m-3.5 rounded-2xl bg-white p-5 text-[14px] font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+              >
+                This support request is not in your account.
+              </div>
+            )
+          ) : (
+            <div className="hidden flex-1 flex-col items-center justify-center p-6 text-center lg:flex">
+              <span className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#5856D6]">
+                <CircleHelp className="h-[18px] w-[18px]" strokeWidth={2} />
+              </span>
+              <h2 className="mt-3 text-[17px] font-bold tracking-tight text-[#1C1C1E]">Choose a request</h2>
+              <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-[#636366]">
+                Select a request from the list to review messages and reply, or start a new support conversation.
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowNewRequest(true)}
+                className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#007AFF] px-4 py-2 text-[14px] font-semibold text-white hover:bg-[#0066D6] active:scale-95"
+              >
+                <Plus className="h-4 w-4" /> Start new request
+              </button>
+            </div>
+          )}
+        </section>
       </div>
     </main>
   );
