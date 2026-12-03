@@ -282,7 +282,7 @@ export const AdminSupportInbox: React.FC<AdminSupportInboxProps> = ({
         aria-label="Customer support conversations"
         className={`${
           hasActiveChat ? 'hidden lg:flex' : 'flex'
-        } min-h-0 w-full shrink-0 flex-col border-[#E5E5EA] bg-white lg:w-[376px] xl:w-[404px] lg:border-r`}
+        } min-h-0 w-full max-w-full flex-col border-[#E5E5EA] bg-white lg:w-[376px] xl:w-[404px] lg:shrink-0 lg:border-r`}
       >
         {/* iOS Search + Actions Strip (replaces the old "Support Chats" title header) */}
         <div className="shrink-0 space-y-2.5 border-b border-[#E5E5EA] bg-white px-3.5 py-2.5">
