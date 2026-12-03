@@ -16,8 +16,16 @@ export const MaintenanceView: React.FC = () => {
   const [toastVisible, setToastVisible] = useState(false);
   const [copied, setCopied] = useState(false);
   const toastTimer = useRef<number | undefined>(undefined);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => () => window.clearTimeout(toastTimer.current), []);
+
+  // Decorative motion: keep the background still for reduced-motion users.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      videoRef.current?.pause();
+    }
+  }, []);
 
   const copyNumber = async () => {
     const number = WORKSHOP_INFO.phone;
@@ -105,44 +113,17 @@ export const MaintenanceView: React.FC = () => {
             opacity 260ms ease;
         }
 
-        /* Ambient drifting light blobs */
-        .m-blob {
+        /* Ambient background video */
+        .m-video {
           position: absolute;
-          border-radius: 9999px;
-          filter: blur(70px);
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
           pointer-events: none;
-          will-change: transform;
         }
-        .m-blob-a {
-          width: 22rem; height: 22rem; top: -7rem; left: -9rem;
-          background: rgba(255, 159, 10, 0.32);
-          animation: m-drift-a 22s ease-in-out infinite alternate;
-        }
-        .m-blob-b {
-          width: 20rem; height: 20rem; top: 32%; right: -10rem;
-          background: rgba(0, 122, 255, 0.24);
-          animation: m-drift-b 27s ease-in-out infinite alternate;
-        }
-        .m-blob-c {
-          width: 24rem; height: 24rem; bottom: -9rem; left: 18%;
-          background: rgba(255, 122, 0, 0.2);
-          animation: m-drift-c 31s ease-in-out infinite alternate;
-        }
-        .maintenance-scene[data-theme='dark'] .m-blob-a { background: rgba(255, 159, 10, 0.2); }
-        .maintenance-scene[data-theme='dark'] .m-blob-b { background: rgba(10, 132, 255, 0.18); }
-        .maintenance-scene[data-theme='dark'] .m-blob-c { background: rgba(255, 122, 0, 0.13); }
-        @keyframes m-drift-a {
-          from { transform: translate(0, 0) scale(1); }
-          to { transform: translate(6rem, 4rem) scale(1.15); }
-        }
-        @keyframes m-drift-b {
-          from { transform: translate(0, 0) scale(1); }
-          to { transform: translate(-5rem, 6rem) scale(1.1); }
-        }
-        @keyframes m-drift-c {
-          from { transform: translate(0, 0) scale(1); }
-          to { transform: translate(4rem, -5rem) scale(1.12); }
-        }
+        .m-veil { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.28); pointer-events: none; }
+        .maintenance-scene[data-theme='dark'] .m-veil { background: rgba(0, 0, 0, 0.45); }
 
         /* Staggered entrance */
         .m-rise {
@@ -210,7 +191,7 @@ export const MaintenanceView: React.FC = () => {
         @media (prefers-reduced-motion: reduce) {
           .m-dot-ping { animation: none; }
           .m-toast { transition: opacity 200ms ease; }
-          .m-blob, .m-float, .m-halo { animation: none !important; }
+          .m-float, .m-halo { animation: none !important; }
           .m-shine::after { animation: none !important; opacity: 0; }
           .m-rise, .m-pop {
             animation: none !important;
@@ -220,10 +201,20 @@ export const MaintenanceView: React.FC = () => {
         }
       `}</style>
 
-      {/* Ambient light blobs */}
-      <div className="m-blob m-blob-a" aria-hidden="true" />
-      <div className="m-blob m-blob-b" aria-hidden="true" />
-      <div className="m-blob m-blob-c" aria-hidden="true" />
+      {/* Ambient background video */}
+      <video
+        ref={videoRef}
+        className="m-video"
+        src="/videos/maintenance-bg.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        disablePictureInPicture
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+      <div className="m-veil" aria-hidden="true" />
 
       {/* Dynamic Island toast */}
       <div className="pointer-events-none fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top))] z-50 flex justify-center" aria-live="assertive">
