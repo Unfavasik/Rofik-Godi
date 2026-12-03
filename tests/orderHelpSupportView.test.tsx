@@ -64,9 +64,19 @@ describe('OrderHelpSupportView UI & Resolution Flow', () => {
     // Inline resolution panel & tracked ticket composer
     expect(html).toContain('data-testid="order-help-resolution-panel"');
     expect(html).toContain('Status &amp; Preparation for #RGC-554433');
-    expect(html).toContain('Send Tracked Support Request');
-    expect(html).toContain('WhatsApp with Order Details');
+    expect(html).toContain('Send Support Request');
+
+    // Single consolidated direct-channel row (Chat / Call / WhatsApp)
+    expect(html).toContain('data-testid="order-help-channel-chat"');
+    expect(html).toContain('data-testid="order-help-channel-call"');
+    expect(html).toContain('data-testid="order-help-channel-whatsapp"');
     expect(html).toContain(encodeURIComponent('#RGC-554433'));
+
+    // Duplicated contact entry points are gone
+    expect(html).not.toContain('Full Support Studio');
+    expect(html).not.toContain('WhatsApp with Order Details');
+    expect(html).not.toContain('Contact Us Directly');
+    expect(html).not.toContain('Call workshop support desk');
 
     // Internal store-map button under Store Working Hours
     expect(html).toContain('data-testid="order-help-open-store-map"');
