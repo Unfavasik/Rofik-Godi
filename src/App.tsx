@@ -415,6 +415,9 @@ function AppContent() {
   const pwaInstall = usePwaInstallPrompt();
   const isOnline = useOnlineStatus();
   const adminStorefrontRequested = useRef(false);
+  // Set when an admin explicitly asks to sign in from the admin gate, so a
+  // successful login lands back in the workspace instead of the storefront.
+  const adminLoginIntentRef = useRef(false);
   const protectedRouteAfterAuth = useRef<string | null>(null);
   const handledNativeOAuthCallbacksRef = useRef(new Set<string>());
   // Keep this flag in React memory only. A website reload/new app launch must show
@@ -818,13 +821,20 @@ function AppContent() {
           return;
         }
         // Role resolution can finish after login; enter admin unless the admin
-        // explicitly chose to return to the storefront for this session.
-        if (route === '/admin') adminStorefrontRequested.current = false;
-        else if (shouldRedirectAdminToWorkspace(route, adminStorefrontRequested.current)) {
+        // explicitly chose to return to the storefront for this session. A
+        // pending admin sign-in intent (set from the admin gate) overrides the
+        // storefront request so the login lands back in the workspace.
+        if (route === '/admin') {
+          adminStorefrontRequested.current = false;
+          adminLoginIntentRef.current = false;
+        } else if (shouldRedirectAdminToWorkspace(route, adminStorefrontRequested.current && !adminLoginIntentRef.current)) {
           navigate('/admin', { replace: true });
         }
-      } else if (route !== '/admin' && (appPhase !== 'main' || route === '/' || route === '/signup/loading')) {
-        goToPhase('main');
+      } else {
+        adminLoginIntentRef.current = false;
+        if (route !== '/admin' && (appPhase !== 'main' || route === '/' || route === '/signup/loading')) {
+          goToPhase('main');
+        }
       }
       return;
     }
@@ -1759,6 +1769,8 @@ function AppContent() {
   const handleLoginSuccess = async (user: UserProfile, isNewAccount?: boolean) => {
     // Resolve the protected role before updating the route, so admins never flash the storefront.
     const admin = await checkIsAdmin();
+    const adminLoginIntent = adminLoginIntentRef.current;
+    adminLoginIntentRef.current = false;
     // AuthScreen builds its user from session metadata only (no avatar, default vehicle).
     // Merge over the session-derived user so the profile-loaded avatar/vehicle is not wiped.
     setCurrentUser((current) =>
@@ -1781,7 +1793,11 @@ function AppContent() {
       adminStorefrontRequested.current = true;
       protectedRouteAfterAuth.current = null;
       setAppPhase('main');
-      navigate('/profile', { replace: true });
+      if (adminLoginIntent) {
+        navigate('/admin', { replace: true });
+      } else {
+        navigate('/profile', { replace: true });
+      }
       return;
     }
     // Fresh email signups continue to the personal-details page before entering the app.
@@ -1859,6 +1875,37 @@ function AppContent() {
     setAuthStatus('UNAUTHENTICATED');
     goToPhase('onboarding');
     if (!signOutSucceeded) console.warn('Supabase local sign-out could not be confirmed.');
+  };
+
+  // From the admin gate: the current session is not an administrator, so sign
+  // it out and show the login form. The admin intent flag survives the sign-out
+  // so the fresh login returns straight to the admin workspace.
+  const handleAdminSwitchAccount = async () => {
+    const previousUserId = currentUser.id;
+    const authClient = supabase?.auth;
+    await signOutCurrentDevice(
+      authClient ? (options) => authClient.signOut(options) : null,
+    );
+    for (const key of [`work-app:${previousUserId}:cart`, `work-app:${previousUserId}:wishlist`]) {
+      try {
+        window.localStorage.removeItem(key);
+      } catch {
+        // Continue signing out even when browser storage is unavailable.
+      }
+    }
+    try {
+      clearCart();
+    } catch {
+      // Keep auth and route state consistent if cart storage cannot be cleared.
+    }
+    setOwnedWishlist({ ownerId: 'guest-user', items: [] });
+    setIsAdmin(false);
+    setCurrentUser({ id: 'guest-user', name: 'Guest Rider', email: '', phone: '', isGuest: true });
+    setNotificationCount(0);
+    setAuthStatus('UNAUTHENTICATED');
+    adminLoginIntentRef.current = true;
+    setAuthInitialMode('login');
+    goToPhase('auth');
   };
 
   const scrollToShop = () => {
@@ -1981,8 +2028,12 @@ function AppContent() {
           navigate('/home', { replace: true });
         }}
         onSignIn={() => {
+          adminLoginIntentRef.current = true;
           setAuthInitialMode('login');
           goToPhase('auth');
+        }}
+        onSwitchAccount={() => {
+          void handleAdminSwitchAccount();
         }}
       >
         <Suspense fallback={<AdminWorkspaceSkeleton />}>
@@ -1999,8 +2050,16 @@ function AppContent() {
   }
 
   // Maintenance gate: customers and guests see the closure screen; admins keep
-  // full access (and /admin paths above stay reachable for sign-in).
-  if (maintenanceMode && isAdmin === false && !isAdminPath(location.pathname)) {
+  // full access (and /admin paths above stay reachable for sign-in). The auth
+  // phase stays reachable while an admin sign-in is pending from the admin gate,
+  // so staff can sign back in during a closure; customers can never set that
+  // intent, so the closure still covers every surface they can reach.
+  if (
+    maintenanceMode &&
+    isAdmin === false &&
+    !isAdminPath(location.pathname) &&
+    !(appPhase === 'auth' && adminLoginIntentRef.current)
+  ) {
     return (
       <MaintenanceView
         onAdminLogin={() => {
