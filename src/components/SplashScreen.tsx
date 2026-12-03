@@ -53,10 +53,18 @@ export const SplashScreen: React.FC = () => (
 
 /** Removes the HTML-first boot splash after 3.5 s from navigation start, with a React fallback for development. */
 export const SplashGate: React.FC<{ durationMs?: number }> = ({ durationMs = 3500 }) => {
-  const [phase, setPhase] = useState<'show' | 'out' | 'done'>('show');
+  // index.html marks the document rg-skip-splash when this session already saw the splash.
+  const [skipSplash] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.classList.contains('rg-skip-splash'),
+  );
+  const [phase, setPhase] = useState<'show' | 'out' | 'done'>(skipSplash ? 'done' : 'show');
   const [hasBootSplash] = useState(() => typeof document !== 'undefined' && document.getElementById('rg-boot') !== null);
 
   useEffect(() => {
+    if (skipSplash) {
+      document.documentElement.classList.add('rg-page-ready');
+      return;
+    }
     const bootSplash = document.getElementById('rg-boot');
     const remainingMs = Math.max(0, durationMs - performance.now());
     const fade = window.setTimeout(() => {
@@ -72,7 +80,7 @@ export const SplashGate: React.FC<{ durationMs?: number }> = ({ durationMs = 350
       window.clearTimeout(fade);
       window.clearTimeout(remove);
     };
-  }, [durationMs]);
+  }, [durationMs, skipSplash]);
 
   if (hasBootSplash || phase === 'done') return null;
   return (
