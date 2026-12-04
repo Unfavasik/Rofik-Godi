@@ -10,6 +10,20 @@ import { initServiceWorkerCatalogSync } from './lib/swCatalogSync';
 if ('serviceWorker' in navigator) {
   if (import.meta.env.PROD) {
     initServiceWorkerCatalogSync();
+    // The service worker diffs the served app shell against the fresh deploy
+    // and signals here, so a tab stuck on a stale shell reloads onto the new
+    // build instead of crashing on missing hashed chunks.
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      if (event.data?.type !== 'APP_SHELL_UPDATED') return;
+      try {
+        const lastReloadAt = Number(sessionStorage.getItem('rofik-godi:shell-reload-at') || '0');
+        if (Number.isFinite(lastReloadAt) && Date.now() - lastReloadAt <= 15_000) return;
+        sessionStorage.setItem('rofik-godi:shell-reload-at', String(Date.now()));
+      } catch {
+        return;
+      }
+      window.location.reload();
+    });
     window.addEventListener('load', () => {
       void navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((registration) => registration.update());
     });
