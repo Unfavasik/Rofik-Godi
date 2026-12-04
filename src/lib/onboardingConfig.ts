@@ -29,6 +29,8 @@ export type OnboardingConfig = {
   /** Overrides for the Rofik welcome (sign-up) flow; absent entries keep its bundled defaults. */
   welcome?: {
     slides: (WelcomeSlideOverride | null)[];
+    /** When false the storefront skips the welcome slides entirely (defaults to shown). */
+    enabled?: boolean;
   };
 };
 
@@ -56,7 +58,10 @@ export async function loadOnboardingConfig(): Promise<OnboardingConfig> {
     return {
       enabled: value.enabled !== false,
       slides: Array.isArray(value.slides) ? value.slides : [],
-      welcome: value.welcome && Array.isArray(value.welcome.slides) ? { slides: value.welcome.slides } : undefined,
+      welcome:
+        value.welcome && Array.isArray(value.welcome.slides)
+          ? { slides: value.welcome.slides, enabled: value.welcome.enabled !== false }
+          : undefined,
     };
   } catch {
     return DEFAULT_ONBOARDING_CONFIG;
@@ -83,13 +88,64 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
  * Uploads a replacement slide image to the public app-releases bucket
  * (admin-writable storage policies) and returns its public URL.
  * `folder` separates the guest onboarding slides from the welcome flow's.
+ * `onProgress` reports 0-100 upload progress; the JS storage client cannot
+ * report progress, so the upload goes through XHR when a callback is given.
  */
-export async function uploadOnboardingSlideImage(file: File, slideIndex: number, folder = 'onboarding') {
+export async function uploadOnboardingSlideImage(
+  file: File,
+  slideIndex: number,
+  folder = 'onboarding',
+  onProgress?: (percent: number) => void,
+) {
   if (!supabase) return { url: null, error: new Error('Supabase is not configured') };
   if (!file.type.startsWith('image/')) return { url: null, error: new Error('Choose an image file') };
   if (file.size > MAX_IMAGE_BYTES) return { url: null, error: new Error('Image must be 5 MB or smaller') };
   const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
   const path = `${folder}/slide-${slideIndex + 1}-${Date.now()}.${ext}`;
+
+  if (onProgress && typeof XMLHttpRequest !== 'undefined') {
+    const client = supabase;
+    const baseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim().replace(/\/$/, '') || '';
+    const publishableKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() || '';
+    const { data: sessionData } = await client.auth.getSession();
+    const token = sessionData.session?.access_token;
+    if (!baseUrl || !publishableKey || !token) {
+      return { url: null, error: new Error('Administrator sign-in required') };
+    }
+    try {
+      const publicPath = await new Promise<string>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', `${baseUrl}/storage/v1/object/app-releases/${path}`);
+        xhr.setRequestHeader('apikey', publishableKey);
+        xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+        xhr.setRequestHeader('Content-Type', file.type);
+        xhr.setRequestHeader('cache-control', '31536000');
+        xhr.setRequestHeader('x-upsert', 'false');
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
+        };
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) resolve(path);
+          else {
+            let message = `Upload failed (${xhr.status})`;
+            try {
+              message = JSON.parse(xhr.responseText).message || message;
+            } catch {
+              // keep the status-based message
+            }
+            reject(new Error(message));
+          }
+        };
+        xhr.onerror = () => reject(new Error('Upload failed — check your connection'));
+        xhr.send(file);
+      });
+      const { data } = supabase.storage.from('app-releases').getPublicUrl(publicPath);
+      return { url: data.publicUrl, error: null };
+    } catch (error) {
+      return { url: null, error: error instanceof Error ? error : new Error('Upload failed') };
+    }
+  }
+
   const { error: uploadError } = await supabase.storage
     .from('app-releases')
     .upload(path, file, { cacheControl: '31536000', contentType: file.type, upsert: false });

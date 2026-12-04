@@ -108,6 +108,13 @@ export default function RofikOnboarding({ onFinish }: Props) {
     };
   }, []);
 
+  // Admins can switch the welcome slides off entirely; the flow then goes
+  // straight to sign-in / sign-up.
+  const welcomeDisabled = config?.welcome?.enabled === false;
+  useEffect(() => {
+    if (welcomeDisabled) onFinish?.();
+  }, [welcomeDisabled, onFinish]);
+
   const slides = SLIDES.map((base, k) => {
     const override = config?.welcome?.slides[k];
     return {
@@ -158,6 +165,8 @@ export default function RofikOnboarding({ onFinish }: Props) {
 
   const trackStyle = { transform: `translate3d(calc(${-i * 100}% + ${dx}px),0,0)` };
   const ease = dragging ? "" : EASE;
+
+  if (welcomeDisabled) return null;
 
   return (
     <main
