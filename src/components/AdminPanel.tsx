@@ -43,10 +43,14 @@ import {
   loadOnboardingConfig,
   saveOnboardingConfig,
   uploadOnboardingSlideImage,
+  type OnboardingConfig,
 } from '../lib/onboardingConfig';
 import slide1Thumb from '../assets/onboarding/slide-1.webp';
 import slide2Thumb from '../assets/onboarding/slide-2.webp';
 import slide3Thumb from '../assets/onboarding/slide-3.webp';
+import welcome1Thumb from '../assets/onboarding/welcome-1.webp';
+import welcome2Thumb from '../assets/onboarding/welcome-2.webp';
+import welcome3Thumb from '../assets/onboarding/welcome-3.webp';
 import { AdminActivityView } from './AdminActivityView';
 import { AdminProductManager } from './AdminProductManager';
 import { AdminVehicleCatalogManager } from './AdminVehicleCatalogManager';
@@ -2626,11 +2630,13 @@ function SettingsAdmin({
   });
   const [saving, setSaving] = useState(false);
   const [adminEmail, setAdminEmail] = useState('');
-  const [onboarding, setOnboarding] = useState<{ enabled: boolean; slides: (string | null)[] }>({
+  const [onboardingCfg, setOnboardingCfg] = useState<OnboardingConfig>({
     enabled: true,
     slides: [null, null, null],
+    welcome: { slides: [null, null, null] },
   });
-  const [onboardingBusy, setOnboardingBusy] = useState<number | null>(null);
+  const [onboardingBusy, setOnboardingBusy] = useState<string | null>(null);
+  const [onboardingSaving, setOnboardingSaving] = useState(false);
   useEffect(() => {
     const syncAdminSettings = () =>
       Promise.all([
@@ -2639,9 +2645,10 @@ function SettingsAdmin({
         }),
         supabase?.auth.getUser().then(({ data }) => setAdminEmail(data.user?.email || '')) ?? Promise.resolve(),
         loadOnboardingConfig().then((value) =>
-          setOnboarding({
+          setOnboardingCfg({
             enabled: value.enabled,
-            slides: [0, 1, 2].map((k) => value.slides[k]?.image_url ?? null),
+            slides: [0, 1, 2].map((k) => value.slides[k] ?? null),
+            welcome: { slides: [0, 1, 2].map((k) => value.welcome?.slides[k] ?? null) },
           }),
         ),
       ]);
@@ -2672,35 +2679,83 @@ function SettingsAdmin({
           : 'Settings saved to Supabase',
     );
   };
-  const persistOnboarding = async (
-    next: { enabled: boolean; slides: (string | null)[] },
-    message: string,
-  ) => {
-    const result = await saveOnboardingConfig({
-      enabled: next.enabled,
-      slides: next.slides.map((url) => ({ image_url: url })),
-    });
+  const persistOnboarding = async (next: OnboardingConfig, message: string) => {
+    setOnboardingSaving(true);
+    const result = await saveOnboardingConfig(next);
+    setOnboardingSaving(false);
     notify(result.error ? result.error.message : message);
-    if (!result.error) setOnboarding(next);
+    if (!result.error) setOnboardingCfg(next);
   };
   const toggleOnboarding = () => {
-    const next = { ...onboarding, enabled: !onboarding.enabled };
-    setOnboarding(next);
+    const next = { ...onboardingCfg, enabled: !onboardingCfg.enabled };
+    setOnboardingCfg(next);
     void persistOnboarding(next, next.enabled ? 'Onboarding enabled' : 'Onboarding disabled');
   };
-  const changeSlideImage = async (index: number, file?: File) => {
+  const changeSlideImage = async (flow: 'main' | 'welcome', index: number, file?: File) => {
     if (!file) return;
-    setOnboardingBusy(index);
-    const { url, error } = await uploadOnboardingSlideImage(file, index);
+    setOnboardingBusy(`${flow}-${index}`);
+    const { url, error } = await uploadOnboardingSlideImage(
+      file,
+      index,
+      flow === 'welcome' ? 'welcome-onboarding' : 'onboarding',
+    );
     if (error || !url) {
       notify(error?.message || 'Image upload failed');
       setOnboardingBusy(null);
       return;
     }
-    const next = { ...onboarding, slides: onboarding.slides.map((s, k) => (k === index ? url : s)) };
+    const next: OnboardingConfig =
+      flow === 'welcome'
+        ? {
+            ...onboardingCfg,
+            welcome: {
+              slides: (onboardingCfg.welcome?.slides ?? [null, null, null]).map((s, k) =>
+                k === index ? { ...s, image_url: url } : s,
+              ),
+            },
+          }
+        : {
+            ...onboardingCfg,
+            slides: onboardingCfg.slides.map((s, k) => (k === index ? { ...s, image_url: url } : s)),
+          };
     await persistOnboarding(next, `Slide ${index + 1} image updated`);
     setOnboardingBusy(null);
   };
+  const updateSlideText = (
+    flow: 'main' | 'welcome',
+    index: number,
+    field: 'title' | 'accent' | 'text' | 'cta',
+    value: string,
+  ) => {
+    setOnboardingCfg((current) => {
+      if (flow === 'welcome') {
+        return {
+          ...current,
+          welcome: {
+            slides: (current.welcome?.slides ?? [null, null, null]).map((s, k) =>
+              k === index ? { ...s, [field]: value } : s,
+            ),
+          },
+        };
+      }
+      return {
+        ...current,
+        slides: current.slides.map((s, k) => (k === index ? { ...s, [field]: value } : s)),
+      };
+    });
+  };
+  // Mirrors the bundled slide copy, shown as input placeholders so admins see
+  // what they are replacing. An empty field keeps the bundled default.
+  const MAIN_SLIDE_DEFAULTS = [
+    { title: 'Find the Perfect Seat Cover', text: 'Explore premium seat covers for bikes and totos with ease.', cta: 'Get Started' },
+    { title: 'View Different Designs', text: 'Check various seat cover designs, colors and materials.', cta: 'Next' },
+    { title: 'Reliable Quality & Service', text: 'Get durable seat covers with the best quality and support.', cta: 'Start Now' },
+  ];
+  const WELCOME_SLIDE_DEFAULTS = [
+    { title: 'Welcome', accent: 'Back!', text: 'Sign in to continue to Rofik Godi Centre.', cta: 'Get Started' },
+    { title: 'Create Your', accent: 'Account', text: 'Sign up to explore amazing features and offers.', cta: 'Next' },
+    { title: 'You’re', accent: 'All Set!', text: 'Let’s continue and enjoy your personalised experience.', cta: 'Start Now' },
+  ];
   return (
     <>
       <PageIntro
@@ -2855,46 +2910,173 @@ function SettingsAdmin({
               <span>Show onboarding to new visitors</span>
               <input
                 type="checkbox"
-                checked={onboarding.enabled}
+                checked={onboardingCfg.enabled}
                 onChange={toggleOnboarding}
                 className="h-4 w-4 shrink-0 rounded accent-[#007AFF]"
               />
             </label>
-            {[0, 1, 2].map((index) => (
-              <div key={index} className="flex items-center gap-3 py-2.5">
-                <img
-                  src={onboarding.slides[index] || [slide1Thumb, slide2Thumb, slide3Thumb][index]}
-                  alt={`Onboarding slide ${index + 1}`}
-                  className="h-12 w-20 shrink-0 rounded-lg object-cover ring-1 ring-black/[0.06]"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="min-w-0 flex-1">
-                  <b className="block text-[13.5px] font-semibold text-[#1C1C1E]">Slide {index + 1}</b>
-                  <small className="text-[11.5px] font-normal text-[#8E8E93]">
-                    {onboarding.slides[index] ? 'Custom image' : 'Default image'}
-                  </small>
+            {[0, 1, 2].map((index) => {
+              const slide = onboardingCfg.slides[index] ?? null;
+              return (
+                <div key={index} className="py-2.5">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={slide?.image_url || [slide1Thumb, slide2Thumb, slide3Thumb][index]}
+                      alt={`Onboarding slide ${index + 1}`}
+                      className="h-12 w-20 shrink-0 rounded-lg object-cover ring-1 ring-black/[0.06]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <b className="block text-[13.5px] font-semibold text-[#1C1C1E]">Slide {index + 1}</b>
+                      <small className="text-[11.5px] font-normal text-[#8E8E93]">
+                        {slide?.image_url ? 'Custom image' : 'Default image'}
+                      </small>
+                    </div>
+                    <label className="relative inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-full bg-[#F2F2F7] px-3.5 py-1.5 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/10">
+                      {onboardingBusy === `main-${index}` ? (
+                        <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      ) : (
+                        'Change image'
+                      )}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="sr-only"
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          event.target.value = '';
+                          void changeSlideImage('main', index, file);
+                        }}
+                      />
+                    </label>
+                  </div>
+                  <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    <input
+                      value={slide?.title ?? ''}
+                      onChange={(event) => updateSlideText('main', index, 'title', event.target.value)}
+                      placeholder={MAIN_SLIDE_DEFAULTS[index].title}
+                      aria-label={`Slide ${index + 1} title`}
+                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                    />
+                    <input
+                      value={slide?.text ?? ''}
+                      onChange={(event) => updateSlideText('main', index, 'text', event.target.value)}
+                      placeholder={MAIN_SLIDE_DEFAULTS[index].text}
+                      aria-label={`Slide ${index + 1} subtitle`}
+                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                    />
+                    <input
+                      value={slide?.cta ?? ''}
+                      onChange={(event) => updateSlideText('main', index, 'cta', event.target.value)}
+                      placeholder={MAIN_SLIDE_DEFAULTS[index].cta}
+                      aria-label={`Slide ${index + 1} button label`}
+                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                    />
+                  </div>
                 </div>
-                <label className="relative inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-full bg-[#F2F2F7] px-3.5 py-1.5 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/10">
-                  {onboardingBusy === index ? (
-                    <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  ) : (
-                    'Change image'
-                  )}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="sr-only"
-                    onChange={(event) => {
-                      const file = event.target.files?.[0];
-                      event.target.value = '';
-                      void changeSlideImage(index, file);
-                    }}
-                  />
-                </label>
-              </div>
-            ))}
+              );
+            })}
           </div>
+          <button
+            disabled={onboardingSaving}
+            onClick={() => void persistOnboarding(onboardingCfg, 'Onboarding texts updated')}
+            className="mt-3 inline-flex min-h-9 items-center rounded-full bg-[#007AFF] px-4 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-50"
+          >
+            {onboardingSaving ? 'Saving...' : 'Save text changes'}
+          </button>
+        </section>
+
+        <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">
+          <div className="flex items-center gap-3">
+            <span className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#34C759] text-white">
+              <Image className="h-[18px] w-[18px] stroke-[2]" />
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-[15px] font-semibold text-[#1C1C1E]">Welcome (sign-up) onboarding</h3>
+              <p className="mt-0.5 text-[12px] font-normal text-[#6E6E73]">
+                Slides shown right before the sign-in / sign-up screen.
+              </p>
+            </div>
+          </div>
+          <div className="mt-3 divide-y divide-[#E5E5EA]">
+            {[0, 1, 2].map((index) => {
+              const slide = onboardingCfg.welcome?.slides[index] ?? null;
+              return (
+                <div key={index} className="py-2.5">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={slide?.image_url || [welcome1Thumb, welcome2Thumb, welcome3Thumb][index]}
+                      alt={`Welcome slide ${index + 1}`}
+                      className="h-12 w-20 shrink-0 rounded-lg object-cover ring-1 ring-black/[0.06]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <b className="block text-[13.5px] font-semibold text-[#1C1C1E]">Slide {index + 1}</b>
+                      <small className="text-[11.5px] font-normal text-[#8E8E93]">
+                        {slide?.image_url ? 'Custom image' : 'Default image'}
+                      </small>
+                    </div>
+                    <label className="relative inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-full bg-[#F2F2F7] px-3.5 py-1.5 text-[12px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/10">
+                      {onboardingBusy === `welcome-${index}` ? (
+                        <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      ) : (
+                        'Change image'
+                      )}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="sr-only"
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          event.target.value = '';
+                          void changeSlideImage('welcome', index, file);
+                        }}
+                      />
+                    </label>
+                  </div>
+                  <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <input
+                      value={slide?.title ?? ''}
+                      onChange={(event) => updateSlideText('welcome', index, 'title', event.target.value)}
+                      placeholder={WELCOME_SLIDE_DEFAULTS[index].title}
+                      aria-label={`Welcome slide ${index + 1} title`}
+                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                    />
+                    <input
+                      value={slide?.accent ?? ''}
+                      onChange={(event) => updateSlideText('welcome', index, 'accent', event.target.value)}
+                      placeholder={WELCOME_SLIDE_DEFAULTS[index].accent}
+                      aria-label={`Welcome slide ${index + 1} accent word`}
+                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                    />
+                    <input
+                      value={slide?.text ?? ''}
+                      onChange={(event) => updateSlideText('welcome', index, 'text', event.target.value)}
+                      placeholder={WELCOME_SLIDE_DEFAULTS[index].text}
+                      aria-label={`Welcome slide ${index + 1} subtitle`}
+                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30 sm:col-span-2"
+                    />
+                    <input
+                      value={slide?.cta ?? ''}
+                      onChange={(event) => updateSlideText('welcome', index, 'cta', event.target.value)}
+                      placeholder={WELCOME_SLIDE_DEFAULTS[index].cta}
+                      aria-label={`Welcome slide ${index + 1} button label`}
+                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30 sm:col-span-2"
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <button
+            disabled={onboardingSaving}
+            onClick={() => void persistOnboarding(onboardingCfg, 'Welcome onboarding texts updated')}
+            className="mt-3 inline-flex min-h-9 items-center rounded-full bg-[#007AFF] px-4 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-50"
+          >
+            {onboardingSaving ? 'Saving...' : 'Save text changes'}
+          </button>
         </section>
 
         <section className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5">

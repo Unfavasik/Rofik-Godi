@@ -6,14 +6,30 @@
  */
 import { supabase } from './supabase';
 
-export type OnboardingSlideOverride = {
+export type OnboardingTextOverride = {
+  title?: string | null;
+  text?: string | null;
+  cta?: string | null;
+};
+
+export type OnboardingSlideOverride = OnboardingTextOverride & {
   image_url?: string | null;
+};
+
+/** Override shape for the Rofik welcome (sign-up) flow, whose headings split into title + accent word. */
+export type WelcomeSlideOverride = OnboardingTextOverride & {
+  image_url?: string | null;
+  accent?: string | null;
 };
 
 export type OnboardingConfig = {
   enabled: boolean;
-  /** Index-aligned with the three bundled slides; null entries keep the default image. */
+  /** Index-aligned with the three bundled slides; null entries keep the defaults. */
   slides: (OnboardingSlideOverride | null)[];
+  /** Overrides for the Rofik welcome (sign-up) flow; absent entries keep its bundled defaults. */
+  welcome?: {
+    slides: (WelcomeSlideOverride | null)[];
+  };
 };
 
 const SETTINGS_KEY = 'onboarding_config';
@@ -40,6 +56,7 @@ export async function loadOnboardingConfig(): Promise<OnboardingConfig> {
     return {
       enabled: value.enabled !== false,
       slides: Array.isArray(value.slides) ? value.slides : [],
+      welcome: value.welcome && Array.isArray(value.welcome.slides) ? { slides: value.welcome.slides } : undefined,
     };
   } catch {
     return DEFAULT_ONBOARDING_CONFIG;
@@ -65,13 +82,14 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 /**
  * Uploads a replacement slide image to the public app-releases bucket
  * (admin-writable storage policies) and returns its public URL.
+ * `folder` separates the guest onboarding slides from the welcome flow's.
  */
-export async function uploadOnboardingSlideImage(file: File, slideIndex: number) {
+export async function uploadOnboardingSlideImage(file: File, slideIndex: number, folder = 'onboarding') {
   if (!supabase) return { url: null, error: new Error('Supabase is not configured') };
   if (!file.type.startsWith('image/')) return { url: null, error: new Error('Choose an image file') };
   if (file.size > MAX_IMAGE_BYTES) return { url: null, error: new Error('Image must be 5 MB or smaller') };
   const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-  const path = `onboarding/slide-${slideIndex + 1}-${Date.now()}.${ext}`;
+  const path = `${folder}/slide-${slideIndex + 1}-${Date.now()}.${ext}`;
   const { error: uploadError } = await supabase.storage
     .from('app-releases')
     .upload(path, file, { cacheControl: '31536000', contentType: file.type, upsert: false });
