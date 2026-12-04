@@ -91,7 +91,13 @@ export default function Onboarding({ onFinish }: Props) {
 
   const slides = SLIDES.map((base, k) => {
     const override = config?.slides[k];
-    return override?.image_url ? { ...base, image: override.image_url } : base;
+    return {
+      ...base,
+      image: override?.image_url || base.image,
+      title: override?.title || base.title,
+      text: override?.text || base.text,
+      cta: override?.cta || base.cta,
+    };
   });
   const last = slides.length - 1;
 
@@ -160,7 +166,7 @@ export default function Onboarding({ onFinish }: Props) {
       <div className="relative min-h-0 flex-1 overflow-hidden">
         <div className={`absolute inset-0 flex ${ease}`} style={trackStyle}>
           {slides.map((s, k) => (
-            <div key={s.title} className="relative w-full shrink-0" aria-hidden={k !== i}>
+            <div key={k} className="relative w-full shrink-0" aria-hidden={k !== i}>
               <img
                 src={s.image}
                 alt={s.alt}
@@ -188,7 +194,7 @@ export default function Onboarding({ onFinish }: Props) {
       <div className="flex justify-center gap-2 pb-3 pt-0.5" role="tablist" aria-label="Onboarding steps">
         {slides.map((s, k) => (
           <button
-            key={s.title}
+            key={k}
             type="button"
             role="tab"
             aria-selected={k === i}
@@ -205,7 +211,7 @@ export default function Onboarding({ onFinish }: Props) {
       <div className="overflow-hidden" aria-live="polite">
         <div className={`flex ${ease}`} style={trackStyle}>
           {slides.map((s, k) => (
-            <div key={s.title} className="w-full shrink-0 px-5 text-center" aria-hidden={k !== i}>
+            <div key={k} className="w-full shrink-0 px-5 text-center" aria-hidden={k !== i}>
               <h1 className="mb-2 text-[clamp(22px,6.5vw,27px)] font-bold leading-[1.15] tracking-[-0.025em] text-[#1C1C1E] [text-wrap:balance]">
                 {s.title}
               </h1>

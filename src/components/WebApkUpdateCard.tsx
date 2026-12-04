@@ -56,9 +56,6 @@ export const WebApkUpdateCard: React.FC<WebApkUpdateCardProps> = ({ release, onD
         className="relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[9px] shadow-xs ring-1 ring-black/[0.05]"
       >
         <img src={iconSrc} alt="" aria-hidden="true" onError={() => setIconFailed(true)} className="h-full w-full object-cover" />
-        <span className="absolute -right-1 -top-1 inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#FF3B30] ring-2 ring-white">
-          <span className="h-1.5 w-1.5 rounded-full bg-white" />
-        </span>
       </button>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">

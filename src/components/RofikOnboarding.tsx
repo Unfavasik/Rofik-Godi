@@ -16,6 +16,7 @@ import type { PointerEvent } from "react";
 import welcome1 from "../assets/onboarding/welcome-1.webp";
 import welcome2 from "../assets/onboarding/welcome-2.webp";
 import welcome3 from "../assets/onboarding/welcome-3.webp";
+import { loadOnboardingConfig, type OnboardingConfig } from "../lib/onboardingConfig";
 
 type Theme = "dark" | "light";
 type Slide = {
@@ -92,7 +93,32 @@ export default function RofikOnboarding({ onFinish }: Props) {
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
   const drag = useRef({ on: false, x0: 0, dx: 0 });
+  const [config, setConfig] = useState<OnboardingConfig | null>(null);
   const last = SLIDES.length - 1;
+
+  // Admin-managed welcome flow: slide images and texts can be replaced from the
+  // admin panel. Fails open to the bundled defaults so sign-up never gets stuck.
+  useEffect(() => {
+    let active = true;
+    loadOnboardingConfig().then((value) => {
+      if (active) setConfig(value);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const slides = SLIDES.map((base, k) => {
+    const override = config?.welcome?.slides[k];
+    return {
+      ...base,
+      image: override?.image_url || base.image,
+      title: override?.title || base.title,
+      accent: override?.accent || base.accent,
+      text: override?.text || base.text,
+      cta: override?.cta || base.cta,
+    };
+  });
 
   const go = (n: number) => setI(Math.min(last, Math.max(0, n)));
   const next = () => (i < last ? go(i + 1) : onFinish?.());
@@ -145,8 +171,8 @@ export default function RofikOnboarding({ onFinish }: Props) {
     >
       {/* Artwork fits the width at the top; its bottom fades cleanly into #F2F2F7 */}
       <div className={`absolute inset-0 flex ${ease}`} style={trackStyle}>
-        {SLIDES.map((s, k) => (
-          <div key={s.title} className={`relative h-full w-full shrink-0 overflow-hidden ${THEME[s.theme].bg}`} aria-hidden={k !== i}>
+        {slides.map((s, k) => (
+          <div key={k} className={`relative h-full w-full shrink-0 overflow-hidden ${THEME[s.theme].bg}`} aria-hidden={k !== i}>
             <img
               src={s.image}
               alt={s.alt}
@@ -166,14 +192,14 @@ export default function RofikOnboarding({ onFinish }: Props) {
       <div className="absolute inset-x-0 bottom-0 flex flex-col">
         <div className="overflow-hidden" aria-live="polite">
           <div className={`flex ${ease}`} style={trackStyle}>
-            {SLIDES.map((s, k) => {
+            {slides.map((s, k) => {
               const t = THEME[s.theme];
               return (
-                <div key={s.title} inert={k !== i} className="flex w-full shrink-0 flex-col justify-end px-7 text-center">
+                <div key={k} inert={k !== i} className="flex w-full shrink-0 flex-col justify-end px-7 text-center">
                   <div className="mb-3.5 flex justify-center gap-2" role="tablist" aria-label="Steps">
-                    {SLIDES.map((d, n) => (
+                    {slides.map((d, n) => (
                       <button
-                        key={d.title}
+                        key={n}
                         type="button"
                         role="tab"
                         aria-selected={n === i}
