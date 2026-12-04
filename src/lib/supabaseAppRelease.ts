@@ -1,5 +1,6 @@
 import { supabase } from './supabase';
 import { sanitizeUrl } from './security';
+import { extractApkIcon } from './apkManifest';
 
 export type AppRelease = {
   versionCode: number;
@@ -139,13 +140,16 @@ export async function uploadApk(
   return supabase.storage.from('app-releases').getPublicUrl(path).data.publicUrl;
 }
 
-async function removeOldApks(keepUrl: string): Promise<void> {
+async function removeOldApks(keepUrls: string[]): Promise<void> {
   if (!supabase) return;
   const marker = '/storage/v1/object/public/app-releases/';
-  const keepPath = keepUrl.includes(marker)
-    ? decodeURIComponent(keepUrl.split(marker)[1].split('?')[0])
-    : '';
-  if (!keepPath) return;
+  const keepPaths = new Set(
+    keepUrls
+      .filter(Boolean)
+      .map((url) => (url.includes(marker) ? decodeURIComponent(url.split(marker)[1].split('?')[0]) : ''))
+      .filter(Boolean),
+  );
+  if (!keepPaths.size) return;
 
   const bucket = supabase.storage.from('app-releases');
   if (typeof bucket.list !== 'function' || typeof bucket.remove !== 'function') return;
@@ -156,7 +160,7 @@ async function removeOldApks(keepUrl: string): Promise<void> {
   if (listError) throw new Error(`Could not inspect old APK files: ${listError.message}`);
   const stalePaths = (objects ?? [])
     .map((object) => object.name)
-    .filter((name) => name && name !== keepPath);
+    .filter((name) => name && !keepPaths.has(name));
   if (!stalePaths.length) return;
 
   const { error: removeError } = await bucket.remove(stalePaths);
@@ -181,7 +185,45 @@ export async function publishRelease(release: Omit<AppRelease, 'updatedAt'>): Pr
     updated_by: userData.user?.id ?? null,
   });
   if (error) throw new Error(error.message);
-  await removeOldApks(safeApkUrl);
+  const iconUrl = getApkIconUrl(release.versionName);
+  await removeOldApks(iconUrl ? [safeApkUrl, iconUrl] : [safeApkUrl]);
+}
+
+/** Public URL of the launcher icon extracted from the published APK, keyed by version name. */
+export function getApkIconUrl(versionName: string): string | null {
+  const supabaseUrl = ((import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '').replace(/\/+$/, '');
+  const safe = versionName.replace(/[^0-9A-Za-z._-]/g, '');
+  if (!supabaseUrl || !safe) return null;
+  return `${supabaseUrl}/storage/v1/object/public/app-releases/icon_${safe}.png`;
+}
+
+/**
+ * Admin only: pulls the launcher icon out of the uploaded APK and stores it in
+ * the public "app-releases" bucket under a version-keyed path, so every upload
+ * replaces the previous icon. Returns the public URL, or null when the APK has
+ * no usable icon — the update card then keeps showing the website icon.
+ */
+export async function uploadApkIcon(file: File, versionName: string): Promise<string | null> {
+  if (!supabase) return null;
+  try {
+    const iconBlob = await extractApkIcon(file);
+    if (!iconBlob) return null;
+    const safe = versionName.replace(/[^0-9A-Za-z._-]/g, '');
+    if (!safe) return null;
+    const { error } = await supabase.storage.from('app-releases').upload(`icon_${safe}.png`, iconBlob, {
+      upsert: true,
+      contentType: 'image/png',
+      cacheControl: '300',
+    });
+    if (error) {
+      console.warn('[v0] APK icon upload failed, update card keeps the default icon:', error.message);
+      return null;
+    }
+    return getApkIconUrl(versionName);
+  } catch (error) {
+    console.warn('[v0] APK icon extraction failed, update card keeps the default icon:', error);
+    return null;
+  }
 }
 
 /**

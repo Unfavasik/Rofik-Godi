@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import JSZip from 'jszip';
 import {
+  extractApkIcon,
   extractApkMetadata,
   formatApkBytes,
   parseBinaryAndroidManifest,
@@ -194,6 +195,29 @@ test('extractApkMetadata extracts AndroidManifest.xml from an APK zip blob using
   assert.equal(parsed.versionName, '1.1.62');
   assert.equal(parsed.versionCode, 62);
   assert.equal(parsed.packageName, 'com.rofikgodi.app');
+});
+
+test('extractApkIcon prefers the highest-density launcher PNG and returns null without one', async () => {
+  const png = (byte: number) => new Uint8Array([0x89, 0x50, 0x4e, 0x47, byte]);
+  const zip = new JSZip();
+  zip.file('res/mipmap-mdpi/ic_launcher.png', png(1));
+  zip.file('res/mipmap-xxhdpi/ic_launcher.png', png(2));
+  zip.file('res/mipmap-xxxhdpi/ic_launcher_round.png', png(3));
+  zip.file('classes.dex', new Uint8Array(64));
+  const blob = await zip.generateAsync({ type: 'blob' });
+  const apkFile = new File([blob], 'app.apk');
+
+  const icon = await extractApkIcon(apkFile);
+  assert.ok(icon);
+  assert.equal(icon.type, 'image/png');
+  const bytes = new Uint8Array(await icon.arrayBuffer());
+  // xxxhdpi wins over xxhdpi even though ic_launcher_round ranks lower by kind.
+  assert.equal(bytes[4], 3);
+
+  const emptyZip = new JSZip();
+  emptyZip.file('classes.dex', new Uint8Array(64));
+  const iconlessApk = new File([await emptyZip.generateAsync({ type: 'blob' })], 'app.apk');
+  assert.equal(await extractApkIcon(iconlessApk), null);
 });
 
 test('validateReleaseDraft enforces APK file, positive integer code, and higher-than-live check', () => {

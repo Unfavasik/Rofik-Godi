@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Download, Loader2 } from 'lucide-react';
 import { useI18n } from '../lib/i18n';
 import { sanitizeUrl } from '../lib/security';
 import { buildApkFileName } from '../lib/appUpdateState';
-import type { AppRelease } from '../lib/supabaseAppRelease';
+import { getApkIconUrl, type AppRelease } from '../lib/supabaseAppRelease';
 
 export interface WebApkUpdateCardProps {
   release: AppRelease;
@@ -18,6 +18,12 @@ export interface WebApkUpdateCardProps {
 export const WebApkUpdateCard: React.FC<WebApkUpdateCardProps> = ({ release, onDismiss }) => {
   const { t } = useI18n();
   const [downloading, setDownloading] = useState(false);
+  // Show the launcher icon extracted from the published APK; fall back to the
+  // website icon when the release predates icon extraction or the file 404s.
+  const apkIconUrl = getApkIconUrl(release.versionName);
+  const [iconFailed, setIconFailed] = useState(false);
+  useEffect(() => { setIconFailed(false); }, [apkIconUrl]);
+  const iconSrc = !iconFailed && apkIconUrl ? apkIconUrl : '/icon-192.png';
   const hint = release.notes[0] || release.title;
 
   const downloadApk = () => {
@@ -49,7 +55,7 @@ export const WebApkUpdateCard: React.FC<WebApkUpdateCardProps> = ({ release, onD
         tabIndex={-1}
         className="relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[9px] shadow-xs ring-1 ring-black/[0.05]"
       >
-        <img src="/icon-192.png" alt="" aria-hidden="true" className="h-full w-full object-cover" />
+        <img src={iconSrc} alt="" aria-hidden="true" onError={() => setIconFailed(true)} className="h-full w-full object-cover" />
         <span className="absolute -right-1 -top-1 inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#FF3B30] ring-2 ring-white">
           <span className="h-1.5 w-1.5 rounded-full bg-white" />
         </span>

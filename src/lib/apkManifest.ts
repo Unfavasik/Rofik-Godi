@@ -393,3 +393,52 @@ export async function extractApkMetadata(file: File): Promise<ParsedApkMetadata>
   const manifestBytes = await extractManifestBytes(file);
   return parseBinaryAndroidManifest(manifestBytes);
 }
+
+const DENSITY_RANKS: Array<[RegExp, number]> = [
+  [/xxxhdpi/, 5],
+  [/xxhdpi/, 4],
+  [/xhdpi/, 3],
+  [/hdpi/, 2],
+  [/mdpi/, 1],
+];
+
+const ICON_KIND_RANKS: Array<[RegExp, number]> = [
+  [/ic_launcher\.png$/, 3],
+  [/ic_launcher_round\.png$/, 2],
+  [/ic_launcher_foreground\.png$/, 1],
+];
+
+/**
+ * Extracts the launcher icon from an uploaded APK so the update card can show
+ * the exact icon the installed app will get, instead of the website's icon.
+ * Prefers the highest-density launcher PNG; falls back to the adaptive-icon
+ * foreground when the APK only ships an adaptive (XML) launcher. Returns null
+ * when no usable icon is found — callers keep their previous icon then.
+ */
+export async function extractApkIcon(file: File): Promise<Blob | null> {
+  try {
+    const zip = await JSZip.loadAsync(await file.arrayBuffer());
+    let bestPath: string | null = null;
+    let bestScore = 0;
+    zip.forEach((path, entry) => {
+      if (entry.dir) return;
+      const lower = path.toLowerCase();
+      if (!lower.endsWith('.png') || !/\/?ic_launcher[^/]*\.png$/.test(lower)) return;
+      const density = DENSITY_RANKS.find(([pattern]) => pattern.test(lower))?.[1] ?? 0;
+      const kind = ICON_KIND_RANKS.find(([pattern]) => pattern.test(lower))?.[1] ?? 0;
+      const score = density * 10 + kind;
+      if (score > bestScore) {
+        bestScore = score;
+        bestPath = path;
+      }
+    });
+    if (!bestPath) return null;
+    const entry = zip.file(bestPath);
+    if (!entry) return null;
+    const bytes = await entry.async('arraybuffer');
+    if (!bytes.byteLength) return null;
+    return new Blob([bytes], { type: 'image/png' });
+  } catch {
+    return null;
+  }
+}
