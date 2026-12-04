@@ -26,6 +26,7 @@ import {
   fetchLatestRelease,
   publishRelease,
   uploadApk,
+  uploadApkIcon,
   type ApkUploadProgress,
   type AppRelease,
 } from '../lib/supabaseAppRelease';
@@ -192,6 +193,10 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
 
       setUploadStage('publishing');
       setUploadProgress({ loaded: file.size, total: file.size, percent: 94 });
+
+      // Store the APK's own launcher icon so the update card shows the real
+      // app icon; failure is non-fatal and keeps the previous card icon.
+      await uploadApkIcon(file, versionName.trim());
 
       const release = {
         versionCode: validation.codeNumber,
