@@ -472,18 +472,44 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
               </h3>
             </div>
             <div className="mt-2 flex flex-col items-center gap-x-4 gap-y-2 text-[13px] text-[#6E6E73] sm:flex-row sm:flex-wrap sm:items-center">
-              <span className="inline-flex max-w-full min-w-0 items-center gap-2">
-                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white">
-                  <Mail className="h-[18px] w-[18px] stroke-[2]" />
+              {customer.email ? (
+                <a
+                  href={`mailto:${customer.email}`}
+                  className="inline-flex max-w-full min-w-0 items-center gap-2 rounded-xl transition-opacity hover:opacity-80"
+                  aria-label={`Email ${customer.name}`}
+                >
+                  <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#5856D6] text-white">
+                    <Mail className="h-[18px] w-[18px] stroke-[2]" />
+                  </span>
+                  <span className="truncate font-medium text-[#007AFF] underline decoration-[#007AFF]/30 underline-offset-2">{customer.email}</span>
+                </a>
+              ) : (
+                <span className="inline-flex max-w-full min-w-0 items-center gap-2">
+                  <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#8E8E93] text-white">
+                    <Mail className="h-[18px] w-[18px] stroke-[2]" />
+                  </span>
+                  <span className="truncate font-medium text-[#8E8E93]">Email not available</span>
                 </span>
-                <span className="truncate font-medium text-[#1C1C1E]">{customer.email || 'Email not available'}</span>
-              </span>
-              <span className="inline-flex items-center gap-2 tabular-nums">
-                <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#007AFF] text-white">
-                  <Phone className="h-[18px] w-[18px] stroke-[2]" />
+              )}
+              {customer.phone ? (
+                <a
+                  href={`tel:${customer.phone.replace(/[^+\d]/g, '')}`}
+                  className="inline-flex items-center gap-2 rounded-xl tabular-nums transition-opacity hover:opacity-80"
+                  aria-label={`Call ${customer.name}`}
+                >
+                  <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#34C759] text-white">
+                    <Phone className="h-[18px] w-[18px] stroke-[2]" />
+                  </span>
+                  <span className="font-medium text-[#007AFF] underline decoration-[#007AFF]/30 underline-offset-2">{customer.phone}</span>
+                </a>
+              ) : (
+                <span className="inline-flex items-center gap-2">
+                  <span className="ios-icon-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#8E8E93] text-white">
+                    <Phone className="h-[18px] w-[18px] stroke-[2]" />
+                  </span>
+                  <span className="font-medium text-[#8E8E93]">Phone not available</span>
                 </span>
-                <span className="font-medium text-[#1C1C1E]">{customer.phone || 'Phone not available'}</span>
-              </span>
+              )}
             </div>
           </div>
           <button
