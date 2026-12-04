@@ -2654,6 +2654,24 @@ function SettingsAdmin({
     setSaving(false);
     notify(result.error ? result.error.message : 'Settings saved to Supabase');
   };
+  // Toggles persist immediately — waiting for a separate Save button made
+  // changes easy to lose (e.g. flipping Maintenance mode off and leaving).
+  const toggleSetting = async (key: keyof typeof settings) => {
+    const next = { ...settings, [key]: !settings[key] };
+    setSettings(next);
+    setSaving(true);
+    const result = await saveAdminSettings(next);
+    setSaving(false);
+    notify(
+      result.error
+        ? result.error.message
+        : key === 'maintenance'
+          ? next.maintenance
+            ? 'Maintenance mode is ON — storefront is closed'
+            : 'Maintenance mode is OFF — storefront is open'
+          : 'Settings saved to Supabase',
+    );
+  };
   const persistOnboarding = async (
     next: { enabled: boolean; slides: (string | null)[] },
     message: string,
@@ -2812,7 +2830,7 @@ function SettingsAdmin({
                 <input
                   type="checkbox"
                   checked={value}
-                  onChange={() => setSettings((current) => ({ ...current, [key]: !value }))}
+                  onChange={() => void toggleSetting(key as keyof typeof settings)}
                   className="h-4 w-4 shrink-0 rounded accent-[#007AFF]"
                 />
               </label>
