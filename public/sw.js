@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v16';
+const CACHE_VERSION = 'v17';
 const SHELL_CACHE = `rofik-godi-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `rofik-godi-runtime-${CACHE_VERSION}`;
 const CATALOG_DATA_CACHE = `rofik-godi-catalog-data-${CACHE_VERSION}`;
@@ -282,12 +282,33 @@ const handleCatalogMediaRequest = (event, request, url) => {
 };
 
 const handleNavigationRequest = (event, request, url) => {
+  const isAppShellDoc = url.pathname === '/' || url.pathname === '/index.html';
+  // Set only when a cached app shell is actually served to the client, so the
+  // background network response can be diffed against what the user is seeing.
+  let servedCachedShell = false;
+  let servedShellText = null;
+
   const networkPromise = fetch(request).then(async (response) => {
     if (response && response.ok && response.type === 'basic') {
       const cache = await caches.open(RUNTIME_CACHE);
       await cache.put(request, response.clone());
-      if (url.pathname === '/' || url.pathname === '/index.html') {
+      if (isAppShellDoc) {
         await cache.put('/index.html', response.clone());
+        if (servedCachedShell && servedShellText !== null) {
+          try {
+            const freshText = await response.clone().text();
+            if (freshText !== servedShellText) {
+              // A newer deployment is live while the client is running the
+              // stale shell; ask the open tab to reload onto the new build.
+              const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+              for (const client of clients) {
+                client.postMessage({ type: 'APP_SHELL_UPDATED' });
+              }
+            }
+          } catch {
+            // Comparison is best-effort; never fail the navigation update.
+          }
+        }
       }
     }
     return response;
@@ -306,6 +327,14 @@ const handleNavigationRequest = (event, request, url) => {
       (await caches.match('/index.html', { ignoreVary: true })) ||
       (await caches.match('/', { ignoreVary: true }));
     if (cached) {
+      if (isAppShellDoc) {
+        try {
+          servedShellText = await cached.clone().text();
+          servedCachedShell = true;
+        } catch {
+          servedCachedShell = false;
+        }
+      }
       const fresh = await raceWithTimeout(networkPromise, NETWORK_TIMEOUT_MS);
       if (fresh && fresh.ok) return fresh;
       return cached;

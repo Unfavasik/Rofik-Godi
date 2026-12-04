@@ -12,6 +12,32 @@ interface AppErrorBoundaryState {
 
 const CHUNK_RELOAD_GUARD_KEY = 'rofik-godi:chunk-reload-at';
 
+// A chunk load error almost always means the tab is running a stale app shell
+// that references hashed chunks deleted by a newer deployment. Purge the
+// service worker caches so the forced reload fetches the fresh shell; skipped
+// while offline so the cached app remains the fallback.
+const purgeStaleAppCaches = async () => {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  try {
+    if (typeof caches !== 'undefined') {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys.filter((key) => key.startsWith('rofik-godi-')).map((key) => caches.delete(key)),
+      );
+    }
+  } catch {
+    // Best effort; the reload below must happen regardless.
+  }
+  try {
+    if ('serviceWorker' in navigator) {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(registrations.map((registration) => registration.unregister()));
+    }
+  } catch {
+    // Best effort; the reload below must happen regardless.
+  }
+};
+
 export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorBoundaryState> {
   state: AppErrorBoundaryState = { failed: false };
 
@@ -27,7 +53,10 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
         const lastReloadAt = Number(sessionStorage.getItem(CHUNK_RELOAD_GUARD_KEY) || '0');
         if (!Number.isFinite(lastReloadAt) || Date.now() - lastReloadAt > 15_000) {
           sessionStorage.setItem(CHUNK_RELOAD_GUARD_KEY, String(Date.now()));
-          window.location.reload();
+          void Promise.race([
+            purgeStaleAppCaches(),
+            new Promise((resolve) => setTimeout(resolve, 1500)),
+          ]).finally(() => window.location.reload());
           return;
         }
       } catch {
