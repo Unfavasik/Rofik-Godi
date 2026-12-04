@@ -1129,6 +1129,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             <button
               type="button"
               onClick={() => handleProtectedAction('orders')}
+              aria-label={`${customerOrders.length} orders — view and track`}
               className="py-3 px-2 flex flex-col items-center justify-center hover:bg-white/60 active:bg-black/[0.04] transition-colors"
             >
               <div className="flex items-center gap-1.5 text-[#1C1C1E]">
@@ -1149,6 +1150,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             <button
               type="button"
               onClick={onOpenWishlist}
+              aria-label={`${wishlistCount} saved items — open wishlist`}
               className="py-3 px-2 flex flex-col items-center justify-center hover:bg-white/60 active:bg-black/[0.04] transition-colors"
             >
               <div className="flex items-center gap-1.5 text-[#1C1C1E]">
@@ -1161,6 +1163,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             <button
               type="button"
               onClick={() => handleProtectedAction('orders')}
+              aria-label={`${myReviews.length} reviews — view in orders`}
               className="py-3 px-2 flex flex-col items-center justify-center hover:bg-white/60 active:bg-black/[0.04] transition-colors"
             >
               <div className="flex items-center gap-1.5 text-[#1C1C1E]">

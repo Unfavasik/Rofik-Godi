@@ -20,6 +20,7 @@ import { VehicleFinderSheet, VehicleFitmentTriggerBar } from './components/Vehic
 import { ProductCard } from './components/ProductCard';
 import { CartArcOverlay } from './components/CartArcOverlay';
 import { PwaInstallCard } from './components/PwaInstallCard';
+import { WebApkUpdateCard } from './components/WebApkUpdateCard';
 import { OfflineCatalogBanner } from './components/OfflineCatalogBanner';
 import { AppUpdatePrompt } from './components/AppUpdatePrompt';
 import { SplashGate } from './components/SplashScreen';
@@ -110,6 +111,7 @@ import { useCatalog } from './hooks/useCatalog';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { warmServiceWorkerRuntimeAssets } from './lib/swCatalogSync';
 import { usePwaInstallPrompt } from './hooks/usePwaInstallPrompt';
+import { useWebApkRelease } from './hooks/useWebApkRelease';
 import { usePushNotifications } from './hooks/usePushNotifications';
 import { getMyProfile, listMyNotifications, listMyWishlist, toggleWishlist } from './lib/supabaseCustomer';
 import {
@@ -413,6 +415,7 @@ function AppContent() {
     return () => window.removeEventListener(CUSTOMER_PREFERENCES_CHANGED_EVENT, syncLanguage);
   }, [currentUser.id]);
   const pwaInstall = usePwaInstallPrompt();
+  const webApkUpdate = useWebApkRelease();
   const isOnline = useOnlineStatus();
   const adminStorefrontRequested = useRef(false);
   // Set when an admin explicitly asks to sign in from the admin gate, so a
@@ -2458,7 +2461,11 @@ function AppContent() {
               onVisibilityChange={setHasActiveBanner}
             />
 
-            {pwaInstall.visible && <div className="mb-3 px-3.5 sm:px-5"><PwaInstallCard visible={pwaInstall.visible} canInstall={pwaInstall.canInstall} isIOSSafari={pwaInstall.isIOSSafari} isInstalling={pwaInstall.isInstalling} installError={pwaInstall.installError} onInstall={pwaInstall.install} onDismiss={pwaInstall.dismiss} /></div>}
+            {webApkUpdate.release ? (
+              <div className="mb-3 px-3.5 sm:px-5"><WebApkUpdateCard release={webApkUpdate.release} onDismiss={webApkUpdate.dismiss} /></div>
+            ) : pwaInstall.visible ? (
+              <div className="mb-3 px-3.5 sm:px-5"><PwaInstallCard visible={pwaInstall.visible} canInstall={pwaInstall.canInstall} isIOSSafari={pwaInstall.isIOSSafari} isInstalling={pwaInstall.isInstalling} installError={pwaInstall.installError} onInstall={pwaInstall.install} onDismiss={pwaInstall.dismiss} /></div>
+            ) : null}
 
             {!isOnline && <div className="mb-3 px-3.5 sm:px-5"><OfflineCatalogBanner visible={!isOnline} /></div>}
 
