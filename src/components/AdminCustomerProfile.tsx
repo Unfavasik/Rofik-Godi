@@ -449,9 +449,10 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
         </button>
       </div>
 
-      <header className="rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-        <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center">
-          <div className="relative mx-auto grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full bg-[#007AFF] text-xl font-bold text-white ring-2 ring-[#F2F2F7] sm:mx-0 sm:h-20 sm:w-20 sm:text-2xl">
+      <header className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <div aria-hidden="true" className="h-14 bg-gradient-to-r from-[#C81E1E] via-[#FF3B30] to-[#FF8A70] sm:h-16" />
+        <div className="flex flex-col gap-3.5 p-4 sm:flex-row sm:items-center">
+          <div className="relative mx-auto -mt-9 grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full bg-[#007AFF] text-xl font-bold text-white ring-4 ring-white sm:mx-0 sm:h-20 sm:w-20 sm:text-2xl">
             <span aria-hidden="true">{initials || 'C'}</span>
             {avatarUrl && (
               <img
@@ -470,6 +471,9 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
               <h3 className="max-w-full truncate text-[20px] font-bold tracking-[-0.02em] text-[#1C1C1E] sm:text-[22px]">
                 {customer.name}
               </h3>
+              <span className="shrink-0 rounded-full bg-[#007AFF]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.04em] text-[#007AFF]">
+                {customer.status || 'New'}
+              </span>
             </div>
             <div className="mt-2 flex flex-col items-center gap-x-4 gap-y-2 text-[13px] text-[#6E6E73] sm:flex-row sm:flex-wrap sm:items-center">
               {customer.email ? (
@@ -627,7 +631,7 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-mono text-[13px] font-bold text-[#1C1C1E]">
-                        {order.id}
+                        {order.orderNumber || order.id}
                       </span>
                       <span className="mt-0.5 block truncate text-[11px] text-[#6E6E73]">
                         {dateLabel(order.createdAt)}

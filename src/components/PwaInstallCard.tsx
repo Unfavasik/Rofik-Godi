@@ -24,7 +24,12 @@ export const PwaInstallCard: React.FC<PwaInstallCardProps> = ({
   if (!visible) return null;
   return (
     <aside aria-label={t('pwa.installTitle')} className="flex items-start gap-3 rounded-2xl bg-white px-3.5 py-3 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-      <div aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-[13px] font-bold text-white shadow-xs">RG</div>
+      <img
+        src="/icon-192.png"
+        alt=""
+        aria-hidden="true"
+        className="h-9 w-9 shrink-0 rounded-[9px] object-cover shadow-xs ring-1 ring-black/[0.05]"
+      />
       <div className="min-w-0 flex-1">
         <h2 className="text-[13px] font-bold leading-tight text-[#1C1C1E]">{t('pwa.installTitle')}</h2>
         <p className="mt-1 text-[11px] leading-relaxed text-[#636366]">
