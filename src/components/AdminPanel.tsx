@@ -2636,6 +2636,7 @@ function SettingsAdmin({
     welcome: { slides: [null, null, null] },
   });
   const [onboardingBusy, setOnboardingBusy] = useState<string | null>(null);
+  const [onboardingUpload, setOnboardingUpload] = useState<{ key: string; percent: number } | null>(null);
   const [onboardingSaving, setOnboardingSaving] = useState(false);
   useEffect(() => {
     const syncAdminSettings = () =>
@@ -2648,7 +2649,10 @@ function SettingsAdmin({
           setOnboardingCfg({
             enabled: value.enabled,
             slides: [0, 1, 2].map((k) => value.slides[k] ?? null),
-            welcome: { slides: [0, 1, 2].map((k) => value.welcome?.slides[k] ?? null) },
+            welcome: {
+              slides: [0, 1, 2].map((k) => value.welcome?.slides[k] ?? null),
+              enabled: value.welcome?.enabled !== false,
+            },
           }),
         ),
       ]);
@@ -2691,14 +2695,29 @@ function SettingsAdmin({
     setOnboardingCfg(next);
     void persistOnboarding(next, next.enabled ? 'Onboarding enabled' : 'Onboarding disabled');
   };
+  const toggleWelcomeOnboarding = () => {
+    const next = {
+      ...onboardingCfg,
+      welcome: {
+        slides: onboardingCfg.welcome?.slides ?? [null, null, null],
+        enabled: !(onboardingCfg.welcome?.enabled !== false),
+      },
+    };
+    setOnboardingCfg(next);
+    void persistOnboarding(next, next.welcome.enabled ? 'Welcome onboarding enabled' : 'Welcome onboarding disabled');
+  };
   const changeSlideImage = async (flow: 'main' | 'welcome', index: number, file?: File) => {
     if (!file) return;
-    setOnboardingBusy(`${flow}-${index}`);
+    const uploadKey = `${flow}-${index}`;
+    setOnboardingBusy(uploadKey);
+    setOnboardingUpload({ key: uploadKey, percent: 0 });
     const { url, error } = await uploadOnboardingSlideImage(
       file,
       index,
       flow === 'welcome' ? 'welcome-onboarding' : 'onboarding',
+      (percent) => setOnboardingUpload({ key: uploadKey, percent }),
     );
+    setOnboardingUpload(null);
     if (error || !url) {
       notify(error?.message || 'Image upload failed');
       setOnboardingBusy(null);
@@ -2951,28 +2970,57 @@ function SettingsAdmin({
                       />
                     </label>
                   </div>
+                  {onboardingUpload?.key === `main-${index}` && (
+                    <div
+                      className="mt-2 flex items-center gap-2"
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={onboardingUpload.percent}
+                      aria-label={`Slide ${index + 1} image upload progress`}
+                    >
+                      <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#E5E5EA]">
+                        <div
+                          className="h-full rounded-full bg-[#007AFF] transition-[width] duration-200"
+                          style={{ width: `${Math.max(4, onboardingUpload.percent)}%` }}
+                        />
+                      </div>
+                      <span className="w-9 shrink-0 text-right text-[11px] font-semibold tabular-nums text-[#007AFF]">
+                        {onboardingUpload.percent}%
+                      </span>
+                    </div>
+                  )}
                   <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                    <input
-                      value={slide?.title ?? ''}
-                      onChange={(event) => updateSlideText('main', index, 'title', event.target.value)}
-                      placeholder={MAIN_SLIDE_DEFAULTS[index].title}
-                      aria-label={`Slide ${index + 1} title`}
-                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
-                    />
-                    <input
-                      value={slide?.text ?? ''}
-                      onChange={(event) => updateSlideText('main', index, 'text', event.target.value)}
-                      placeholder={MAIN_SLIDE_DEFAULTS[index].text}
-                      aria-label={`Slide ${index + 1} subtitle`}
-                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
-                    />
-                    <input
-                      value={slide?.cta ?? ''}
-                      onChange={(event) => updateSlideText('main', index, 'cta', event.target.value)}
-                      placeholder={MAIN_SLIDE_DEFAULTS[index].cta}
-                      aria-label={`Slide ${index + 1} button label`}
-                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
-                    />
+                    <label className="block">
+                      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8E8E93]">Title</span>
+                      <input
+                        value={slide?.title ?? ''}
+                        onChange={(event) => updateSlideText('main', index, 'title', event.target.value)}
+                        placeholder={MAIN_SLIDE_DEFAULTS[index].title}
+                        aria-label={`Slide ${index + 1} title`}
+                        className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8E8E93]">Description</span>
+                      <input
+                        value={slide?.text ?? ''}
+                        onChange={(event) => updateSlideText('main', index, 'text', event.target.value)}
+                        placeholder={MAIN_SLIDE_DEFAULTS[index].text}
+                        aria-label={`Slide ${index + 1} subtitle`}
+                        className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8E8E93]">Button</span>
+                      <input
+                        value={slide?.cta ?? ''}
+                        onChange={(event) => updateSlideText('main', index, 'cta', event.target.value)}
+                        placeholder={MAIN_SLIDE_DEFAULTS[index].cta}
+                        aria-label={`Slide ${index + 1} button label`}
+                        className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                      />
+                    </label>
                   </div>
                 </div>
               );
@@ -3000,6 +3048,15 @@ function SettingsAdmin({
             </div>
           </div>
           <div className="mt-3 divide-y divide-[#E5E5EA]">
+            <label className="flex min-h-11 cursor-pointer items-center justify-between gap-4 py-2 text-[13.5px] font-medium text-[#1C1C1E]">
+              <span>Show welcome onboarding at sign-up</span>
+              <input
+                type="checkbox"
+                checked={onboardingCfg.welcome?.enabled !== false}
+                onChange={toggleWelcomeOnboarding}
+                className="h-4 w-4 shrink-0 rounded accent-[#007AFF]"
+              />
+            </label>
             {[0, 1, 2].map((index) => {
               const slide = onboardingCfg.welcome?.slides[index] ?? null;
               return (
@@ -3036,35 +3093,67 @@ function SettingsAdmin({
                       />
                     </label>
                   </div>
+                  {onboardingUpload?.key === `welcome-${index}` && (
+                    <div
+                      className="mt-2 flex items-center gap-2"
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={onboardingUpload.percent}
+                      aria-label={`Welcome slide ${index + 1} image upload progress`}
+                    >
+                      <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#E5E5EA]">
+                        <div
+                          className="h-full rounded-full bg-[#007AFF] transition-[width] duration-200"
+                          style={{ width: `${Math.max(4, onboardingUpload.percent)}%` }}
+                        />
+                      </div>
+                      <span className="w-9 shrink-0 text-right text-[11px] font-semibold tabular-nums text-[#007AFF]">
+                        {onboardingUpload.percent}%
+                      </span>
+                    </div>
+                  )}
                   <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <input
-                      value={slide?.title ?? ''}
-                      onChange={(event) => updateSlideText('welcome', index, 'title', event.target.value)}
-                      placeholder={WELCOME_SLIDE_DEFAULTS[index].title}
-                      aria-label={`Welcome slide ${index + 1} title`}
-                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
-                    />
-                    <input
-                      value={slide?.accent ?? ''}
-                      onChange={(event) => updateSlideText('welcome', index, 'accent', event.target.value)}
-                      placeholder={WELCOME_SLIDE_DEFAULTS[index].accent}
-                      aria-label={`Welcome slide ${index + 1} accent word`}
-                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
-                    />
-                    <input
-                      value={slide?.text ?? ''}
-                      onChange={(event) => updateSlideText('welcome', index, 'text', event.target.value)}
-                      placeholder={WELCOME_SLIDE_DEFAULTS[index].text}
-                      aria-label={`Welcome slide ${index + 1} subtitle`}
-                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30 sm:col-span-2"
-                    />
-                    <input
-                      value={slide?.cta ?? ''}
-                      onChange={(event) => updateSlideText('welcome', index, 'cta', event.target.value)}
-                      placeholder={WELCOME_SLIDE_DEFAULTS[index].cta}
-                      aria-label={`Welcome slide ${index + 1} button label`}
-                      className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30 sm:col-span-2"
-                    />
+                    <label className="block">
+                      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8E8E93]">Title</span>
+                      <input
+                        value={slide?.title ?? ''}
+                        onChange={(event) => updateSlideText('welcome', index, 'title', event.target.value)}
+                        placeholder={WELCOME_SLIDE_DEFAULTS[index].title}
+                        aria-label={`Welcome slide ${index + 1} title`}
+                        className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8E8E93]">Accent word</span>
+                      <input
+                        value={slide?.accent ?? ''}
+                        onChange={(event) => updateSlideText('welcome', index, 'accent', event.target.value)}
+                        placeholder={WELCOME_SLIDE_DEFAULTS[index].accent}
+                        aria-label={`Welcome slide ${index + 1} accent word`}
+                        className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                      />
+                    </label>
+                    <label className="block sm:col-span-2">
+                      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8E8E93]">Description</span>
+                      <input
+                        value={slide?.text ?? ''}
+                        onChange={(event) => updateSlideText('welcome', index, 'text', event.target.value)}
+                        placeholder={WELCOME_SLIDE_DEFAULTS[index].text}
+                        aria-label={`Welcome slide ${index + 1} subtitle`}
+                        className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                      />
+                    </label>
+                    <label className="block sm:col-span-2">
+                      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8E8E93]">Button</span>
+                      <input
+                        value={slide?.cta ?? ''}
+                        onChange={(event) => updateSlideText('welcome', index, 'cta', event.target.value)}
+                        placeholder={WELCOME_SLIDE_DEFAULTS[index].cta}
+                        aria-label={`Welcome slide ${index + 1} button label`}
+                        className="w-full rounded-xl bg-[#F2F2F7] px-3 py-2 text-[13px] text-[#1C1C1E] outline-none placeholder:text-[#8E8E93] focus:ring-2 focus:ring-[#007AFF]/30"
+                      />
+                    </label>
                   </div>
                 </div>
               );
