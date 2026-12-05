@@ -1,23 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Capacitor } from '@capacitor/core';
 import { fetchLatestRelease, type AppRelease } from '../lib/supabaseAppRelease';
 import {
   APP_UPDATE_CHANGED_EVENT,
-  getRgUpdater,
   readAppUpdateSnooze,
   writeAppUpdateSnooze,
 } from '../lib/appUpdateState';
+import {
+  hasRecentAndroidActivity,
+  isInsideAndroidApk,
+  shouldShowWebApkRelease,
+} from '../lib/webApkVisibility';
 
 export type WebApkReleaseState = {
-  /** Latest published Android release, or null when inside the APK, snoozed, or nothing published. */
+  /** Latest published Android release, or null when inside the APK, snoozed, already active in APK, or unpublished. */
   release: AppRelease | null;
   dismiss: () => void;
-};
-
-const isInsideApk = (): boolean => {
-  if (typeof window === 'undefined') return false;
-  if (getRgUpdater()) return true;
-  return Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
 };
 
 const readActiveSnoozeCode = (): number | null => {
@@ -28,23 +25,31 @@ const readActiveSnoozeCode = (): number | null => {
 
 /**
  * Website-side companion to useAppUpdate: surfaces the latest APK release
- * published from the admin panel to browser visitors. Never runs inside the
- * Android app — there the native in-app updater owns the update flow.
+ * published from the admin panel to browser visitors. It stays hidden inside
+ * the Android app and for an account that recently used the APK — there the
+ * native in-app updater already owns the update flow.
  */
-export const useWebApkRelease = (): WebApkReleaseState => {
+export const useWebApkRelease = (userId: string, isGuest: boolean): WebApkReleaseState => {
   const [release, setRelease] = useState<AppRelease | null>(null);
   const [snoozedCode, setSnoozedCode] = useState<number | null>(() => readActiveSnoozeCode());
-  const [inApk] = useState(() => isInsideApk());
+  const [inApk] = useState(() => isInsideAndroidApk());
+  const [hasApkActivity, setHasApkActivity] = useState(false);
 
   useEffect(() => {
     if (inApk) return;
     let active = true;
-    fetchLatestRelease()
-      .then((latest) => {
-        if (active) setRelease(latest ?? null);
+    setHasApkActivity(false);
+    void Promise.all([
+      fetchLatestRelease(),
+      !isGuest && userId ? hasRecentAndroidActivity(userId) : Promise.resolve(false),
+    ])
+      .then(([latest, recentAndroidActivity]) => {
+        if (!active) return;
+        setRelease(latest ?? null);
+        setHasApkActivity(recentAndroidActivity);
       })
       .catch(() => {
-        /* offline: stay silent */
+        /* offline: stay silent and fail open for account activity */
       });
 
     const syncSnooze = () => setSnoozedCode(readActiveSnoozeCode());
@@ -53,7 +58,7 @@ export const useWebApkRelease = (): WebApkReleaseState => {
       active = false;
       window.removeEventListener(APP_UPDATE_CHANGED_EVENT, syncSnooze);
     };
-  }, [inApk]);
+  }, [inApk, isGuest, userId]);
 
   const dismiss = useCallback(() => {
     if (!release) return;
@@ -62,5 +67,10 @@ export const useWebApkRelease = (): WebApkReleaseState => {
   }, [release]);
 
   const snoozed = Boolean(release && snoozedCode === release.versionCode);
-  return { release: !inApk && release && !snoozed ? release : null, dismiss };
+  const visible = shouldShowWebApkRelease({
+    isInsideApk: inApk,
+    isGuest,
+    hasRecentAndroidActivity: hasApkActivity,
+  });
+  return { release: visible && release && !snoozed ? release : null, dismiss };
 };

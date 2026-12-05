@@ -420,7 +420,7 @@ function AppContent() {
     return () => window.removeEventListener(CUSTOMER_PREFERENCES_CHANGED_EVENT, syncLanguage);
   }, [currentUser.id]);
   const pwaInstall = usePwaInstallPrompt();
-  const webApkUpdate = useWebApkRelease();
+  const webApkUpdate = useWebApkRelease(currentUser.id, currentUser.isGuest);
   const isOnline = useOnlineStatus();
   const adminStorefrontRequested = useRef(false);
   // Set when an admin explicitly asks to sign in from the admin gate, so a
