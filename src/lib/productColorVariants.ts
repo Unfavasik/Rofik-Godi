@@ -136,7 +136,7 @@ export function createShuffledHomeOrder(
   random: () => number = Math.random,
 ): Product[] {
   if (entries.length <= 1) return [...entries];
-  return spreadSameProductEntries(seededShuffle(entries, random), random);
+  return spreadSameProductEntries(seededShuffle(entries, random));
 }
 
 export function arrangeHomeProducts(products: Product[]): Product[] {

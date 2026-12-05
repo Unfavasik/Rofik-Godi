@@ -365,7 +365,7 @@ export const AdminProductManager: React.FC<{
     const orderByKey = new Map<string, number>();
     shuffled.forEach((entry, index) => orderByKey.set(colorVariantKey(entry), index));
     const previous = products;
-    const next = products.map((product, index) => {
+    const next = products.map((product) => {
       const namedColors = (product.colors || []).filter((color) => color.name);
       const visibleColors = namedColors.filter((color) => color.showOnHome !== false);
       if (namedColors.length > 1 && visibleColors.length) {

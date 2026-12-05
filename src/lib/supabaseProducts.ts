@@ -163,11 +163,16 @@ export const mapSupabaseProduct = (row: ProductRow): Product => {
           .filter(Boolean),
     // An explicitly empty thickness_options array means the admin turned the
     // Foam Thickness & Cushioning section off — keep it empty instead of
-    // resurrecting a default "Standard" option.
+    // resurrecting a default "Standard" option. Older rows that predate the
+    // column still receive the legacy Standard option.
     thicknessOptions: (() => {
-      const resolved = value('thickness_options', bundled?.thicknessOptions || []);
-      return Array.isArray(resolved)
-        ? (resolved as Product['thicknessOptions'])
+      if (Object.prototype.hasOwnProperty.call(row, 'thickness_options')) {
+        return Array.isArray(row.thickness_options)
+          ? (row.thickness_options as Product['thicknessOptions'])
+          : [{ label: 'Standard', extraPrice: 0 }];
+      }
+      return bundled?.thicknessOptions?.length
+        ? bundled.thicknessOptions
         : [{ label: 'Standard', extraPrice: 0 }];
     })(),
     badge: row.badge ? String(row.badge) : bundled?.badge,
