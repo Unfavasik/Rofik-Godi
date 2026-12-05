@@ -14,6 +14,7 @@ import {
   Plus,
   Search,
   ShieldCheck,
+  Shuffle,
   Star,
   Trash2,
   Wand2,
@@ -34,6 +35,7 @@ import {
 import {
   arrangeHomeProducts,
   colorVariantKey,
+  createShuffledHomeOrder,
   getColorVariant,
 } from '../lib/productColorVariants';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -350,6 +352,75 @@ export const AdminProductManager: React.FC<{
     clearCatalogCache();
     notify('Home position saved');
   };
+  /**
+   * Shuffles every home listing entry into a fresh random arrangement with
+   * the same spread algorithm the home mix uses, then pins the new order so
+   * customers see it until the next shuffle or manual drag.
+   */
+  const shuffleEntries = async () => {
+    if (savingOrder) return;
+    const arranged = arrangeHomeProducts(products);
+    if (arranged.length < 2) return;
+    const shuffled = createShuffledHomeOrder(arranged);
+    const orderByKey = new Map<string, number>();
+    shuffled.forEach((entry, index) => orderByKey.set(colorVariantKey(entry), index));
+    const previous = products;
+    const next = products.map((product, index) => {
+      const namedColors = (product.colors || []).filter((color) => color.name);
+      const visibleColors = namedColors.filter((color) => color.showOnHome !== false);
+      if (namedColors.length > 1 && visibleColors.length) {
+        // Per-colour entries: pin each visible colour, drop any stale
+        // product-level pin so it cannot resurface later.
+        return {
+          ...product,
+          homeOrder: null,
+          colors: product.colors.map((color) => {
+            if (!color.name) return color;
+            const order = orderByKey.get(`${product.id}:${color.name}`);
+            return order === undefined
+              ? { ...color, homeOrder: null }
+              : { ...color, homeOrder: order };
+          }),
+        };
+      }
+      const order = orderByKey.get(product.id);
+      if (order === undefined) return product;
+      return {
+        ...product,
+        homeOrder: order,
+        displayOrder: order,
+        colors: product.colors.map((color) => ({ ...color, homeOrder: null })),
+      };
+    });
+    if (next.every((product, index) => product === previous[index])) return;
+    setProducts(next);
+    setSavingOrder(true);
+    let shuffleError: string | null = null;
+    try {
+      const results = await Promise.all(
+        next
+          .filter((product, index) => product !== previous[index])
+          .map((product) => upsertSupabaseProduct(product)),
+      );
+      const failed = results.find((result) => result.error);
+      if (failed?.error) {
+        shuffleError =
+          failed.error instanceof Error ? failed.error.message : String(failed.error);
+      }
+    } catch (cause) {
+      shuffleError = cause instanceof Error ? cause.message : 'Unexpected network error';
+    } finally {
+      setSavingOrder(false);
+    }
+    if (shuffleError) {
+      setProducts(previous);
+      notify(`Shuffle was not saved: ${shuffleError}`);
+      clearCatalogCache();
+      return;
+    }
+    clearCatalogCache();
+    notify('Home order shuffled');
+  };
   const openNew = () => {
     setEditing(blankDraft());
     setEditorOpen(true);
@@ -614,7 +685,12 @@ export const AdminProductManager: React.FC<{
         </button>
       </div>
       {loadState === 'ready' && products.length > 1 && (
-        <ProductOrderList products={filtered} saving={savingOrder} onMove={moveEntry} />
+        <ProductOrderList
+        products={filtered}
+        saving={savingOrder}
+        onMove={moveEntry}
+        onShuffle={shuffleEntries}
+      />
       )}
       <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Summary
@@ -885,7 +961,8 @@ const ProductOrderList: React.FC<{
   products: Product[];
   saving: boolean;
   onMove: (sourceKey: string, targetKey: string) => Promise<void>;
-}> = ({ products, saving, onMove }) => {
+  onShuffle: () => Promise<void>;
+}> = ({ products, saving, onMove, onShuffle }) => {
   const draggedKey = useRef<string | null>(null);
   // The list mirrors what customers see on Home: one entry per visible
   // colour, mixed by the home arrangement algorithm.
@@ -895,16 +972,34 @@ const ProductOrderList: React.FC<{
   if (!entries.length) return null;
   return (
     <details open className="mb-4 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-      <summary className="cursor-pointer list-none text-[13px] font-bold text-[#1C1C1E]">
-        Arrange storefront order{' '}
-        <span className="ml-2 text-[11px] font-medium text-[#8E8E93]">
-          Drag products or use the arrows
-        </span>
-      </summary>
-      <p className="mt-1 text-[12px] text-[#6E6E73]">
+      <div className="flex items-center justify-between gap-3">
+        <summary className="min-w-0 cursor-pointer list-none flex-1">
+          <span className="text-[13px] font-bold text-[#1C1C1E]">Arrange storefront order</span>
+          <span className="ml-2 rounded-full bg-[#F2F2F7] px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[#6E6E73]">
+            {entries.length} cards on Home
+          </span>
+          <span className="mt-0.5 block text-[11px] font-medium text-[#8E8E93]">
+            Drag products or use the arrows
+          </span>
+        </summary>
+        <button
+          type="button"
+          onClick={() => void onShuffle()}
+          disabled={saving || entries.length < 2}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#007AFF] px-3.5 py-2 text-[11px] font-semibold text-white shadow-[0_1px_3px_rgba(0,122,255,0.35)] transition hover:bg-[#007AFF]/85 active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {saving ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+          ) : (
+            <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          Shuffle
+        </button>
+      </div>
+      <p className="mt-2 text-[12px] text-[#6E6E73]">
         Each colour of a product is its own entry, named “Product (Colour)”. Drag an entry to pin
-        it to that exact spot on Home; everything you leave untouched is mixed automatically so
-        colours of the same product stay spread out. Shop and Search keep the product order.
+        it to that exact spot on Home, or tap Shuffle to mix every card into a fresh random order —
+        colours of the same product always stay spread out. Shop and Search keep the product order.
         {saving && (
           <span role="status" className="ml-2 inline-flex items-center gap-1 font-semibold text-[#007AFF]">
             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
@@ -915,7 +1010,7 @@ const ProductOrderList: React.FC<{
       <div
         role="list"
         aria-label="Storefront product order"
-        className="mt-2.5 max-h-60 divide-y divide-[#E5E5EA] overflow-y-auto rounded-xl bg-[#F2F2F7]/50 ring-1 ring-black/[0.05]"
+        className="mt-2.5 max-h-80 divide-y divide-[#E5E5EA] overflow-y-auto rounded-xl bg-[#F2F2F7]/50 ring-1 ring-black/[0.05]"
       >
         {entries.map((entry, index) => {
           const entryKey = colorVariantKey(entry);
@@ -942,16 +1037,22 @@ const ProductOrderList: React.FC<{
               onDragEnd={() => {
                 draggedKey.current = null;
               }}
-              className="flex min-w-0 items-center gap-2 bg-white px-3 py-1.5 text-xs transition hover:bg-[#007AFF]/[0.04]"
+              className="flex min-w-0 items-center gap-2.5 bg-white px-3 py-2 text-xs transition hover:bg-[#007AFF]/[0.04]"
             >
               <GripVertical
                 aria-hidden="true"
                 className="h-3.5 w-3.5 shrink-0 cursor-grab text-[#C7C7CC]"
               />
               <span className="w-5 shrink-0 text-center font-semibold tabular-nums text-[#8E8E93]">{index + 1}</span>
-              <span className="min-w-0 flex-1 truncate font-semibold text-[#1C1C1E]">
-                {entryLabel(entry)}
-                <span className="ml-2 font-normal text-[#8E8E93]">{entry.categoryLabel}</span>
+              <img
+                src={entry.image}
+                alt=""
+                loading="lazy"
+                className="h-9 w-9 shrink-0 rounded-lg bg-[#F2F2F7] object-cover ring-1 ring-black/[0.06]"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold text-[#1C1C1E]">{entryLabel(entry)}</span>
+                <span className="block truncate text-[10px] font-medium text-[#8E8E93]">{entry.categoryLabel}</span>
               </span>
               <button
                 type="button"
