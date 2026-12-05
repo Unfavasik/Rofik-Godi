@@ -161,14 +161,15 @@ export const mapSupabaseProduct = (row: ProductRow): Product => {
           .split(',')
           .map((item) => item.trim())
           .filter(Boolean),
-    thicknessOptions:
-      Array.isArray(value('thickness_options', bundled?.thicknessOptions || [])) &&
-      (value('thickness_options', bundled?.thicknessOptions || []) as unknown[]).length
-        ? (value(
-            'thickness_options',
-            bundled?.thicknessOptions || [],
-          ) as Product['thicknessOptions'])
-        : [{ label: 'Standard', extraPrice: 0 }],
+    // An explicitly empty thickness_options array means the admin turned the
+    // Foam Thickness & Cushioning section off — keep it empty instead of
+    // resurrecting a default "Standard" option.
+    thicknessOptions: (() => {
+      const resolved = value('thickness_options', bundled?.thicknessOptions || []);
+      return Array.isArray(resolved)
+        ? (resolved as Product['thicknessOptions'])
+        : [{ label: 'Standard', extraPrice: 0 }];
+    })(),
     badge: row.badge ? String(row.badge) : bundled?.badge,
     badgeColor: (row.badge_color || bundled?.badgeColor) as Product['badgeColor'] | undefined,
     guaranteeValidUntil: (() => {

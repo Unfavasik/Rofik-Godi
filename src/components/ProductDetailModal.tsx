@@ -1171,6 +1171,11 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                             : 'Included'}
                         </span>
                       </div>
+                      {product.thicknessOptions.length > 1 && (
+                        <p className="mb-2 text-[10.5px] leading-relaxed text-[#8E8E93]">
+                          Tap an option to add it to your order. Tap it again to remove it.
+                        </p>
+                      )}
                       <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white/75 divide-y divide-black/[0.06]">
                         {product.thicknessOptions.map((option) => {
                           const isSelected = selectedThickness.label === option.label;
@@ -1179,7 +1184,13 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                               key={option.label}
                               type="button"
                               aria-pressed={isSelected}
-                              onClick={() => setSelectedThickness(option)}
+                              // Tap to set the upgrade; tapping the selected
+                              // option again unsets it back to the base option.
+                              onClick={() =>
+                                setSelectedThickness((current) =>
+                                  current.label === option.label ? defaultThickness : option,
+                                )
+                              }
                               className={`flex min-h-12 w-full items-center justify-between gap-2.5 px-3.5 py-2.5 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#007AFF]/40 ${
                                 isSelected
                                   ? 'bg-[#007AFF]/[0.08] text-[#1C1C1E]'

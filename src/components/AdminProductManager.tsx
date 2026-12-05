@@ -1214,6 +1214,63 @@ const ProductEditor: React.FC<{
       setImageAssistBusy(false);
     }
   };
+  const [mainAutoFill, setMainAutoFill] = useState({ busy: false, done: 0, total: 0 });
+  // "Main autofill": runs the image AI once per colour and fills every
+  // colour's own details separately, then writes the product-level
+  // description from the first successful result.
+  const runMainAutofill = async () => {
+    if (mainAutoFill.busy) return;
+    const entries = (form.colors || [])
+      .map((color, index) => ({ color, index }))
+      .filter((entry) => Boolean(entry.color.images?.[0]));
+    if (!entries.length) {
+      notify('Upload a photo in at least one colour first.');
+      return;
+    }
+    setMainAutoFill({ busy: true, done: 0, total: entries.length });
+    let description = '';
+    let filled = 0;
+    let failed = 0;
+    for (const entry of entries) {
+      const imageUrl = entry.color.images?.[0];
+      if (!imageUrl) {
+        failed += 1;
+        continue;
+      }
+      try {
+        const suggestions = await autofillProductDetailsFromImage(imageUrl);
+        setForm((current) => ({
+          ...current,
+          colors: (current.colors || []).map((item, itemIndex) =>
+            itemIndex === entry.index
+              ? {
+                  ...item,
+                  subtitle: suggestions.subtitle,
+                  features: suggestions.features,
+                  materials: suggestions.materials,
+                  stitchPatterns: suggestions.stitch_patterns,
+                  packageIncludes: [...DEFAULT_PACKAGE_INCLUDES],
+                  installation: DEFAULT_INSTALLATION,
+                }
+              : item,
+          ),
+        }));
+        if (!description) description = suggestions.description;
+        filled += 1;
+      } catch {
+        failed += 1;
+      } finally {
+        setMainAutoFill((current) => ({ ...current, done: current.done + 1 }));
+      }
+    }
+    if (description) set('description', description);
+    setMainAutoFill({ busy: false, done: 0, total: 0 });
+    notify(
+      failed
+        ? `Main autofill: ${filled} colour${filled === 1 ? '' : 's'} filled, ${failed} failed. Check those colours' photos and try again.`
+        : `Main autofill complete: ${filled} colour${filled === 1 ? '' : 's'} and the main description were filled. Review before saving.`,
+    );
+  };
   const uploadEditorImage = async (file: File) =>
     isSupabaseConfigured
       ? uploadProductImage(file)
@@ -1530,7 +1587,8 @@ const ProductEditor: React.FC<{
                     </p>
                     <p className="mt-0.5 text-[10.5px] leading-relaxed text-[#8E8E93]">
                       Selectable options on the product page. The first option is the default base.
-                      Describe what material or build each option uses.
+                      Describe what material or build each option uses. Remove every option to hide
+                      Foam Thickness &amp; Cushioning from the product page.
                     </p>
                   </div>
                   <button
@@ -1598,7 +1656,6 @@ const ProductEditor: React.FC<{
                               ),
                             )
                           }
-                          disabled={(form.thicknessOptions || []).length <= 1}
                           aria-label={`Remove thickness option ${index + 1}`}
                           className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-[#8E8E93] transition hover:bg-[#FF3B30]/10 hover:text-[#FF3B30] disabled:opacity-30"
                         >
@@ -1634,6 +1691,32 @@ const ProductEditor: React.FC<{
                 placeholder="Explain the product, fit, materials and benefits..."
               />
             </Field>
+            <div className="rounded-2xl bg-[#5856D6]/[0.06] p-3.5 ring-1 ring-[#5856D6]/20">
+              <div className="flex flex-wrap items-start justify-between gap-2.5">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold text-[#1C1C1E]">Main autofill</p>
+                  <p className="mt-0.5 max-w-xl text-[10.5px] leading-relaxed text-[#8E8E93]">
+                    Fills every colour's details separately from its own photo, then writes the
+                    main description. Review everything before saving.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void runMainAutofill()}
+                  disabled={mainAutoFill.busy}
+                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#5856D6] px-3.5 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#4646C6] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {mainAutoFill.busy ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Wand2 className="h-3.5 w-3.5" />
+                  )}
+                  {mainAutoFill.busy
+                    ? `Filling ${mainAutoFill.done}/${mainAutoFill.total}…`
+                    : 'Main autofill'}
+                </button>
+              </div>
+            </div>
             <AdminProductColorEditor
               colors={form.colors || []}
               onChange={(colors) => set('colors', colors)}
