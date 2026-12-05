@@ -36,7 +36,7 @@ const SLIDES: Slide[] = [
     theme: "dark",
     title: "Welcome",
     accent: "Back!",
-    text: "Sign in to continue to Rofik Godi Centre.",
+    text: "Sign in to continue.",
     cta: "Get Started",
   },
   {
@@ -45,7 +45,7 @@ const SLIDES: Slide[] = [
     theme: "light",
     title: "Create Your",
     accent: "Account",
-    text: "Sign up to explore amazing features and offers.",
+    text: "Sign up to unlock offers and more.",
     cta: "Next",
   },
   {
@@ -54,7 +54,7 @@ const SLIDES: Slide[] = [
     theme: "light",
     title: "You’re",
     accent: "All Set!",
-    text: "Let’s continue and enjoy your personalised experience.",
+    text: "Enjoy a smooth, personalised experience.",
     cta: "Start Now",
   },
 ];
@@ -245,12 +245,12 @@ export default function RofikOnboarding({ onFinish }: Props) {
                       />
                     ))}
                   </div>
-                  <h1 className={`mx-auto mb-2 min-h-[2.2em] max-w-[14ch] line-clamp-2 break-words text-[clamp(28px,8.5vw,38px)] font-extrabold leading-[1.1] tracking-tight [overflow-wrap:anywhere] [text-wrap:balance] ${t.h}`}>
+                  <h1 className={`mx-auto mb-2 min-h-[2.2em] max-w-[18ch] break-words text-[clamp(28px,8.5vw,38px)] font-extrabold leading-[1.1] tracking-tight [overflow-wrap:anywhere] [text-wrap:balance] ${t.h}`}>
                     {s.title}
                     {" "}
                     <span className={t.accent}>{s.accent}</span>
                   </h1>
-                  <p className={`mx-auto min-h-[3em] max-w-[32ch] break-words text-[15px] font-medium leading-normal [overflow-wrap:anywhere] ${t.p}`}>{s.text}</p>
+                  <p className={`mx-auto min-h-[3em] max-w-[34ch] break-words text-[15px] font-medium leading-[1.45] [overflow-wrap:anywhere] ${t.p}`}>{s.text}</p>
                 </div>
               );
             })}

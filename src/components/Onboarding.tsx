@@ -28,22 +28,22 @@ const SLIDES: Slide[] = [
   {
     image: slide1,
     alt: "Rider sitting on a white scooter checking seat covers on phone",
-    title: "Find the Perfect Seat Cover",
-    text: "Explore premium seat covers for bikes and totos with ease.",
+    title: "Find Your Perfect Seat Cover",
+    text: "Premium covers for bikes and totos, made for a better ride.",
     cta: "Get Started",
   },
   {
     image: slide2,
     alt: "Rider showcasing different quilted seat cover designs and color options",
-    title: "View Different Designs",
-    text: "Check various seat cover designs, colors and materials.",
+    title: "Explore More Designs",
+    text: "Choose from stylish colours, materials and patterns.",
     cta: "Next",
   },
   {
     image: slide3,
     alt: "Smiling rider giving thumbs up beside a fitted quilted scooter seat cover with verified checkmark",
-    title: "Reliable Quality & Service",
-    text: "Get durable seat covers with the best quality and support.",
+    title: "Quality You Can Trust",
+    text: "Durable covers, helpful service and easy support.",
     cta: "Start Now",
   },
 ];
@@ -234,10 +234,10 @@ export default function Onboarding({ onFinish }: Props) {
         <div className={`flex ${ease}`} style={trackStyle}>
           {slides.map((s, k) => (
             <div key={k} className="w-full shrink-0 px-5 text-center" aria-hidden={k !== i}>
-              <h1 className="mx-auto mb-2 min-h-[2.3em] max-w-[16ch] line-clamp-2 break-words text-[clamp(22px,6.5vw,27px)] font-bold leading-[1.15] tracking-[-0.025em] text-[#1C1C1E] [overflow-wrap:anywhere] [text-wrap:balance]">
+              <h1 className="mx-auto mb-2 min-h-[2.3em] max-w-[22ch] break-words text-[clamp(22px,6.5vw,27px)] font-bold leading-[1.15] tracking-[-0.025em] text-[#1C1C1E] [overflow-wrap:anywhere] [text-wrap:balance]">
                 {s.title}
               </h1>
-              <p className="mx-auto min-h-[3.2em] max-w-[32ch] break-words text-[14px] font-normal leading-relaxed text-[#6E6E73] [overflow-wrap:anywhere]">
+              <p className="mx-auto min-h-[3.2em] max-w-[34ch] break-words text-[14px] font-normal leading-[1.45] text-[#6E6E73] [overflow-wrap:anywhere]">
                 {s.text}
               </p>
             </div>
