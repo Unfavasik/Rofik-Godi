@@ -68,7 +68,7 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
   render() {
     if (this.state.failed) {
       return (
-        <div className="fixed inset-0 z-[100] flex min-h-screen flex-col items-center justify-center bg-[#F2F2F7] px-6 text-center text-[#1C1C1E]">
+        <div className="fixed inset-0 z-[100] flex min-h-dvh flex-col items-center justify-center bg-[#F2F2F7] px-6 text-center text-[#1C1C1E]">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 ring-1 ring-black/[0.05] shadow-sm">
             <span className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#FF3B30] text-white shadow-xs">
               <AlertTriangle className="h-5 w-5" strokeWidth={2} />

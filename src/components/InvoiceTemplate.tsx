@@ -348,7 +348,7 @@ export const InvoiceTemplate: React.FC<{
   );
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F7] px-2 py-3 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-8 print:bg-white print:p-0">
+    <div className="min-h-dvh overflow-x-hidden bg-[#F2F2F7] px-2 py-3 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-8 print:bg-white print:p-0">
       <style>{PRINT_CSS}</style>
 
       {/* Crisp Single-Row Sticky Action Bar */}

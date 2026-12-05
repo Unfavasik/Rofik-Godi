@@ -712,7 +712,7 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
   }, [orders, commandQuery]);
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#F2F2F7] font-sans text-[#1C1C1E] antialiased selection:bg-[#007AFF] selection:text-white">
+    <div className="min-h-dvh w-full max-w-full overflow-x-hidden bg-[#F2F2F7] font-sans text-[#1C1C1E] antialiased selection:bg-[#007AFF] selection:text-white">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
