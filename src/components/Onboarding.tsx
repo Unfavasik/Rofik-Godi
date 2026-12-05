@@ -13,9 +13,9 @@
  */
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
-import slide1 from "../assets/onboarding/slide-1.webp";
-import slide2 from "../assets/onboarding/slide-2.webp";
-import slide3 from "../assets/onboarding/slide-3.webp";
+import slide1 from "../assets/onboarding/slide-1-custom.svg";
+import slide2 from "../assets/onboarding/slide-2-custom.svg";
+import slide3 from "../assets/onboarding/slide-3-custom.svg";
 import {
   DEFAULT_ONBOARDING_CONFIG,
   loadOnboardingConfig,
@@ -76,6 +76,7 @@ export default function Onboarding({ onFinish }: Props) {
   const [dragging, setDragging] = useState(false);
   const drag = useRef({ on: false, x0: 0, dx: 0 });
   const [config, setConfig] = useState<OnboardingConfig>(DEFAULT_ONBOARDING_CONFIG);
+  const [readyRemoteImages, setReadyRemoteImages] = useState<Record<string, true>>({});
 
   // Admin-managed onboarding: slide images can be replaced and the whole flow
   // can be switched off from the admin panel. Fails open to bundled defaults.
@@ -93,11 +94,40 @@ export default function Onboarding({ onFinish }: Props) {
     };
   }, []);
 
+  // Preload the tiny bundled assets so the local artwork is always the first
+  // paint. Remote admin images are fetched in the background and only replace
+  // the local artwork after they have fully loaded.
+  useEffect(() => {
+    [slide1, slide2, slide3].forEach((src) => {
+      const image = new Image();
+      image.decoding = "sync";
+      image.src = src;
+    });
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const remoteUrls = config.slides
+      .map((slide) => slide?.image_url?.trim())
+      .filter((url): url is string => Boolean(url));
+    remoteUrls.forEach((url) => {
+      const image = new Image();
+      image.onload = () => {
+        if (active) setReadyRemoteImages((current) => ({ ...current, [url]: true }));
+      };
+      image.src = url;
+    });
+    return () => {
+      active = false;
+    };
+  }, [config.slides]);
+
   const slides = SLIDES.map((base, k) => {
     const override = config?.slides[k];
+    const remoteImage = override?.image_url?.trim();
     return {
       ...base,
-      image: override?.image_url || base.image,
+      image: remoteImage && readyRemoteImages[remoteImage] ? remoteImage : base.image,
       title: override?.title || base.title,
       text: override?.text || base.text,
       cta: override?.cta || base.cta,
@@ -204,10 +234,10 @@ export default function Onboarding({ onFinish }: Props) {
         <div className={`flex ${ease}`} style={trackStyle}>
           {slides.map((s, k) => (
             <div key={k} className="w-full shrink-0 px-5 text-center" aria-hidden={k !== i}>
-              <h1 className="mb-2 text-[clamp(22px,6.5vw,27px)] font-bold leading-[1.15] tracking-[-0.025em] text-[#1C1C1E] [text-wrap:balance]">
+              <h1 className="mx-auto mb-2 min-h-[2.3em] max-w-[16ch] line-clamp-2 break-words text-[clamp(22px,6.5vw,27px)] font-bold leading-[1.15] tracking-[-0.025em] text-[#1C1C1E] [overflow-wrap:anywhere] [text-wrap:balance]">
                 {s.title}
               </h1>
-              <p className="mx-auto max-w-[30ch] text-[14px] font-normal leading-relaxed text-[#6E6E73]">
+              <p className="mx-auto min-h-[3.2em] max-w-[32ch] break-words text-[14px] font-normal leading-relaxed text-[#6E6E73] [overflow-wrap:anywhere]">
                 {s.text}
               </p>
             </div>

@@ -13,9 +13,9 @@
  */
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
-import welcome1 from "../assets/onboarding/welcome-1.webp";
-import welcome2 from "../assets/onboarding/welcome-2.webp";
-import welcome3 from "../assets/onboarding/welcome-3.webp";
+import welcome1 from "../assets/onboarding/welcome-1-custom.svg";
+import welcome2 from "../assets/onboarding/welcome-2-custom.svg";
+import welcome3 from "../assets/onboarding/welcome-3-custom.svg";
 import { loadOnboardingConfig, type OnboardingConfig } from "../lib/onboardingConfig";
 
 type Theme = "dark" | "light";
@@ -25,7 +25,6 @@ type Slide = {
   theme: Theme;
   title: string;
   accent: string;
-  br?: boolean; // line break before the accent word
   text: string;
   cta: string;
 };
@@ -46,7 +45,6 @@ const SLIDES: Slide[] = [
     theme: "light",
     title: "Create Your",
     accent: "Account",
-    br: true,
     text: "Sign up to explore amazing features and offers.",
     cta: "Next",
   },
@@ -94,6 +92,7 @@ export default function RofikOnboarding({ onFinish }: Props) {
   const [dragging, setDragging] = useState(false);
   const drag = useRef({ on: false, x0: 0, dx: 0 });
   const [config, setConfig] = useState<OnboardingConfig | null>(null);
+  const [readyRemoteImages, setReadyRemoteImages] = useState<Record<string, true>>({});
   const last = SLIDES.length - 1;
 
   // Admin-managed welcome flow: slide images and texts can be replaced from the
@@ -115,11 +114,37 @@ export default function RofikOnboarding({ onFinish }: Props) {
     if (welcomeDisabled) onFinish?.();
   }, [welcomeDisabled, onFinish]);
 
+  useEffect(() => {
+    [welcome1, welcome2, welcome3].forEach((src) => {
+      const image = new Image();
+      image.decoding = "sync";
+      image.src = src;
+    });
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const remoteUrls = (config?.welcome?.slides ?? [])
+      .map((slide) => slide?.image_url?.trim())
+      .filter((url): url is string => Boolean(url));
+    remoteUrls.forEach((url) => {
+      const image = new Image();
+      image.onload = () => {
+        if (active) setReadyRemoteImages((current) => ({ ...current, [url]: true }));
+      };
+      image.src = url;
+    });
+    return () => {
+      active = false;
+    };
+  }, [config?.welcome?.slides]);
+
   const slides = SLIDES.map((base, k) => {
     const override = config?.welcome?.slides[k];
+    const remoteImage = override?.image_url?.trim();
     return {
       ...base,
-      image: override?.image_url || base.image,
+      image: remoteImage && readyRemoteImages[remoteImage] ? remoteImage : base.image,
       title: override?.title || base.title,
       accent: override?.accent || base.accent,
       text: override?.text || base.text,
@@ -220,12 +245,12 @@ export default function RofikOnboarding({ onFinish }: Props) {
                       />
                     ))}
                   </div>
-                  <h1 className={`mb-2 text-[clamp(30px,9.6vw,42px)] font-extrabold leading-[1.1] tracking-tight [text-wrap:balance] ${t.h}`}>
+                  <h1 className={`mx-auto mb-2 min-h-[2.2em] max-w-[14ch] line-clamp-2 break-words text-[clamp(28px,8.5vw,38px)] font-extrabold leading-[1.1] tracking-tight [overflow-wrap:anywhere] [text-wrap:balance] ${t.h}`}>
                     {s.title}
-                    {s.br ? <br /> : " "}
+                    {" "}
                     <span className={t.accent}>{s.accent}</span>
                   </h1>
-                  <p className={`mx-auto max-w-[30ch] text-[15px] font-medium leading-normal ${t.p}`}>{s.text}</p>
+                  <p className={`mx-auto min-h-[3em] max-w-[32ch] break-words text-[15px] font-medium leading-normal [overflow-wrap:anywhere] ${t.p}`}>{s.text}</p>
                 </div>
               );
             })}

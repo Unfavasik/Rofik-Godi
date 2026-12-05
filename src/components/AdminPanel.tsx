@@ -45,12 +45,12 @@ import {
   uploadOnboardingSlideImage,
   type OnboardingConfig,
 } from '../lib/onboardingConfig';
-import slide1Thumb from '../assets/onboarding/slide-1.webp';
-import slide2Thumb from '../assets/onboarding/slide-2.webp';
-import slide3Thumb from '../assets/onboarding/slide-3.webp';
-import welcome1Thumb from '../assets/onboarding/welcome-1.webp';
-import welcome2Thumb from '../assets/onboarding/welcome-2.webp';
-import welcome3Thumb from '../assets/onboarding/welcome-3.webp';
+import slide1Thumb from '../assets/onboarding/slide-1-custom.svg';
+import slide2Thumb from '../assets/onboarding/slide-2-custom.svg';
+import slide3Thumb from '../assets/onboarding/slide-3-custom.svg';
+import welcome1Thumb from '../assets/onboarding/welcome-1-custom.svg';
+import welcome2Thumb from '../assets/onboarding/welcome-2-custom.svg';
+import welcome3Thumb from '../assets/onboarding/welcome-3-custom.svg';
 import { AdminActivityView } from './AdminActivityView';
 import { AdminProductManager } from './AdminProductManager';
 import { AdminVehicleCatalogManager } from './AdminVehicleCatalogManager';
