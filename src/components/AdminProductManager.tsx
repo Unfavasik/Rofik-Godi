@@ -54,6 +54,7 @@ import { deriveProductImages, seedLegacyColorImages } from '../lib/productImages
 import { notifyCatalogChanged } from '../lib/localCache';
 import { autofillProductDetailsFromImage } from '../lib/productImageAutofill';
 import { BottomSheet } from './BottomSheet';
+import { GuaranteeYearMonthPicker } from './GuaranteeYearMonthPicker';
 import {
   addMonthsToIsoDate,
   formatGuaranteeDateLabel,
@@ -1250,40 +1251,36 @@ const ProductEditor: React.FC<{
                 className="sm:col-span-2"
               >
                 <div className="space-y-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Input
-                      type="date"
-                      value={form.guaranteeValidUntil || ''}
-                      onChange={(event) => set('guaranteeValidUntil', event.target.value || null)}
-                      className="min-w-[180px] flex-1"
-                    />
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {[
-                        { label: '+6M', months: 6 },
-                        { label: '+1Y', months: 12 },
-                        { label: '+2Y', months: 24 },
-                      ].map((preset) => (
-                        <button
-                          key={preset.label}
-                          type="button"
-                          onClick={() =>
-                            set('guaranteeValidUntil', addMonthsToIsoDate(new Date(), preset.months))
-                          }
-                          className="min-h-8 rounded-xl bg-[#F2F2F7] px-2.5 text-[11px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.06] transition hover:bg-[#34C759]/12 hover:text-[#248A3D]"
-                        >
-                          {preset.label}
-                        </button>
-                      ))}
-                      {form.guaranteeValidUntil && (
-                        <button
-                          type="button"
-                          onClick={() => set('guaranteeValidUntil', null)}
-                          className="min-h-8 rounded-xl bg-[#FF3B30]/10 px-2.5 text-[11px] font-semibold text-[#FF3B30] transition hover:bg-[#FF3B30]/15"
-                        >
-                          Clear
-                        </button>
-                      )}
-                    </div>
+                  <GuaranteeYearMonthPicker
+                    value={form.guaranteeValidUntil || null}
+                    onChange={(isoDate) => set('guaranteeValidUntil', isoDate)}
+                  />
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {[
+                      { label: '+6M', months: 6 },
+                      { label: '+1Y', months: 12 },
+                      { label: '+2Y', months: 24 },
+                    ].map((preset) => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() =>
+                          set('guaranteeValidUntil', addMonthsToIsoDate(new Date(), preset.months))
+                        }
+                        className="min-h-8 rounded-xl bg-[#F2F2F7] px-2.5 text-[11px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.06] transition hover:bg-[#34C759]/12 hover:text-[#248A3D]"
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                    {form.guaranteeValidUntil && (
+                      <button
+                        type="button"
+                        onClick={() => set('guaranteeValidUntil', null)}
+                        className="min-h-8 rounded-xl bg-[#FF3B30]/10 px-2.5 text-[11px] font-semibold text-[#FF3B30] transition hover:bg-[#FF3B30]/15"
+                      >
+                        Clear
+                      </button>
+                    )}
                   </div>
                   {normalizeGuaranteeDate(form.guaranteeValidUntil) ? (
                     <p className="inline-flex items-center gap-1.5 rounded-lg bg-[#34C759]/12 px-2.5 py-1 text-[11px] font-semibold text-[#248A3D]">
