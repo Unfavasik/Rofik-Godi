@@ -40,7 +40,7 @@ export const WelcomeAuthScreen: React.FC<WelcomeAuthScreenProps> = ({
   ];
 
   return (
-    <div className="min-h-screen w-full bg-[#F2F2F7] flex flex-col justify-between p-5 max-w-[440px] mx-auto select-none font-sans text-[#1C1C1E] antialiased animate-fade-in">
+    <div className="min-h-dvh w-full bg-[#F2F2F7] flex flex-col justify-between p-5 max-w-[440px] mx-auto select-none font-sans text-[#1C1C1E] antialiased animate-fade-in">
       {/* Top Header Row with Skip Button */}
       <div className="flex justify-end items-center pt-2">
         <button

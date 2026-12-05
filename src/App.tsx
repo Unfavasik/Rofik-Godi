@@ -2093,7 +2093,7 @@ function AppContent() {
   if (authStatus !== 'AUTHENTICATED' && appPhase === 'auth') {
     return (
       <Suspense fallback={null}>
-      <div className="min-h-screen w-full bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">
+      <div className="min-h-dvh w-full bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">
         <AuthScreen
           initialMode={authInitialMode}
           onSuccess={handleLoginSuccess}
@@ -2116,7 +2116,7 @@ function AppContent() {
   return (
     <MotionConfig reducedMotion="user">
     <I18nProvider language={uiLanguage}>
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">
+    <div className="min-h-dvh w-full overflow-x-hidden bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">
       {/* Global Pull-to-Refresh across all pages */}
       <PullToRefresh
         onRefresh={handleGlobalPullRefresh}
@@ -2163,7 +2163,7 @@ function AppContent() {
       {/* App Container (Edge-to-Edge Full Width or Mobile Frame toggle) */}
       <div
         onClickCapture={handleAppHapticTap}
-        className={`ios-glass-canvas w-full min-w-0 overflow-x-hidden min-h-screen flex flex-col relative transition-all duration-300 ${
+        className={`ios-glass-canvas w-full min-w-0 overflow-x-hidden min-h-dvh flex flex-col relative transition-all duration-300 ${
           hidesBottomNavigation ? '' : 'pb-22 sm:pb-24'
         } ${isMobileFrameMode ? 'max-w-[440px] shadow-2xl' : 'w-full'}`}
       >
@@ -2451,7 +2451,7 @@ function AppContent() {
             />
           </main>
         ) : activeTab === 'cart' || activeTab === 'wishlist' || activeTab === 'custom' ? (
-          <main className="ios-glass-canvas min-h-screen flex-1" aria-label={`${activeTab} view`} />
+          <main className="ios-glass-canvas min-h-dvh flex-1" aria-label={`${activeTab} view`} />
         ) : (
           <main className="flex-1 flex flex-col">
             {/* Hero Section Banner */}
@@ -3098,7 +3098,7 @@ function AppContent() {
                 />
               </Suspense>
             ) : (
-              <main className="min-h-screen w-full bg-[#F2F2F7] font-sans text-[#1C1C1E]">
+              <main className="min-h-dvh w-full bg-[#F2F2F7] font-sans text-[#1C1C1E]">
                 <header className="ios-glass-bar sticky top-0 z-10 flex items-center justify-between px-4 py-3">
                   <button
                     type="button"

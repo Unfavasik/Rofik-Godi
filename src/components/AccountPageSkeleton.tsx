@@ -959,7 +959,7 @@ export const AdminWorkspaceSkeleton: React.FC = () => (
     data-testid="admin-workspace-skeleton"
     aria-busy="true"
     aria-label="Loading admin workspace"
-    className="min-h-screen w-full bg-[#F2F2F7] text-[#1C1C1E] font-sans antialiased flex"
+    className="min-h-dvh w-full bg-[#F2F2F7] text-[#1C1C1E] font-sans antialiased flex"
   >
     <aside className="hidden lg:flex w-64 shrink-0 flex-col border-r border-black/[0.08] bg-[#F2F2F7]/90 p-4 space-y-4">
       <div className="flex items-center gap-2.5 px-1">

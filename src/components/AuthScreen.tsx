@@ -258,7 +258,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   };
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-[#F2F2F7] font-sans text-[#1C1C1E] antialiased select-none">
+    <div className="flex min-h-dvh w-full flex-col bg-[#F2F2F7] font-sans text-[#1C1C1E] antialiased select-none">
       {/* Frosted iOS Top Navigation Bar */}
       <header className="ios-glass-bar sticky top-0 z-20 w-full px-3 py-2 pt-[calc(env(safe-area-inset-top,0px)+8px)]">
         <div className="mx-auto flex w-full max-w-[920px] items-center justify-between">

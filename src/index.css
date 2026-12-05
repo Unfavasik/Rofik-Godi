@@ -55,7 +55,10 @@
   }
 
   body {
+    /* dvh matches the visible viewport on mobile browsers whose URL bar
+       collapses; 100vh alone oversizes every page and cuts the bottom off. */
     min-height: 100vh;
+    min-height: 100dvh;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
     color: #1C1C1E;
     font-size: 14px;
