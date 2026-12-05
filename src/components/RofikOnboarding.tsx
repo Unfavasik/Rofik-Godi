@@ -13,9 +13,9 @@
  */
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
-import welcome1 from "../assets/onboarding/welcome-1-custom.svg";
-import welcome2 from "../assets/onboarding/welcome-2-custom.svg";
-import welcome3 from "../assets/onboarding/welcome-3-custom.svg";
+import welcome1 from "../assets/onboarding/welcome-1.webp";
+import welcome2 from "../assets/onboarding/welcome-2.webp";
+import welcome3 from "../assets/onboarding/welcome-3.webp";
 import { loadOnboardingConfig, type OnboardingConfig } from "../lib/onboardingConfig";
 
 type Theme = "dark" | "light";

@@ -13,9 +13,9 @@
  */
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
-import slide1 from "../assets/onboarding/slide-1-custom.svg";
-import slide2 from "../assets/onboarding/slide-2-custom.svg";
-import slide3 from "../assets/onboarding/slide-3-custom.svg";
+import slide1 from "../assets/onboarding/slide-1.webp";
+import slide2 from "../assets/onboarding/slide-2.webp";
+import slide3 from "../assets/onboarding/slide-3.webp";
 import {
   DEFAULT_ONBOARDING_CONFIG,
   loadOnboardingConfig,
