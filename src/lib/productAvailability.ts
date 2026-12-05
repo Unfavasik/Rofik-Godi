@@ -42,3 +42,27 @@ export function getAdminProductsBadge(
 export function isProductSellable(product: Pick<Product, 'inStock' | 'stockQuantity'>): boolean {
   return product.inStock && (product.stockQuantity == null || product.stockQuantity > 0);
 }
+
+type ColorWithStock = { stock?: number | null } | undefined;
+
+// Per-colour stock refines the product-level availability: a colour without
+// its own stock value inherits the product availability unchanged.
+export function getColorAvailability(
+  product: Pick<Product, 'inStock' | 'stockQuantity' | 'lowStockThreshold'>,
+  color: ColorWithStock,
+): { state: ProductAvailabilityState; label: string } {
+  const base = getProductAvailability(product);
+  if (base.state === 'out-of-stock' || color?.stock == null) return base;
+  if (color.stock <= 0) return { state: 'out-of-stock', label: 'Out of stock in this colour' };
+  if (color.stock <= (product.lowStockThreshold ?? DEFAULT_LOW_STOCK_THRESHOLD)) {
+    return { state: 'low-stock', label: `Only ${color.stock} left in this colour` };
+  }
+  return base;
+}
+
+export function isColorSellable(
+  product: Pick<Product, 'inStock' | 'stockQuantity'>,
+  color: ColorWithStock,
+): boolean {
+  return isProductSellable(product) && (color?.stock == null || color.stock > 0);
+}

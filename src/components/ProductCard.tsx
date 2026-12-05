@@ -2,7 +2,13 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Product } from '../types';
 import { Heart, Plus, Star, ShoppingCart, ImageOff } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { getProductAvailability, isProductSellable } from '../lib/productAvailability';
+import {
+  getColorAvailability,
+  getProductAvailability,
+  isColorSellable,
+  isProductSellable,
+} from '../lib/productAvailability';
+import { getColorVariant } from '../lib/productColorVariants';
 import { formatInr, useI18n } from '../lib/i18n';
 import { getProductBadgeInfo, ProductCornerRibbon } from './ProductCornerRibbon';
 import {
@@ -121,9 +127,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   layoutMode = 'grid',
 }) => {
   const { t } = useI18n();
-  const availability = getProductAvailability(product);
+  const variantColor = getColorVariant(product);
+  const availability = variantColor
+    ? getColorAvailability(product, variantColor)
+    : getProductAvailability(product);
   const cardSubtitle = product.subtitle || product.colors[0]?.subtitle;
-  const sellable = isProductSellable(product);
+  const sellable = variantColor ? isColorSellable(product, variantColor) : isProductSellable(product);
   const trackedSoldOut = product.inStock && product.stockQuantity != null && product.stockQuantity <= 0;
   const availabilityLabel =
     availability.state === 'out-of-stock'
@@ -226,7 +235,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <h4 className="line-clamp-2 text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] group-hover:text-[#007AFF] transition-colors leading-snug break-words">
             {product.title}
           </h4>
-          <p className={`mt-0.5 text-[12px] font-medium tracking-[0.04em] ${availabilityClass}`}>{availabilityLabel}</p>
+          <div className="mt-0.5 flex items-center gap-1.5">
+            <p className={`text-[12px] font-medium tracking-[0.04em] ${availabilityClass}`}>{availabilityLabel}</p>
+            {variantColor && (
+              <span className="inline-flex min-w-0 items-center gap-1 rounded-full bg-[#F2F2F7] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#3C3C43]">
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full ring-1 ring-black/10" style={{ backgroundColor: variantColor.hex }} />
+                <span className="max-w-24 truncate">{variantColor.name}</span>
+              </span>
+            )}
+          </div>
 
           {cardSubtitle && (
             <p className="line-clamp-1 text-[14px] text-[#6B7280] font-normal leading-[1.45] mt-0.5 break-words">
@@ -362,7 +379,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <h4 className="relative z-10 pointer-events-none line-clamp-2 min-h-[38px] text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-[1.3] mb-0.5 break-words group-hover:text-[#007AFF] transition-colors">
         {product.title}
       </h4>
-      <p className={`relative z-10 pointer-events-none text-[12px] font-medium tracking-[0.04em] ${availabilityClass}`}>{availabilityLabel}</p>
+      <div className="relative z-10 pointer-events-none flex items-center gap-1.5">
+        <p className={`text-[12px] font-medium tracking-[0.04em] ${availabilityClass}`}>{availabilityLabel}</p>
+        {variantColor && (
+          <span className="inline-flex min-w-0 items-center gap-1 rounded-full bg-[#F2F2F7] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#3C3C43]">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full ring-1 ring-black/10" style={{ backgroundColor: variantColor.hex }} />
+            <span className="max-w-20 truncate">{variantColor.name}</span>
+          </span>
+        )}
+      </div>
 
       {/* Subtitle / Short Description */}
       {cardSubtitle && (

@@ -36,7 +36,12 @@ import {
   MAX_ORDER_ITEM_QUANTITY,
   resolveStitchPatternSelection,
 } from '../lib/cart';
-import { getProductAvailability, isProductSellable } from '../lib/productAvailability';
+import {
+  getColorAvailability,
+  isColorSellable,
+  getProductAvailability,
+  isProductSellable,
+} from '../lib/productAvailability';
 import { useProductGuaranteeDate } from '../lib/productGuarantee';
 import { GuaranteeTerms } from './GuaranteeTerms';
 import { ProductReviews } from './ProductReviews';
@@ -44,7 +49,7 @@ import { BottomSheet } from './BottomSheet';
 import { PRODUCT_IMAGE_ZOOM_TRANSITION, PRODUCT_IMAGE_ZOOM_VARIANTS } from './ProductCard';
 import { getProductBadgeInfo, ProductCornerRibbon } from './ProductCornerRibbon';
 import { CartBadge } from './CartBadge';
-import { getColorDetails } from '../lib/productColors';
+import { buildProductDescription, getColorDetails, getThicknessOptionDescription } from '../lib/productColors';
 import { getBrandInitials, getBrandLogoUrl } from '../lib/brandLogos';
 import { getPathForProduct } from '../lib/appRoutes';
 import {
@@ -310,6 +315,11 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
   }, [images.length, isLightboxOpen]);
 
   const details = useMemo(() => getColorDetails(product, selectedColor), [product, selectedColor]);
+  // Autofilled from the admin-set Supabase data when no custom description exists.
+  const productDescription = useMemo(
+    () => product.description?.trim() || buildProductDescription(product, details),
+    [product, details],
+  );
   const [selectedStitch, setSelectedStitch] = useState<string | undefined>(() =>
     resolveStitchPatternSelection(details.stitchPatterns),
   );
@@ -429,8 +439,10 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
     : '';
   const unitPrice = getCartItemUnitPrice(product, selectedThickness, normalizedEmbroidery);
   const totalPrice = unitPrice * quantity;
-  const availability = getProductAvailability(product);
-  const sellable = isProductSellable(product);
+  const modelSelectRef = useRef<HTMLSelectElement>(null);
+  // Availability reflects the selected colour's own stock when tracked.
+  const availability = getColorAvailability(product, selectedColor);
+  const sellable = isColorSellable(product, selectedColor);
   const guaranteeInfo = useProductGuaranteeDate(
     product.id,
     product.slug,
@@ -1097,6 +1109,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                     <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
                       {product.colors.map((color) => {
                         const isSelected = selectedColor.name === color.name;
+                        const colorSoldOut = color.stock != null && color.stock <= 0;
                         return (
                           <button
                             key={color.name}
@@ -1115,7 +1128,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                               <img
                                 src={color.images?.[0] || defaultImages[0]}
                                 alt=""
-                                className="h-full w-full object-cover"
+                                className={`h-full w-full object-cover ${colorSoldOut ? 'opacity-45 grayscale' : ''}`}
                               />
                               <span
                                 className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-white shadow-xs"
@@ -1124,6 +1137,11 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                               {isSelected && (
                                 <span className="absolute left-1 top-1 grid h-4.5 w-4.5 place-items-center rounded-full bg-[#007AFF] text-white shadow-xs">
                                   <Check className="h-2.5 w-2.5 stroke-[3]" />
+                                </span>
+                              )}
+                              {colorSoldOut && (
+                                <span className="absolute inset-x-1 bottom-1 rounded-md bg-black/65 px-1 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">
+                                  Sold out
                                 </span>
                               )}
                             </span>
@@ -1179,7 +1197,12 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                                 >
                                   {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
                                 </span>
-                                <span className="text-[13.5px] font-medium leading-snug">{option.label}</span>
+                                <span className="min-w-0">
+                                  <span className="block text-[13.5px] font-medium leading-snug">{option.label}</span>
+                                  <span className="mt-0.5 block text-[11.5px] leading-snug text-[#6E6E73]">
+                                    {getThicknessOptionDescription(option, details.materials)}
+                                  </span>
+                                </span>
                               </span>
                               <span
                                 className={`shrink-0 text-[13px] font-semibold tabular-nums ${
@@ -1343,6 +1366,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                         <label className="relative block">
                           <span className="sr-only">Choose your vehicle model</span>
                           <select
+                            ref={modelSelectRef}
                             value={selectedModel}
                             onChange={(event) => setSelectedModel(event.target.value)}
                             className="min-h-12 w-full appearance-none rounded-xl bg-[#F2F2F7]/90 pl-13 pr-9 text-[15px] font-medium text-[#1C1C1E] outline-none transition focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-[14px]"
@@ -1377,6 +1401,45 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                           >
                             <X className="h-3.5 w-3.5" />
                           </button>
+                        </div>
+                      )}
+
+                      {/* All compatible vehicles, autofilled from the admin-set Supabase fitment data. */}
+                      {details.compatibility.length > 0 && (
+                        <div className="rounded-2xl border border-black/[0.06] bg-white/75 p-3">
+                          <div className="mb-2 flex items-center justify-between gap-2">
+                            <p className="text-[12px] font-semibold text-[#1C1C1E]">
+                              All compatible vehicles
+                            </p>
+                            <span className="text-[11px] font-medium text-[#6E6E73] tabular-nums">
+                              {details.compatibility.length} models
+                            </span>
+                          </div>
+                          <div className="flex max-h-44 flex-wrap gap-1.5 overflow-y-auto">
+                            {details.compatibility.map((model) => {
+                              const isSelected = selectedModel === model;
+                              return (
+                                <button
+                                  key={model}
+                                  type="button"
+                                  aria-pressed={isSelected}
+                                  onClick={() => {
+                                    const type = catalogTypeByModel.get(model);
+                                    if (type) setVehicleType(type);
+                                    setSelectedModel(isSelected ? '' : model);
+                                  }}
+                                  className={`inline-flex min-h-8 items-center gap-1 rounded-full px-2.5 text-[12px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40 ${
+                                    isSelected
+                                      ? 'bg-[#007AFF] text-white'
+                                      : 'bg-[#F2F2F7]/90 text-[#1C1C1E] hover:bg-[#E5E5EA]/85'
+                                  }`}
+                                >
+                                  {isSelected && <CircleCheck className="h-3 w-3 shrink-0" />}
+                                  <span>{model}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
                         </div>
                       )}
                     </div>
@@ -1540,18 +1603,20 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                         descriptionOpen ? '' : 'line-clamp-4'
                       }`}
                     >
-                      {product.description}
+                      {productDescription}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setDescriptionOpen((open) => !open)}
-                      className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-[#007AFF]/10 px-3 text-[13px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/16"
-                    >
-                      <span>{descriptionOpen ? 'Read less' : 'Read more'}</span>
-                      <ChevronDown
-                        className={`h-3.5 w-3.5 transition ${descriptionOpen ? 'rotate-180' : ''}`}
-                      />
-                    </button>
+                    {productDescription.length > 180 && (
+                      <button
+                        type="button"
+                        onClick={() => setDescriptionOpen((open) => !open)}
+                        className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-[#007AFF]/10 px-3 text-[13px] font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/16"
+                      >
+                        <span>{descriptionOpen ? 'Read less' : 'Read more'}</span>
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition ${descriptionOpen ? 'rotate-180' : ''}`}
+                        />
+                      </button>
+                    )}
                   </div>
                 </section>
 
@@ -1614,7 +1679,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                       <p className="mt-1 text-[13px] leading-relaxed text-[#636366]">
                         {product.isCustomizable
                           ? `Supports up to ${MAX_EMBROIDERY_CHARS} uppercase characters embroidered across the rear rider crest before workshop fitment.`
-                          : 'Finished with our factory-embroidered crest and double-piped edges ready for immediate fitment.'}
+                          : 'Finished with double-piped edges and reinforced seams, ready for immediate fitment.'}
                       </p>
                     </div>
                   </div>

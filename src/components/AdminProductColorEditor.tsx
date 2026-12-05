@@ -120,7 +120,7 @@ export const AdminProductColorEditor: React.FC<Props> = ({
   };
   const activeColor = detailsIndex === null ? null : colors[detailsIndex];
   const summary = (color: ProductColor) =>
-    `${color.features?.length || 0} features · ${color.compatibility?.length || 0} vehicles · ${color.materials?.length || 0} materials · ${color.stitchPatterns?.length || 0} stitches · ${color.packageIncludes?.length || 0} in package`;
+    `${color.features?.length || 0} features · ${color.compatibility?.length || 0} vehicles · ${color.materials?.length || 0} materials · ${color.stitchPatterns?.length || 0} stitches · ${color.packageIncludes?.length || 0} in package · ${color.stock == null ? 'stock not tracked' : `${color.stock} in stock`}`;
   const saveDetails = (patch: Partial<ProductColor>) => {
     if (detailsIndex !== null) updateColor(detailsIndex, patch);
     setDetailsIndex(null);
@@ -238,7 +238,7 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_88px_auto] sm:items-end">
                 <label className="min-w-0">
                   <span className="mb-1 block text-[11px] font-semibold text-[#6E6E73]">
                     Display name
@@ -263,6 +263,27 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                     placeholder="#D9232D or navy"
                     aria-label={`Color code or CSS name ${index + 1}`}
                     aria-invalid={!validColor}
+                    className="min-h-9 w-full rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
+                  />
+                </label>
+                <label className="min-w-0">
+                  <span className="mb-1 block text-[11px] font-semibold text-[#6E6E73]">
+                    Stock
+                  </span>
+                  <input
+                    type="number"
+                    min="0"
+                    value={color.stock ?? ''}
+                    onChange={(event) =>
+                      updateColor(index, {
+                        stock:
+                          event.target.value === ''
+                            ? null
+                            : Math.max(0, Number(event.target.value)),
+                      })
+                    }
+                    placeholder="Not tracked"
+                    aria-label={`Stock for color ${index + 1}`}
                     className="min-h-9 w-full rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
                   />
                 </label>

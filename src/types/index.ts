@@ -33,12 +33,14 @@ export interface Product {
   stockQuantity?: number | null;
   lowStockThreshold?: number | null;
   materials: string[];
-  colors: { name: string; hex: string; bgClass: string; images?: string[]; subtitle?: string; features?: string[]; compatibility?: string[]; materials?: string[]; stitchPatterns?: string[]; packageIncludes?: string[]; installation?: string }[];
+  colors: { name: string; hex: string; bgClass: string; images?: string[]; stock?: number | null; subtitle?: string; features?: string[]; compatibility?: string[]; materials?: string[]; stitchPatterns?: string[]; packageIncludes?: string[]; installation?: string }[];
   stitchPatterns: string[];
   compatibility: string[];
   packageIncludes?: string[];
   installation?: string;
-  thicknessOptions: { label: string; extraPrice: number }[];
+  thicknessOptions: { label: string; extraPrice: number; description?: string }[];
+  /** Set when a listing card represents one colour of a multi-colour product. */
+  variantColorName?: string;
   guaranteeValidUntil?: string | null;
 }
 

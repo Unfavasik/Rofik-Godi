@@ -62,6 +62,11 @@ const asColors = (value: unknown, legacy: unknown): Product['colors'] => {
                 ? { packageIncludes: list('packageIncludes') }
                 : {}),
               ...(typeof color.installation === 'string' ? { installation: color.installation } : {}),
+              ...(color.stock === undefined || color.stock === null
+                ? {}
+                : Number.isFinite(Number(color.stock))
+                  ? { stock: Number(color.stock) }
+                  : {}),
             },
           ]
         : [];
@@ -281,7 +286,11 @@ const toRow = (product: Product) => {
     stitch_patterns: derived.stitchPatterns,
     package_includes: derived.packageIncludes,
     installation: derived.installation,
-    thickness_options: product.thicknessOptions || [],
+    thickness_options: (product.thicknessOptions || []).map((option) => ({
+      label: option.label,
+      extraPrice: option.extraPrice,
+      ...(option.description ? { description: option.description } : {}),
+    })),
     colors_json: colors.map((color) => ({
       ...color,
       name: color.name.trim(),
