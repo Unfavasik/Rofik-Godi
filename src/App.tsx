@@ -419,7 +419,7 @@ function AppContent() {
     window.addEventListener(CUSTOMER_PREFERENCES_CHANGED_EVENT, syncLanguage);
     return () => window.removeEventListener(CUSTOMER_PREFERENCES_CHANGED_EVENT, syncLanguage);
   }, [currentUser.id]);
-  const pwaInstall = usePwaInstallPrompt();
+  const pwaInstall = usePwaInstallPrompt(currentUser.id, currentUser.isGuest);
   const webApkUpdate = useWebApkRelease(currentUser.id, currentUser.isGuest);
   const isOnline = useOnlineStatus();
   const adminStorefrontRequested = useRef(false);

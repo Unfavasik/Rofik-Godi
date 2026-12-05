@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { readPwaInstallDismissalUntil, rememberPwaInstallDismissal, shouldShowPwaInstallCard } from '../lib/pwaInstall';
+import { hasRecentAndroidActivity, isInsideAndroidApk } from '../lib/webApkVisibility';
 
 export interface DeferredInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -23,14 +24,30 @@ function isIOSSafari(): boolean {
   return isIOS && isSafari;
 }
 
-export function usePwaInstallPrompt() {
+export function usePwaInstallPrompt(userId: string, isGuest: boolean) {
   const [deferredPrompt, setDeferredPrompt] = useState<DeferredInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(isStandaloneMode);
   const [isIOSSafariDevice, setIsIOSSafariDevice] = useState(isIOSSafari);
   const [dismissedUntil, setDismissedUntil] = useState<number | null>(() => readPwaInstallDismissalUntil());
   const [isInstalling, setIsInstalling] = useState(false);
   const [installError, setInstallError] = useState<string | null>(null);
+  // Authenticated users stay hidden until the account-scoped APK activity
+  // check resolves, preventing an Install app card flash during sign-in.
+  const [hasApkActivity, setHasApkActivity] = useState<boolean | null>(() => isGuest ? false : null);
   const installLockRef = useRef(false);
+
+  useEffect(() => {
+    if (isGuest || !userId) {
+      setHasApkActivity(false);
+      return;
+    }
+    let active = true;
+    setHasApkActivity(null);
+    void hasRecentAndroidActivity(userId).then((recent) => {
+      if (active) setHasApkActivity(recent);
+    });
+    return () => { active = false; };
+  }, [isGuest, userId]);
 
   useEffect(() => {
     setIsInstalled(isStandaloneMode());
@@ -99,11 +116,14 @@ export function usePwaInstallPrompt() {
   const isDismissed = dismissedUntil !== null && dismissedUntil > Date.now();
   const canInstall = deferredPrompt !== null;
   const visible = shouldShowPwaInstallCard({
-    isInstalled,
-    canInstall,
-    isIOSSafari: isIOSSafariDevice,
-    isDismissed,
-  });
+      isInstalled,
+      canInstall,
+      isIOSSafari: isIOSSafariDevice,
+      isDismissed,
+    })
+    && !isInsideAndroidApk()
+    && hasApkActivity !== null
+    && !hasApkActivity;
 
   return { visible, canInstall, isIOSSafari: isIOSSafariDevice, isInstalling, installError, install, dismiss };
 }
