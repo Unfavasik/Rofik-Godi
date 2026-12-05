@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Star,
   Trash2,
+  Upload,
   Wand2,
   X,
 } from 'lucide-react';
@@ -89,6 +90,18 @@ type ProductDraft = Omit<Product, 'id' | 'rating' | 'reviewCount'> & {
 };
 
 const categories: VehicleCategory[] = ['bike', 'scooter', 'toto', 'cushion', 'accessory'];
+
+// One-tap stitch pattern choices for the details sheet; admins can still type
+// their own patterns in the textarea.
+const STITCH_PATTERN_PRESETS = [
+  'Contrast edge stitching',
+  'Diamond quilt stitching',
+  'Quilted diamond pattern',
+  'Hexagonal quilted pattern',
+  'Hexagonal honeycomb quilting',
+  'Diamond quilting',
+  'Red contrast stitching',
+];
 const categoryLabels: Record<VehicleCategory, string> = {
   bike: 'Bike',
   scooter: 'Scooter',
@@ -120,7 +133,7 @@ const blankDraft = (): ProductDraft => ({
   compatibility: [],
   packageIncludes: [...DEFAULT_PACKAGE_INCLUDES],
   installation: DEFAULT_INSTALLATION,
-  thicknessOptions: [{ label: 'Standard', extraPrice: 0 }],
+  thicknessOptions: [{ label: 'Standard', extraPrice: 0, description: '' }],
   rating: 0,
   reviewCount: 0,
 });
@@ -1374,6 +1387,109 @@ const ProductEditor: React.FC<{
                   <span className="shrink-0 text-[11px] font-semibold text-[#007AFF]">Edit in sheet</span>
                 </button>
               </div>
+              <div className="rounded-2xl bg-[#F2F2F7] p-3.5 ring-1 ring-black/[0.05]">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold text-[#1C1C1E]">
+                      Foam thickness &amp; cushioning
+                    </p>
+                    <p className="mt-0.5 text-[10.5px] leading-relaxed text-[#8E8E93]">
+                      Selectable options on the product page. The first option is the default base.
+                      Describe what material or build each option uses.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      set('thicknessOptions', [
+                        ...(form.thicknessOptions || []),
+                        { label: `Option ${(form.thicknessOptions || []).length + 1}`, extraPrice: 0, description: '' },
+                      ])
+                    }
+                    className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#007AFF] ring-1 ring-black/[0.06] transition hover:bg-[#E5E5EA]/60"
+                  >
+                    <Plus className="h-3 w-3" />
+                    Add
+                  </button>
+                </div>
+                <div className="mt-2.5 space-y-2">
+                  {(form.thicknessOptions || []).map((option, index) => (
+                    <div
+                      key={index}
+                      className="space-y-1.5 rounded-xl bg-white p-2.5 ring-1 ring-black/[0.05]"
+                    >
+                      <div className="flex items-center gap-2">
+                        <input
+                          value={option.label}
+                          onChange={(event) =>
+                            set(
+                              'thicknessOptions',
+                              (form.thicknessOptions || []).map((item, itemIndex) =>
+                                itemIndex === index
+                                  ? { ...item, label: event.target.value }
+                                  : item,
+                              ),
+                            )
+                          }
+                          placeholder="Option name, e.g. Standard Base"
+                          aria-label={`Thickness option ${index + 1} name`}
+                          className="min-h-9 min-w-0 flex-1 rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
+                        />
+                        <input
+                          type="number"
+                          min="0"
+                          value={option.extraPrice || 0}
+                          onChange={(event) =>
+                            set(
+                              'thicknessOptions',
+                              (form.thicknessOptions || []).map((item, itemIndex) =>
+                                itemIndex === index
+                                  ? { ...item, extraPrice: Math.max(0, Number(event.target.value) || 0) }
+                                  : item,
+                              ),
+                            )
+                          }
+                          placeholder="0"
+                          aria-label={`Thickness option ${index + 1} extra price`}
+                          className="min-h-9 w-20 shrink-0 rounded-xl bg-[#F2F2F7] px-2.5 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            set(
+                              'thicknessOptions',
+                              (form.thicknessOptions || []).filter(
+                                (_, itemIndex) => itemIndex !== index,
+                              ),
+                            )
+                          }
+                          disabled={(form.thicknessOptions || []).length <= 1}
+                          aria-label={`Remove thickness option ${index + 1}`}
+                          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-[#8E8E93] transition hover:bg-[#FF3B30]/10 hover:text-[#FF3B30] disabled:opacity-30"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <input
+                        value={option.description || ''}
+                        onChange={(event) =>
+                          set(
+                            'thicknessOptions',
+                            (form.thicknessOptions || []).map((item, itemIndex) =>
+                              itemIndex === index
+                                ? { ...item, description: event.target.value }
+                                : item,
+                            ),
+                          )
+                        }
+                        placeholder="What it uses, e.g. 8mm high-density foam with quilted velvet layer"
+                        aria-label={`Thickness option ${index + 1} description`}
+                        className="min-h-9 w-full rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-base font-medium text-[#1C1C1E] ring-1 ring-black/[0.05] outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35 sm:text-xs"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
             <Field label="Description">
               <Textarea
@@ -1623,6 +1739,36 @@ const ProductEditor: React.FC<{
                 />
               </label>
             ))}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-semibold text-[#6E6E73]">
+                Quick add stitch patterns:
+              </span>
+              {STITCH_PATTERN_PRESETS.map((preset) => {
+                const added = detailsDraft.stitchPatterns.includes(preset);
+                return (
+                  <button
+                    key={preset}
+                    type="button"
+                    aria-pressed={added}
+                    onClick={() =>
+                      setDetailsDraft((current) => ({
+                        ...current,
+                        stitchPatterns: added
+                          ? current.stitchPatterns.filter((item) => item !== preset)
+                          : [...current.stitchPatterns, preset],
+                      }))
+                    }
+                    className={`inline-flex min-h-7 items-center rounded-full px-2.5 text-[11px] font-semibold transition ${
+                      added
+                        ? 'bg-[#007AFF] text-white'
+                        : 'bg-white text-[#1C1C1E] ring-1 ring-black/[0.08] hover:ring-[#007AFF]/40'
+                    }`}
+                  >
+                    {preset}
+                  </button>
+                );
+              })}
+            </div>
             <label className="block text-xs font-semibold text-[#6E6E73]">
               Installation
               <Input

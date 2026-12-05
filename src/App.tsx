@@ -67,6 +67,7 @@ import { ShopView } from './components/ShopView';
 import { getHomeSearchPromptTerms } from './lib/searchProducts';
 import { addOrMergeCartItem, buildReorderCartItems, createDefaultCartItem, getCartItemUnitPrice, hasMatchingCartItem, MAX_ORDER_ITEM_QUANTITY, refreshCartFromCatalog, toggleCartItem } from './lib/cart';
 import { isProductSellable } from './lib/productAvailability';
+import { colorVariantKey, expandProductColorVariants } from './lib/productColorVariants';
 import { isOrderComplete } from './lib/orderPresentation';
 import { createMyStockAlert } from './lib/supabaseStockAlerts';
 import { Outlet, useLocation, useNavigate, type NavigateFunction, type NavigateOptions, type To } from 'react-router-dom';
@@ -1212,7 +1213,14 @@ function AppContent() {
       }
     }
     setSelectedProduct(product);
-    navigate(getPathForProduct(product.id), { state: { returnTo: location.pathname } });
+    setSelectedProductColor(product.variantColorName ?? null);
+    // Colour-variant cards deep-link straight to their colour (?color=…).
+    navigate(
+      product.variantColorName
+        ? `${getPathForProduct(product.id)}?color=${encodeURIComponent(product.variantColorName)}`
+        : getPathForProduct(product.id),
+      { state: { returnTo: location.pathname } },
+    );
   }, [location.pathname, location.search, navigate]);
   const closeProductRoute = useCallback(() => {
     setSelectedProduct(null);
@@ -1497,6 +1505,12 @@ function AppContent() {
         }
       });
   }, [catalogProducts, selectedCategory, vehicleFilter, searchQuery, sortBy, homeFilters]);
+
+  // Every colour of a multi-colour product gets its own card on the home page.
+  const homeListedProducts = useMemo(
+    () => expandProductColorVariants(filteredProducts),
+    [filteredProducts],
+  );
 
   const homeSearchPromptTerms = useMemo(
     () => getHomeSearchPromptTerms(catalogProducts, 10),
@@ -2521,9 +2535,9 @@ function AppContent() {
                   <CatalogStatus state="loading" compact />
                 ) : (
                   <div className="flex space-x-2.5 overflow-x-auto no-scrollbar pb-2.5 pt-0.5 -mx-3.5 px-3.5 sm:-mx-5 sm:px-5">
-                    {popularPickProducts.map((prod) => (
+                    {expandProductColorVariants(popularPickProducts).map((prod) => (
                       <ProductCard
-                        key={prod.id}
+                        key={colorVariantKey(prod)}
                         product={prod}
                         layoutMode="shelf"
                         onSelectProduct={openProductRoute}
@@ -2551,8 +2565,8 @@ function AppContent() {
                       : `${selectedCategory.charAt(0).toUpperCase()}${selectedCategory.slice(1)} Collection`}
                   </h3>
                   <p className="text-[14px] text-[#6B7280] font-normal leading-[1.45] tabular-nums">
-                    {filteredProducts.length} {filteredProducts.length === 1 ? 'item' : 'items'}{' '}
-                    available
+                    {homeListedProducts.length}{' '}
+                    {homeListedProducts.length === 1 ? 'item' : 'items'} available
                   </p>
                 </div>
               </div>
@@ -2771,9 +2785,9 @@ function AppContent() {
                 </div>
               ) : shopLayoutMode === 'grid' ? (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-2.5">
-                  {filteredProducts.map((prod) => (
+                  {homeListedProducts.map((prod) => (
                     <ProductCard
-                      key={prod.id}
+                      key={colorVariantKey(prod)}
                       product={prod}
                       layoutMode="grid"
                       onSelectProduct={openProductRoute}
@@ -2789,9 +2803,9 @@ function AppContent() {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
-                  {filteredProducts.map((prod) => (
+                  {homeListedProducts.map((prod) => (
                     <ProductCard
-                      key={prod.id}
+                      key={colorVariantKey(prod)}
                       product={prod}
                       layoutMode="list"
                       onSelectProduct={openProductRoute}

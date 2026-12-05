@@ -29,7 +29,11 @@ function isSameCartConfiguration(left: CartItem, right: CartItem): boolean {
 }
 
 export function createDefaultCartItem(product: Product, cartItemId = `${product.id}-quick-${Date.now()}`): CartItem {
-  const selectedColor = product.colors[0] || { name: 'Standard', hex: '#111827' };
+  // A colour-variant card quick-adds its own colour, not the product default.
+  const variantColor = product.variantColorName
+    ? product.colors.find((color) => color.name === product.variantColorName)
+    : undefined;
+  const selectedColor = variantColor || product.colors[0] || { name: 'Standard', hex: '#111827' };
   const selectedThickness = product.thicknessOptions[0] || { label: 'Standard', extraPrice: 0 };
   const selectedStitch = resolveStitchPatternSelection(selectedColor.stitchPatterns ?? product.stitchPatterns);
   return {

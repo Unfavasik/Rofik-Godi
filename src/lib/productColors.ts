@@ -122,3 +122,57 @@ export function getColorDetails(product: Product, color: Product['colors'][numbe
     installation: own('installation', product.installation || DEFAULT_INSTALLATION),
   };
 }
+
+/**
+ * Cushioning copy for a thickness option. When the admin has not written a
+ * custom description, one is autofilled from the admin-set materials so the
+ * section never renders empty.
+ */
+export function getThicknessOptionDescription(
+  option: { label: string; description?: string },
+  materials: string[],
+): string {
+  const custom = option.description?.trim();
+  if (custom) return custom;
+  const material = materials
+    .filter(Boolean)
+    .map((item) => item.toLowerCase())
+    .join(' & ');
+  return material
+    ? `Cushioned base layer finished with ${material}`
+    : 'Cushioned base layer for everyday riding comfort';
+}
+
+/**
+ * Storefront description copy. When the admin has not written a product
+ * description, one is composed from the admin-set colour data (subtitle,
+ * features, materials, fitment) so the section is never blank.
+ */
+export function buildProductDescription(
+  product: Product,
+  details: ReturnType<typeof getColorDetails>,
+): string {
+  const sentences: string[] = [];
+  const subtitle = details.subtitle || product.subtitle;
+  if (subtitle) sentences.push(subtitle.endsWith('.') ? subtitle : `${subtitle}.`);
+  if (details.features.length) sentences.push(`${details.features.join('. ')}.`);
+  if (details.materials.length) {
+    sentences.push(
+      `Crafted from ${details.materials
+        .filter(Boolean)
+        .map((item) => item.toLowerCase())
+        .join(' and ')}.`,
+    );
+  }
+  if (details.compatibility.length) {
+    sentences.push(
+      `Fits ${details.compatibility.length} vehicle models including ${details.compatibility
+        .slice(0, 3)
+        .join(', ')}.`,
+    );
+  }
+  sentences.push(
+    'Free on-spot workshop fitment at Rofik Godi Centre, Berhampore.',
+  );
+  return sentences.join(' ');
+}
