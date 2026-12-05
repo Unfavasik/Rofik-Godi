@@ -14,6 +14,8 @@ export interface Product {
   badgeColor?: 'red' | 'green' | 'blue' | 'orange';
   slug: string;
   displayOrder?: number;
+  /** Explicit home position pinned from the admin arrange list (single-colour products). */
+  homeOrder?: number | null;
   category: VehicleCategory;
   categoryLabel: string;
   price: number;
@@ -33,7 +35,7 @@ export interface Product {
   stockQuantity?: number | null;
   lowStockThreshold?: number | null;
   materials: string[];
-  colors: { name: string; hex: string; bgClass: string; images?: string[]; stock?: number | null; subtitle?: string; features?: string[]; compatibility?: string[]; materials?: string[]; stitchPatterns?: string[]; packageIncludes?: string[]; installation?: string }[];
+  colors: { name: string; hex: string; bgClass: string; images?: string[]; stock?: number | null; subtitle?: string; features?: string[]; compatibility?: string[]; materials?: string[]; stitchPatterns?: string[]; packageIncludes?: string[]; installation?: string; /** Admin toggle: false hides this colour's card from the home page. */ showOnHome?: boolean; /** Explicit home position pinned from the admin arrange list. */ homeOrder?: number | null }[];
   stitchPatterns: string[];
   compatibility: string[];
   packageIncludes?: string[];

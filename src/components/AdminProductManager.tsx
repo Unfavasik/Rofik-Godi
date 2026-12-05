@@ -29,10 +29,14 @@ import {
   cleanupSupabaseProductImages,
   deleteSupabaseProduct,
   loadAdminProducts,
-  reorderSupabaseProducts,
   uploadProductImage,
   upsertSupabaseProduct,
 } from '../lib/supabaseProducts';
+import {
+  arrangeHomeProducts,
+  colorVariantKey,
+  getColorVariant,
+} from '../lib/productColorVariants';
 import { ConfirmDialog } from './ConfirmDialog';
 import { CompatibilityVehiclePicker } from './CompatibilityVehiclePicker';
 import { sendAdminNotification, type AdminCustomer } from '../lib/supabaseAdmin';
@@ -296,22 +300,43 @@ export const AdminProductManager: React.FC<{
       ),
     [products, category, popularOnly, query],
   );
-  const moveProduct = async (sourceId: string, targetId: string) => {
-    if (savingOrder || sourceId === targetId) return;
-    const fromIndex = products.findIndex((product) => product.id === sourceId);
-    const toIndex = products.findIndex((product) => product.id === targetId);
-    if (fromIndex < 0 || toIndex < 0) return;
+  /**
+   * Pins one home listing entry (a product or a single colour of it) to the
+   * position of the entry it was dropped on. Unpinned entries keep being
+   * mixed by the home arrangement algorithm.
+   */
+  const moveEntry = async (sourceKey: string, targetKey: string) => {
+    if (savingOrder || sourceKey === targetKey) return;
+    const arranged = arrangeHomeProducts(products);
+    const targetIndex = arranged.findIndex((entry) => colorVariantKey(entry) === targetKey);
+    const source = arranged.find((entry) => colorVariantKey(entry) === sourceKey);
+    if (!source || targetIndex < 0) return;
+    const variantColor = getColorVariant(source);
     const previous = products;
-    const reordered = [...products];
-    const [moved] = reordered.splice(fromIndex, 1);
-    reordered.splice(toIndex, 0, moved);
-    const next = reordered.map((product, index) => ({ ...product, displayOrder: index }));
+    const savedProduct = products.find((product) => product.id === source.id);
+    if (!savedProduct) return;
+    const next = products.map((product) => {
+      if (product.id !== savedProduct.id) return product;
+      if (variantColor) {
+        return {
+          ...product,
+          colors: product.colors.map((color) =>
+            color.name === variantColor.name ? { ...color, homeOrder: targetIndex } : color,
+          ),
+        };
+      }
+      return { ...product, homeOrder: targetIndex, displayOrder: targetIndex };
+    });
     setProducts(next);
     setSavingOrder(true);
-    let orderError: { message: string } | null;
+    let orderError: { message: string } | null = null;
     try {
-      const result = await reorderSupabaseProducts(next.map((product) => product.id));
-      orderError = result.error;
+      const result = await upsertSupabaseProduct(
+        next.find((product) => product.id === savedProduct.id)!,
+      );
+      orderError = result.error
+        ? { message: result.error instanceof Error ? result.error.message : String(result.error) }
+        : null;
     } catch (cause) {
       orderError = { message: cause instanceof Error ? cause.message : 'Unexpected network error' };
     } finally {
@@ -324,7 +349,7 @@ export const AdminProductManager: React.FC<{
       return;
     }
     clearCatalogCache();
-    notify('Storefront product order saved');
+    notify('Home position saved');
   };
   const openNew = () => {
     setEditing(blankDraft());
@@ -590,7 +615,7 @@ export const AdminProductManager: React.FC<{
         </button>
       </div>
       {loadState === 'ready' && products.length > 1 && (
-        <ProductOrderList products={filtered} saving={savingOrder} onMove={moveProduct} />
+        <ProductOrderList products={filtered} saving={savingOrder} onMove={moveEntry} />
       )}
       <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Summary
@@ -860,10 +885,15 @@ export const AdminProductManager: React.FC<{
 const ProductOrderList: React.FC<{
   products: Product[];
   saving: boolean;
-  onMove: (sourceId: string, targetId: string) => Promise<void>;
+  onMove: (sourceKey: string, targetKey: string) => Promise<void>;
 }> = ({ products, saving, onMove }) => {
-  const draggedProductId = useRef<string | null>(null);
-  if (!products.length) return null;
+  const draggedKey = useRef<string | null>(null);
+  // The list mirrors what customers see on Home: one entry per visible
+  // colour, mixed by the home arrangement algorithm.
+  const entries = useMemo(() => arrangeHomeProducts(products), [products]);
+  const entryLabel = (entry: Product) =>
+    entry.variantColorName ? `${entry.title} (${entry.variantColorName})` : entry.title;
+  if (!entries.length) return null;
   return (
     <details open className="mb-4 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
       <summary className="cursor-pointer list-none text-[13px] font-bold text-[#1C1C1E]">
@@ -873,7 +903,9 @@ const ProductOrderList: React.FC<{
         </span>
       </summary>
       <p className="mt-1 text-[12px] text-[#6E6E73]">
-        This sequence is the default order customers see in Home, Shop and Search.
+        Each colour of a product is its own entry, named “Product (Colour)”. Drag an entry to pin
+        it to that exact spot on Home; everything you leave untouched is mixed automatically so
+        colours of the same product stay spread out. Shop and Search keep the product order.
         {saving && (
           <span role="status" className="ml-2 inline-flex items-center gap-1 font-semibold text-[#007AFF]">
             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
@@ -886,62 +918,65 @@ const ProductOrderList: React.FC<{
         aria-label="Storefront product order"
         className="mt-2.5 max-h-60 divide-y divide-[#E5E5EA] overflow-y-auto rounded-xl bg-[#F2F2F7]/50 ring-1 ring-black/[0.05]"
       >
-        {products.map((product, index) => (
-          <div
-            key={product.id}
-            role="listitem"
-            draggable={!saving}
-            onDragStart={(event) => {
-              draggedProductId.current = product.id;
-              event.dataTransfer.setData('text/plain', product.id);
-              event.dataTransfer.effectAllowed = 'move';
-            }}
-            onDragOver={(event) => {
-              event.preventDefault();
-              event.dataTransfer.dropEffect = 'move';
-            }}
-            onDrop={(event) => {
-              event.preventDefault();
-              const sourceId = draggedProductId.current || event.dataTransfer.getData('text/plain');
-              draggedProductId.current = null;
-              if (sourceId) void onMove(sourceId, product.id);
-            }}
-            onDragEnd={() => {
-              draggedProductId.current = null;
-            }}
-            className="flex min-w-0 items-center gap-2 bg-white px-3 py-1.5 text-xs transition hover:bg-[#007AFF]/[0.04]"
-          >
-            <GripVertical
-              aria-hidden="true"
-              className="h-3.5 w-3.5 shrink-0 cursor-grab text-[#C7C7CC]"
-            />
-            <span className="w-5 shrink-0 text-center font-semibold tabular-nums text-[#8E8E93]">{index + 1}</span>
-            <span className="min-w-0 flex-1 truncate font-semibold text-[#1C1C1E]">
-              {product.title}
-              <span className="ml-2 font-normal text-[#8E8E93]">{product.categoryLabel}</span>
-            </span>
-            <button
-              type="button"
-              aria-label={`Move ${product.title} up`}
-              title="Move up"
-              disabled={saving || index === 0}
-              onClick={() => void onMove(product.id, products[index - 1].id)}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#007AFF] hover:bg-[#007AFF]/10 disabled:opacity-30"
+        {entries.map((entry, index) => {
+          const entryKey = colorVariantKey(entry);
+          return (
+            <div
+              key={entryKey}
+              role="listitem"
+              draggable={!saving}
+              onDragStart={(event) => {
+                draggedKey.current = entryKey;
+                event.dataTransfer.setData('text/plain', entryKey);
+                event.dataTransfer.effectAllowed = 'move';
+              }}
+              onDragOver={(event) => {
+                event.preventDefault();
+                event.dataTransfer.dropEffect = 'move';
+              }}
+              onDrop={(event) => {
+                event.preventDefault();
+                const sourceKey = draggedKey.current || event.dataTransfer.getData('text/plain');
+                draggedKey.current = null;
+                if (sourceKey) void onMove(sourceKey, entryKey);
+              }}
+              onDragEnd={() => {
+                draggedKey.current = null;
+              }}
+              className="flex min-w-0 items-center gap-2 bg-white px-3 py-1.5 text-xs transition hover:bg-[#007AFF]/[0.04]"
             >
-              <ArrowUp className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              aria-label={`Move ${product.title} down`}
-              title="Move down"
-              disabled={saving || index === products.length - 1}
-              onClick={() => void onMove(product.id, products[index + 1].id)}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#007AFF] hover:bg-[#007AFF]/10 disabled:opacity-30"
-            >
-              <ArrowDown className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        ))}
+              <GripVertical
+                aria-hidden="true"
+                className="h-3.5 w-3.5 shrink-0 cursor-grab text-[#C7C7CC]"
+              />
+              <span className="w-5 shrink-0 text-center font-semibold tabular-nums text-[#8E8E93]">{index + 1}</span>
+              <span className="min-w-0 flex-1 truncate font-semibold text-[#1C1C1E]">
+                {entryLabel(entry)}
+                <span className="ml-2 font-normal text-[#8E8E93]">{entry.categoryLabel}</span>
+              </span>
+              <button
+                type="button"
+                aria-label={`Move ${entryLabel(entry)} up`}
+                title="Move up"
+                disabled={saving || index === 0}
+                onClick={() => void onMove(entryKey, colorVariantKey(entries[index - 1]))}
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#007AFF] hover:bg-[#007AFF]/10 disabled:opacity-30"
+              >
+                <ArrowUp className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                aria-label={`Move ${entryLabel(entry)} down`}
+                title="Move down"
+                disabled={saving || index === entries.length - 1}
+                onClick={() => void onMove(entryKey, colorVariantKey(entries[index + 1]))}
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#007AFF] hover:bg-[#007AFF]/10 disabled:opacity-30"
+              >
+                <ArrowDown className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          );
+        })}
       </div>
     </details>
   );

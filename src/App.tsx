@@ -67,7 +67,11 @@ import { ShopView } from './components/ShopView';
 import { getHomeSearchPromptTerms } from './lib/searchProducts';
 import { addOrMergeCartItem, buildReorderCartItems, createDefaultCartItem, getCartItemUnitPrice, hasMatchingCartItem, MAX_ORDER_ITEM_QUANTITY, refreshCartFromCatalog, toggleCartItem } from './lib/cart';
 import { isProductSellable } from './lib/productAvailability';
-import { colorVariantKey, expandProductColorVariants } from './lib/productColorVariants';
+import {
+  arrangeHomeProducts,
+  colorVariantKey,
+  expandProductColorVariants,
+} from './lib/productColorVariants';
 import { isOrderComplete } from './lib/orderPresentation';
 import { createMyStockAlert } from './lib/supabaseStockAlerts';
 import { Outlet, useLocation, useNavigate, type NavigateFunction, type NavigateOptions, type To } from 'react-router-dom';
@@ -1506,10 +1510,17 @@ function AppContent() {
       });
   }, [catalogProducts, selectedCategory, vehicleFilter, searchQuery, sortBy, homeFilters]);
 
-  // Every colour of a multi-colour product gets its own card on the home page.
+  // Every admin-visible colour of a multi-colour product gets its own card on
+  // the home page. With the default "Storefront Order" sort the cards are
+  // mixed by the home arrangement algorithm (pinned entries keep their spot,
+  // the rest is shuffled with same-product colours spread apart); explicit
+  // sort choices keep their sorted order.
   const homeListedProducts = useMemo(
-    () => expandProductColorVariants(filteredProducts),
-    [filteredProducts],
+    () =>
+      sortBy === 'manual'
+        ? arrangeHomeProducts(filteredProducts)
+        : expandProductColorVariants(filteredProducts),
+    [filteredProducts, sortBy],
   );
 
   const homeSearchPromptTerms = useMemo(

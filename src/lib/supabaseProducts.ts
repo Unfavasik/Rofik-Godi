@@ -67,6 +67,12 @@ const asColors = (value: unknown, legacy: unknown): Product['colors'] => {
                 : Number.isFinite(Number(color.stock))
                   ? { stock: Number(color.stock) }
                   : {}),
+              ...(typeof color.showOnHome === 'boolean' ? { showOnHome: color.showOnHome } : {}),
+              ...(color.homeOrder === undefined || color.homeOrder === null
+                ? {}
+                : Number.isFinite(Number(color.homeOrder))
+                  ? { homeOrder: Number(color.homeOrder) }
+                  : {}),
             },
           ]
         : [];

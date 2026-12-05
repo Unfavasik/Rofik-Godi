@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Loader2, Plus, Trash2, Upload, Wand2, X } from 'lucide-react';
+import { Eye, EyeOff, Loader2, Plus, Trash2, Upload, Wand2, X } from 'lucide-react';
 import type { Product } from '../types';
 import { autofillProductDetailsFromImage } from '../lib/productImageAutofill';
 import {
@@ -228,6 +228,33 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-[#8E8E93]">
                   Color {index + 1}
                 </p>
+                {colors.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateColor(index, { showOnHome: color.showOnHome === false })
+                    }
+                    disabled={autoFillIndex !== null}
+                    aria-pressed={color.showOnHome !== false}
+                    title={
+                      color.showOnHome === false
+                        ? 'Hidden from home page. Tap to show this colour as its own card on Home.'
+                        : 'Shown on the home page as its own card. Tap to hide it.'
+                    }
+                    className={`inline-flex min-h-7 shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-semibold ring-1 transition ${
+                      color.showOnHome === false
+                        ? 'bg-[#F2F2F7] text-[#8E8E93] ring-black/[0.06] hover:text-[#1C1C1E]'
+                        : 'bg-[#34C759]/12 text-[#248A3D] ring-[#34C759]/30 hover:bg-[#34C759]/20'
+                    }`}
+                  >
+                    {color.showOnHome === false ? (
+                      <EyeOff className="h-3 w-3" />
+                    ) : (
+                      <Eye className="h-3 w-3" />
+                    )}
+                    {color.showOnHome === false ? 'Hidden from home' : 'Show on home page'}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => onChange(colors.filter((_, colorIndex) => colorIndex !== index))}
