@@ -126,6 +126,19 @@ const spreadSameProductEntries = (entries: Product[], rng: () => number): Produc
  *   fresh but does not reshuffle on every visit, and cards of the same
  *   product are spread apart instead of clumping together.
  */
+/**
+ * Produces a fresh random home arrangement for the admin "Shuffle" button:
+ * a live Fisher–Yates shuffle followed by the same-product spread, so every
+ * tap gives a new order where colours of one product never clump together.
+ */
+export function createShuffledHomeOrder(
+  entries: Product[],
+  random: () => number = Math.random,
+): Product[] {
+  if (entries.length <= 1) return [...entries];
+  return spreadSameProductEntries(seededShuffle(entries, random), random);
+}
+
 export function arrangeHomeProducts(products: Product[]): Product[] {
   const entries = expandProductColorVariants(products);
   if (entries.length <= 1) return entries;
