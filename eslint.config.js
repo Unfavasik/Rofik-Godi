@@ -22,6 +22,15 @@ export default tseslint.config(
     },
   },
   {
+    files: ['public/splash-skip.js'],
+    languageOptions: {
+      globals: {
+        document: 'readonly',
+        sessionStorage: 'readonly',
+      },
+    },
+  },
+  {
     plugins: { 'react-hooks': reactHooks },
     rules: {
       'react-hooks/rules-of-hooks': 'error',

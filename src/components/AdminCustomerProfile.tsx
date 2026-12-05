@@ -631,7 +631,7 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-mono text-[13px] font-bold text-[#1C1C1E]">
-                        {order.orderNumber || order.id}
+                        {order.orderNumber ? `#${order.orderNumber.replace(/^#/, '')}` : order.id}
                       </span>
                       <span className="mt-0.5 block truncate text-[11px] text-[#6E6E73]">
                         {dateLabel(order.createdAt)}

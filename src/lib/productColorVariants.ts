@@ -85,7 +85,7 @@ const seededShuffle = (entries: Product[], rng: () => number): Product[] => {
  * other. Greedy "largest remaining group first" (ties broken randomly)
  * guarantees separation whenever the group sizes allow it.
  */
-const spreadSameProductEntries = (entries: Product[], rng: () => number): Product[] => {
+const spreadSameProductEntries = (entries: Product[]): Product[] => {
   const groups = new Map<string, Product[]>();
   for (const entry of entries) {
     const group = groups.get(entry.id);
@@ -134,7 +134,7 @@ export function arrangeHomeProducts(products: Product[]): Product[] {
     .filter((entry) => getExplicitHomeOrder(entry) !== null)
     .sort((a, b) => (getExplicitHomeOrder(a) as number) - (getExplicitHomeOrder(b) as number));
   const free = entries.filter((entry) => getExplicitHomeOrder(entry) === null);
-  const mixed = spreadSameProductEntries(seededShuffle(free, rng), rng);
+  const mixed = spreadSameProductEntries(seededShuffle(free, rng));
   const result = [...mixed];
   for (const entry of pinned) {
     result.splice(Math.min(getExplicitHomeOrder(entry) as number, result.length), 0, entry);

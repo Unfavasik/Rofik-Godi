@@ -11,7 +11,6 @@ import {
   Clock3,
   Copy,
   CreditCard,
-  ExternalLink,
   Headset,
   HelpCircle,
   Info,
@@ -1522,5 +1521,4 @@ export function OrderHelpSupportView({
     </motion.div>
   );
 }
-
 

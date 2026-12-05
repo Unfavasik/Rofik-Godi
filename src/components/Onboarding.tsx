@@ -16,7 +16,11 @@ import type { PointerEvent } from "react";
 import slide1 from "../assets/onboarding/slide-1.webp";
 import slide2 from "../assets/onboarding/slide-2.webp";
 import slide3 from "../assets/onboarding/slide-3.webp";
-import { loadOnboardingConfig, type OnboardingConfig } from "../lib/onboardingConfig";
+import {
+  DEFAULT_ONBOARDING_CONFIG,
+  loadOnboardingConfig,
+  type OnboardingConfig,
+} from "../lib/onboardingConfig";
 
 type Slide = { image: string; alt: string; title: string; text: string; cta: string };
 
@@ -71,7 +75,7 @@ export default function Onboarding({ onFinish }: Props) {
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
   const drag = useRef({ on: false, x0: 0, dx: 0 });
-  const [config, setConfig] = useState<OnboardingConfig | null>(null);
+  const [config, setConfig] = useState<OnboardingConfig>(DEFAULT_ONBOARDING_CONFIG);
 
   // Admin-managed onboarding: slide images can be replaced and the whole flow
   // can be switched off from the admin panel. Fails open to bundled defaults.
@@ -139,18 +143,6 @@ export default function Onboarding({ onFinish }: Props) {
 
   const trackStyle = { transform: `translate3d(calc(${-i * 100}% + ${dx}px),0,0)` };
   const ease = dragging ? "" : EASE;
-
-  // Hold a blank screen until the admin config resolves, so a disabled
-  // onboarding never flashes the first slide.
-  if (!config) {
-    return (
-      <main
-        aria-busy="true"
-        aria-label="Loading welcome"
-        className="mx-auto h-[100dvh] w-full max-w-[400px] bg-white sm:my-4 sm:h-[min(calc(100dvh_-_2rem),820px)] sm:rounded-3xl"
-      />
-    );
-  }
 
   return (
     <main

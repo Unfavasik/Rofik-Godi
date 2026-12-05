@@ -7,4 +7,6 @@ try {
   } else {
     sessionStorage.setItem('rg-splash-seen', '1');
   }
-} catch (e) {}
+} catch {
+  // Storage may be unavailable in private browsing; show the splash normally.
+}

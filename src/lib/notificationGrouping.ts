@@ -3,11 +3,6 @@ import {
   isSupportNotification,
   type NotificationLike,
 } from './notificationCategory';
-import {
-  isNotificationEnabledByPreferences,
-  type CustomerNotificationPreferences,
-} from './customerPreferences';
-
 export const NOTIFICATION_GROUP_REPLY_PREVIEW_LIMIT = 4;
 
 export type GroupedNotificationBase = NotificationLike & {

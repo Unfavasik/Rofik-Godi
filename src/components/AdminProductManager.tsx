@@ -16,7 +16,6 @@ import {
   ShieldCheck,
   Star,
   Trash2,
-  Upload,
   Wand2,
   X,
 } from 'lucide-react';
@@ -329,14 +328,14 @@ export const AdminProductManager: React.FC<{
     });
     setProducts(next);
     setSavingOrder(true);
-    let orderError: { message: string } | null = null;
+    let orderError: { message: string };
     try {
       const result = await upsertSupabaseProduct(
         next.find((product) => product.id === savedProduct.id)!,
       );
       orderError = result.error
         ? { message: result.error instanceof Error ? result.error.message : String(result.error) }
-        : null;
+        : { message: '' };
     } catch (cause) {
       orderError = { message: cause instanceof Error ? cause.message : 'Unexpected network error' };
     } finally {
