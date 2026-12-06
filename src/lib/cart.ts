@@ -10,11 +10,13 @@ export function resolveStitchPatternSelection(availableStitches: string[] | null
 
 export function getCartItemUnitPrice(product: Product, selectedThickness?: CartItem['selectedThickness'], embroideryText?: string) {
   const thicknessOptions = product.thicknessOptions || [];
-  const thickness = thicknessOptions.find((option) => option.label === selectedThickness?.label)
-    || thicknessOptions[0]
-    || { label: 'Standard', extraPrice: 0 };
+  const thickness = selectedThickness
+    ? thicknessOptions.find((option) => option.label === selectedThickness.label)
+      || thicknessOptions[0]
+      || { label: 'Standard', extraPrice: 0 }
+    : null;
   const embroiderySurcharge = product.isCustomizable && embroideryText?.trim() ? 150 : 0;
-  return Math.max(0, Math.round(Number(product.price || 0) + Number(thickness.extraPrice || 0) + embroiderySurcharge));
+  return Math.max(0, Math.round(Number(product.price || 0) + Number(thickness?.extraPrice || 0) + embroiderySurcharge));
 }
 
 const normalizeCartOption = (value?: string | null) => (value || '').trim().toLowerCase();
@@ -34,7 +36,7 @@ export function createDefaultCartItem(product: Product, cartItemId = `${product.
     ? product.colors.find((color) => color.name === product.variantColorName)
     : undefined;
   const selectedColor = variantColor || product.colors[0] || { name: 'Standard', hex: '#111827' };
-  const selectedThickness = product.thicknessOptions[0] || { label: 'Standard', extraPrice: 0 };
+  const selectedThickness = undefined;
   const selectedStitch = resolveStitchPatternSelection(selectedColor.stitchPatterns ?? product.stitchPatterns);
   return {
     cartItemId,
@@ -139,9 +141,11 @@ export function refreshCartFromCatalog(cart: CartItem[], catalogProducts: Produc
     const currentProduct = productsById.get(item.product?.id);
     if (!currentProduct) return [];
 
-    const selectedThickness = currentProduct.thicknessOptions.find(
-      (option) => option.label === item.selectedThickness?.label,
-    ) || currentProduct.thicknessOptions[0] || { label: 'Standard', extraPrice: 0 };
+    const selectedThickness = item.selectedThickness
+      ? currentProduct.thicknessOptions.find(
+        (option) => option.label === item.selectedThickness?.label,
+      ) || currentProduct.thicknessOptions[0] || { label: 'Standard', extraPrice: 0 }
+      : undefined;
     const selectedColor = currentProduct.colors.find(
       (color) => color.name.toLowerCase() === item.selectedColor?.name?.toLowerCase(),
     ) || currentProduct.colors[0] || item.selectedColor;
@@ -180,9 +184,11 @@ export function buildReorderCartItems(
         ? { name: orderItem.color, hex: product.colors[0]?.hex || '#111827', stitchPatterns: undefined }
         : product.colors[0] || { name: 'Standard', hex: '#111827', stitchPatterns: undefined });
     const thicknessLabel = (orderItem.selected_thickness || '').trim();
-    const selectedThickness = product.thicknessOptions.find((option) => option.label.trim().toLowerCase() === thicknessLabel.toLowerCase())
-      || product.thicknessOptions[0]
-      || { label: 'Standard', extraPrice: 0 };
+    const selectedThickness = thicknessLabel
+      ? product.thicknessOptions.find((option) => option.label.trim().toLowerCase() === thicknessLabel.toLowerCase())
+        || product.thicknessOptions[0]
+        || { label: 'Standard', extraPrice: 0 }
+      : undefined;
     const selectedStitch = resolveStitchPatternSelection(selectedColor.stitchPatterns ?? product.stitchPatterns, orderItem.selected_stitch);
     const customEmbroideryText = orderItem.custom_embroidery_text?.trim() || undefined;
     return [{

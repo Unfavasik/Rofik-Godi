@@ -1554,7 +1554,7 @@ function AppContent() {
     product: Product,
     selectedColor: Product['colors'][number],
     selectedStitch: string,
-    selectedThickness: { label: string; extraPrice: number },
+    selectedThickness: { label: string; extraPrice: number } | undefined,
     customEmbroideryText?: string,
     quantity = 1,
     originEvent?: React.MouseEvent,
@@ -1584,7 +1584,7 @@ function AppContent() {
     product: Product,
     selectedColor: Product['colors'][number],
     selectedStitch: string,
-    selectedThickness: { label: string; extraPrice: number },
+    selectedThickness: { label: string; extraPrice: number } | undefined,
     quantity: number,
     customEmbroideryText?: string,
   ) => {

@@ -49,7 +49,7 @@ export async function createSupabaseOrder(order: OrderDetails, expectedUserId: s
       product_id: item.product.id,
       quantity: item.quantity,
       color: item.selectedColor?.name || '',
-      thickness_label: item.selectedThickness?.label || 'Standard',
+      thickness_label: item.selectedThickness?.label || '',
       stitch: item.selectedStitch || '',
       embroidery_text: item.customEmbroideryText?.trim() || '',
     })),

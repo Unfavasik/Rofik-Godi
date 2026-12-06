@@ -140,7 +140,7 @@ interface ProductDetailModalProps {
     product: Product,
     selectedColor: Product['colors'][number],
     selectedStitch: string,
-    selectedThickness: { label: string; extraPrice: number },
+    selectedThickness: { label: string; extraPrice: number } | undefined,
     customEmbroideryText?: string,
     quantity?: number,
     originEvent?: React.MouseEvent,
@@ -155,7 +155,7 @@ interface ProductDetailModalProps {
     product: Product,
     selectedColor: Product['colors'][number],
     selectedStitch: string,
-    selectedThickness: { label: string; extraPrice: number },
+    selectedThickness: { label: string; extraPrice: number } | undefined,
     quantity: number,
     customEmbroideryText?: string,
   ) => void;
@@ -326,9 +326,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
   const [detailSheet, setDetailSheet] = useState<
     'features' | 'compatibility' | 'materials' | 'stitchPatterns' | null
   >(null);
-  const [selectedThickness, setSelectedThickness] = useState(
-    () => product.thicknessOptions[0] || { label: 'Standard', extraPrice: 0 },
-  );
+  const [selectedThickness, setSelectedThickness] = useState<CartItem['selectedThickness']>();
   const [customEmbroideryText, setCustomEmbroideryText] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [vehicleType, setVehicleType] = useState<VehicleCatalogType | ''>('');
@@ -557,17 +555,15 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
     }
   };
 
-  const defaultThickness = product.thicknessOptions[0] || { label: 'Standard', extraPrice: 0 };
   const defaultStitch = resolveStitchPatternSelection(details.stitchPatterns);
   const hasCustomizations =
-    selectedThickness.label !== defaultThickness.label ||
+    Boolean(selectedThickness) ||
     Boolean(normalizedEmbroidery) ||
     Boolean(selectedModel) ||
-    (Boolean(selectedStitch) && selectedStitch !== defaultStitch) ||
     quantity > 1;
 
   const resetCustomizations = () => {
-    setSelectedThickness(defaultThickness);
+    setSelectedThickness(undefined);
     setSelectedStitch(defaultStitch);
     setCustomEmbroideryText('');
     setSelectedModel('');
@@ -1056,7 +1052,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                     >
                       <p className="min-w-0 truncate font-medium">
                         <span className="font-semibold text-[#1C1C1E]">{selectedColor.name}</span>
-                        {product.thicknessOptions.length > 0 && (
+                        {selectedThickness && (
                           <>
                             <span aria-hidden="true"> · </span>
                             <span>{selectedThickness.label}</span>
@@ -1166,29 +1162,27 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                           Foam Thickness &amp; Cushioning
                         </h2>
                         <span className="text-[12px] font-semibold text-[#007AFF] tabular-nums">
-                          {selectedThickness.extraPrice > 0
+                          {selectedThickness && selectedThickness.extraPrice > 0
                             ? `+₹${selectedThickness.extraPrice}`
-                            : 'Included'}
+                            : selectedThickness ? 'Selected' : 'Optional'}
                         </span>
                       </div>
-                      {product.thicknessOptions.length > 1 && (
+                      {product.thicknessOptions.length > 0 && (
                         <p className="mb-2 text-[10.5px] leading-relaxed text-[#8E8E93]">
-                          Tap an option to add it to your order. Tap it again to remove it.
+                          Optional foam upgrade. Tap an option to add it; tap the selected option again to remove it.
                         </p>
                       )}
                       <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white/75 divide-y divide-black/[0.06]">
                         {product.thicknessOptions.map((option) => {
-                          const isSelected = selectedThickness.label === option.label;
+                          const isSelected = selectedThickness?.label === option.label;
                           return (
                             <button
                               key={option.label}
                               type="button"
                               aria-pressed={isSelected}
-                              // Tap to set the upgrade; tapping the selected
-                              // option again unsets it back to the base option.
                               onClick={() =>
                                 setSelectedThickness((current) =>
-                                  current.label === option.label ? defaultThickness : option,
+                                  current?.label === option.label ? undefined : option,
                                 )
                               }
                               className={`flex min-h-12 w-full items-center justify-between gap-2.5 px-3.5 py-2.5 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#007AFF]/40 ${
@@ -1229,7 +1223,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                     </div>
                   )}
 
-                  {/* 3. Inline Stitch Pattern Selector */}
+                  {/* 3. Stitch Pattern Preview (display-only; pattern choices are not configurable) */}
                   {details.stitchPatterns.length > 0 && (
                     <div className="border-t border-black/[0.06] pt-3.5">
                       <div className="mb-2.5 flex items-center justify-between gap-2">
@@ -1242,30 +1236,16 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                           </span>
                         )}
                       </div>
-                      <div className="flex flex-wrap gap-2">
-                        {details.stitchPatterns.map((pattern) => {
-                          const isSelected = selectedStitch === pattern;
-                          return (
-                            <button
-                              key={pattern}
-                              type="button"
-                              aria-pressed={isSelected}
-                              onClick={() => setSelectedStitch(pattern)}
-                              className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-medium transition-all duration-180 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40 ${
-                                isSelected
-                                  ? 'bg-[#007AFF] text-white shadow-[0_6px_16px_-6px_rgba(0,122,255,0.45)]'
-                                  : 'bg-[#F2F2F7]/90 text-[#1C1C1E] hover:bg-[#E5E5EA]/85'
-                              }`}
-                            >
-                              {isSelected ? (
-                                <Check className="h-3.5 w-3.5 shrink-0" />
-                              ) : (
-                                <Scissors className="h-3.5 w-3.5 shrink-0 text-[#FF9500]" />
-                              )}
-                              <span>{pattern}</span>
-                            </button>
-                          );
-                        })}
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {details.stitchPatterns.map((pattern) => (
+                          <div
+                            key={pattern}
+                            className="flex min-h-10 items-center gap-1.5 rounded-xl bg-[#F2F2F7]/90 px-3.5 text-[13px] font-medium text-[#1C1C1E]"
+                          >
+                            <Scissors className="h-3.5 w-3.5 shrink-0 text-[#FF9500]" />
+                            <span>{pattern}</span>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   )}
@@ -1703,7 +1683,7 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                       <span>
                         Selected finish:{' '}
                         <strong className="font-semibold text-[#1C1C1E]">
-                          {selectedColor.name} · {selectedThickness.label}
+                          {selectedColor.name}{selectedThickness ? ` · ${selectedThickness.label}` : ''}
                         </strong>
                       </span>
                     </div>
