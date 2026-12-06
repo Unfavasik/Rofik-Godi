@@ -11,9 +11,11 @@ import type { Product } from '../types';
 const REFRESH_THROTTLE_MS = 20_000;
 const isRefreshRoute = (pathname: string) => ['/shop', '/home', '/search'].includes(pathname) || /^\/shop\/products\/[^/]+$/.test(pathname);
 export function useCatalog(pathname = '/') {
-  const [products, setProducts] = useState<Product[]>(() => readPublicCatalogCache() ?? PRODUCTS);
-  const [isLoaded, setIsLoaded] = useState(true);
-  const [isFresh, setIsFresh] = useState(false);
+  const initialCache = readPublicCatalogCache();
+  const initialProducts = supabase ? (initialCache ?? []) : (initialCache ?? PRODUCTS);
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [isLoaded, setIsLoaded] = useState(!supabase || Boolean(initialCache));
+  const [isFresh, setIsFresh] = useState(!supabase && Boolean(initialProducts.length));
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   const requestIdRef = useRef(0);

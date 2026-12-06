@@ -286,7 +286,7 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
   const [query, setQuery] = useState('');
   const [orderFilter, setOrderFilter] = useState<'All' | OrderStatus>('All');
   const [orders, setOrders] = useState<AdminOrderRecord[]>([]);
-  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [products, setProducts] = useState<Product[]>(supabase ? [] : PRODUCTS);
   const [customers, setCustomers] = useState<AdminCustomer[]>([]);
   const [customersLoaded, setCustomersLoaded] = useState(false);
   const [metrics, setMetrics] = useState<Record<string, number> | null>(null);
@@ -369,7 +369,7 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
     const previousCache = readSwrCache<AdminWorkspaceCache>(workspaceKey);
     writeSwrCache<AdminWorkspaceCache>(workspaceKey, {
       orders: nextOrders ?? previousCache?.orders ?? [],
-      products: nextProducts ?? previousCache?.products ?? PRODUCTS,
+      products: nextProducts ?? previousCache?.products ?? (supabase ? [] : PRODUCTS),
       customers: nextCustomers ?? previousCache?.customers ?? [],
       metrics: nextMetrics ?? previousCache?.metrics ?? null,
       notifications: nextNotifications ?? previousCache?.notifications ?? [],

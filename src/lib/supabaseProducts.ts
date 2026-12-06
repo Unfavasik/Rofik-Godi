@@ -121,8 +121,11 @@ export const mapSupabaseProduct = (row: ProductRow): Product => {
     displayOrder: Number(row.display_order ?? bundled?.displayOrder ?? 0),
     category,
     categoryLabel: String(value('category', bundled?.categoryLabel || categoryLabels[category])),
-    price: Number(row.price ?? bundled?.price ?? 0),
-    originalPrice: Number(row.original_price ?? bundled?.originalPrice ?? row.price ?? 0),
+    // When Supabase is configured, price fields must come from the server row.
+    // Bundled values are demo/offline-only fallbacks and must never become a
+    // production catalog price source.
+    price: Number(row.price ?? (useBundledFallback ? bundled?.price : 0) ?? 0),
+    originalPrice: Number(row.original_price ?? (useBundledFallback ? bundled?.originalPrice : row.price) ?? 0),
     rating: Number(row.rating ?? bundled?.rating ?? 0),
     reviewCount: Number(row.review_count ?? bundled?.reviewCount ?? 0),
     image: String(value('image_url', bundled?.image || '')),
@@ -171,9 +174,9 @@ export const mapSupabaseProduct = (row: ProductRow): Product => {
           ? (row.thickness_options as Product['thicknessOptions'])
           : [{ label: 'Standard', extraPrice: 0 }];
       }
-      return bundled?.thicknessOptions?.length
-        ? bundled.thicknessOptions
-        : [{ label: 'Standard', extraPrice: 0 }];
+      return useBundledFallback
+        ? (bundled?.thicknessOptions?.length ? bundled.thicknessOptions : [{ label: 'Standard', extraPrice: 0 }])
+        : [];
     })(),
     badge: row.badge ? String(row.badge) : bundled?.badge,
     badgeColor: (row.badge_color || bundled?.badgeColor) as Product['badgeColor'] | undefined,
