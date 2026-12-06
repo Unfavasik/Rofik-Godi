@@ -320,9 +320,8 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
     () => product.description?.trim() || buildProductDescription(product, details),
     [product, details],
   );
-  const [selectedStitch, setSelectedStitch] = useState<string | undefined>(() =>
-    resolveStitchPatternSelection(details.stitchPatterns),
-  );
+  // Stitch patterns describe the product design; they are not customer-selectable.
+  const selectedStitch = resolveStitchPatternSelection(details.stitchPatterns);
   const [detailSheet, setDetailSheet] = useState<
     'features' | 'compatibility' | 'materials' | 'stitchPatterns' | null
   >(null);
@@ -365,7 +364,6 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
   }, [details.compatibility, catalogTypeByModel]);
 
   useEffect(() => {
-    setSelectedStitch(resolveStitchPatternSelection(details.stitchPatterns));
     setSelectedModel('');
     setVehicleType((current) =>
       current && compatibleTypes.includes(current) ? current : compatibleTypes[0] || '',
@@ -555,7 +553,6 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
     }
   };
 
-  const defaultStitch = resolveStitchPatternSelection(details.stitchPatterns);
   const hasCustomizations =
     Boolean(selectedThickness) ||
     Boolean(normalizedEmbroidery) ||
@@ -564,7 +561,6 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
 
   const resetCustomizations = () => {
     setSelectedThickness(undefined);
-    setSelectedStitch(defaultStitch);
     setCustomEmbroideryText('');
     setSelectedModel('');
     setQuantity(1);
@@ -2012,31 +2008,15 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
               </div>
             ) : (
               <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white divide-y divide-black/[0.06]">
-                {details[detailSheet].map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-2.5 px-3.5 py-3 text-[14px] text-[#1C1C1E]"
-                  >
-                    <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#34C759]" />
-                    {detailSheet === 'stitchPatterns' ? (
-                      <label className="flex flex-1 cursor-pointer items-center gap-3">
-                        <input
-                          type="radio"
-                          name="stitch-pattern"
-                          checked={selectedStitch === item}
-                          onChange={() => {
-                            setSelectedStitch(item);
-                            setDetailSheet(null);
-                          }}
-                          className="accent-[#007AFF]"
-                        />
+                    {details[detailSheet].map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-start gap-2.5 px-3.5 py-3 text-[14px] text-[#1C1C1E]"
+                      >
+                        <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#34C759]" />
                         <span>{item}</span>
-                      </label>
-                    ) : (
-                      <span>{item}</span>
-                    )}
-                  </div>
-                ))}
+                      </div>
+                    ))}
               </div>
             ))}
         </BottomSheet>
