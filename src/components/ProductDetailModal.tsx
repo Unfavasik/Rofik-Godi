@@ -1391,44 +1391,6 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                         </div>
                       )}
 
-                      {/* All compatible vehicles, autofilled from the admin-set Supabase fitment data. */}
-                      {details.compatibility.length > 0 && (
-                        <div className="rounded-2xl border border-black/[0.06] bg-white/75 p-3">
-                          <div className="mb-2 flex items-center justify-between gap-2">
-                            <p className="text-[12px] font-semibold text-[#1C1C1E]">
-                              All compatible vehicles
-                            </p>
-                            <span className="text-[11px] font-medium text-[#6E6E73] tabular-nums">
-                              {details.compatibility.length} models
-                            </span>
-                          </div>
-                          <div className="flex max-h-44 flex-wrap gap-1.5 overflow-y-auto">
-                            {details.compatibility.map((model) => {
-                              const isSelected = selectedModel === model;
-                              return (
-                                <button
-                                  key={model}
-                                  type="button"
-                                  aria-pressed={isSelected}
-                                  onClick={() => {
-                                    const type = catalogTypeByModel.get(model);
-                                    if (type) setVehicleType(type);
-                                    setSelectedModel(isSelected ? '' : model);
-                                  }}
-                                  className={`inline-flex min-h-8 items-center gap-1 rounded-full px-2.5 text-[12px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40 ${
-                                    isSelected
-                                      ? 'bg-[#007AFF] text-white'
-                                      : 'bg-[#F2F2F7]/90 text-[#1C1C1E] hover:bg-[#E5E5EA]/85'
-                                  }`}
-                                >
-                                  {isSelected && <CircleCheck className="h-3 w-3 shrink-0" />}
-                                  <span>{model}</span>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
                     </div>
                   )}
 

@@ -4,6 +4,7 @@ import {
   ArrowDown,
   ArrowUp,
   Check,
+  ChevronDown,
   Copy,
   Eye,
   GripVertical,
@@ -1131,6 +1132,7 @@ const ProductEditor: React.FC<{
   const [announcementUserIds, setAnnouncementUserIds] = useState<string[]>([]);
   const [badgeSheetOpen, setBadgeSheetOpen] = useState(false);
   const [compatibilityPickerOpen, setCompatibilityPickerOpen] = useState(false);
+  const [guaranteeEditorOpen, setGuaranteeEditorOpen] = useState(false);
   const [badgeDraft, setBadgeDraft] = useState({
     label: draft.badge || '',
     color: (draft.badgeColor || 'red') as NonNullable<ProductDraft['badgeColor']>,
@@ -1456,47 +1458,74 @@ const ProductEditor: React.FC<{
                 className="sm:col-span-2"
               >
                 <div className="space-y-2">
-                  <GuaranteeYearMonthPicker
-                    value={form.guaranteeValidUntil || null}
-                    onChange={(isoDate) => set('guaranteeValidUntil', isoDate)}
-                  />
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {[
-                      { label: '+6M', months: 6 },
-                      { label: '+1Y', months: 12 },
-                      { label: '+2Y', months: 24 },
-                    ].map((preset) => (
-                      <button
-                        key={preset.label}
-                        type="button"
-                        onClick={() =>
-                          set('guaranteeValidUntil', addMonthsToIsoDate(new Date(), preset.months))
-                        }
-                        className="min-h-8 rounded-xl bg-[#F2F2F7] px-2.5 text-[11px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.06] transition hover:bg-[#34C759]/12 hover:text-[#248A3D]"
-                      >
-                        {preset.label}
-                      </button>
-                    ))}
-                    {form.guaranteeValidUntil && (
-                      <button
-                        type="button"
-                        onClick={() => set('guaranteeValidUntil', null)}
-                        className="min-h-8 rounded-xl bg-[#FF3B30]/10 px-2.5 text-[11px] font-semibold text-[#FF3B30] transition hover:bg-[#FF3B30]/15"
-                      >
-                        Clear
-                      </button>
-                    )}
-                  </div>
-                  {normalizeGuaranteeDate(form.guaranteeValidUntil) ? (
-                    <p className="inline-flex items-center gap-1.5 rounded-lg bg-[#34C759]/12 px-2.5 py-1 text-[11px] font-semibold text-[#248A3D]">
-                      <ShieldCheck className="h-3.5 w-3.5" />
-                      Active guarantee preview: Valid until{' '}
-                      {formatGuaranteeDateLabel(normalizeGuaranteeDate(form.guaranteeValidUntil)!)}
-                    </p>
-                  ) : (
-                    <p className="text-[11px] font-medium text-[#8E8E93]">
-                      No guarantee will be shown on this product page.
-                    </p>
+                  <button
+                    type="button"
+                    aria-expanded={guaranteeEditorOpen}
+                    onClick={() => setGuaranteeEditorOpen((open) => !open)}
+                    className="flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-[#F2F2F7]/75 px-3.5 text-left transition hover:bg-[#F2F2F7]"
+                  >
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-[#34C759]/15 text-[#248A3D]">
+                        <ShieldCheck className="h-4 w-4" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-[13px] font-semibold text-[#1C1C1E]">
+                          {normalizeGuaranteeDate(form.guaranteeValidUntil)
+                            ? `Guarantee until ${formatGuaranteeDateLabel(normalizeGuaranteeDate(form.guaranteeValidUntil)!)}`
+                            : 'Set product guarantee'}
+                        </span>
+                        <span className="mt-0.5 block text-[11px] font-medium text-[#6E6E73]">
+                          {guaranteeEditorOpen ? 'Tap to hide full date controls' : 'Tap to open full guarantee controls'}
+                        </span>
+                      </span>
+                    </span>
+                    <ChevronDown className={`h-4 w-4 shrink-0 text-[#6E6E73] transition-transform ${guaranteeEditorOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  {guaranteeEditorOpen && (
+                    <div className="space-y-2 rounded-2xl border border-black/[0.06] bg-white/70 p-3">
+                      <GuaranteeYearMonthPicker
+                        value={form.guaranteeValidUntil || null}
+                        onChange={(isoDate) => set('guaranteeValidUntil', isoDate)}
+                      />
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {[
+                          { label: '+6M', months: 6 },
+                          { label: '+1Y', months: 12 },
+                          { label: '+2Y', months: 24 },
+                        ].map((preset) => (
+                          <button
+                            key={preset.label}
+                            type="button"
+                            onClick={() =>
+                              set('guaranteeValidUntil', addMonthsToIsoDate(new Date(), preset.months))
+                            }
+                            className="min-h-8 rounded-xl bg-[#F2F2F7] px-2.5 text-[11px] font-semibold text-[#1C1C1E] ring-1 ring-black/[0.06] transition hover:bg-[#34C759]/12 hover:text-[#248A3D]"
+                          >
+                            {preset.label}
+                          </button>
+                        ))}
+                        {form.guaranteeValidUntil && (
+                          <button
+                            type="button"
+                            onClick={() => set('guaranteeValidUntil', null)}
+                            className="min-h-8 rounded-xl bg-[#FF3B30]/10 px-2.5 text-[11px] font-semibold text-[#FF3B30] transition hover:bg-[#FF3B30]/15"
+                          >
+                            Clear
+                          </button>
+                        )}
+                      </div>
+                      {normalizeGuaranteeDate(form.guaranteeValidUntil) ? (
+                        <p className="inline-flex items-center gap-1.5 rounded-lg bg-[#34C759]/12 px-2.5 py-1 text-[11px] font-semibold text-[#248A3D]">
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                          Active guarantee preview: Valid until{' '}
+                          {formatGuaranteeDateLabel(normalizeGuaranteeDate(form.guaranteeValidUntil)!)}
+                        </p>
+                      ) : (
+                        <p className="text-[11px] font-medium text-[#8E8E93]">
+                          No guarantee will be shown on this product page.
+                        </p>
+                      )}
+                    </div>
                   )}
                 </div>
               </Field>
