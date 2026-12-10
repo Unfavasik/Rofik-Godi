@@ -9,13 +9,10 @@ import {
   ChevronRight,
   Clock3,
   Crown,
-  Eye,
   FileText,
-  Globe2,
   IndianRupee,
   List,
   Mail,
-  Moon,
   Package,
   Pencil,
   Phone,
@@ -36,7 +33,6 @@ import type { Product } from '../types';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
 import { subscribePullToRefresh } from '../lib/pullToRefresh';
 import { generateSecureToken } from '../lib/security';
-import { loadLinkOsCustomerInsights, type LinkOsCustomerInsights } from '../lib/linkosCustomerInsights';
 
 type CustomerProfileTab = 'orders' | 'details' | 'notes';
 type CustomerNoteCategory = 'Important' | 'Delivery' | 'Payment' | 'Call' | 'General';
@@ -225,9 +221,6 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
   const [noteText, setNoteText] = useState('');
   const [noteCategory, setNoteCategory] = useState<CustomerNoteCategory>('Important');
   const [noteSort, setNoteSort] = useState<'newest' | 'oldest'>('newest');
-  const [linkOsInsights, setLinkOsInsights] = useState<LinkOsCustomerInsights | null>(null);
-  const [linkOsInsightsLoading, setLinkOsInsightsLoading] = useState(false);
-  const [linkOsInsightsError, setLinkOsInsightsError] = useState('');
   const [editNoticeOpen, setEditNoticeOpen] = useState(false);
   const pendingNoteRef = useRef<{
     customerId: string;
@@ -272,35 +265,6 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
       unsubscribePtr();
     };
   }, [customerId]);
-
-  useEffect(() => {
-    let active = true;
-    setLinkOsInsights(null);
-    setLinkOsInsightsError('');
-    if (!customer?.email) {
-      setLinkOsInsightsLoading(false);
-      return () => {
-        active = false;
-      };
-    }
-    setLinkOsInsightsLoading(true);
-    void loadLinkOsCustomerInsights(customer.email)
-      .then(({ data, error }) => {
-        if (!active) return;
-        setLinkOsInsights(data);
-        setLinkOsInsightsError(error?.message || '');
-      })
-      .catch((error: unknown) => {
-        if (!active) return;
-        setLinkOsInsightsError(error instanceof Error ? error.message : 'LinkOS details could not be loaded.');
-      })
-      .finally(() => {
-        if (active) setLinkOsInsightsLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [customer?.email]);
 
   const history = useMemo(
     () =>
@@ -589,72 +553,6 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
           iconBg="bg-[#30B0C7]"
         />
       </div>
-
-      <section className="mt-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-        <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-[#E5E5EA] pb-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="ios-icon-tile inline-flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#5856D6] text-white">
-                <Globe2 className="h-[18px] w-[18px]" />
-              </span>
-              <div>
-                <h3 className="text-[16px] font-bold tracking-[-0.01em] text-[#1C1C1E] sm:text-[17px]">
-                  LinkOS account
-                </h3>
-                <p className="text-[12px] text-[#6E6E73]">Websites and visitor activity matched by email.</p>
-              </div>
-            </div>
-          </div>
-          {linkOsInsights?.account.username && (
-            <span className="rounded-full bg-[#5856D6]/10 px-2.5 py-1 text-[11px] font-semibold text-[#5856D6]">
-              @{linkOsInsights.account.username}
-            </span>
-          )}
-        </div>
-
-        {linkOsInsightsLoading ? (
-          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4" role="status">
-            {[0, 1, 2, 3].map((item) => <div key={item} className="h-[92px] rounded-2xl bg-[#F2F2F7] animate-shimmer" />)}
-          </div>
-        ) : linkOsInsightsError ? (
-          <p className="mt-3 rounded-xl bg-[#FF9500]/10 px-3.5 py-2.5 text-[12px] text-[#9A5B00] ring-1 ring-[#FF9500]/25">
-            LinkOS details are unavailable right now. {linkOsInsightsError}
-          </p>
-        ) : !linkOsInsights ? (
-          <p className="mt-3 rounded-xl bg-[#F2F2F7] px-3.5 py-3 text-[12px] text-[#6E6E73]">
-            No LinkOS account was found for this customer email.
-          </p>
-        ) : (
-          <>
-            <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              <SummaryTile icon={Globe2} label="Websites" value={linkOsInsights.websiteCount.toLocaleString('en-IN')} iconBg="bg-[#5856D6]" />
-              <SummaryTile icon={Eye} label="Total views" value={linkOsInsights.totalViews.toLocaleString('en-IN')} iconBg="bg-[#007AFF]" />
-              <SummaryTile icon={Moon} label="Appearance mode" value={linkOsInsights.profile?.themeMode === 'dark' ? 'Dark' : 'Light'} iconBg="bg-[#1C1C1E]" />
-              <SummaryTile icon={BarChart3} label="Live / draft" value={`${linkOsInsights.liveWebsiteCount} / ${linkOsInsights.draftWebsiteCount}`} iconBg="bg-[#34C759]" />
-            </div>
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[#6E6E73]">
-              <span><strong className="text-[#1C1C1E]">Plan:</strong> {linkOsInsights.profile?.plan || 'Free'}</span>
-              <span><strong className="text-[#1C1C1E]">Role:</strong> {linkOsInsights.account.role}</span>
-              {linkOsInsights.lastActivityAt && <span><strong className="text-[#1C1C1E]">Last activity:</strong> {dateLabel(linkOsInsights.lastActivityAt)}</span>}
-            </div>
-            {linkOsInsights.websites.length > 0 && (
-              <div className="mt-3 overflow-hidden rounded-xl border border-[#E5E5EA]">
-                {linkOsInsights.websites.map((site) => (
-                  <div key={site.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5EA] px-3 py-2.5 last:border-b-0">
-                    <div className="min-w-0">
-                      <p className="truncate text-[13px] font-semibold text-[#1C1C1E]">{site.name}</p>
-                      <p className="truncate text-[11px] text-[#8E8E93]">{site.slug ? `/${site.slug}` : 'No slug'} · {site.status === 'live' ? 'Live' : 'Draft'}</p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#007AFF]">
-                      <Eye className="h-3.5 w-3.5" /> {site.views.toLocaleString('en-IN')} views
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </>
-        )}
-      </section>
 
       <div
         className="mt-3 rounded-[12px] bg-[#E5E5EA]/75 p-1"
