@@ -110,8 +110,16 @@ export async function uploadApk(
   if (!safe) throw new Error('Enter a version name first');
   const path = `Rofik_Godi_Center_${safe}.apk`;
 
-  const supabaseUrl = ((import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '').replace(/\/+$/, '');
-  const supabaseKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() || '';
+  const rawSupabaseUrl = ((import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '').replace(/\/+$/, '');
+  const useLocalProxy = (import.meta.env.VITE_LOCAL_SUPABASE_PROXY as string | undefined) === 'true';
+  const supabaseUrl = useLocalProxy && typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? `${window.location.origin}/__supabase`
+    : rawSupabaseUrl;
+  const supabaseKey = (
+    (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ||
+    (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
+    ''
+  );
 
   if (onProgress && typeof XMLHttpRequest !== 'undefined' && supabaseUrl && supabaseKey && typeof supabase.auth.getSession === 'function') {
     const { data: sessionData } = await supabase.auth.getSession();

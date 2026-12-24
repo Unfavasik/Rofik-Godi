@@ -115,8 +115,16 @@ export async function uploadOnboardingSlideImage(
 
   if (onProgress && typeof XMLHttpRequest !== 'undefined') {
     const client = supabase;
-    const baseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim().replace(/\/$/, '') || '';
-    const publishableKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() || '';
+    const rawBaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim().replace(/\/$/, '') || '';
+    const useLocalProxy = (import.meta.env.VITE_LOCAL_SUPABASE_PROXY as string | undefined) === 'true';
+    const baseUrl = useLocalProxy && typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+      ? `${window.location.origin}/__supabase`
+      : rawBaseUrl;
+    const publishableKey = (
+      (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ||
+      (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
+      ''
+    );
     const { data: sessionData } = await client.auth.getSession();
     const token = sessionData.session?.access_token;
     if (!baseUrl || !publishableKey || !token) {
