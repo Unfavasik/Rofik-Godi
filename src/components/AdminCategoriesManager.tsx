@@ -68,13 +68,15 @@ export function AdminCategoriesManager({ products, notify }: Props) {
     if (!silent) setLoading(true);
     const result = await loadStorefrontCategories({ includeHidden: true });
     if (result.error) {
-      setTableMissing(isMissingTableError(result.error));
-      if (!isMissingTableError(result.error)) notify(`Could not load categories: ${result.error.message}`, 'error');
+      const missing = isMissingTableError(result.error);
+      setTableMissing(missing);
+      if (missing) setCategories([]);
+      else notify(`Could not load categories: ${result.error.message}`, 'error');
     } else {
       setTableMissing(false);
       writeSwrCache('admin:categories', result.data);
+      setCategories(result.data);
     }
-    setCategories(result.data);
     setLoading(false);
   }, [notify]);
 

@@ -216,7 +216,8 @@ export function useAuth() {
         initialSessionResolved = true;
         queueMicrotask(() => {
           if (!active) return;
-          applySession(session.user);
+          if (activeUserId !== session.user.id) applySession(session.user);
+          else refreshProfileFromAuthEvent(session.user);
           requestWelcomeEmail(session);
         });
         return;

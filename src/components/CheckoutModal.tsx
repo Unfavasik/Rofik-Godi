@@ -25,16 +25,18 @@ import {
   UserRound,
   X,
 } from 'lucide-react';
-import { VEHICLE_BRANDS, WORKSHOP_INFO } from '../data/products';
+import { WORKSHOP_INFO } from '../data/products';
 import {
   getCheckoutVehicleCompanies,
   getCheckoutVehicleModels,
+  parseVehicleFitmentValue,
   type CheckoutVehicleType,
 } from '../lib/checkoutVehicleFitment';
+import { getMaxSellableQuantity } from '../lib/productAvailability';
 import { loadVehicleModels, type VehicleCatalogModel } from '../lib/supabaseVehicleCatalog';
 import { CartItem, OrderDetails } from '../types';
 import { cancelUnpaidOnlineOrder, createSupabaseOrder } from '../lib/supabaseOrders';
-import { openRazorpayCheckout } from '../lib/razorpay';
+import { openRazorpayCheckout, RazorpayVerificationPendingError } from '../lib/razorpay';
 import { supabase } from '../lib/supabase';
 import { validateProfileName } from '../lib/profileValidation';
 import { getPhoneCountry, validatePhoneNumber, type CountryCode } from '../utils/phoneValidation';
@@ -198,24 +200,34 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     return () => { active = false; };
   }, [isOpen]);
 
+  const tRef = useRef(t);
+  tRef.current = t;
+  const itemsSignatureRef = useRef(itemsSignature);
+  itemsSignatureRef.current = itemsSignature;
+  const couponRequestIdRef = useRef(0);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setStep(1);
+    setPendingOnlineOrder(null);
+    setPlacedOrder(null);
+    setCopiedOrderId(false);
+    setSubmissionError('');
+    setToastMessage('');
+  }, [isOpen, userId]);
+
   useEffect(() => {
     if (!isOpen || !userId || !catalogReady) return;
     let active = true;
     setProfileLoad('loading');
     setProfileError('');
-    setSubmissionError('');
-    setToastMessage('');
-    setStep(1);
-    setPendingOnlineOrder(null);
-    setPlacedOrder(null);
-    setCopiedOrderId(false);
     setEditingPhone(false);
     setEditingVehicle(false);
     setPhoneError('');
     const loadProfile = async () => {
       if (!supabase) {
         if (active) {
-          setProfileError(t('checkout.errorUnavailable'));
+          setProfileError(tRef.current('checkout.errorUnavailable'));
           setProfileLoad('error');
         }
         return;
@@ -223,7 +235,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       const { data: authData, error: authError } = await supabase.auth.getUser();
       if (authError || !authData.user || authData.user.id !== userId) {
         if (active) {
-          setProfileError(t('checkout.errorSessionChanged'));
+          setProfileError(tRef.current('checkout.errorSessionChanged'));
           setProfileLoad('error');
         }
         return;
@@ -235,44 +247,23 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         .maybeSingle();
       if (!active) return;
       if (error) {
-        setProfileError(t('checkout.profileLoadFailed'));
+        setProfileError(tRef.current('checkout.profileLoadFailed'));
         setProfileLoad('error');
         return;
       }
       const metadata = authData.user.user_metadata || {};
       const savedNumber = String(profile?.phone || '').trim();
       const savedVehicle = String(profile?.vehicle_model || '').trim();
-      const matchedType = vehicleTypes.find((type) => savedVehicle.toLowerCase().startsWith(`${type.toLowerCase()} ·`));
-      const savedType = matchedType || 'Bike';
-      const vehicleDetails = matchedType ? savedVehicle.slice(savedVehicle.indexOf('·') + 1).trim() : savedVehicle;
-      const vehicleParts = vehicleDetails.split('·').map((part) => part.trim()).filter(Boolean);
-      const savedCompany = vehicleParts.length > 1 ? vehicleParts[0] : '';
-      const savedModel = vehicleParts.length > 1 ? vehicleParts.slice(1).join(' · ') : vehicleParts[0] || '';
-      const savedCatalogType = savedType === 'Bike' ? 'bike' : savedType === 'Scooter' ? 'scooter' : null;
-      const savedCatalogVehicle = savedCatalogType
-        ? vehicleCatalogModels.find((model) => model.type === savedCatalogType && model.name.toLowerCase() === savedModel.toLowerCase()) ||
-          vehicleCatalogModels.find(
-            (model) =>
-              model.type === savedCatalogType &&
-              (model.name.toLowerCase().endsWith(` ${savedModel.toLowerCase()}`) ||
-                model.name.toLowerCase().startsWith(`${savedModel.toLowerCase()} `)),
-          )
-        : undefined;
-      const savedTotoGroup = matchedType === 'Toto / E-rickshaw'
-        ? VEHICLE_BRANDS.toto.find(
-            (group) => group.brand === savedCompany || group.models.some((model) => savedModel.toLowerCase().endsWith(model.toLowerCase())),
-          )
-        : undefined;
-      const savedTotoModel = savedTotoGroup?.models.find((model) => savedModel.toLowerCase().endsWith(model.toLowerCase()));
+      const parsedFitment = parseVehicleFitmentValue(savedVehicle, vehicleCatalogModels);
       setCustomerName(String(profile?.full_name || metadata.full_name || metadata.name || '').trim());
       setEmail(authData.user.email || '');
       setPhone(savedNumber);
       setSavedPhone(savedNumber);
       setPhoneCountry(getPhoneCountry(savedNumber));
       setPhoneTouched(false);
-      setVehicleType(savedType);
-      setVehicleCompany(savedCatalogVehicle?.brand || savedTotoGroup?.brand || savedCompany);
-      setVehicleModel(savedCatalogVehicle?.name || savedTotoModel || savedModel);
+      setVehicleType(parsedFitment.type);
+      setVehicleCompany(parsedFitment.company);
+      setVehicleModel(parsedFitment.model);
       setHasSavedVehicle(Boolean(savedVehicle));
       setEditingPhone(!savedNumber);
       setEditingVehicle(!savedVehicle);
@@ -280,7 +271,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     };
     void loadProfile();
     return () => { active = false; };
-  }, [isOpen, t, userId, catalogReady, vehicleCatalogModels]);
+  }, [isOpen, userId, catalogReady, vehicleCatalogModels]);
 
   useEffect(() => () => {
     if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
@@ -326,9 +317,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   }, [isOpen, items.length, userId]);
 
   useEffect(() => {
-    if (!isOpen || !appliedCoupon || !userId || items.length === 0) return;
+    if (!isOpen) return;
+    if (items.length === 0) {
+      if (appliedCoupon) {
+        setAppliedCoupon(null);
+        setCouponError('');
+        onCouponChange?.(0, '', null);
+      }
+      return;
+    }
+    if (!appliedCoupon || !userId) return;
     if (itemsSignature === validatedSignatureRef.current) return;
     let active = true;
+    const requestSignature = itemsSignature;
     setIsValidatingCoupon(true);
     setPendingOnlineOrder(null);
     void applyCouponCodeForCheckout(appliedCoupon.code, items, userId, {
@@ -336,8 +337,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       invalidCoupon: t('cart.invalidCoupon'),
       unavailable: t('cart.couponUnavailable'),
     }).then((result) => {
-      if (!active) return;
-      validatedSignatureRef.current = itemsSignature;
+      if (!active || requestSignature !== itemsSignatureRef.current) return;
+      validatedSignatureRef.current = requestSignature;
       setIsValidatingCoupon(false);
       if (result.ok) {
         setAppliedCoupon(result.applied);
@@ -359,6 +360,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const handleApplyCheckoutCoupon = async (overrideCode?: string) => {
     if (isValidatingCoupon) return;
+    const requestId = ++couponRequestIdRef.current;
+    const requestSignature = itemsSignature;
     setCouponError('');
     setIsValidatingCoupon(true);
     setPendingOnlineOrder(null);
@@ -372,12 +375,16 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         unavailable: t('cart.couponUnavailable'),
       },
     );
+    if (requestId !== couponRequestIdRef.current || requestSignature !== itemsSignatureRef.current) {
+      if (requestId === couponRequestIdRef.current) setIsValidatingCoupon(false);
+      return;
+    }
     setIsValidatingCoupon(false);
     if (!result.ok) {
       setCouponError(result.error);
       return;
     }
-    validatedSignatureRef.current = itemsSignature;
+    validatedSignatureRef.current = requestSignature;
     setAppliedCoupon(result.applied);
     setCouponInput('');
     setCouponError('');
@@ -388,6 +395,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   };
 
   const handleRemoveCheckoutCoupon = () => {
+    couponRequestIdRef.current += 1;
     setAppliedCoupon(null);
     setCouponInput('');
     setCouponError('');
@@ -426,7 +434,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   };
 
   const handlePlaceOrder = async () => {
-    if (submitLockRef.current || isProcessing) return;
+    if (submitLockRef.current || isProcessing || isValidatingCoupon || items.length === 0) return;
     setSubmissionError('');
     if (profileLoad !== 'ready') {
       setSubmissionError(t('checkout.errorAccountLoading'));
@@ -503,8 +511,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         colors: ['#007AFF', '#34C759', '#FF9500', '#5856D6'],
       });
     } catch (error) {
-      if (paymentMethod === 'pay_online' && savedOrder?.orderId && savedOrder.paymentStatus !== 'paid') {
+      const isVerificationPending =
+        error instanceof RazorpayVerificationPendingError ||
+        Boolean((error as { verificationPending?: boolean } | null)?.verificationPending);
+      if (
+        !isVerificationPending &&
+        paymentMethod === 'pay_online' &&
+        savedOrder?.orderId &&
+        savedOrder.paymentStatus !== 'paid'
+      ) {
         await cancelUnpaidOnlineOrder(savedOrder.orderId).catch(() => undefined);
+      }
+      if (paymentMethod === 'pay_online') {
         setPendingOnlineOrder(null);
       }
       setSubmissionError(error instanceof Error ? error.message : 'Unable to save your order. Please try again.');
@@ -622,19 +640,25 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <span className="w-7 text-center text-[14px] font-semibold tracking-normal text-[#1C1C1E] tabular-nums">
                       {item.quantity}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => onUpdateQuantity(item.cartItemId, item.quantity + 1)}
-                      disabled={!item.product.inStock || item.quantity >= MAX_ORDER_ITEM_QUANTITY}
-                      aria-label={
-                        item.quantity >= MAX_ORDER_ITEM_QUANTITY
-                          ? t('cart.maxQuantity', { title: item.product.title })
-                          : t('cart.increaseQuantity', { title: item.product.title })
-                      }
-                      className="grid h-7 w-7 place-items-center rounded-[8px] bg-white text-[#1C1C1E] shadow-2xs transition-colors hover:text-[#007AFF] disabled:bg-transparent disabled:shadow-none disabled:opacity-35"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
-                    </button>
+                    {(() => {
+                      const maxQty = getMaxSellableQuantity(item.product, item.selectedColor, MAX_ORDER_ITEM_QUANTITY);
+                      const atMax = maxQty <= 0 || item.quantity >= maxQty;
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => onUpdateQuantity(item.cartItemId, item.quantity + 1)}
+                          disabled={atMax}
+                          aria-label={
+                            atMax
+                              ? t('cart.maxQuantity', { title: item.product.title })
+                              : t('cart.increaseQuantity', { title: item.product.title })
+                          }
+                          className="grid h-7 w-7 place-items-center rounded-[8px] bg-white text-[#1C1C1E] shadow-2xs transition-colors hover:text-[#007AFF] disabled:bg-transparent disabled:shadow-none disabled:opacity-35"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      );
+                    })()}
                   </div>
                 </div>
               </div>

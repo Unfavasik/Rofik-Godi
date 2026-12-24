@@ -34,19 +34,26 @@ export const PickupVerification: React.FC<PickupVerificationProps> = ({ onVerifi
 
   useEffect(() => stopScanner, []);
 
+  const [isErrorMessage, setIsErrorMessage] = useState(false);
+
   const startScanner = async () => {
     const BarcodeDetector = (window as BarcodeWindow).BarcodeDetector;
     if (!BarcodeDetector) {
+      setIsErrorMessage(true);
       setMessage('Camera QR scanning is not supported here. Enter the pickup token manually.');
       return;
     }
     try {
+      setIsErrorMessage(false);
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      if (!videoRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       streamRef.current = stream;
-      if (!videoRef.current) return;
       videoRef.current.srcObject = stream;
-      await videoRef.current.play();
       setIsScanning(true);
+      await videoRef.current.play();
       const detector = new BarcodeDetector();
       const scan = async () => {
         if (!videoRef.current || !streamRef.current) return;
@@ -55,6 +62,7 @@ export const PickupVerification: React.FC<PickupVerificationProps> = ({ onVerifi
           const value = results.find((result) => result.rawValue)?.rawValue;
           if (value) {
             setToken(value);
+            setIsErrorMessage(false);
             setMessage('QR token captured. Verify it to record pickup and complete the order.');
             stopScanner();
             return;
@@ -66,6 +74,7 @@ export const PickupVerification: React.FC<PickupVerificationProps> = ({ onVerifi
       };
       void scan();
     } catch {
+      setIsErrorMessage(true);
       setMessage('Unable to access the camera. Enter the pickup token manually.');
       stopScanner();
     }
@@ -73,21 +82,26 @@ export const PickupVerification: React.FC<PickupVerificationProps> = ({ onVerifi
 
   const verify = async () => {
     if (!token.trim()) {
+      setIsErrorMessage(true);
       setMessage('Scan the customer QR code or enter the pickup token.');
       return;
     }
     setIsBusy(true);
+    setIsErrorMessage(false);
     setMessage('Verifying pickup token…');
     try {
       const result = await verifyStorePickupToken(token);
       if (result.error) {
+        setIsErrorMessage(true);
         setMessage(result.error.message || 'Pickup token could not be verified.');
         return;
       }
+      setIsErrorMessage(false);
       setMessage(`Order #${result.data?.order_number || ''} completed after verified pickup.`);
       setToken('');
       onVerified();
     } catch (error) {
+      setIsErrorMessage(true);
       setMessage(error instanceof Error ? error.message : 'Pickup token could not be verified.');
     } finally {
       setIsBusy(false);
@@ -96,7 +110,7 @@ export const PickupVerification: React.FC<PickupVerificationProps> = ({ onVerifi
 
   return (
     <>
-      <button type="button" onClick={() => { setIsOpen(true); setMessage(''); }} className="group/cta inline-flex min-h-9 items-center gap-1.5 rounded-[12px] bg-[#007AFF] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-95">
+      <button type="button" onClick={() => { setIsOpen(true); setMessage(''); setIsErrorMessage(false); }} className="group/cta inline-flex min-h-9 items-center gap-1.5 rounded-[12px] bg-[#007AFF] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-95">
         <QrCode className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:scale-105" /> Scan pickup QR
       </button>
       {isOpen && <div className="fixed inset-0 z-50 flex items-end justify-center overflow-x-hidden bg-black/40 p-0 backdrop-blur-xs sm:items-center sm:p-4">
@@ -120,7 +134,7 @@ export const PickupVerification: React.FC<PickupVerificationProps> = ({ onVerifi
           </div>
           <label className="mt-3 block text-[11px] font-semibold text-[#636366]">Pickup token<input value={token} onChange={(event) => setToken(event.target.value)} placeholder="Paste or type the customer pickup token" className="mt-1 min-h-10 w-full rounded-[12px] bg-[#F2F2F7] px-3 py-2 text-base text-[#1C1C1E] ring-1 ring-black/[0.05] sm:text-xs outline-none focus:bg-white focus:ring-2 focus:ring-[#007AFF]/35" /></label>
           <button type="button" onClick={() => void verify()} disabled={isBusy || !token.trim()} className="mt-3 min-h-11 w-full rounded-[14px] bg-[#007AFF] py-2 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-50">{isBusy ? 'Verifying…' : 'Verify & Complete Order'}</button>
-          {message && <p className="mt-2.5 flex items-start gap-2 rounded-xl bg-[#F2F2F7] px-3 py-2 text-[11px] font-medium text-[#1C1C1E] break-words"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34C759]" />{message}</p>}
+          {message && <p className={`mt-2.5 flex items-start gap-2 rounded-xl px-3 py-2 text-[11px] font-medium break-words ${isErrorMessage ? 'bg-[#FF3B30]/10 text-[#B42318]' : 'bg-[#F2F2F7] text-[#1C1C1E]'}`}><CheckCircle2 className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${isErrorMessage ? 'text-[#D70015]' : 'text-[#1B7A37]'}`} />{message}</p>}
         </div>
       </div>}
     </>

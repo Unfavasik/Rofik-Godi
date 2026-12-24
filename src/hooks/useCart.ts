@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CartItem, Product, UserProfile } from '../types';
 import { canReconcileCartFromCatalog, refreshCartFromCatalog, sanitizePersistedCart } from '../lib/cart';
 import { safeJsonParse } from '../lib/security';
@@ -10,10 +10,12 @@ interface OwnedCart {
 
 export function useCart(user: Pick<UserProfile, 'id' | 'isGuest'>, catalogProducts: Product[], catalogLoaded: boolean, catalogError: Error | null) {
   const [ownedCart, setOwnedCart] = useState<OwnedCart>({ ownerId: 'guest-user', items: [] });
+  const hydratedOwnerIdRef = useRef<string | null>(null);
   const cart = ownedCart.ownerId === user.id ? ownedCart.items : [];
 
   useEffect(() => {
-    if (ownedCart.ownerId === user.id) return;
+    if (hydratedOwnerIdRef.current === user.id) return;
+    hydratedOwnerIdRef.current = user.id;
     let savedCart: CartItem[] = [];
     if (!user.isGuest) {
       try {
@@ -25,7 +27,7 @@ export function useCart(user: Pick<UserProfile, 'id' | 'isGuest'>, catalogProduc
       }
     }
     setOwnedCart({ ownerId: user.id, items: savedCart });
-  }, [ownedCart.ownerId, user.id, user.isGuest]);
+  }, [user.id, user.isGuest]);
 
   useEffect(() => {
     if (ownedCart.ownerId !== user.id || user.isGuest || !canReconcileCartFromCatalog(catalogLoaded, catalogError, catalogProducts)) return;

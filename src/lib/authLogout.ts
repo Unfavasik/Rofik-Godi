@@ -21,7 +21,10 @@ export async function signOutCurrentDevice(signOut: LocalSignOut | null): Promis
       }
       const token = userId && Capacitor.isNativePlatform() ? localStorage.getItem(`rofik-godi-push-token:${userId}`) : null;
       if (userId && token && Capacitor.isNativePlatform()) {
-        await supabase.from('push_devices').delete().eq('user_id', userId).eq('token', token);
+        await Promise.race([
+          supabase.from('push_devices').delete().eq('user_id', userId).eq('token', token),
+          new Promise((resolve) => setTimeout(resolve, 2500)),
+        ]);
         localStorage.removeItem(`rofik-godi-push-token:${userId}`);
       }
     } catch {

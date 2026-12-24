@@ -176,7 +176,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             email: data.user.email || email.trim(),
             phone: '',
             isGuest: false,
-            vehicle: 'Hero Splendor Plus & Toto',
+            vehicle: '',
             joinedDate: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
           },
           true,
@@ -186,8 +186,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           setError('Enter a valid email address');
           return;
         }
-        if (password.length < 8) {
-          setError('Password must be at least 8 characters');
+        if (!password) {
+          setError('Enter your password');
           return;
         }
 
@@ -207,7 +207,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             email: data.user.email || email.trim(),
             phone: '',
             isGuest: false,
-            vehicle: 'Hero Splendor Plus & Toto',
+            vehicle: '',
             joinedDate: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
           },
           false,

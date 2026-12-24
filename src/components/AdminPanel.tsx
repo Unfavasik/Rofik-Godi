@@ -40,7 +40,7 @@ import {
   Zap,
 } from 'lucide-react';
 import {
-  loadOnboardingConfig,
+  loadOnboardingConfigResult,
   saveOnboardingConfig,
   uploadOnboardingSlideImage,
   type OnboardingConfig,
@@ -154,7 +154,11 @@ const dateLabel = (value: string | null) =>
 const csv = (rows: Array<Record<string, unknown>>) => {
   if (!rows.length) return '';
   const columns = Object.keys(rows[0]);
-  const escape = (value: unknown) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+  const escape = (value: unknown) => {
+    const raw = String(value ?? '');
+    const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
   return [
     columns.map(escape).join(','),
     ...rows.map((row) => columns.map((column) => escape(row[column])).join(',')),
@@ -163,11 +167,12 @@ const csv = (rows: Array<Record<string, unknown>>) => {
 const downloadCsv = (filename: string, rows: Array<Record<string, unknown>>) => {
   const content = csv(rows);
   if (!content) return false;
+  const url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }));
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }));
+  link.href = url;
   link.download = filename;
   link.click();
-  URL.revokeObjectURL(link.href);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   return true;
 };
 
@@ -321,12 +326,15 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
       toastTimerRef.current = null;
     }, 2800);
   }, []);
+  const refreshRequestIdRef = useRef(0);
   const refresh = useCallback(async () => {
     if (!supabase) {
       setError('Supabase is not configured.');
       return;
     }
+    const requestId = ++refreshRequestIdRef.current;
     const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (requestId !== refreshRequestIdRef.current) return;
     if (authError || !authData.user) {
       setAdminUserId('');
       setError('Administrator session is missing or expired. Sign in again to load this workspace.');
@@ -344,6 +352,7 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
         loadAdminNotifications(),
         loadAdminActivityUnreadCount(),
       ]);
+    if (requestId !== refreshRequestIdRef.current) return;
     const errors: string[] = [];
     const nextOrders = orderResult.error ? undefined : orderResult.data;
     const nextProducts = productResult.error ? undefined : (productResult.data ?? undefined);
@@ -357,8 +366,10 @@ export const AdminPanel: React.FC<{ onBackToStore?: () => void }> = ({ onBackToS
     if (productResult.error) errors.push(`Products: ${productResult.error.message}`);
     else if (productResult.data) setProducts(productResult.data);
     if (customerResult.error) errors.push(`Customers: ${customerResult.error.message}`);
-    else setCustomers(customerResult.data);
-    setCustomersLoaded(true);
+    else {
+      setCustomers(customerResult.data);
+      setCustomersLoaded(true);
+    }
     if (metricResult.error) errors.push(`Dashboard: ${metricResult.error.message}`);
     else if (metricResult.data) setMetrics(metricResult.data);
     if (notificationResult.error) errors.push(`Campaigns: ${notificationResult.error.message}`);
@@ -1391,7 +1402,11 @@ function Overview({
     const key = day.toDateString();
     const amount = orders
       .filter((order) => new Date(order.createdAt).toDateString() === key)
-      .filter((order) => order.paymentStatus === 'PAID' || order.status === 'COMPLETED')
+      .filter(
+        (order) =>
+          order.status !== 'CANCELLED' &&
+          (order.paymentStatus === 'PAID' || isOrderComplete(order.status)),
+      )
       .reduce((total, order) => total + order.amount, 0);
     return { label: day.toLocaleDateString('en-IN', { weekday: 'short' }), amount };
   });
@@ -1405,17 +1420,19 @@ function Overview({
     string,
     { key: string; name: string; quantity: number; revenue: number; image: string | null }
   >();
-  orders.forEach((order) =>
-    order.items.forEach((item) => {
-      const rawName = (item.product_name || 'Product').trim() || 'Product';
-      const normalizedName = rawName.toLowerCase();
-      const matchedProduct =
-        (item.product_id ? productsById.get(item.product_id) : undefined) ||
-        productsByName.get(normalizedName);
-      const key = matchedProduct?.id || normalizedName;
-      const current = topProducts.get(key);
-      const quantity = Number(item.quantity || 1);
-      const revenue = Number(item.unit_price || 0) * quantity;
+  orders
+    .filter((order) => order.status !== 'CANCELLED')
+    .forEach((order) =>
+      order.items.forEach((item) => {
+        const rawName = (item.product_name || 'Product').trim() || 'Product';
+        const normalizedName = rawName.toLowerCase();
+        const matchedProduct =
+          (item.product_id ? productsById.get(item.product_id) : undefined) ||
+          productsByName.get(normalizedName);
+        const key = matchedProduct?.id || normalizedName;
+        const current = topProducts.get(key);
+        const quantity = Math.max(0, Number(item.quantity ?? 1));
+        const revenue = Number(item.unit_price || 0) * quantity;
       const resolvedImage = resolveOrderItemProductImage(item, productsById, productsByName);
       if (current) {
         current.quantity += quantity;
@@ -1944,7 +1961,11 @@ function OrdersView({
   const paidRevenue = useMemo(
     () =>
       allOrders
-        .filter((order) => order.paymentStatus === 'PAID' || isOrderComplete(order.status))
+        .filter(
+          (order) =>
+            order.status !== 'CANCELLED' &&
+            (order.paymentStatus === 'PAID' || isOrderComplete(order.status)),
+        )
         .reduce((sum, order) => sum + order.amount, 0),
     [allOrders],
   );
@@ -2538,6 +2559,9 @@ function CustomersView({
                       <td className="py-3">
                         <div className="h-4 w-24 rounded-lg bg-[#F2F2F7] animate-shimmer" />
                       </td>
+                      <td className="py-3">
+                        <div className="h-4 w-20 rounded-lg bg-[#F2F2F7] animate-shimmer" />
+                      </td>
                       <td className="py-3 pr-4 text-right">
                         <div className="ml-auto h-7 w-12 rounded-full bg-[#F2F2F7] animate-shimmer" />
                       </td>
@@ -2638,14 +2662,26 @@ function SettingsAdmin({
   const [onboardingBusy, setOnboardingBusy] = useState<string | null>(null);
   const [onboardingUpload, setOnboardingUpload] = useState<{ key: string; percent: number } | null>(null);
   const [onboardingSaving, setOnboardingSaving] = useState(false);
+  const [onboardingLoadError, setOnboardingLoadError] = useState<string | null>(null);
+  const onboardingCfgRef = useRef(onboardingCfg);
+  onboardingCfgRef.current = onboardingCfg;
   useEffect(() => {
+    let active = true;
     const syncAdminSettings = () =>
       Promise.all([
         loadAdminSettings().then((result) => {
-          if (result.data) setSettings((current) => ({ ...current, ...result.data }));
+          if (active && result.data) setSettings((current) => ({ ...current, ...result.data }));
         }),
-        supabase?.auth.getUser().then(({ data }) => setAdminEmail(data.user?.email || '')) ?? Promise.resolve(),
-        loadOnboardingConfig().then((value) =>
+        supabase?.auth.getUser().then(({ data }) => {
+          if (active) setAdminEmail(data.user?.email || '');
+        }) ?? Promise.resolve(),
+        loadOnboardingConfigResult().then(({ config: value, error }) => {
+          if (!active) return;
+          if (error) {
+            setOnboardingLoadError(error.message);
+            return;
+          }
+          setOnboardingLoadError(null);
           setOnboardingCfg({
             enabled: value.enabled,
             slides: [0, 1, 2].map((k) => value.slides[k] ?? null),
@@ -2653,11 +2689,15 @@ function SettingsAdmin({
               slides: [0, 1, 2].map((k) => value.welcome?.slides[k] ?? null),
               enabled: value.welcome?.enabled !== false,
             },
-          }),
-        ),
+          });
+        }),
       ]);
     void syncAdminSettings();
-    return subscribePullToRefresh(syncAdminSettings);
+    const unsubscribe = subscribePullToRefresh(syncAdminSettings);
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, []);
   const save = async () => {
     setSaving(true);
@@ -2668,46 +2708,59 @@ function SettingsAdmin({
   // Toggles persist immediately — waiting for a separate Save button made
   // changes easy to lose (e.g. flipping Maintenance mode off and leaving).
   const toggleSetting = async (key: keyof typeof settings) => {
+    const previous = settings;
     const next = { ...settings, [key]: !settings[key] };
     setSettings(next);
     setSaving(true);
     const result = await saveAdminSettings(next);
     setSaving(false);
+    if (result.error) {
+      setSettings(previous);
+      notify(result.error.message);
+      return;
+    }
     notify(
-      result.error
-        ? result.error.message
-        : key === 'maintenance'
-          ? next.maintenance
-            ? 'Maintenance mode is ON — storefront is closed'
-            : 'Maintenance mode is OFF — storefront is open'
-          : 'Settings saved to Supabase',
+      key === 'maintenance'
+        ? next.maintenance
+          ? 'Maintenance mode is ON — storefront is closed'
+          : 'Maintenance mode is OFF — storefront is open'
+        : 'Settings saved to Supabase',
     );
   };
   const persistOnboarding = async (next: OnboardingConfig, message: string) => {
+    if (onboardingLoadError) {
+      notify('Reload onboarding settings before saving so existing slides are not overwritten.');
+      return false;
+    }
     setOnboardingSaving(true);
     const result = await saveOnboardingConfig(next);
     setOnboardingSaving(false);
     notify(result.error ? result.error.message : message);
     if (!result.error) setOnboardingCfg(next);
+    return !result.error;
   };
-  const toggleOnboarding = () => {
-    const next = { ...onboardingCfg, enabled: !onboardingCfg.enabled };
+  const toggleOnboarding = async () => {
+    const previous = onboardingCfgRef.current;
+    const next = { ...previous, enabled: !previous.enabled };
     setOnboardingCfg(next);
-    void persistOnboarding(next, next.enabled ? 'Onboarding enabled' : 'Onboarding disabled');
+    const ok = await persistOnboarding(next, next.enabled ? 'Onboarding enabled' : 'Onboarding disabled');
+    if (!ok) setOnboardingCfg(previous);
   };
-  const toggleWelcomeOnboarding = () => {
+  const toggleWelcomeOnboarding = async () => {
+    const previous = onboardingCfgRef.current;
     const next = {
-      ...onboardingCfg,
+      ...previous,
       welcome: {
-        slides: onboardingCfg.welcome?.slides ?? [null, null, null],
-        enabled: !(onboardingCfg.welcome?.enabled !== false),
+        slides: previous.welcome?.slides ?? [null, null, null],
+        enabled: !(previous.welcome?.enabled !== false),
       },
     };
     setOnboardingCfg(next);
-    void persistOnboarding(next, next.welcome.enabled ? 'Welcome onboarding enabled' : 'Welcome onboarding disabled');
+    const ok = await persistOnboarding(next, next.welcome.enabled ? 'Welcome onboarding enabled' : 'Welcome onboarding disabled');
+    if (!ok) setOnboardingCfg(previous);
   };
   const changeSlideImage = async (flow: 'main' | 'welcome', index: number, file?: File) => {
-    if (!file) return;
+    if (!file || onboardingLoadError) return;
     const uploadKey = `${flow}-${index}`;
     setOnboardingBusy(uploadKey);
     setOnboardingUpload({ key: uploadKey, percent: 0 });
@@ -2723,19 +2776,21 @@ function SettingsAdmin({
       setOnboardingBusy(null);
       return;
     }
+    const latest = onboardingCfgRef.current;
     const next: OnboardingConfig =
       flow === 'welcome'
         ? {
-            ...onboardingCfg,
+            ...latest,
             welcome: {
-              slides: (onboardingCfg.welcome?.slides ?? [null, null, null]).map((s, k) =>
+              enabled: latest.welcome?.enabled !== false,
+              slides: (latest.welcome?.slides ?? [null, null, null]).map((s, k) =>
                 k === index ? { ...s, image_url: url } : s,
               ),
             },
           }
         : {
-            ...onboardingCfg,
-            slides: onboardingCfg.slides.map((s, k) => (k === index ? { ...s, image_url: url } : s)),
+            ...latest,
+            slides: latest.slides.map((s, k) => (k === index ? { ...s, image_url: url } : s)),
           };
     await persistOnboarding(next, `Slide ${index + 1} image updated`);
     setOnboardingBusy(null);
@@ -2751,6 +2806,7 @@ function SettingsAdmin({
         return {
           ...current,
           welcome: {
+            enabled: current.welcome?.enabled !== false,
             slides: (current.welcome?.slides ?? [null, null, null]).map((s, k) =>
               k === index ? { ...s, [field]: value } : s,
             ),
@@ -2960,7 +3016,8 @@ function SettingsAdmin({
                       )}
                       <input
                         type="file"
-                        accept="image/*"
+                        accept="image/jpeg,image/png,image/webp"
+                        disabled={onboardingBusy !== null || onboardingSaving || Boolean(onboardingLoadError)}
                         className="sr-only"
                         onChange={(event) => {
                           const file = event.target.files?.[0];
@@ -3027,7 +3084,7 @@ function SettingsAdmin({
             })}
           </div>
           <button
-            disabled={onboardingSaving}
+            disabled={onboardingSaving || onboardingBusy !== null || Boolean(onboardingLoadError)}
             onClick={() => void persistOnboarding(onboardingCfg, 'Onboarding texts updated')}
             className="mt-3 inline-flex min-h-9 items-center rounded-full bg-[#007AFF] px-4 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-50"
           >
@@ -3083,7 +3140,8 @@ function SettingsAdmin({
                       )}
                       <input
                         type="file"
-                        accept="image/*"
+                        accept="image/jpeg,image/png,image/webp"
+                        disabled={onboardingBusy !== null || onboardingSaving || Boolean(onboardingLoadError)}
                         className="sr-only"
                         onChange={(event) => {
                           const file = event.target.files?.[0];
@@ -3160,7 +3218,7 @@ function SettingsAdmin({
             })}
           </div>
           <button
-            disabled={onboardingSaving}
+            disabled={onboardingSaving || onboardingBusy !== null || Boolean(onboardingLoadError)}
             onClick={() => void persistOnboarding(onboardingCfg, 'Welcome onboarding texts updated')}
             className="mt-3 inline-flex min-h-9 items-center rounded-full bg-[#007AFF] px-4 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#0066D6] active:scale-[0.98] disabled:opacity-50"
           >

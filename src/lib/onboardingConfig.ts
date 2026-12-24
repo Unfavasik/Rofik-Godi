@@ -5,6 +5,11 @@
  * get_onboarding_config() RPC, admins write it directly.
  */
 import { supabase } from './supabase';
+import {
+  getLocalProxyAwareSupabaseUrl,
+  getSupabasePublishableKey,
+  toCanonicalPublicStorageUrl,
+} from './storageUrl';
 
 export type OnboardingTextOverride = {
   title?: string | null;
@@ -48,24 +53,42 @@ function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
   });
 }
 
+function parseOnboardingConfigValue(data: unknown): OnboardingConfig {
+  const value = (typeof data === 'string' ? JSON.parse(data) : data) as Partial<OnboardingConfig>;
+  return {
+    enabled: value.enabled !== false,
+    slides: Array.isArray(value.slides) ? value.slides : [],
+    welcome:
+      value.welcome && Array.isArray(value.welcome.slides)
+        ? { slides: value.welcome.slides, enabled: value.welcome.enabled !== false }
+        : undefined,
+  };
+}
+
+/** Admin read that distinguishes transient failures from an empty default config. */
+export async function loadOnboardingConfigResult(): Promise<{
+  config: OnboardingConfig;
+  error: Error | null;
+}> {
+  if (!supabase) return { config: DEFAULT_ONBOARDING_CONFIG, error: new Error('Supabase is not configured') };
+  try {
+    const { data, error } = await withTimeout(supabase.rpc('get_onboarding_config'), 4000);
+    if (error) return { config: DEFAULT_ONBOARDING_CONFIG, error: new Error(error.message || 'Could not load onboarding config') };
+    if (!data) return { config: DEFAULT_ONBOARDING_CONFIG, error: null };
+    return { config: parseOnboardingConfigValue(data), error: null };
+  } catch (error) {
+    return {
+      config: DEFAULT_ONBOARDING_CONFIG,
+      error: error instanceof Error ? error : new Error('Could not load onboarding config'),
+    };
+  }
+}
+
 /** Public read. Fails open to the bundled defaults so the store never gets stuck. */
 export async function loadOnboardingConfig(): Promise<OnboardingConfig> {
   if (!supabase) return DEFAULT_ONBOARDING_CONFIG;
-  try {
-    const { data, error } = await withTimeout(supabase.rpc('get_onboarding_config'), 4000);
-    if (error || !data) return DEFAULT_ONBOARDING_CONFIG;
-    const value = (typeof data === 'string' ? JSON.parse(data) : data) as Partial<OnboardingConfig>;
-    return {
-      enabled: value.enabled !== false,
-      slides: Array.isArray(value.slides) ? value.slides : [],
-      welcome:
-        value.welcome && Array.isArray(value.welcome.slides)
-          ? { slides: value.welcome.slides, enabled: value.welcome.enabled !== false }
-          : undefined,
-    };
-  } catch {
-    return DEFAULT_ONBOARDING_CONFIG;
-  }
+  const { config } = await loadOnboardingConfigResult();
+  return config;
 }
 
 /** Admin-only write — app_settings RLS rejects non-admin sessions. */
@@ -115,16 +138,8 @@ export async function uploadOnboardingSlideImage(
 
   if (onProgress && typeof XMLHttpRequest !== 'undefined') {
     const client = supabase;
-    const rawBaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim().replace(/\/$/, '') || '';
-    const useLocalProxy = (import.meta.env.VITE_LOCAL_SUPABASE_PROXY as string | undefined) === 'true';
-    const baseUrl = useLocalProxy && typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-      ? `${window.location.origin}/__supabase`
-      : rawBaseUrl;
-    const publishableKey = (
-      (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ||
-      (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
-      ''
-    );
+    const baseUrl = getLocalProxyAwareSupabaseUrl();
+    const publishableKey = getSupabasePublishableKey();
     const { data: sessionData } = await client.auth.getSession();
     const token = sessionData.session?.access_token;
     if (!baseUrl || !publishableKey || !token) {
@@ -158,7 +173,7 @@ export async function uploadOnboardingSlideImage(
         xhr.send(file);
       });
       const { data } = supabase.storage.from('app-releases').getPublicUrl(publicPath);
-      return { url: data.publicUrl, error: null };
+      return { url: toCanonicalPublicStorageUrl('app-releases', publicPath, data.publicUrl), error: null };
     } catch (error) {
       return { url: null, error: error instanceof Error ? error : new Error('Upload failed') };
     }
@@ -169,5 +184,5 @@ export async function uploadOnboardingSlideImage(
     .upload(path, file, { cacheControl: '31536000', contentType: file.type, upsert: false });
   if (uploadError) return { url: null, error: uploadError };
   const { data } = supabase.storage.from('app-releases').getPublicUrl(path);
-  return { url: data.publicUrl, error: null };
+  return { url: toCanonicalPublicStorageUrl('app-releases', path, data.publicUrl), error: null };
 }

@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { toCanonicalPublicStorageUrl } from './storageUrl';
 import { convertImageToWebP } from './imagePipeline';
 import { buildAvatarStoragePath } from './profileValidation';
 import { isValidUuid, sanitizeUrl } from './security';
@@ -54,7 +55,7 @@ export async function uploadMyAvatar(file: File): Promise<{ data: { path: string
     });
     if (error) return { data: null, error };
     const { data } = supabase.storage.from('avatars').getPublicUrl(path);
-    return { data: { path, url: data.publicUrl }, error: null };
+    return { data: { path, url: toCanonicalPublicStorageUrl('avatars', path, data.publicUrl) }, error: null };
   } catch (error) {
     return { data: null, error: error instanceof Error ? error : new Error('Could not process this avatar image.') };
   }
@@ -87,7 +88,7 @@ export async function listMyAddresses() {
 }
 
 export async function saveAddress(address: Record<string, unknown>) {
-  if (!supabase) return { data: null, error: null };
+  if (!supabase) return { data: null, error: new Error('Address storage is unavailable.') };
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) return { data: null, error: new Error('Sign in required') };
   const payload: Record<string, unknown> = {
@@ -108,9 +109,15 @@ export async function saveAddress(address: Record<string, unknown>) {
 
 export async function listMyWishlist() {
   if (!supabase) return [];
-  const { data: userData } = await supabase.auth.getUser();
+  const { data: userData, error: authError } = await supabase.auth.getUser();
+  if (authError) throw authError;
   if (!userData.user) return [];
-  const { data } = await supabase.from('wishlists').select('product_id,created_at').eq('user_id', userData.user.id).order('created_at', { ascending: false });
+  const { data, error } = await supabase
+    .from('wishlists')
+    .select('product_id,created_at')
+    .eq('user_id', userData.user.id)
+    .order('created_at', { ascending: false });
+  if (error) throw error;
   return data || [];
 }
 

@@ -27,17 +27,17 @@ export function useCatalog(pathname = '/') {
     if (throttled && now - lastThrottledRefreshRef.current < REFRESH_THROTTLE_MS) return Promise.resolve();
     lastThrottledRefreshRef.current = now;
     const requestId = ++requestIdRef.current;
-    setIsLoading(false);
+    setIsLoading(true);
     const guaranteeTask = fetchPublicProductGuaranteePolicy().catch(() => undefined);
     const productsTask = loadPublicProducts().then((loadedProducts) => {
       if (requestId !== requestIdRef.current) return;
-      setProducts(loadedProducts); productsRef.current = loadedProducts; writePublicCatalogCache(loadedProducts); setError(null);
+      setProducts(loadedProducts); productsRef.current = loadedProducts; writePublicCatalogCache(loadedProducts); setError(null); setIsFresh(true);
       warmServiceWorkerCatalogMedia(collectCatalogMediaUrls({ products: loadedProducts }));
     }).catch((loadError: unknown) => {
       if (requestId !== requestIdRef.current) return;
       if (!readPublicCatalogCache() && productsRef.current.length === 0) setError(loadError instanceof Error ? loadError : new Error('Unable to load the product catalog.'));
     }).finally(() => {
-      if (requestId === requestIdRef.current) { setIsLoaded(true); setIsFresh(true); setIsLoading(false); }
+      if (requestId === requestIdRef.current) { setIsLoaded(true); setIsLoading(false); }
     });
     return Promise.all([guaranteeTask, productsTask]).then(() => undefined);
   }, []);

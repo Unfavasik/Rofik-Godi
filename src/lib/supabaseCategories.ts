@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
+import { toCanonicalPublicStorageUrl } from './storageUrl';
 import { convertImageToWebP } from './imagePipeline';
 import { readSwrCache, writeSwrCache } from './swrCache';
 import { collectCatalogMediaUrls } from './swCatalogStrategy';
@@ -152,8 +153,9 @@ export async function uploadCategoryImage(id: string, file: File) {
   });
   if (uploadError) throw uploadError;
   const { data } = supabase.storage.from('product-images').getPublicUrl(path);
-  await updateCategory(id, { image: data.publicUrl });
-  return { url: data.publicUrl, path, fileName: webp.name, bytes: webp.size };
+  const url = toCanonicalPublicStorageUrl('product-images', path, data.publicUrl);
+  await updateCategory(id, { image: url });
+  return { url, path, fileName: webp.name, bytes: webp.size };
 }
 
 // Storefront hook: active categories only. `ready` is false while the table is

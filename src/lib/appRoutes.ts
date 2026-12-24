@@ -197,19 +197,20 @@ export function isAdminPath(pathname: string): boolean {
 
 export function resolveAppRoute(pathname: string): ResolvedAppRoute {
   const path = trimPath(pathname);
-  if (path === '/' || path === '/home' || path === '/example/shop') return { kind: 'tab', tab: 'home', canonicalPath: '/home' };
-  if (path === '/shop') return { kind: 'tab', tab: 'shop', canonicalPath: '/shop' };
-  if (path === '/search') return { kind: 'tab', tab: 'search', canonicalPath: '/search' };
-  if (path === '/custom') return { kind: 'tab', tab: 'custom', canonicalPath: '/custom' };
-  if (path === '/wishlist') return { kind: 'tab', tab: 'wishlist', canonicalPath: '/wishlist' };
-  if (path === '/cart') return { kind: 'tab', tab: 'cart', canonicalPath: '/cart' };
-  if (path === '/notifications/settings') return { kind: 'notifications-settings', tab: 'notifications', canonicalPath: '/notifications/settings' };
-  if (path === '/notifications' || path === '/notification') return { kind: 'tab', tab: 'notifications', canonicalPath: '/notifications' };
-  if (path === '/profile/edit') return { kind: 'profile-edit', tab: 'account', canonicalPath: '/profile/edit' };
+  const lower = path.toLowerCase();
+  if (lower === '/' || lower === '/home' || lower === '/example/shop') return { kind: 'tab', tab: 'home', canonicalPath: '/home' };
+  if (lower === '/shop') return { kind: 'tab', tab: 'shop', canonicalPath: '/shop' };
+  if (lower === '/search') return { kind: 'tab', tab: 'search', canonicalPath: '/search' };
+  if (lower === '/custom') return { kind: 'tab', tab: 'custom', canonicalPath: '/custom' };
+  if (lower === '/wishlist') return { kind: 'tab', tab: 'wishlist', canonicalPath: '/wishlist' };
+  if (lower === '/cart') return { kind: 'tab', tab: 'cart', canonicalPath: '/cart' };
+  if (lower === '/notifications/settings') return { kind: 'notifications-settings', tab: 'notifications', canonicalPath: '/notifications/settings' };
+  if (lower === '/notifications' || lower === '/notification') return { kind: 'tab', tab: 'notifications', canonicalPath: '/notifications' };
+  if (lower === '/profile/edit') return { kind: 'profile-edit', tab: 'account', canonicalPath: '/profile/edit' };
   const accountDeletionPath = getSettingsSectionFromPath(path);
   if (accountDeletionPath === 'delete-account') return { kind: 'settings-section', tab: 'account', section: accountDeletionPath, canonicalPath: getPathForSettingsSection(accountDeletionPath) };
-  if (path === '/profile' || path === '/account') return { kind: 'tab', tab: 'account', canonicalPath: '/profile' };
-  if (path.toLowerCase() === '/contact-support/my-support-requests') {
+  if (lower === '/profile' || lower === '/account') return { kind: 'tab', tab: 'account', canonicalPath: '/profile' };
+  if (lower === '/contact-support/my-support-requests') {
     return { kind: 'support', tab: 'account', requestId: null, canonicalPath: '/contact-support/my-support-requests' };
   }
   const supportMatch = path.match(/^\/support(?:\/([^/]+))?$/i);
@@ -226,7 +227,7 @@ export function resolveAppRoute(pathname: string): ResolvedAppRoute {
   if (couponCode) {
     return { kind: 'coupon', tab: 'account', couponCode, canonicalPath: getPathForCustomerCoupon(couponCode) };
   }
-  if (path === '/auth/callback') return { kind: 'tab', tab: 'home', canonicalPath: path };
+  if (lower === '/auth/callback') return { kind: 'tab', tab: 'home', canonicalPath: '/auth/callback' };
 
   const adminOrderId = getAdminOrderIdFromPath(path);
   if (adminOrderId) {
@@ -267,20 +268,20 @@ export function resolveAppRoute(pathname: string): ResolvedAppRoute {
             : '';
     return { kind: 'admin', tab: 'home', section: adminSection, canonicalPath: `${getPathForAdminSection(adminSection)}${detailSuffix}` };
   }
-  if (path === '/checkout') return { kind: 'checkout', tab: 'cart', canonicalPath: '/checkout' };
+  if (lower === '/checkout') return { kind: 'checkout', tab: 'cart', canonicalPath: '/checkout' };
   const settingsSection = getSettingsSectionFromPath(path);
   if (settingsSection) {
     return { kind: 'settings-section', tab: 'account', section: settingsSection, canonicalPath: getPathForSettingsSection(settingsSection) };
   }
-  if (path === '/settings') return { kind: 'settings', tab: 'account', canonicalPath: '/settings' };
-  if (['/contact-support', '/contact-us', '/contact-workshop'].includes(path.toLowerCase())) {
+  if (lower === '/settings') return { kind: 'settings', tab: 'account', canonicalPath: '/settings' };
+  if (['/contact-support', '/contact-us', '/contact-workshop'].includes(lower)) {
     return { kind: 'contact-support', tab: 'account', canonicalPath: '/contact-support' };
   }
-  if (path === '/privacy-policy' || path === '/privacy') return { kind: 'privacy', tab: 'home', canonicalPath: '/privacy-policy' };
-  if (path === '/terms-and-conditions' || path === '/terms') return { kind: 'terms', tab: 'home', canonicalPath: '/terms-and-conditions' };
-  if (path === '/personal-data' || path === '/personal-data-processing') return { kind: 'personal-data', tab: 'home', canonicalPath: '/personal-data' };
-  if (path === '/store-map/navigation' || path === '/store/navigation') return { kind: 'store-navigation', tab: 'home', canonicalPath: '/store-map/navigation' };
-  if (path === '/store-map' || path === '/store' || path === '/store-info') return { kind: 'store', tab: 'home', canonicalPath: '/store-map' };
+  if (lower === '/privacy-policy' || lower === '/privacy') return { kind: 'privacy', tab: 'home', canonicalPath: '/privacy-policy' };
+  if (lower === '/terms-and-conditions' || lower === '/terms') return { kind: 'terms', tab: 'home', canonicalPath: '/terms-and-conditions' };
+  if (lower === '/personal-data' || lower === '/personal-data-processing') return { kind: 'personal-data', tab: 'home', canonicalPath: '/personal-data' };
+  if (lower === '/store-map/navigation' || lower === '/store/navigation') return { kind: 'store-navigation', tab: 'home', canonicalPath: '/store-map/navigation' };
+  if (lower === '/store-map' || lower === '/store' || lower === '/store-info') return { kind: 'store', tab: 'home', canonicalPath: '/store-map' };
 
   const orderHelpMatch = path.match(/^\/(my-orders|myorder|my-order)\/order\/([^/]+)\/order-need-help$/i);
   if (orderHelpMatch) {

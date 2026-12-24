@@ -52,10 +52,12 @@ interface ProductCardProps {
 const ProductImage: React.FC<{ src: string | null | undefined; alt: string; variant: 'grid' | 'list' }> = ({ src, alt, variant }) => {
   const imageSrc = typeof src === 'string' ? src.trim() : '';
   const [isLoaded, setIsLoaded] = useState(() => loadedImageSrcs.has(imageSrc));
-  const [hasFailed, setHasFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const hasFailed = failedSrc === imageSrc;
   const imgRef = useRef<HTMLImageElement>(null);
 
   useLayoutEffect(() => {
+    setIsLoaded(loadedImageSrcs.has(imageSrc));
     const image = imgRef.current;
     if (image?.complete && image.naturalWidth > 0) {
       loadedImageSrcs.add(imageSrc);
@@ -95,7 +97,7 @@ const ProductImage: React.FC<{ src: string | null | undefined; alt: string; vari
           loadedImageSrcs.add(imageSrc);
           setIsLoaded(true);
         }}
-        onError={() => setHasFailed(true)}
+        onError={() => setFailedSrc(imageSrc)}
         className={`w-full h-full object-cover will-change-transform transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
         loading="lazy"
         decoding="async"
@@ -267,7 +269,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <span className="font-accent text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-none">
               {formatPrice(product.price)}
             </span>
-            {product.originalPrice && (
+            {product.originalPrice > product.price && (
               <span className="text-[12px] text-[#6B7280] line-through leading-none">
                 {formatPrice(product.originalPrice)}
               </span>
@@ -402,10 +404,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <span className="font-accent text-[15px] sm:text-[16px] font-semibold tracking-[-0.01em] text-[#1C1C1E] leading-none">
             {formatPrice(product.price)}
           </span>
-          <span className="mt-1 flex items-center gap-1">
-            <span className="text-[12px] text-[#6B7280] line-through leading-none">{formatPrice(product.originalPrice)}</span>
-            {discountPercent(product) > 0 && <span className="text-[12px] font-medium leading-none text-[#1B7A37]">{t('product.savePercent', { percent: discountPercent(product) })}</span>}
-          </span>
+          {(product.originalPrice > product.price || discountPercent(product) > 0) && (
+            <span className="mt-1 flex items-center gap-1">
+              {product.originalPrice > product.price && (
+                <span className="text-[12px] text-[#6B7280] line-through leading-none">{formatPrice(product.originalPrice)}</span>
+              )}
+              {discountPercent(product) > 0 && <span className="text-[12px] font-medium leading-none text-[#1B7A37]">{t('product.savePercent', { percent: discountPercent(product) })}</span>}
+            </span>
+          )}
         </div>
 
         {/* Crisp Quick Add Button */}

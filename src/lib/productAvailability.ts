@@ -43,7 +43,7 @@ export function isProductSellable(product: Pick<Product, 'inStock' | 'stockQuant
   return product.inStock && (product.stockQuantity == null || product.stockQuantity > 0);
 }
 
-type ColorWithStock = { stock?: number | null } | undefined;
+type ColorWithStock = { stock?: number | null; name?: string } | undefined;
 
 // Per-colour stock refines the product-level availability: a colour without
 // its own stock value inherits the product availability unchanged.
@@ -65,4 +65,20 @@ export function isColorSellable(
   color: ColorWithStock,
 ): boolean {
   return isProductSellable(product) && (color?.stock == null || color.stock > 0);
+}
+
+export function getMaxSellableQuantity(
+  product: Pick<Product, 'inStock' | 'stockQuantity'>,
+  color: ColorWithStock,
+  hardCap = 99,
+): number {
+  if (!isColorSellable(product, color)) return 0;
+  let limit = hardCap;
+  if (product.stockQuantity != null) {
+    limit = Math.min(limit, Math.max(0, product.stockQuantity));
+  }
+  if (color?.stock != null) {
+    limit = Math.min(limit, Math.max(0, color.stock));
+  }
+  return limit;
 }

@@ -1,4 +1,5 @@
 import type { CartItem, CustomerOrderRecord, Product } from '../types';
+import { getMaxSellableQuantity, isColorSellable } from './productAvailability';
 
 export const MAX_ORDER_ITEM_QUANTITY = 99;
 export const MAX_ORDER_LINE_ITEMS = 50;
@@ -173,7 +174,7 @@ export function buildReorderCartItems(
   const skippedItems: string[] = [];
   const rebuiltItems = orderItems.flatMap((orderItem, index): CartItem[] => {
     const product = orderItem.product_id ? productsById.get(orderItem.product_id) : undefined;
-    if (!product || !product.inStock) {
+    if (!product) {
       skippedItems.push(orderItem.product_name || 'Unavailable product');
       return [];
     }
@@ -183,6 +184,15 @@ export function buildReorderCartItems(
       || (orderItem.color
         ? { name: orderItem.color, hex: product.colors[0]?.hex || '#111827', stitchPatterns: undefined }
         : product.colors[0] || { name: 'Standard', hex: '#111827', stitchPatterns: undefined });
+    if (!isColorSellable(product, selectedColor)) {
+      skippedItems.push(orderItem.product_name || product.title);
+      return [];
+    }
+    const maxQty = getMaxSellableQuantity(product, selectedColor, MAX_ORDER_ITEM_QUANTITY);
+    if (maxQty <= 0) {
+      skippedItems.push(orderItem.product_name || product.title);
+      return [];
+    }
     const thicknessLabel = (orderItem.selected_thickness || '').trim();
     const selectedThickness = thicknessLabel
       ? product.thicknessOptions.find((option) => option.label.trim().toLowerCase() === thicknessLabel.toLowerCase())
@@ -190,11 +200,13 @@ export function buildReorderCartItems(
         || { label: 'Standard', extraPrice: 0 }
       : undefined;
     const selectedStitch = resolveStitchPatternSelection(selectedColor.stitchPatterns ?? product.stitchPatterns, orderItem.selected_stitch);
-    const customEmbroideryText = orderItem.custom_embroidery_text?.trim() || undefined;
+    const customEmbroideryText = product.isCustomizable
+      ? (orderItem.custom_embroidery_text?.trim().slice(0, 12) || undefined)
+      : undefined;
     return [{
       cartItemId: `buy-again-${product.id}-${Date.now()}-${index}`,
       product,
-      quantity: Math.max(1, Math.min(MAX_ORDER_ITEM_QUANTITY, Math.floor(Number(orderItem.quantity) || 1))),
+      quantity: Math.max(1, Math.min(maxQty, Math.floor(Number(orderItem.quantity) || 1))),
       selectedColor,
       selectedStitch,
       selectedThickness,

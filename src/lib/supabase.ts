@@ -1,13 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
 import { durableAuthStorage } from './durableStorage';
 
-const rawUrl = ((import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '').replace(/\/+$/, '');
+const metaEnv = (typeof import.meta !== 'undefined' ? (import.meta as { env?: Record<string, unknown> }).env : undefined) || {};
+const rawUrl = (typeof metaEnv.VITE_SUPABASE_URL === 'string' ? metaEnv.VITE_SUPABASE_URL.trim() : '').replace(/\/+$/, '');
 const publishableKey = (
-  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ||
-  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
+  (typeof metaEnv.VITE_SUPABASE_PUBLISHABLE_KEY === 'string' ? metaEnv.VITE_SUPABASE_PUBLISHABLE_KEY.trim() : '') ||
+  (typeof metaEnv.VITE_SUPABASE_ANON_KEY === 'string' ? metaEnv.VITE_SUPABASE_ANON_KEY.trim() : '') ||
   ''
 );
-const useLocalProxy = (import.meta.env.VITE_LOCAL_SUPABASE_PROXY as string | undefined) === 'true';
+const useLocalProxy = metaEnv.VITE_LOCAL_SUPABASE_PROXY === 'true';
 const hasValidPublishableKey = publishableKey !== 'your_supabase_publishable_key';
 
 function extractSupabaseProjectRef(supabaseUrl: string): string | null {
@@ -35,7 +36,7 @@ const url = resolveSupabaseClientUrl(rawUrl, useLocalProxy);
 
 export const isSupabaseConfigured = Boolean(rawUrl && publishableKey && hasValidPublishableKey);
 
-if (import.meta.env.DEV && !isSupabaseConfigured) {
+if (metaEnv.DEV && !isSupabaseConfigured) {
   const missingVariables = [
     !rawUrl && 'VITE_SUPABASE_URL',
     (!publishableKey || !hasValidPublishableKey) && 'VITE_SUPABASE_PUBLISHABLE_KEY',

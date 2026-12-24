@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CartItem } from '../types';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { loadCustomerCouponOffers, validateCustomerCoupon, type CustomerCouponOffer } from '../lib/supabaseCoupons';
@@ -8,6 +8,7 @@ import {
   sortCouponOffersByEligibility,
 } from '../lib/couponDisplay';
 import { MAX_ORDER_ITEM_QUANTITY } from '../lib/cart';
+import { getMaxSellableQuantity, isColorSellable } from '../lib/productAvailability';
 import { useI18n } from '../lib/i18n';
 import { readSwrCache, writeSwrCache } from '../lib/swrCache';
 import { EmptyCartState } from './EmptyCartState';
@@ -70,6 +71,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     () => readSwrCache('public:customer-coupons') === undefined,
   );
   const [couponOffersError, setCouponOffersError] = useState('');
+  const itemsSignature = useMemo(
+    () => items.map((item) => `${item.cartItemId}:${item.quantity}:${item.unitPrice}`).join('|'),
+    [items],
+  );
+  const itemsSignatureRef = useRef(itemsSignature);
+  itemsSignatureRef.current = itemsSignature;
+  const couponRequestIdRef = useRef(0);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -110,12 +118,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   useEffect(() => {
     setAppliedCoupon(null);
     setCouponError('');
-  }, [items]);
+  }, [itemsSignature]);
 
   if (!isOpen) return null;
 
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-  const hasUnavailableItems = items.some((item) => !item.product.inStock);
+  const hasUnavailableItems = items.some((item) => !isColorSellable(item.product, item.selectedColor));
   const displayedSubtotal = appliedCoupon?.subtotal ?? subtotal;
   const discount = appliedCoupon ? appliedCoupon.discount : 0;
   const grandTotal = appliedCoupon?.total ?? Math.max(0, subtotal - discount);
@@ -134,11 +142,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       setCouponError(t('cart.emptyCouponCode'));
       return;
     }
+    const requestId = ++couponRequestIdRef.current;
+    const requestSignature = itemsSignature;
     setCouponError('');
     setIsApplyingCoupon(true);
     setApplyingOfferCode(isFromOfferCard ? code : null);
     try {
       const quote = await validateCustomerCoupon(code, items, userId);
+      if (requestId !== couponRequestIdRef.current || requestSignature !== itemsSignatureRef.current) {
+        return;
+      }
       if (!quote.valid) {
         setAppliedCoupon(null);
         setCouponError(quote.message || t('cart.invalidCoupon'));
@@ -149,14 +162,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       setAppliedCoupon({ code: quote.code || code, discount: quotedDiscount, subtotal: quotedSubtotal, total: Number(quote.final_total ?? Math.max(0, quotedSubtotal - quotedDiscount)) });
       setCouponCode('');
     } catch {
+      if (requestId !== couponRequestIdRef.current || requestSignature !== itemsSignatureRef.current) {
+        return;
+      }
       setCouponError(t('cart.couponUnavailable'));
     } finally {
-      setIsApplyingCoupon(false);
-      setApplyingOfferCode(null);
+      if (requestId === couponRequestIdRef.current) {
+        setIsApplyingCoupon(false);
+        setApplyingOfferCode(null);
+      }
     }
   };
 
   const handleRemoveCoupon = () => {
+    couponRequestIdRef.current += 1;
     setAppliedCoupon(null);
     setCouponError('');
   };
@@ -314,14 +333,21 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         <span className="w-7 text-center text-[12px] font-semibold text-[#1C1C1E] tabular-nums">
                           {item.quantity}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => onUpdateQuantity(item.cartItemId, item.quantity + 1)} disabled={!item.product.inStock || item.quantity >= MAX_ORDER_ITEM_QUANTITY}
-                          aria-label={item.quantity >= MAX_ORDER_ITEM_QUANTITY ? t('cart.maxQuantity', { title: item.product.title }) : t('cart.increaseQuantity', { title: item.product.title })}
-                          className="h-8 w-8 rounded-lg bg-white shadow-2xs text-[#1C1C1E] text-xs font-bold flex items-center justify-center hover:bg-white/80 disabled:opacity-45"
-                        >
-                          +
-                        </button>
+                        {(() => {
+                          const maxQty = getMaxSellableQuantity(item.product, item.selectedColor, MAX_ORDER_ITEM_QUANTITY);
+                          const atMax = maxQty <= 0 || item.quantity >= maxQty;
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => onUpdateQuantity(item.cartItemId, item.quantity + 1)}
+                              disabled={atMax}
+                              aria-label={atMax ? t('cart.maxQuantity', { title: item.product.title }) : t('cart.increaseQuantity', { title: item.product.title })}
+                              className="h-8 w-8 rounded-lg bg-white shadow-2xs text-[#1C1C1E] text-xs font-bold flex items-center justify-center hover:bg-white/80 disabled:opacity-45"
+                            >
+                              +
+                            </button>
+                          );
+                        })()}
                       </div>
                     </div>
                   </div>

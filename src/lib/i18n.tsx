@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, type ReactNode } from 'react';
 import type { PreferredLanguage } from './customerPreferences';
 
 const en = {
@@ -446,7 +446,7 @@ const bn: Record<TranslationKey, string> = {
   'cart.title': 'আপনার কার্ট',
   'cart.selectedItems': 'নির্বাচিত পণ্য: {count}টি',
   'cart.pickupTitle': 'রফিক গদি সেন্টার থেকে সংগ্রহ করুন',
-  'cart.pickupHint': 'দো��ান থেকে সংগ্রহের জন্য আপনার অর্ডার প্রস্তুত করব।',
+  'cart.pickupHint': 'দোকান থেকে সংগ্রহের জন্য আপনার অর্ডার প্রস্তুত করব।',
   'cart.emptyTitle': 'আপনার কার্ট খালি',
   'cart.emptyBody': 'আরামদায়ক যাত্রার জন্য আমাদের বাইক ও টোটোর প্রিমিয়াম সিট কভার দেখুন।',
   'cart.explore': 'পণ্য দেখুন',
@@ -477,7 +477,7 @@ const bn: Record<TranslationKey, string> = {
   'cart.emptyCouponCode': 'আগে কুপন কোড লিখুন।',
   'cart.invalidCoupon': 'কুপনটি ভুল বা মেয়াদোত্তীর্ণ।',
   'cart.couponUnavailable': 'কুপন যাচাই এখন সম্ভব নয়। আবার চেষ্টা করুন।',
-  'cart.dismissReorder': '�����নরায় অর্ডারের বার্তা সরান',
+  'cart.dismissReorder': 'পুনরায় অর্ডারের বার্তা সরান',
   'cart.minimumOrder': 'ন্যূনতম অর্ডার {amount}',
   'cart.noMinimum': 'ন্যূনতম অর্ডার নেই',
   'cart.validUntil': '{date} পর্যন্ত বৈধ',
@@ -521,7 +521,7 @@ const bn: Record<TranslationKey, string> = {
   'checkout.selectedVehicle': 'নির্বাচিত গাড়ি',
   'checkout.exampleCompany': 'যেমন, Toyota',
   'checkout.exampleModel': 'যেমন, Fortuner',
-  'checkout.makeModel': 'ব্র্যান্ড / মড���ল',
+  'checkout.makeModel': 'ব্র্যান্ড / মডেল',
   'checkout.chooseModel': 'মডেল বেছে নিন বা লিখুন',
   'checkout.exampleVehicle': 'যেমন, Toyota Fortuner',
   'checkout.keepVehicle': 'সংরক্ষিত গাড়ি রাখুন',
@@ -569,8 +569,8 @@ const bn: Record<TranslationKey, string> = {
   'checkout.errorPickupFirst': 'আগে সংগ্রহের তারিখ ও সময় বেছে নিন।',
   'checkout.errorUnavailable': 'অ্যাকাউন্ট পরিষেবা এখন উপলভ্য নয়। পরে চেষ্টা করুন।',
   'checkout.errorSessionChanged': 'সাইন-ইন সেশন বদলে গেছে। আবার সাইন ইন করুন।',
-  'checkout.errorProfileCheck': 'প্রোফাইল যাচাই করা যায়নি। আবার চে���্টা করুন।',
-  'checkout.errorPreferences': 'সংরক্���ি��� পছন্দ আপডেট করা যায��নি। আবার চেষ্টা করুন।',
+  'checkout.errorProfileCheck': 'প্রোফাইল যাচাই করা যায়নি। আবার চেষ্টা করুন।',
+  'checkout.errorPreferences': 'সংরক্ষিত পছন্দ আপডেট করা যায়নি। আবার চেষ্টা করুন।',
   'orders.title': 'আপনার অর্ডার',
   'orders.details': 'অর্ডারের বিবরণ',
   'orders.subtitle': 'সব অর্ডার, আপডেট ও ইনভয়েস এক জায়গায়।',
@@ -580,11 +580,11 @@ const bn: Record<TranslationKey, string> = {
   'orders.completed': 'সম্পন্ন',
   'orders.cancelled': 'বাতিল',
   'orders.error': 'অর্ডারের ইতিহাস লোড করা যায়নি।',
-  'orders.notFound': 'অর্ডারটি খুঁজে পাওয়া যায়ন�� অ���বা এটি দেখার অনুমতি আপনার ���েই।',
-  'orders.tryAgain': 'আবার চেষ্টা ��রুন',
+  'orders.notFound': 'অর্ডারটি খুঁজে পাওয়া যায়নি অথবা এটি দেখার অনুমতি আপনার নেই।',
+  'orders.tryAgain': 'আবার চেষ্টা করুন',
   'orders.emptyFilter': 'এই তালিকায় কোনো অর্ডার নেই',
   'orders.emptyTitle': 'আপনার পরের যাত্রা এখানেই শুরু',
-  'orders.tryFilter': 'অর্ডার খুঁজতে অন্য স্ট্যাটাস বেছ��� নিন।',
+  'orders.tryFilter': 'অর্ডার খুঁজতে অন্য স্ট্যাটাস বেছে নিন।',
   'orders.emptyBody': 'অর্ডার করুন, সব আপডেট এখানেই পাবেন।',
   'orders.private': 'আপনার অর্ডারের বিবরণ শুধু আপনিই দেখতে পারবেন।',
   'orders.viewDetails': 'বিবরণ দেখুন',
@@ -679,7 +679,7 @@ const bn: Record<TranslationKey, string> = {
   'notification.progress': 'অগ্রগতি',
   'notification.stageReceived': 'অর্ডার গৃহীত',
   'notification.orderUnits': '{count}টি পণ্য',
-  'notification.productCount': '{count}টি পণ্��',
+  'notification.productCount': '{count}টি পণ্য',
   'notification.header': 'নোটিফিকেশন',
   'notification.back': 'নোটিফিকেশনে ফিরুন',
   'notification.orderUpdate': 'অর্ডারের আপডেট',
@@ -687,7 +687,7 @@ const bn: Record<TranslationKey, string> = {
   'notification.openOrder': 'আমার অর্ডার খুলুন',
   'notification.openOrderSr': 'এই অর্ডারের সম্পূর্ণ বিবরণ দেখতে',
   'notification.callStore': 'দোকানে ফোন করুন',
-  'pwa.installTitle': '���্যাপ ইনস্টল করুন',
+  'pwa.installTitle': 'অ্যাপ ইনস্টল করুন',
   'pwa.installHint': 'দ্রুত ব্যবহারের জন্য রফিক গদি সেন্টার হোম স্ক্রিনে যোগ করুন।',
   'pwa.iosHint': 'iPhone বা iPad-এ Share চাপুন → Add to Home Screen বেছে নিন।',
   'pwa.genericHint': 'দ্রুত ব্যবহারের জন্য অ্যাপটি ডিভাইসে যোগ করুন।',
@@ -760,8 +760,8 @@ const bn: Record<TranslationKey, string> = {
   'account.supportRequestsHint': 'আপনার কথোপকথন দেখুন',
   'account.customSeat': 'কাস্টম সিট কভার',
   'account.customSeatHint': 'আপনার মাপে তৈরি',
-  'account.browseShop': 'শপ ���েখুন',
-  'account.browseShopHint': 'সিট ক��ার ও অ্যাক্সেসরিজ',
+  'account.browseShop': 'শপ দেখুন',
+  'account.browseShopHint': 'সিট কভার ও অ্যাক্সেসরিজ',
   'account.logout': 'লগ আউট',
   'account.logoutHint': 'এই ডিভাইস থেকে সাইন আউট',
   'account.logoutConfirmTitle': 'অ্যাকাউন্ট থেকে লগ আউট করবেন?',
@@ -778,18 +778,18 @@ const bn: Record<TranslationKey, string> = {
   'settings.pastPurchases': 'আগের কেনাকাটা',
   'settings.reviews': 'রিভিউ',
   'settings.reviewPurchases': 'সম্পন্ন কেনাকাটার রিভিউ দিন',
-  'settings.privacy': 'গোপনীয়তা ��ীতি',
-  'settings.dataSecurity': 'আপনার তথ্য ও ��িরাপত্তা',
-  'settings.terms': 'শর্��াবলি',
+  'settings.privacy': 'গোপনীয়তা নীতি',
+  'settings.dataSecurity': 'আপনার তথ্য ও নিরাপত্তা',
+  'settings.terms': 'শর্তাবলি',
   'settings.appRules': 'অ্যাপ ব্যবহারের নিয়ম',
   'settings.about': 'আমাদের সম্পর্কে',
   'settings.ourStory': 'আমাদের গল্প',
   'settings.appSettings': 'অ্যাপ সেটিংস',
-  'settings.appSettingsHint': 'ভাষা, �����যাপ ফিডব্যাক ও পছন্দ',
+  'settings.appSettingsHint': 'ভাষা, হ্যাপটিক ফিডব্যাক ও পছন্দ',
   'settings.help': 'সহায়তা ও প্রশ্নোত্তর',
   'settings.appPreferences': 'অ্যাপের পছন্দ',
   'settings.language': 'ভাষা / Language',
-  'settings.banglaHint': 'প্রধান কেনাকাটা, কার্ট, চেকআউট, অর্ডার, অ্যাকাউন্ট ও সেটিংস স্ক্রিন বাংলায় দেখা যাবে। হিন্দি এখন ই���রেজিতে দেখানো হবে।',
+  'settings.banglaHint': 'প্রধান কেনাকাটা, কার্ট, চেকআউট, অর্ডার, অ্যাকাউন্ট ও সেটিংস স্ক্রিন বাংলায় দেখা যাবে। হিন্দি এখন ইংরেজিতে দেখানো হবে।',
   'settings.hindiHint': 'হিন্দি অনুবাদ এখনও নেই; তাই ইন্টারফেস ইংরেজিতে থাকবে।',
   'settings.haptic': 'ট্যাপের কম্পন',
   'settings.hapticHint': 'সমর্থিত ডিভাইসে হালকা কম্পন',
@@ -803,6 +803,11 @@ const bn: Record<TranslationKey, string> = {
 const LanguageContext = createContext<PreferredLanguage>('en');
 
 export function I18nProvider({ language, children }: { language: PreferredLanguage; children: ReactNode }) {
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language === 'bn' ? 'bn' : 'en-IN';
+    }
+  }, [language]);
   return <LanguageContext.Provider value={language}>{children}</LanguageContext.Provider>;
 }
 

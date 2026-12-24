@@ -9,6 +9,10 @@ import {
   saveLocalProductGuaranteeDate,
 } from './productGuarantee';
 import { readSwrCache, writeSwrCache } from './swrCache';
+import {
+  extractPublicStorageObjectPath,
+  toCanonicalPublicStorageUrl,
+} from './storageUrl';
 
 const categoryLabels: Record<VehicleCategory, string> = {
   bike: 'Bike Covers',
@@ -174,9 +178,9 @@ export const mapSupabaseProduct = (row: ProductRow): Product => {
           ? (row.thickness_options as Product['thicknessOptions'])
           : [{ label: 'Standard', extraPrice: 0 }];
       }
-      return useBundledFallback
-        ? (bundled?.thicknessOptions?.length ? bundled.thicknessOptions : [{ label: 'Standard', extraPrice: 0 }])
-        : [];
+      return bundled?.thicknessOptions?.length
+        ? bundled.thicknessOptions
+        : [{ label: 'Standard', extraPrice: 0 }];
     })(),
     badge: row.badge ? String(row.badge) : bundled?.badge,
     badgeColor: (row.badge_color || bundled?.badgeColor) as Product['badgeColor'] | undefined,
@@ -233,12 +237,17 @@ const mapProductsWithReviewSummaries = async (rows: ProductRow[]): Promise<Produ
     })
     .catch(() => cachedSummaries);
 
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
   const timeoutPromise = new Promise<RatingSummaryRow[]>((resolve) => {
-    setTimeout(() => resolve(cachedSummaries), 1500);
+    timeoutId = setTimeout(() => resolve(cachedSummaries), 1500);
   });
 
-  const summaryRows = await Promise.race([summaryPromise, timeoutPromise]);
-  return applyReviewSummaries(rows, summaryRows);
+  try {
+    const summaryRows = await Promise.race([summaryPromise, timeoutPromise]);
+    return applyReviewSummaries(rows, summaryRows);
+  } finally {
+    if (timeoutId !== undefined) clearTimeout(timeoutId);
+  }
 };
 
 export const loadPublicProducts = async (): Promise<Product[]> => {
@@ -402,8 +411,6 @@ export const syncProductGallery = async (productId: string, urls: string[]) => {
   return { error };
 };
 
-const PRODUCT_IMAGE_PUBLIC_PREFIX = '/storage/v1/object/public/product-images/';
-
 const productImagePaths = (product: Product): string[] => {
   const urls = [
     product.image,
@@ -411,65 +418,59 @@ const productImagePaths = (product: Product): string[] => {
     ...(product.colors || []).flatMap((color) => color.images || []),
   ];
   return urls
-    .map((url) => {
-      try {
-        const parsed = new URL(url);
-        const marker = parsed.pathname.indexOf(PRODUCT_IMAGE_PUBLIC_PREFIX);
-        if (marker < 0) return '';
-        return decodeURIComponent(
-          parsed.pathname.slice(marker + PRODUCT_IMAGE_PUBLIC_PREFIX.length),
-        );
-      } catch {
-        return '';
-      }
-    })
+    .map((url) => extractPublicStorageObjectPath(url, 'product-images'))
     .filter(Boolean)
     .filter((path, index, paths) => paths.indexOf(path) === index);
 };
 
-const productImageUrls = (product: Product): string[] => [
-  product.image,
-  ...(product.additionalImages || []),
-  ...(product.colors || []).flatMap((color) => color.images || []),
-].filter((url, index, urls): url is string => Boolean(url) && urls.indexOf(url) === index);
-
 /**
  * Remove old product-images objects after a product is saved or deleted.
  * The reference check protects images that are still used by another product,
- * banner, or notification.
+ * banner, category, vehicle model, or notification.
  */
 export const cleanupSupabaseProductImages = async (
   previousProduct: Product,
   currentProduct?: Product,
 ) => {
   if (!supabase) return { error: null as { message: string } | null };
-  const currentUrls = new Set(currentProduct ? productImageUrls(currentProduct) : []);
-  const candidatePaths = productImagePaths(previousProduct).filter((path) => {
-    const publicUrl = supabase!.storage.from('product-images').getPublicUrl(path).data.publicUrl;
-    return !currentUrls.has(publicUrl);
-  });
+  const currentPaths = new Set(currentProduct ? productImagePaths(currentProduct) : []);
+  const candidatePaths = productImagePaths(previousProduct).filter(
+    (path) => !currentPaths.has(path),
+  );
   if (!candidatePaths.length) return { error: null as { message: string } | null };
 
-  const [productsResult, settingsResult, notificationsResult] = await Promise.all([
+  const [productsResult, settingsResult, notificationsResult, categoriesResult, vehiclesResult] = await Promise.all([
     supabase.from('products').select('image_url,additional_images,colors_json').limit(10000),
     supabase.from('app_settings').select('value').eq('key', 'store_banners').maybeSingle(),
     supabase.from('notifications').select('image_url').limit(10000),
+    supabase.from('storefront_categories').select('image_url').limit(1000),
+    supabase.from('vehicle_models').select('image_url').limit(5000),
   ]);
-  const readError = productsResult.error || settingsResult.error || notificationsResult.error;
+  const readError =
+    productsResult.error ||
+    settingsResult.error ||
+    notificationsResult.error ||
+    categoriesResult.error ||
+    vehiclesResult.error;
   if (readError) return { error: readError };
 
-  const references = new Set<string>();
+  const referencedPaths = new Set<string>();
+  const addRef = (url: unknown) => {
+    if (typeof url !== 'string' || !url) return;
+    const refPath = extractPublicStorageObjectPath(url, 'product-images');
+    if (refPath) referencedPaths.add(refPath);
+  };
   for (const row of productsResult.data || []) {
-    if (typeof row.image_url === 'string') references.add(row.image_url);
+    addRef(row.image_url);
     if (Array.isArray(row.additional_images)) {
-      for (const url of row.additional_images) if (typeof url === 'string') references.add(url);
+      for (const url of row.additional_images) addRef(url);
     }
     if (Array.isArray(row.colors_json)) {
       for (const color of row.colors_json) {
         if (!color || typeof color !== 'object') continue;
         const images = (color as Record<string, unknown>).images;
         if (Array.isArray(images)) {
-          for (const url of images) if (typeof url === 'string') references.add(url);
+          for (const url of images) addRef(url);
         }
       }
     }
@@ -478,19 +479,21 @@ export const cleanupSupabaseProductImages = async (
   if (Array.isArray(banners)) {
     for (const banner of banners) {
       if (banner && typeof banner === 'object') {
-        const imageUrl = (banner as Record<string, unknown>).imageUrl;
-        if (typeof imageUrl === 'string') references.add(imageUrl);
+        addRef((banner as Record<string, unknown>).imageUrl);
       }
     }
   }
   for (const row of notificationsResult.data || []) {
-    if (typeof row.image_url === 'string') references.add(row.image_url);
+    addRef(row.image_url);
+  }
+  for (const row of categoriesResult.data || []) {
+    addRef(row.image_url);
+  }
+  for (const row of vehiclesResult.data || []) {
+    addRef(row.image_url);
   }
 
-  const removablePaths = candidatePaths.filter((path) => {
-    const publicUrl = supabase!.storage.from('product-images').getPublicUrl(path).data.publicUrl;
-    return !references.has(publicUrl);
-  });
+  const removablePaths = candidatePaths.filter((path) => !referencedPaths.has(path));
   if (!removablePaths.length) return { error: null as { message: string } | null };
   const { error } = await supabase.storage.from('product-images').remove(removablePaths);
   return { error };
@@ -526,5 +529,6 @@ export const uploadProductImage = async (file: File) => {
     .upload(path, webp, { cacheControl: '31536000', upsert: false, contentType: 'image/webp' });
   if (error) throw error;
   const { data } = supabase.storage.from('product-images').getPublicUrl(path);
-  return { path, url: data.publicUrl, bytes: webp.size, format: 'webp' as const };
+  const url = toCanonicalPublicStorageUrl('product-images', path, data.publicUrl);
+  return { path, url, bytes: webp.size, format: 'webp' as const };
 };

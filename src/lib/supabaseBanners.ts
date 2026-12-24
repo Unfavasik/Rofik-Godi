@@ -1,4 +1,8 @@
 import { supabase } from './supabase';
+import {
+  extractPublicStorageObjectPath,
+  toCanonicalPublicStorageUrl,
+} from './storageUrl';
 import { convertImageToWebP } from './imagePipeline';
 import { readSwrCache, writeSwrCache } from './swrCache';
 import { collectCatalogMediaUrls } from './swCatalogStrategy';
@@ -244,48 +248,48 @@ export async function uploadStorefrontBannerImage(file: File) {
   });
   if (error) throw error;
   const { data } = supabase.storage.from('product-images').getPublicUrl(path);
-  return { path, url: data.publicUrl, bytes: webp.size, format: 'webp' as const };
-}
-
-const PRODUCT_IMAGES_PUBLIC_PREFIX = '/storage/v1/object/public/product-images/';
-
-function productImagePathFromPublicUrl(value: string) {
-  try {
-    const parsed = new URL(value);
-    const marker = parsed.pathname.indexOf(PRODUCT_IMAGES_PUBLIC_PREFIX);
-    if (marker < 0) return '';
-    return decodeURIComponent(parsed.pathname.slice(marker + PRODUCT_IMAGES_PUBLIC_PREFIX.length));
-  } catch {
-    return '';
-  }
+  const url = toCanonicalPublicStorageUrl('product-images', path, data.publicUrl);
+  return { path, url, bytes: webp.size, format: 'webp' as const };
 }
 
 /** Remove a product-images object only when no remaining record references it. */
 export async function deleteProductImageIfUnreferenced(publicUrl: string) {
-  if (!supabase) return { error: new Error('Supabase is not configured') };
-  const path = productImagePathFromPublicUrl(publicUrl);
-  if (!path) return { error: null };
+  if (!supabase) return { error: new Error('Supabase is not configured'), deleted: false };
+  const path = extractPublicStorageObjectPath(publicUrl, 'product-images');
+  if (!path) return { error: null, deleted: false };
 
-  const [productsResult, settingsResult, notificationsResult] = await Promise.all([
+  const [productsResult, settingsResult, notificationsResult, categoriesResult, vehiclesResult] = await Promise.all([
     supabase.from('products').select('image_url,additional_images,colors_json').limit(10000),
     supabase.from('app_settings').select('value').eq('key', 'store_banners').maybeSingle(),
     supabase.from('notifications').select('image_url').limit(10000),
+    supabase.from('storefront_categories').select('image_url').limit(1000),
+    supabase.from('vehicle_models').select('image_url').limit(5000),
   ]);
-  const readError = productsResult.error || settingsResult.error || notificationsResult.error;
-  if (readError) return { error: readError };
+  const readError =
+    productsResult.error ||
+    settingsResult.error ||
+    notificationsResult.error ||
+    categoriesResult.error ||
+    vehiclesResult.error;
+  if (readError) return { error: readError, deleted: false };
 
-  const references = new Set<string>();
+  const referencedPaths = new Set<string>();
+  const addRef = (url: unknown) => {
+    if (typeof url !== 'string' || !url) return;
+    const refPath = extractPublicStorageObjectPath(url, 'product-images');
+    if (refPath) referencedPaths.add(refPath);
+  };
   for (const row of productsResult.data || []) {
-    if (typeof row.image_url === 'string') references.add(row.image_url);
+    addRef(row.image_url);
     for (const url of Array.isArray(row.additional_images) ? row.additional_images : []) {
-      if (typeof url === 'string') references.add(url);
+      addRef(url);
     }
     if (Array.isArray(row.colors_json)) {
       for (const color of row.colors_json) {
         if (!color || typeof color !== 'object') continue;
         const images = (color as Record<string, unknown>).images;
         if (Array.isArray(images)) {
-          for (const url of images) if (typeof url === 'string') references.add(url);
+          for (const url of images) addRef(url);
         }
       }
     }
@@ -294,17 +298,21 @@ export async function deleteProductImageIfUnreferenced(publicUrl: string) {
   if (Array.isArray(banners)) {
     for (const banner of banners) {
       if (banner && typeof banner === 'object') {
-        const imageUrl = (banner as Record<string, unknown>).imageUrl;
-        if (typeof imageUrl === 'string') references.add(imageUrl);
+        addRef((banner as Record<string, unknown>).imageUrl);
       }
     }
   }
   for (const row of notificationsResult.data || []) {
-    if (typeof row.image_url === 'string') references.add(row.image_url);
+    addRef(row.image_url);
+  }
+  for (const row of categoriesResult.data || []) {
+    addRef(row.image_url);
+  }
+  for (const row of vehiclesResult.data || []) {
+    addRef(row.image_url);
   }
 
-  const canonicalUrl = supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl;
-  if (references.has(canonicalUrl)) return { error: null };
+  if (referencedPaths.has(path)) return { error: null, deleted: false };
   const { error } = await supabase.storage.from('product-images').remove([path]);
-  return { error };
+  return { error, deleted: !error };
 }

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { isOrderComplete } from '../lib/orderPresentation';
 import {
   ArrowRight,
   Bell,
@@ -346,7 +347,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
       return;
     }
     const link = draft.linkUrl.trim();
-    if (link && !/^(\/|https?:\/\/)/i.test(link)) {
+    if (link && (link.startsWith('//') || !/^(\/|https?:\/\/)/i.test(link))) {
       notify('The link must start with "/" for an internal page or "https://" for a website.');
       return;
     }
@@ -391,7 +392,7 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
           notify(
             `Banner saved, but the old Storage image could not be removed: ${storageResult.error.message}`,
           );
-        } else {
+        } else if (storageResult.deleted) {
           notify('Banner saved and its old unused Storage image deleted');
         }
       }
@@ -421,8 +422,10 @@ export function BannersView({ notify }: { notify: (message: string) => void }) {
       const storageResult = await deleteProductImageIfUnreferenced(deleted.imageUrl);
       if (storageResult.error) {
         notify(`Banner deleted, but its Storage image could not be removed: ${storageResult.error.message}`);
-      } else {
+      } else if (storageResult.deleted) {
         notify('Banner and its Supabase Storage image deleted');
+      } else {
+        notify('Banner deleted');
       }
     }
     if (saved) setPendingDelete(null);
@@ -1375,8 +1378,10 @@ export function NotificationsView({
     if (!silent) setCampaignsLoading(true);
     try {
       const response = await loadAdminNotificationCampaigns();
-      setCampaigns(response.data);
-      if (!response.error) writeSwrCache('admin:campaigns', response.data);
+      if (!response.error) {
+        setCampaigns(response.data);
+        writeSwrCache('admin:campaigns', response.data);
+      }
       setCampaignsError(response.error?.message || '');
     } catch (error) {
       if (!silent) setCampaignsError(error instanceof Error ? error.message : 'Could not load sent notifications.');
@@ -1676,7 +1681,9 @@ export function ReportsView({
   );
 
   const paidOrders = orders.filter(
-    (order) => order.paymentStatus === 'PAID' || order.status === 'COMPLETED',
+    (order) =>
+      order.status !== 'CANCELLED' &&
+      (order.paymentStatus === 'PAID' || isOrderComplete(order.status)),
   );
   const items = new Map<
     string,
@@ -1697,7 +1704,7 @@ export function ReportsView({
         (item.product_id ? productsById.get(item.product_id) : undefined) ||
         productsByName.get(normalizedName);
       const key = matchedProduct?.id || normalizedName;
-      const quantity = Number(item.quantity || 1);
+      const quantity = Math.max(0, Number(item.quantity ?? 1));
       const revenue = Number(item.unit_price || 0) * quantity;
       const resolvedImage = resolveOrderItemProductImage(item, productsById, productsByName);
       const existing = items.get(key);

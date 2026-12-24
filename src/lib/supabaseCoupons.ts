@@ -204,7 +204,18 @@ export async function validateCustomerCoupon(code: string, items: CartItem[], ex
   }
   const { data, error } = await supabase.rpc('validate_coupon', {
     p_code: code,
-    p_items: items.map((item) => ({ product_id: item.product.id, quantity: item.quantity })),
+    p_items: items.map((item) => {
+      const thicknessLabel = item.selectedThickness?.label?.trim() || '';
+      const embroideryText = item.product.isCustomizable
+        ? item.customEmbroideryText?.trim().slice(0, 12) || ''
+        : '';
+      return {
+        product_id: item.product.id,
+        quantity: item.quantity,
+        ...(thicknessLabel ? { thickness_label: thicknessLabel } : {}),
+        ...(embroideryText ? { embroidery_text: embroideryText } : {}),
+      };
+    }),
   });
   if (error) return { valid: false, message: normalizeCouponFailureMessage(error.message || 'Coupon validation is temporarily unavailable.') };
   const result = (Array.isArray(data) ? data[0] : data) as CouponQuote | null;

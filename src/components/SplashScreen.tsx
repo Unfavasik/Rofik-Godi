@@ -45,7 +45,7 @@ const LogoSvg = () => (
 
 /** Plain splash for loading fallbacks (Suspense / auth loading). */
 export const SplashScreen: React.FC = () => (
-  <div className="rg-splash" data-purpose="splash-screen" aria-label="Loading Rofik Godi Center" role="status" aria-live="polite">
+  <div className="rg-splash" data-purpose="splash-screen" aria-label="Loading Rofik Godi Centre" role="status" aria-live="polite">
     <style>{css}</style>
     <LogoSvg />
   </div>
@@ -55,17 +55,21 @@ export const SplashScreen: React.FC = () => (
 export const SplashGate: React.FC<{ durationMs?: number }> = ({ durationMs = 3500 }) => {
   // index.html marks the document rg-skip-splash when this session already saw the splash.
   const [skipSplash] = useState(
-    () => typeof document !== 'undefined' && document.documentElement.classList.contains('rg-skip-splash'),
+    () =>
+      typeof document !== 'undefined' &&
+      (document.documentElement.classList.contains('rg-skip-splash') ||
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches),
   );
   const [phase, setPhase] = useState<'show' | 'out' | 'done'>(skipSplash ? 'done' : 'show');
   const [hasBootSplash] = useState(() => typeof document !== 'undefined' && document.getElementById('rg-boot') !== null);
 
   useEffect(() => {
+    const bootSplash = document.getElementById('rg-boot');
     if (skipSplash) {
+      if (bootSplash) bootSplash.remove();
       document.documentElement.classList.add('rg-page-ready');
       return;
     }
-    const bootSplash = document.getElementById('rg-boot');
     const remainingMs = Math.max(0, durationMs - performance.now());
     const fade = window.setTimeout(() => {
       if (bootSplash) bootSplash.classList.add('rg-boot-out');

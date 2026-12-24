@@ -101,8 +101,9 @@ export const AdminProductColorEditor: React.FC<Props> = ({
       const urls = await onUploadFiles(files);
       updateImages(index, [...(colors[index]?.images || []), ...urls]);
       uploadProgress.finishUpload(files.length === 1 ? 'Image uploaded' : 'Images uploaded');
-    } catch {
+    } catch (error) {
       uploadProgress.resetUpload();
+      notify(error instanceof Error ? error.message : 'Image upload failed.');
     } finally {
       setUploadingIndex(null);
     }
@@ -111,8 +112,13 @@ export const AdminProductColorEditor: React.FC<Props> = ({
     const value = (urlDrafts[index] || '').trim();
     if (!value) return;
     try {
-      new URL(value);
+      const parsed = new URL(value);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+        notify('Enter an http:// or https:// image URL.');
+        return;
+      }
     } catch {
+      notify('Enter a valid image URL.');
       return;
     }
     updateImages(index, [...(colors[index]?.images || []), value]);
@@ -234,7 +240,7 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                     onClick={() =>
                       updateColor(index, { showOnHome: color.showOnHome === false })
                     }
-                    disabled={autoFillIndex !== null}
+                    disabled={autoFillIndex !== null || uploadingIndex !== null}
                     aria-pressed={color.showOnHome !== false}
                     title={
                       color.showOnHome === false
@@ -258,7 +264,7 @@ export const AdminProductColorEditor: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={() => onChange(colors.filter((_, colorIndex) => colorIndex !== index))}
-                  disabled={colors.length <= 1 || autoFillIndex !== null}
+                  disabled={colors.length <= 1 || autoFillIndex !== null || uploadingIndex !== null}
                   aria-label={`Remove color ${color.name || index + 1}`}
                   className="rounded-lg p-1.5 text-[#8E8E93] transition hover:bg-[#FF3B30]/10 hover:text-[#FF3B30] disabled:opacity-30"
                 >

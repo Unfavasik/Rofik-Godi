@@ -175,7 +175,7 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
   );
 
   const publish = async () => {
-    if (!file || !validation.valid || busy) return;
+    if (!file || !validation.valid || busy || loadingLive || liveError) return;
     setUploadStage('validating');
     setUploadProgress({ loaded: 0, total: file.size, percent: 6 });
 
@@ -206,7 +206,12 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
         title: 'New update available',
         notes: parsedNotes,
       };
-      await publishRelease(release);
+      let cleanupError: string | null = null;
+      await publishRelease(release, {
+        onCleanupWarning: (warning) => {
+          cleanupError = warning;
+        },
+      });
 
       setUploadProgress({ loaded: file.size, total: file.size, percent: 100 });
       setUploadStage('done');
@@ -214,11 +219,15 @@ export const AdminAppUpdate = ({ notify }: { notify: (message: string) => void }
       clearSelectedFile();
       setNotes('');
       setForce(false);
-      let message = 'Update published. Installed apps will show it on next open.';
+      let message = cleanupError
+        ? `Update published, but old APK cleanup failed: ${cleanupError}`
+        : 'Update published. Installed apps will show it on next open.';
       if (push) {
         try {
           const sent = await announceRelease({ versionName: release.versionName, notes: release.notes });
-          message = `Update published and notification sent to ${sent} user(s).`;
+          message = cleanupError
+            ? `Update published and notification sent to ${sent} user(s) (old APK cleanup warning: ${cleanupError}).`
+            : `Update published and notification sent to ${sent} user(s).`;
         } catch (pushError) {
           message = `Update published, but the notification failed: ${pushError instanceof Error ? pushError.message : 'unknown error'}`;
         }

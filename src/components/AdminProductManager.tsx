@@ -331,14 +331,14 @@ export const AdminProductManager: React.FC<{
     });
     setProducts(next);
     setSavingOrder(true);
-    let orderError: { message: string };
+    let orderError: { message: string } | null;
     try {
       const result = await upsertSupabaseProduct(
         next.find((product) => product.id === savedProduct.id)!,
       );
       orderError = result.error
         ? { message: result.error instanceof Error ? result.error.message : String(result.error) }
-        : { message: '' };
+        : null;
     } catch (cause) {
       orderError = { message: cause instanceof Error ? cause.message : 'Unexpected network error' };
     } finally {
@@ -613,54 +613,77 @@ export const AdminProductManager: React.FC<{
         : 'Product and its Supabase Storage images deleted',
     );
   };
+  const busyProductIdsRef = useRef<Set<string>>(new Set());
   const duplicate = async (product: Product) => {
-    const copy = {
-      ...product,
-      id: `rg-prod-${Date.now()}`,
-      title: `${product.title} Copy`,
-      slug: `${product.slug}-copy-${Date.now()}`,
-    };
-    const result = await upsertSupabaseProduct(copy);
-    if (result.error) {
-      notify(`Product was not duplicated: ${result.error.message}`);
-      return;
+    if (busyProductIdsRef.current.has(product.id)) return;
+    busyProductIdsRef.current.add(product.id);
+    try {
+      const copy = {
+        ...product,
+        id: `rg-prod-${Date.now()}`,
+        title: `${product.title} Copy`,
+        slug: `${product.slug}-copy-${Date.now()}`,
+      };
+      const result = await upsertSupabaseProduct(copy);
+      if (result.error) {
+        notify(`Product was not duplicated: ${result.error.message}`);
+        return;
+      }
+      setProducts((current) => [result.product, ...current]);
+      clearCatalogCache();
+      notify('Product duplicated');
+    } finally {
+      busyProductIdsRef.current.delete(product.id);
     }
-    setProducts((current) => [result.product, ...current]);
-    clearCatalogCache();
-    notify('Product duplicated');
   };
   const toggleStock = async (id: string) => {
-    const previous = products;
-    const product = previous.find((item) => item.id === id);
+    if (busyProductIdsRef.current.has(id)) return;
+    const product = products.find((item) => item.id === id);
     if (!product) return;
-    const next = { ...product, inStock: !product.inStock };
+    busyProductIdsRef.current.add(id);
+    const previousInStock = product.inStock;
+    const next = { ...product, inStock: !previousInStock };
     setProducts((current) => current.map((item) => (item.id === id ? next : item)));
-    const result = await upsertSupabaseProduct(next);
-    if (result.error) {
-      setProducts(previous);
-      notify(`Inventory visibility was not saved: ${result.error.message}`);
-      return;
+    try {
+      const result = await upsertSupabaseProduct(next);
+      if (result.error) {
+        setProducts((current) =>
+          current.map((item) => (item.id === id ? { ...item, inStock: previousInStock } : item)),
+        );
+        notify(`Inventory visibility was not saved: ${result.error.message}`);
+        return;
+      }
+      setProducts((current) => current.map((item) => (item.id === id ? result.product : item)));
+      clearCatalogCache();
+      notify('Inventory visibility updated');
+    } finally {
+      busyProductIdsRef.current.delete(id);
     }
-    setProducts((current) => current.map((item) => (item.id === id ? result.product : item)));
-    clearCatalogCache();
-    notify('Inventory visibility updated');
   };
   const togglePopularPick = async (id: string) => {
-    const previous = products;
-    const product = previous.find((item) => item.id === id);
+    if (busyProductIdsRef.current.has(id)) return;
+    const product = products.find((item) => item.id === id);
     if (!product) return;
-    const nextPopular = !product.isPopularPick;
+    busyProductIdsRef.current.add(id);
+    const previousPopular = product.isPopularPick;
+    const nextPopular = !previousPopular;
     const next = { ...product, isPopularPick: nextPopular };
     setProducts((current) => current.map((item) => (item.id === id ? next : item)));
-    const result = await upsertSupabaseProduct(next);
-    if (result.error) {
-      setProducts(previous);
-      notify(`Popular picks update was not saved: ${result.error.message}`);
-      return;
+    try {
+      const result = await upsertSupabaseProduct(next);
+      if (result.error) {
+        setProducts((current) =>
+          current.map((item) => (item.id === id ? { ...item, isPopularPick: previousPopular } : item)),
+        );
+        notify(`Popular picks update was not saved: ${result.error.message}`);
+        return;
+      }
+      setProducts((current) => current.map((item) => (item.id === id ? result.product : item)));
+      clearCatalogCache();
+      notify(nextPopular ? 'Added to Popular picks' : 'Removed from Popular picks');
+    } finally {
+      busyProductIdsRef.current.delete(id);
     }
-    setProducts((current) => current.map((item) => (item.id === id ? result.product : item)));
-    clearCatalogCache();
-    notify(nextPopular ? 'Added to Popular picks' : 'Removed from Popular picks');
   };
 
   return (
@@ -1304,8 +1327,17 @@ const ProductEditor: React.FC<{
   };
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (saving) return;
     const colorOptions = form.colors || [];
-    if (!form.title.trim() || !derived.image || form.price <= 0) {
+    if (!form.title.trim()) {
+      setValidationError('Enter a product name.');
+      return;
+    }
+    if (!Number.isFinite(form.price) || form.price <= 0) {
+      setValidationError('Enter a selling price greater than 0.');
+      return;
+    }
+    if (!derived.image) {
       setValidationError(
         'Add at least one image to a colour. The first one becomes the product cover.',
       );
@@ -1324,19 +1356,22 @@ const ProductEditor: React.FC<{
     }
     setValidationError('');
     setSaving(true);
-    await onSave(
-      {
-        ...form,
-        image: derived.image,
-        additionalImages: derived.additionalImages,
-        title: form.title.trim(),
-        slug: slugify(form.slug || form.title),
-        originalPrice: Math.max(form.originalPrice || form.price, form.price),
-        categoryLabel: categoryLabels[form.category],
-      },
-      { audience: announcementAudience, userIds: announcementUserIds },
-    );
-    setSaving(false);
+    try {
+      await onSave(
+        {
+          ...form,
+          image: derived.image,
+          additionalImages: derived.additionalImages,
+          title: form.title.trim(),
+          slug: slugify(form.slug || form.title),
+          originalPrice: Math.max(form.originalPrice || form.price, form.price),
+          categoryLabel: categoryLabels[form.category],
+        },
+        { audience: announcementAudience, userIds: announcementUserIds },
+      );
+    } finally {
+      setSaving(false);
+    }
   };
   return (
     <div
@@ -1604,7 +1639,7 @@ const ProductEditor: React.FC<{
                   }}
                   className="flex min-h-10 w-full items-center justify-between gap-2 rounded-xl bg-[#F2F2F7] px-3 py-1.5 text-left text-xs font-semibold text-[#1C1C1E] ring-1 ring-black/[0.05] hover:bg-white hover:ring-[#007AFF]/40"
                 >
-                  <span className="min-w-0 truncate">{detailsDraft.subtitle || 'Subtitle, features & fit details'}</span>
+                  <span className="min-w-0 truncate">{form.subtitle || 'Subtitle, features & fit details'}</span>
                   <span className="shrink-0 text-[11px] font-semibold text-[#007AFF]">Edit in sheet</span>
                 </button>
               </div>

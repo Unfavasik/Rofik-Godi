@@ -855,7 +855,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
   return (
     <div className="ios-glass-canvas w-full max-w-full flex-1 flex flex-col pb-10 overflow-x-hidden animate-fade-in text-[#1C1C1E]">
       {/* Account Apple iOS Classic Glass Sticky Header */}
-      <header className="ios-glass-bar sticky top-0 z-30 relative isolate w-full pt-[env(safe-area-inset-top)]" data-purpose="account-header">
+      <header className="ios-glass-bar sticky top-0 z-30 isolate w-full pt-[env(safe-area-inset-top)]" data-purpose="account-header">
         <div className="relative z-10 mx-auto w-full max-w-3xl px-3.5 sm:px-5 pt-3 pb-3 flex justify-between items-center gap-2">
           <div>
             <h1 className="text-[26px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#111827] leading-none">{t('account.title')}</h1>
@@ -867,7 +867,11 @@ export const AccountView: React.FC<AccountViewProps> = ({
             <button
               type="button"
               onClick={() => (onOpenNotifications ? onOpenNotifications() : onOpenSupportPage?.())}
-              aria-label={t('account.supportRequests')}
+              aria-label={
+                notificationCount > 0
+                  ? `Notifications, ${notificationCount} unread`
+                  : 'Notifications'
+              }
               className="ios-glass-pill relative min-h-10 min-w-10 h-10 w-10 rounded-full flex items-center justify-center text-[#1C1C1E] hover:text-[#007AFF] transition-all active:scale-95 cursor-pointer"
             >
               <Bell className="h-4.5 w-4.5" />

@@ -262,11 +262,20 @@ export const CouponManagement: React.FC<{
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!form) return;
+    if (!form || saving) return;
     const code = form.code.toUpperCase().replace(/\s+/g, '');
     if (!/^[A-Z0-9_-]{3,40}$/.test(code)) { notify('Use 3–40 letters, numbers, underscores or hyphens for the code.'); return; }
     const value = Number(form.discount_value);
     if (!Number.isFinite(value) || value <= 0 || (form.discount_type === 'PERCENTAGE' && value > 100)) { notify('Enter a valid discount value.'); return; }
+    const maxDiscount = form.discount_type === 'PERCENTAGE' && form.max_discount.trim() ? Number(form.max_discount) : null;
+    if (maxDiscount !== null && (!Number.isFinite(maxDiscount) || maxDiscount <= 0)) { notify('Max discount must be greater than 0.'); return; }
+    const minOrderValue = Number(form.minimum_order_value || 0);
+    if (!Number.isFinite(minOrderValue) || minOrderValue < 0) { notify('Minimum order value cannot be negative.'); return; }
+    const usageLimit = form.usage_limit.trim() ? Number(form.usage_limit) : null;
+    if (usageLimit !== null && (!Number.isInteger(usageLimit) || usageLimit <= 0)) { notify('Usage limit must be a positive whole number.'); return; }
+    const perCustomerLimit = form.per_customer_limit.trim() ? Number(form.per_customer_limit) : null;
+    if (perCustomerLimit !== null && (!Number.isInteger(perCustomerLimit) || perCustomerLimit <= 0)) { notify('Per-customer limit must be a positive whole number.'); return; }
+    if (usageLimit !== null && perCustomerLimit !== null && perCustomerLimit > usageLimit) { notify('Per-customer limit cannot exceed the total usage limit.'); return; }
     if (!form.starts_at || !form.expires_at || new Date(asTimestamp(form.expires_at)) <= new Date(asTimestamp(form.starts_at))) { notify('Expiry must be after the start time.'); return; }
     if (form.apply_to === 'SELECTED_PRODUCTS' && form.product_ids.length === 0) { notify('Select at least one product.'); return; }
     if (form.apply_to === 'SELECTED_CATEGORIES' && form.category_keys.length === 0) { notify('Select at least one category.'); return; }
@@ -275,12 +284,12 @@ export const CouponManagement: React.FC<{
       code,
       discount_type: form.discount_type,
       discount_value: value,
-      max_discount: form.discount_type === 'PERCENTAGE' && form.max_discount.trim() ? Number(form.max_discount) : null,
-      minimum_order_value: Number(form.minimum_order_value || 0),
+      max_discount: maxDiscount,
+      minimum_order_value: minOrderValue,
       starts_at: asTimestamp(form.starts_at),
       expires_at: asTimestamp(form.expires_at),
-      usage_limit: form.usage_limit.trim() ? Number(form.usage_limit) : null,
-      per_customer_limit: form.per_customer_limit.trim() ? Number(form.per_customer_limit) : null,
+      usage_limit: usageLimit,
+      per_customer_limit: perCustomerLimit,
       eligibility: form.eligibility,
       apply_to: form.apply_to,
       product_ids: form.apply_to === 'SELECTED_PRODUCTS' ? form.product_ids : [],
@@ -289,25 +298,28 @@ export const CouponManagement: React.FC<{
       is_enabled: form.is_enabled,
     };
     setSaving(true);
-    const response = await saveAdminCoupon(payload);
-    setSaving(false);
-    if (response.error) { notify(response.error); return; }
-    let notificationMessage = '';
-    if (!form.id && form.notify_audience !== 'NONE' && response.data?.id) {
-      const recipients = form.notify_audience === 'ALL' ? null : form.notification_user_ids;
-      if (recipients !== null && recipients.length === 0) {
-        notificationMessage = ' No customers were selected for notification.';
-      } else {
-        const notificationResponse = await notifyCouponAudience(response.data.id, recipients);
-        notificationMessage = notificationResponse.error
-          ? ` Notification failed: ${notificationResponse.error}`
-          : ` ${notificationResponse.count} customer notification${notificationResponse.count === 1 ? '' : 's'} sent.`;
+    try {
+      const response = await saveAdminCoupon(payload);
+      if (response.error) { notify(response.error); return; }
+      let notificationMessage = '';
+      if (!form.id && form.notify_audience !== 'NONE' && response.data?.id) {
+        const recipients = form.notify_audience === 'ALL' ? null : form.notification_user_ids;
+        if (recipients !== null && recipients.length === 0) {
+          notificationMessage = ' No customers were selected for notification.';
+        } else {
+          const notificationResponse = await notifyCouponAudience(response.data.id, recipients);
+          notificationMessage = notificationResponse.error
+            ? ` Notification failed: ${notificationResponse.error}`
+            : ` ${notificationResponse.count} customer notification${notificationResponse.count === 1 ? '' : 's'} sent.`;
+        }
       }
+      invalidateSwrCache('public:customer-coupons');
+      notify(`Coupon ${code} ${form.id ? 'updated' : 'created'} successfully.${notificationMessage}`);
+      setForm(null);
+      await refresh(true);
+    } finally {
+      setSaving(false);
     }
-    invalidateSwrCache('public:customer-coupons');
-    notify(`Coupon ${code} ${form.id ? 'updated' : 'created'} successfully.${notificationMessage}`);
-    setForm(null);
-    await refresh(true);
   };
 
   const filteredProducts = products.filter((product) => product.name.toLowerCase().includes(productSearch.toLowerCase()));

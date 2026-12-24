@@ -579,14 +579,14 @@ export const VehicleFinder: React.FC<VehicleFinderProps> = ({
                       onChange={(event) => setModelQuery(event.target.value)}
                       placeholder={`Filter ${selectedBrand}…`}
                       aria-label={`Filter ${selectedBrand} models`}
-                      className="w-full min-w-0 bg-transparent px-1.5 py-1 text-xs font-medium text-[#1C1C1E] placeholder:text-[#8E8E93] focus:outline-none"
+                      className="w-full min-w-0 bg-transparent px-1.5 py-1 text-base sm:text-xs font-medium text-[#1C1C1E] placeholder:text-[#8E8E93] focus:outline-none"
                     />
                     {modelQuery && (
                       <button
                         type="button"
                         aria-label="Clear model filter"
                         onClick={() => setModelQuery('')}
-                        className="text-[#8E8E93] hover:text-[#1C1C1E]"
+                        className="p-1.5 -mr-1 text-[#6E6E73] hover:text-[#1C1C1E]"
                       >
                         <X className="h-3 w-3" />
                       </button>

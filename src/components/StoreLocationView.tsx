@@ -210,7 +210,7 @@ const turnAnnouncement = (directionType: string, meters: number, immediate: bool
 
 const OFF_ROUTE_SPEECH: Record<SpeechLanguage, string> = {
   en: 'You are off route. Rerouting...',
-  bn: 'আপনি নির্ধারিত রুট থেকে সরে গেছেন। নতুন রাস্তা ��োঁজা হচ্ছে...',
+  bn: 'আপনি নির্ধারিত রুট থেকে সরে গেছেন। নতুন রাস্তা খোঁজা হচ্ছে...',
 };
 const WALKING_OPPOSITE_SPEECH: Record<SpeechLanguage, string> = {
   en: 'You are walking in the opposite direction. Please turn around.',

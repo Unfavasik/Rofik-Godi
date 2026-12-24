@@ -26,8 +26,12 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({ notify, quer
   const refresh = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
     const loaded = await listAdminProductReviews();
-    if (loaded) writeSwrCache('admin:reviews', loaded);
-    setReviews(loaded);
+    if (loaded) {
+      writeSwrCache('admin:reviews', loaded);
+      setReviews(loaded);
+    } else if (!silent) {
+      setReviews(null);
+    }
     setLoading(false);
   }, []);
   useEffect(() => {

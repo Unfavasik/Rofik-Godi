@@ -38,6 +38,7 @@ import {
 } from '../lib/cart';
 import {
   getColorAvailability,
+  getMaxSellableQuantity,
   isColorSellable,
   getProductAvailability,
   isProductSellable,
@@ -229,7 +230,9 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
   const [selectedColor, setSelectedColor] = useState(
     () =>
       (initialColorName
-        ? product.colors?.find((color) => color.name === initialColorName)
+        ? product.colors?.find(
+            (color) => color.name.trim().toLowerCase() === initialColorName.trim().toLowerCase(),
+          )
         : null) ||
       product.colors?.[0] || {
         name: 'Standard',
@@ -767,7 +770,10 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                         onClick={() => setIsLightboxOpen(true)}
                         className="h-full w-full cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-[1.018]"
                         onError={(event) => {
-                          event.currentTarget.src = product.image;
+                          const img = event.currentTarget;
+                          if (img.dataset.fallbackApplied === '1' || !product.image || img.src === product.image) return;
+                          img.dataset.fallbackApplied = '1';
+                          img.src = product.image;
                         }}
                       />
                     </AnimatePresence>
@@ -1416,17 +1422,22 @@ const ProductDetailPage: React.FC<InternalProductDetailPageProps> = ({
                         <span className="min-w-10 border-x border-black/[0.07] bg-white/80 py-1.5 text-center text-[14px] font-semibold text-[#1C1C1E] tabular-nums">
                           {quantity}
                         </span>
-                        <button
-                          type="button"
-                          aria-label="Increase quantity"
-                          disabled={quantity >= MAX_ORDER_ITEM_QUANTITY}
-                          onClick={() =>
-                            setQuantity((q) => Math.min(MAX_ORDER_ITEM_QUANTITY, q + 1))
-                          }
-                          className="flex h-9 w-10 items-center justify-center text-[#007AFF] transition hover:bg-white/80 active:bg-white disabled:text-[#C7C7CC]"
-                        >
-                          <Plus className="h-4 w-4" />
-                        </button>
+                        {(() => {
+                          const maxQty = Math.max(1, getMaxSellableQuantity(product, selectedColor, MAX_ORDER_ITEM_QUANTITY));
+                          return (
+                            <button
+                              type="button"
+                              aria-label="Increase quantity"
+                              disabled={!sellable || quantity >= maxQty}
+                              onClick={() =>
+                                setQuantity((q) => Math.min(maxQty, q + 1))
+                              }
+                              className="flex h-9 w-10 items-center justify-center text-[#007AFF] transition hover:bg-white/80 active:bg-white disabled:text-[#C7C7CC]"
+                            >
+                              <Plus className="h-4 w-4" />
+                            </button>
+                          );
+                        })()}
                       </div>
                     </div>
 

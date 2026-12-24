@@ -230,6 +230,11 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
   } | null>(null);
 
   useEffect(() => {
+    setActiveTab('orders');
+    setNoteText('');
+  }, [customerId]);
+
+  useEffect(() => {
     let active = true;
     const cached = readSwrCache<NotesByCustomer>('admin:customer-notes');
     if (cached !== undefined) {
@@ -243,9 +248,11 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
       loadAdminJsonSetting<unknown>('admin_customer_notes', {})
         .then(({ data, error }) => {
           if (!active) return;
-          const normalized = normalizeNotes(data);
-          setNotesByCustomer(normalized);
-          if (!error) writeSwrCache('admin:customer-notes', normalized);
+          if (!error) {
+            const normalized = normalizeNotes(data);
+            setNotesByCustomer(normalized);
+            writeSwrCache('admin:customer-notes', normalized);
+          }
           setNotesError(error?.message || '');
           setNotesLoading(false);
         })

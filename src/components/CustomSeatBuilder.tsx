@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Scissors, Layers, ShoppingBag, Bike, CarFront, Type, Palette, Sparkles } from 'lucide-react';
 import { VEHICLE_BRANDS } from '../data/products';
+import { formatInr } from '../lib/i18n';
 import { Product } from '../types';
 
 interface CustomSeatBuilderProps {
@@ -24,6 +25,20 @@ export const CustomSeatBuilder: React.FC<CustomSeatBuilderProps> = ({
   const [pipingColor, setPipingColor] = useState<{ name: string; hex: string }>({ name: 'Crimson Red', hex: '#D9232D' });
   const [embroideryText, setEmbroideryText] = useState('');
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   // Calculate dynamic price
@@ -32,6 +47,7 @@ export const CustomSeatBuilder: React.FC<CustomSeatBuilderProps> = ({
   if (foamDensity === 'gel_infused') basePrice += 350;
   if (material === 'carbon') basePrice += 120;
   if (material === 'mesh') basePrice += 80;
+  if (material === 'leatherette') basePrice += 100;
   if (embroideryText.trim()) basePrice += 150;
 
   const availableBrands = VEHICLE_BRANDS[vehicleType] || [];
@@ -58,7 +74,7 @@ export const CustomSeatBuilder: React.FC<CustomSeatBuilderProps> = ({
       ],
       inStock: true,
       materials: [material, foamDensity],
-      colors: [{ name: pipingColor.name, hex: pipingColor.hex, bgClass: `bg-[${pipingColor.hex}]` }],
+      colors: [{ name: pipingColor.name, hex: pipingColor.hex, bgClass: 'bg-slate-900' }],
       stitchPatterns: [stitchPattern],
       compatibility: [`${brand} ${model}`],
       thicknessOptions: [{ label: foamDensity, extraPrice: 0 }],
@@ -88,6 +104,9 @@ export const CustomSeatBuilder: React.FC<CustomSeatBuilderProps> = ({
 
         {/* Modal Sheet */}
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="custom-seat-builder-title"
           initial={{ y: '100%' }}
           animate={{ y: 0 }}
           exit={{ y: '100%' }}
@@ -98,10 +117,10 @@ export const CustomSeatBuilder: React.FC<CustomSeatBuilderProps> = ({
           <div className="ios-glass-bar relative isolate flex shrink-0 justify-between items-center gap-2.5 overflow-hidden border-b border-black/[0.08] px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 text-[#1C1C1E]">
             <div className="relative z-10 flex min-w-0 items-center gap-2.5">
               <div className="ios-icon-tile inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-[#007AFF] text-white shadow-xs">
-                <Scissors className="h-[18px] w-[18px]" strokeWidth={2} />
+                <Scissors className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-[15px] font-bold tracking-[-0.015em] leading-tight truncate text-[#1C1C1E]">
+                <h3 id="custom-seat-builder-title" className="text-[15px] font-bold tracking-[-0.015em] leading-tight truncate text-[#1C1C1E]">
                   Custom Seat &amp; Godi Studio
                 </h3>
                 <p className="text-[11px] text-[#6E6E73] truncate">Tailored by master craftsmen at Rofik Godi</p>
@@ -317,6 +336,7 @@ export const CustomSeatBuilder: React.FC<CustomSeatBuilderProps> = ({
                 </p>
                 <input
                   type="text"
+                  aria-label="Name or number embroidery"
                   maxLength={14}
                   value={embroideryText}
                   onChange={(e) => setEmbroideryText(e.target.value.toUpperCase())}
@@ -331,7 +351,7 @@ export const CustomSeatBuilder: React.FC<CustomSeatBuilderProps> = ({
           <div className="ios-glass-bar shrink-0 z-20 p-3.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] border-t border-black/[0.08] flex items-center justify-between gap-3">
             <div className="shrink-0">
               <span className="text-[10.5px] text-[#6E6E73] font-semibold block">Estimated total</span>
-              <div className="text-lg sm:text-xl font-bold text-[#1C1C1E] whitespace-nowrap tabular-nums">₹{basePrice}</div>
+              <div className="text-lg sm:text-xl font-bold text-[#1C1C1E] whitespace-nowrap tabular-nums">{formatInr(basePrice)}</div>
             </div>
 
             <motion.button

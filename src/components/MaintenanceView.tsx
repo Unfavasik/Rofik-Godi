@@ -65,8 +65,6 @@ export const MaintenanceView: React.FC<{ onAdminLogin: () => void }> = ({ onAdmi
 
   return (
     <main
-      role="status"
-      aria-live="polite"
       data-testid="maintenance-view"
       data-theme="dark"
       className="maintenance-scene relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] text-[#F5F5F7]"

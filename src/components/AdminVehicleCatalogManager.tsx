@@ -78,8 +78,10 @@ export function AdminVehicleCatalogManager({ notify }: Props) {
     if (!silent) setLoading(true);
     const result = await loadVehicleModels({ includeHidden: true });
     if (result.error) notify(`Could not load vehicle models: ${result.error.message}`, 'error');
-    else writeSwrCache('admin:vehicle-models', result.data);
-    setModels(result.data);
+    else {
+      writeSwrCache('admin:vehicle-models', result.data);
+      setModels(result.data);
+    }
     setLoading(false);
   }, [notify]);
 

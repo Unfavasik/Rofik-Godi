@@ -352,7 +352,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     const saved = saveCustomerAppPreferences(preferenceOwnerId, { language, hapticFeedback });
     setLanguage(saved.language);
     setHapticFeedback(saved.hapticFeedback);
-    showSettingsNotice(translate(saved.language, saved.language === 'hi' ? 'settings.hindiHint' : 'settings.banglaHint'));
+    const notice =
+      saved.language === 'en'
+        ? 'App preferences saved on this device.'
+        : translate(saved.language, saved.language === 'hi' ? 'settings.hindiHint' : 'settings.banglaHint');
+    showSettingsNotice(notice);
   };
 
   const handleShareApp = async () => {
@@ -966,7 +970,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </p>
             </div>
           </div>
-          <div className="hidden xs:flex flex-col items-end gap-1 shrink-0">
+          <div className="hidden sm:flex flex-col items-end gap-1 shrink-0">
             <span className="ios-glass-pill rounded-full px-3 py-1 text-[14px] font-medium tracking-normal text-[#1C1C1E]">
               {languageLabel}
             </span>
@@ -1374,16 +1378,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <AnimatePresence>
         {activeDialog === 'logout' && (
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setActiveDialog(null)} className="fixed inset-0 bg-black/50 backdrop-blur-xs" />
-            <motion.div initial={{ scale: 0.95, y: 15 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 15 }} className="relative z-10 w-full max-w-full sm:max-w-[360px] overflow-x-hidden rounded-t-2xl sm:rounded-2xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl space-y-3.5 text-center">
-              <div className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#FF3B30] mx-auto">
-                <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => { if (!logoutConfirmed) setActiveDialog(null); }} className="fixed inset-0 bg-black/50 backdrop-blur-xs" />
+            <motion.div role="dialog" aria-modal="true" aria-labelledby="logout-dialog-title" initial={{ scale: 0.95, y: 15 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 15 }} className="relative z-10 w-full max-w-full sm:max-w-[360px] overflow-x-hidden rounded-t-2xl sm:rounded-2xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl space-y-3.5 text-center">
+              <div className="ios-icon-tile h-9 w-9 rounded-[9px] bg-[#D70015] mx-auto">
+                <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
 
               <div>
-                <h3 className="text-[17px] font-bold text-[#1C1C1E]">Sign out of account?</h3>
+                <h3 id="logout-dialog-title" className="text-[17px] font-bold text-[#1C1C1E]">Sign out of account?</h3>
                 <p className="text-[13px] text-[#636366] mt-1">You'll need to sign in again to access your account.</p>
               </div>
 

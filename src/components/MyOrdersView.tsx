@@ -179,9 +179,11 @@ function OrderCard({ order, products, selected, onSelect }: { order: CustomerOrd
 }
 
 function ProductThumb({ item, product, size = 'large' }: { item?: CustomerOrderRecord['order_items'][number]; product?: Product; size?: 'small' | 'large' }) {
-  const [failed, setFailed] = useState(false);
+  const src = item?.image_url || product?.image || '';
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = Boolean(src) && failedSrc === src;
   const box = size === 'small' ? 'h-9 w-9 rounded-lg' : 'h-10.5 w-10.5 rounded-lg';
-  if (product?.image && !failed) return <span className={`relative block shrink-0 overflow-hidden border-2 border-white bg-[#F2F2F7] shadow-sm ${box}`}><img src={product.image} alt={product.title} onError={() => setFailed(true)} className="h-full w-full object-cover" loading="lazy" /></span>;
+  if (src && !failed) return <span className={`relative block shrink-0 overflow-hidden border-2 border-white bg-[#F2F2F7] shadow-sm ${box}`}><img src={src} alt={item?.product_name || product?.title || 'Product'} onError={() => setFailedSrc(src)} className="h-full w-full object-cover" loading="lazy" /></span>;
   return <span className={`flex shrink-0 items-center justify-center border-2 border-white bg-[#F2F2F7] text-[#8E8E93] shadow-sm ${box}`} role="img" aria-label={item?.product_name ? `Product image unavailable for ${item.product_name}` : 'Product image unavailable'}>{failed ? <ImageOff className={size === 'small' ? 'h-4 w-4' : 'h-4.5 w-4.5'} /> : <Package className={size === 'small' ? 'h-4 w-4' : 'h-4.5 w-4.5'} strokeWidth={1.5} />}</span>;
 }
 

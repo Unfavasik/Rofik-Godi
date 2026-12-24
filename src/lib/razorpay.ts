@@ -64,19 +64,44 @@ declare global {
 
 let checkoutScriptPromise: Promise<void> | null = null;
 
+export class RazorpayVerificationPendingError extends Error {
+  readonly verificationPending = true;
+  constructor(message: string) {
+    super(message);
+    this.name = 'RazorpayVerificationPendingError';
+  }
+}
+
 function loadCheckoutScript(): Promise<void> {
   if (window.Razorpay) return Promise.resolve();
   if (checkoutScriptPromise) return checkoutScriptPromise;
 
   checkoutScriptPromise = new Promise<void>((resolve, reject) => {
     const existing = document.querySelector<HTMLScriptElement>('script[data-razorpay-checkout]');
-    const script = existing || document.createElement('script');
+    if (existing && window.Razorpay) {
+      resolve();
+      return;
+    }
+    if (existing) {
+      existing.remove();
+    }
+    const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
     script.async = true;
     script.dataset.razorpayCheckout = 'true';
-    script.onload = () => window.Razorpay ? resolve() : reject(new Error('Razorpay Checkout could not be loaded.'));
-    script.onerror = () => reject(new Error('Razorpay Checkout could not be loaded. Check your connection and retry.'));
-    if (!existing) document.head.appendChild(script);
+    script.onload = () => {
+      if (window.Razorpay) {
+        resolve();
+      } else {
+        script.remove();
+        reject(new Error('Razorpay Checkout could not be loaded.'));
+      }
+    };
+    script.onerror = () => {
+      script.remove();
+      reject(new Error('Razorpay Checkout could not be loaded. Check your connection and retry.'));
+    };
+    document.head.appendChild(script);
   }).catch((error: unknown) => {
     checkoutScriptPromise = null;
     throw error;
@@ -127,9 +152,11 @@ export async function openRazorpayCheckout(orderNumber: string): Promise<VerifyR
       'verify-razorpay-payment',
       { body: { ...nativeResponse, orderNumber: createData.orderNumber } },
     );
-    if (error) throw new Error(await edgeErrorMessage(error));
+    if (error) {
+      throw new RazorpayVerificationPendingError(await edgeErrorMessage(error));
+    }
     if (!data?.verified || data.paymentStatus !== 'paid') {
-      throw new Error('Payment could not be confirmed yet. Check My Orders before retrying.');
+      throw new RazorpayVerificationPendingError('Payment could not be confirmed yet. Check My Orders before retrying.');
     }
     return data;
   }
@@ -155,21 +182,28 @@ export async function openRazorpayCheckout(orderNumber: string): Promise<VerifyR
       order_id: createData.razorpayOrderId,
       prefill: createData.prefill,
       theme: { color: '#007AFF' },
-      ...(Capacitor.isNativePlatform() ? { webview_intent: true } : {}),
       handler: async (response) => {
-        const { data, error } = await client.functions.invoke<VerifyResponse>(
-          'verify-razorpay-payment',
-          { body: { ...response, orderNumber: createData.orderNumber } },
-        );
-        if (error) {
-          finish(new Error(await edgeErrorMessage(error)));
-          return;
+        try {
+          const { data, error } = await client.functions.invoke<VerifyResponse>(
+            'verify-razorpay-payment',
+            { body: { ...response, orderNumber: createData.orderNumber } },
+          );
+          if (error) {
+            finish(new RazorpayVerificationPendingError(await edgeErrorMessage(error)));
+            return;
+          }
+          if (!data?.verified || data.paymentStatus !== 'paid') {
+            finish(new RazorpayVerificationPendingError('Payment could not be confirmed yet. Check My Orders before retrying.'));
+            return;
+          }
+          finish(data);
+        } catch (err) {
+          finish(
+            new RazorpayVerificationPendingError(
+              err instanceof Error ? err.message : 'Payment could not be confirmed yet. Check My Orders before retrying.',
+            ),
+          );
         }
-        if (!data?.verified || data.paymentStatus !== 'paid') {
-          finish(new Error('Payment could not be confirmed yet. Check My Orders before retrying.'));
-          return;
-        }
-        finish(data);
       },
       modal: {
         ondismiss: () => finish(new Error('Payment was not completed. You can retry from checkout.')),

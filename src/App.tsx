@@ -66,7 +66,7 @@ const NotificationsView = lazyWithRetry(() => import('./components/Notifications
 import { ShopView } from './components/ShopView';
 import { getHomeSearchPromptTerms } from './lib/searchProducts';
 import { addOrMergeCartItem, buildReorderCartItems, createDefaultCartItem, getCartItemUnitPrice, hasMatchingCartItem, MAX_ORDER_ITEM_QUANTITY, refreshCartFromCatalog, toggleCartItem } from './lib/cart';
-import { isProductSellable } from './lib/productAvailability';
+import { getMaxSellableQuantity, isColorSellable } from './lib/productAvailability';
 import {
   arrangeHomeProducts,
   colorVariantKey,
@@ -1145,7 +1145,7 @@ function AppContent() {
       return;
     }
     if (route.kind !== 'tab' && route.canonicalPath !== location.pathname) {
-      navigate(route.canonicalPath, { replace: true });
+      navigate(`${route.canonicalPath}${location.search}`, { replace: true, state: location.state });
     }
     setIsCheckoutOpen(route.kind === 'checkout');
     setIsStoreInfoOpen(route.kind === 'store' || route.kind === 'store-navigation');
@@ -1166,7 +1166,7 @@ function AppContent() {
       setSelectedProductColor(new URLSearchParams(location.search).get('color'));
       const canonicalProductPath = getPathForProduct(product.id);
       if (location.pathname !== canonicalProductPath) {
-        navigate(canonicalProductPath, { replace: true, state: location.state });
+        navigate(`${canonicalProductPath}${location.search}`, { replace: true, state: location.state });
       }
     }
     // Wait for the live catalog before giving up: a just-listed product is not in
@@ -1411,10 +1411,19 @@ function AppContent() {
       !catalogProducts.length
     )
       return;
-    void listMyWishlist().then((rows) => {
-      const ids = new Set(rows.map((row) => String(row.product_id)));
-      setWishlist(catalogProducts.filter((product) => ids.has(product.id)));
-    });
+    let active = true;
+    void listMyWishlist()
+      .then((rows) => {
+        if (!active) return;
+        const ids = new Set(rows.map((row) => String(row.product_id)));
+        setWishlist(catalogProducts.filter((product) => ids.has(product.id)));
+      })
+      .catch(() => {
+        // Keep cached/optimistic wishlist on transient fetch failures.
+      });
+    return () => {
+      active = false;
+    };
   }, [catalogProducts, currentUser.id, currentUser.isGuest, ownedWishlist.ownerId, setWishlist]);
 
   // Active home filters count
@@ -1499,8 +1508,8 @@ function AppContent() {
           case 'newest':
             return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
           case 'discount': {
-            const discA = ((a.originalPrice - a.price) / a.originalPrice) * 100;
-            const discB = ((b.originalPrice - b.price) / b.originalPrice) * 100;
+            const discA = a.originalPrice > 0 ? ((a.originalPrice - a.price) / a.originalPrice) * 100 : 0;
+            const discB = b.originalPrice > 0 ? ((b.originalPrice - b.price) / b.originalPrice) * 100 : 0;
             return discB - discA;
           }
           case 'popular':
@@ -1535,13 +1544,15 @@ function AppContent() {
 
   // Quick cart actions toggle the default product configuration.
   const handleToggleDefaultCartItem = (p: Product) => {
-    if (!p.inStock) return;
-    setCart((current) => toggleCartItem(current, createDefaultCartItem(p)));
+    const defaultItem = createDefaultCartItem(p);
+    if (!isColorSellable(p, defaultItem.selectedColor)) return;
+    setCart((current) => toggleCartItem(current, defaultItem));
   };
 
   const handleQuickAddToCart = (p: Product, e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!p.inStock) return;
+    const defaultItem = createDefaultCartItem(p);
+    if (!isColorSellable(p, defaultItem.selectedColor)) return;
     const willAdd = !isQuickAddInCart(p);
     handleToggleDefaultCartItem(p);
     if (willAdd) {
@@ -1559,13 +1570,16 @@ function AppContent() {
     quantity = 1,
     originEvent?: React.MouseEvent,
   ) => {
-    if (!product.inStock) return;
+    if (!isColorSellable(product, selectedColor)) return;
+    const maxQty = getMaxSellableQuantity(product, selectedColor, MAX_ORDER_ITEM_QUANTITY);
+    if (maxQty <= 0) return;
+    const clampedQty = Math.max(1, Math.min(maxQty, Math.floor(quantity || 1)));
     const unitPrice = getCartItemUnitPrice(product, selectedThickness, customEmbroideryText);
 
     const newItem: CartItem = {
       cartItemId: `${product.id}-${selectedColor.name}-${selectedStitch}-${Date.now()}`,
       product,
-      quantity,
+      quantity: clampedQty,
       selectedColor,
       selectedStitch,
       selectedThickness,
@@ -1574,7 +1588,7 @@ function AppContent() {
     };
 
     const willAdd = !hasMatchingCartItem(cart, newItem);
-    setCart((current) => toggleCartItem(current, newItem));
+    setCart((current) => addOrMergeCartItem(current, newItem));
     if (willAdd) {
       launchCartArcFlight(product, originEvent, selectedColor?.images?.[0] || product.image);
     }
@@ -1588,14 +1602,16 @@ function AppContent() {
     quantity: number,
     customEmbroideryText?: string,
   ) => {
-    if (!product.inStock) return;
+    if (!isColorSellable(product, selectedColor)) return;
+    const maxQty = getMaxSellableQuantity(product, selectedColor, MAX_ORDER_ITEM_QUANTITY);
+    if (maxQty <= 0) return;
     const trimmedEmbroidery = product.isCustomizable
       ? customEmbroideryText?.trim().slice(0, 12) || undefined
       : undefined;
     const item: CartItem = {
       cartItemId: `buy-now-${product.id}-${Date.now()}`,
       product,
-      quantity: Math.max(1, Math.min(MAX_ORDER_ITEM_QUANTITY, quantity)),
+      quantity: Math.max(1, Math.min(maxQty, Math.floor(quantity || 1))),
       selectedColor,
       selectedStitch,
       selectedThickness,
@@ -1646,9 +1662,10 @@ function AppContent() {
   };
 
   const handleMoveWishlistToCart = (productsToMove: Product | Product[]) => {
-    const list = (Array.isArray(productsToMove) ? productsToMove : [productsToMove]).filter((p) =>
-      isProductSellable(p),
-    );
+    const list = (Array.isArray(productsToMove) ? productsToMove : [productsToMove]).filter((p) => {
+      const defaultItem = createDefaultCartItem(p);
+      return isColorSellable(p, defaultItem.selectedColor);
+    });
     if (!list.length) return;
     const movedIds = new Set(list.map((p) => p.id));
     setCart((current) =>
@@ -1660,7 +1677,11 @@ function AppContent() {
     setWishlist((current) => current.filter((item) => !movedIds.has(item.id)));
     if (!currentUser.isGuest && supabase) {
       list.forEach((product) => {
-        void toggleWishlist(product.id, true);
+        void toggleWishlist(product.id, true).then((result) => {
+          if (result.error) {
+            setWishlist((current) => (current.some((item) => item.id === product.id) ? current : [...current, product]));
+          }
+        });
       });
     }
   };
@@ -1670,25 +1691,28 @@ function AppContent() {
       setCart((current) => current.filter((i) => i.cartItemId !== cartItemId));
     } else {
       setCart((current) =>
-        current.map((i) => (i.cartItemId === cartItemId ? { ...i, quantity: Math.min(MAX_ORDER_ITEM_QUANTITY, newQty) } : i)),
+        current.map((i) => {
+          if (i.cartItemId !== cartItemId) return i;
+          const maxQty = Math.max(1, getMaxSellableQuantity(i.product, i.selectedColor, MAX_ORDER_ITEM_QUANTITY));
+          return { ...i, quantity: Math.min(maxQty, Math.floor(newQty)) };
+        }),
       );
     }
   };
 
   const handleCheckoutQuantity = (cartItemId: string, newQty: number) => {
-    const quantity = Math.max(1, Math.min(MAX_ORDER_ITEM_QUANTITY, Math.floor(newQty)));
     if (checkoutItems === null) {
-      handleUpdateQuantity(cartItemId, quantity);
+      handleUpdateQuantity(cartItemId, newQty);
     } else {
-      setCheckoutItems((current) => current?.map((item) =>
-        item.cartItemId === cartItemId ? { ...item, quantity } : item,
-      ) ?? null);
+      setCheckoutItems((current) => current?.map((item) => {
+        if (item.cartItemId !== cartItemId) return item;
+        const maxQty = Math.max(1, getMaxSellableQuantity(item.product, item.selectedColor, MAX_ORDER_ITEM_QUANTITY));
+        return { ...item, quantity: Math.max(1, Math.min(maxQty, Math.floor(newQty))) };
+      }) ?? null);
     }
-    if (!isCheckoutOpen) {
-      setCheckoutDiscount(0);
-      setCheckoutCoupon('');
-      setCheckoutQuote(null);
-    }
+    setCheckoutDiscount(0);
+    setCheckoutCoupon('');
+    setCheckoutQuote(null);
   };
 
   const handleRemoveCartItem = (cartItemId: string) => {
@@ -1818,6 +1842,8 @@ function AppContent() {
     setPendingProfileSetup(false);
     if (admin) {
       pendingStockAlertProductRef.current = null;
+      setPendingCheckoutAfterLogin(false);
+      setCheckoutItems(null);
       adminStorefrontRequested.current = true;
       protectedRouteAfterAuth.current = null;
       setAppPhase('main');
@@ -1928,8 +1954,16 @@ function AppContent() {
     }
     setOwnedWishlist({ ownerId: 'guest-user', items: [] });
     setIsAdmin(false);
+    adminStorefrontRequested.current = false;
     setCurrentUser({ id: 'guest-user', name: 'Guest Rider', email: '', phone: '', isGuest: true });
     setNotificationCount(0);
+    setPendingCheckoutAfterLogin(false);
+    setCheckoutItems(null);
+    pendingStockAlertProductRef.current = null;
+    setIsLoginModalOpen(false);
+    setIsCheckoutOpen(false);
+    setIsCartOpen(false);
+    protectedRouteAfterAuth.current = null;
     setAuthStatus('UNAUTHENTICATED');
     adminLoginIntentRef.current = true;
     setAuthInitialMode('login');
@@ -2141,7 +2175,7 @@ function AppContent() {
   return (
     <MotionConfig reducedMotion="user">
     <I18nProvider language={uiLanguage}>
-    <div className="min-h-dvh w-full overflow-x-hidden bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">
+    <div className="min-h-dvh w-full overflow-x-clip bg-[#F2F2F7] flex justify-center selection:bg-[#007AFF] selection:text-white font-sans antialiased text-[#1C1C1E]">
       {/* Global Pull-to-Refresh across all pages */}
       <PullToRefresh
         onRefresh={handleGlobalPullRefresh}
@@ -2188,8 +2222,8 @@ function AppContent() {
       {/* App Container (Edge-to-Edge Full Width or Mobile Frame toggle) */}
       <div
         onClickCapture={handleAppHapticTap}
-        className={`ios-glass-canvas w-full min-w-0 overflow-x-hidden min-h-dvh flex flex-col relative transition-all duration-300 ${
-          hidesBottomNavigation ? '' : 'pb-22 sm:pb-24'
+        className={`ios-glass-canvas w-full min-w-0 overflow-x-clip min-h-dvh flex flex-col relative transition-all duration-300 ${
+          hidesBottomNavigation ? '' : 'pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:pb-[calc(5.75rem+env(safe-area-inset-bottom))]'
         } ${isMobileFrameMode ? 'max-w-[440px] shadow-2xl' : 'w-full'}`}
       >
         {/* Main Header */}
@@ -2680,10 +2714,10 @@ function AppContent() {
                       className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
                       <span>
-                        {homeFilters.priceRange === 'under_300' && 'Under ৳300'}
-                        {homeFilters.priceRange === '300_600' && '৳300 - ৳600'}
-                        {homeFilters.priceRange === '600_1000' && '৳600 - ৳1000'}
-                        {homeFilters.priceRange === 'above_1000' && 'Above ৳1000'}
+                        {homeFilters.priceRange === 'under_300' && 'Under ₹300'}
+                        {homeFilters.priceRange === '300_600' && '₹300 - ₹600'}
+                        {homeFilters.priceRange === '600_1000' && '₹600 - ₹1000'}
+                        {homeFilters.priceRange === 'above_1000' && 'Above ₹1000'}
                       </span>
                       <span>✕</span>
                     </button>
@@ -2694,7 +2728,7 @@ function AppContent() {
                       onClick={() => setHomeFilters((prev) => ({ ...prev, maxPrice: 2000 }))}
                       className="bg-[#FF9500]/12 text-[#B36200] ring-1 ring-[#FF9500]/25 text-[14px] font-medium tracking-normal px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer"
                     >
-                      <span>Max ৳{homeFilters.maxPrice}</span>
+                      <span>Max ₹{homeFilters.maxPrice}</span>
                       <span>✕</span>
                     </button>
                   )}
@@ -2788,6 +2822,7 @@ function AppContent() {
                       setSelectedCategory('all');
                       setVehicleFilter(null);
                       setSearchQuery('');
+                      setHomeFilters(INITIAL_FILTERS);
                     }}
                     className="bg-[#007AFF] hover:bg-[#0066D6] text-white text-[14px] font-semibold tracking-normal px-4 py-2 rounded-full cursor-pointer transition-colors"
                   >
@@ -2968,10 +3003,11 @@ function AppContent() {
             setLoginModalReason('Sign in to review products you have purchased.');
             setIsLoginModalOpen(true);
           }}
-          onOpenOrderHistory={(orderNumber) => {
+          onOpenOrderHistory={(orderRef) => {
             setSelectedProduct(null);
+            const normalized = orderRef?.trim().toLowerCase() || '';
             openPageRoute(
-              orderNumber ? getPathForCustomerOrder(orderNumber.toLowerCase()) : '/my-orders',
+              /^[0-9a-f]{32}$/.test(normalized) ? getPathForCustomerOrder(normalized) : '/my-orders',
             );
           }}
           initialColorName={selectedProductColor ?? undefined}

@@ -624,7 +624,7 @@ function VehicleInformationCard({ order }: { order: AdminOrderRecord }) {
 function OrderProductRow({ item, product, roomy = false }: { item: AdminOrderRecord['items'][number]; product?: Product; roomy?: boolean }) {
   const quantity = Number(item.quantity || 0);
   const unitPrice = Number(item.unit_price || 0);
-  const image = product?.image;
+  const image = item.image_url || product?.image;
   return (
     <article className={`flex min-w-0 items-center gap-3 ${roomy ? 'py-3' : 'py-2.5'}`}>
       <div className={`grid shrink-0 place-items-center overflow-hidden rounded-xl bg-[#F2F2F7] ring-1 ring-black/[0.05] ${roomy ? 'h-12 w-12' : 'h-11 w-11'}`}>
