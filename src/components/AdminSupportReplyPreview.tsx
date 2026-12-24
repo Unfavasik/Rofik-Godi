@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Download, FileText, Image as ImageIcon, LoaderCircle, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { sanitizeUrl } from '../lib/security';
 
 type AttachmentMeta = { path: string; name: string; size: number; mime_type: string };
 
@@ -34,8 +35,12 @@ export function AdminSupportReplyPreview({ details }: AdminSupportReplyPreviewPr
     let active = true;
     if (!supabase || !attachments.length) return () => { active = false; };
     void Promise.all(attachments.map(async (attachment) => {
+      if (!attachment.path || attachment.path.includes('..') || attachment.path.includes('\\') || attachment.path.startsWith('/')) {
+        return null;
+      }
       const result = await supabase!.storage.from('support-attachments').createSignedUrl(attachment.path, 3600);
-      return result.data?.signedUrl ? [attachment.path, result.data.signedUrl] as const : null;
+      const safeUrl = result.data?.signedUrl ? sanitizeUrl(result.data.signedUrl, { allowRelative: false }) : null;
+      return safeUrl ? [attachment.path, safeUrl] as const : null;
     })).then((entries) => {
       if (!active) return;
       setSignedUrls(Object.fromEntries(entries.filter((entry): entry is readonly [string, string] => Boolean(entry))));
@@ -67,7 +72,7 @@ export function AdminSupportReplyPreview({ details }: AdminSupportReplyPreviewPr
     {preview && <div role="dialog" aria-modal="true" aria-label={`Preview ${preview.name}`} className="fixed inset-0 z-[110] flex flex-col bg-black/90 p-3 text-white backdrop-blur-md sm:p-6" onClick={() => setPreview(null)}>
       <div className="flex items-center justify-between gap-3 pb-3" onClick={(event) => event.stopPropagation()}>
         <p className="min-w-0 truncate text-sm font-semibold">{preview.name}</p>
-        <div className="flex shrink-0 items-center gap-2"><a href={preview.url} download={preview.name} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-1.5 rounded-[12px] bg-[#007AFF] px-3.5 text-xs font-semibold text-white"><Download className="h-4 w-4" />Download</a><button type="button" onClick={() => setPreview(null)} aria-label="Close image preview" className="grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white"><X className="h-5 w-5" /></button></div>
+        <div className="flex shrink-0 items-center gap-2"><a href={preview.url} download={preview.name} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1.5 rounded-[12px] bg-[#007AFF] px-3.5 text-xs font-semibold text-white"><Download className="h-4 w-4" />Download</a><button type="button" onClick={() => setPreview(null)} aria-label="Close image preview" className="grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white"><X className="h-5 w-5" /></button></div>
       </div>
       <div className="flex min-h-0 flex-1 items-center justify-center" onClick={(event) => event.stopPropagation()}><img src={preview.url} alt={preview.name} className="max-h-full max-w-full rounded-2xl object-contain" /></div>
     </div>}

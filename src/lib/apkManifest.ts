@@ -127,13 +127,33 @@ function readZipEntryFromTailSlice(
       const payloadBuf = await blob.slice(dataStart, dataStart + compressedSize).arrayBuffer();
       const payload = new Uint8Array(payloadBuf);
 
+      const MAX_MANIFEST_BYTES = 5 * 1024 * 1024;
       if (compressionMethod === 0) {
-        return payload;
+        return payload.byteLength <= MAX_MANIFEST_BYTES ? payload : null;
       }
       if (compressionMethod === 8 && typeof DecompressionStream !== 'undefined') {
         const stream = new Blob([payload]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-        const inflated = await new Response(stream).arrayBuffer();
-        return new Uint8Array(inflated);
+        const reader = stream.getReader();
+        const chunks: Uint8Array[] = [];
+        let total = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (!value) continue;
+          total += value.byteLength;
+          if (total > MAX_MANIFEST_BYTES) {
+            await reader.cancel();
+            return null;
+          }
+          chunks.push(value);
+        }
+        const inflated = new Uint8Array(total);
+        let offset = 0;
+        for (const chunk of chunks) {
+          inflated.set(chunk, offset);
+          offset += chunk.byteLength;
+        }
+        return inflated;
       }
       return null;
     }
@@ -143,6 +163,11 @@ function readZipEntryFromTailSlice(
 }
 
 async function extractManifestBytes(file: Blob): Promise<Uint8Array> {
+  const MAX_APK_BYTES = 50 * 1024 * 1024;
+  const MAX_MANIFEST_BYTES = 5 * 1024 * 1024;
+  if (file.size > MAX_APK_BYTES) {
+    throw new Error('APK file exceeds the 50 MB size limit');
+  }
   try {
     const fastBytes = await readZipEntryFromTailSlice(file);
     if (fastBytes && fastBytes.byteLength >= 20) {
@@ -159,8 +184,8 @@ async function extractManifestBytes(file: Blob): Promise<Uint8Array> {
     throw new Error('APK does not contain AndroidManifest.xml');
   }
   const bytes = await manifestEntry.async('uint8array');
-  if (bytes.byteLength < 20) {
-    throw new Error('AndroidManifest.xml is invalid or truncated');
+  if (bytes.byteLength < 20 || bytes.byteLength > MAX_MANIFEST_BYTES) {
+    throw new Error('AndroidManifest.xml is invalid, truncated, or too large');
   }
   return bytes;
 }

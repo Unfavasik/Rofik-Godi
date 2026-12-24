@@ -118,17 +118,24 @@ async function fetchMissingProductImagesFromDb(
 
 function normalizeAbsoluteUrl(src: string): string {
   const trimmed = src.trim();
-  if (!trimmed || trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
-    return trimmed;
+  if (!trimmed || trimmed.length > 2048) return '';
+  if (trimmed.startsWith('blob:')) return trimmed;
+  if (trimmed.startsWith('data:')) {
+    return /^data:image\/(?:png|jpeg|jpg|webp);base64,/i.test(trimmed) ? trimmed : '';
   }
   if (typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null') {
     try {
-      return new URL(trimmed, window.location.origin).href;
+      const parsed = new URL(trimmed, window.location.origin);
+      if (parsed.username || parsed.password) return '';
+      if (parsed.protocol === 'https:' || parsed.origin === window.location.origin) {
+        return parsed.href;
+      }
+      return '';
     } catch {
-      return trimmed;
+      return '';
     }
   }
-  return trimmed;
+  return /^https:\/\//i.test(trimmed) ? trimmed : '';
 }
 
 function rasterizeImageElement(

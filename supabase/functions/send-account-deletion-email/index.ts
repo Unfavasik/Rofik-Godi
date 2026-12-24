@@ -215,6 +215,7 @@ async function claimLog(
     })
     .eq('id', current.id)
     .eq('status', current.status)
+    .eq('updated_at', current.updated_at)
     .select('id')
     .maybeSingle();
   if (retryError) return 'failed';
@@ -277,7 +278,10 @@ Deno.serve(async (request: Request) => {
       p_limit: 10,
       p_window_seconds: 3600,
     });
-    if (!rateError && rateResult && rateResult.allowed === false) {
+    if (rateError || !rateResult) {
+      return jsonResponse({ error: 'Account email rate limiting is temporarily unavailable. Please try again later.' }, 503, origin);
+    }
+    if (rateResult.allowed === false) {
       const retryAfter = String(Math.max(1, Number(rateResult.reset_in_seconds || 60)));
       return jsonResponse({ error: 'Too many account deletion email requests. Try again later.' }, 429, origin, {
         'Retry-After': retryAfter,

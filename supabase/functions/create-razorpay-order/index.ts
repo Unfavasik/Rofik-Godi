@@ -118,7 +118,10 @@ Deno.serve(async (req: Request) => {
       p_limit: 20,
       p_window_seconds: 300,
     });
-    if (!rateError && rateResult && rateResult.allowed === false) {
+    if (rateError || !rateResult) {
+      return json({ error: "Checkout rate limiting is temporarily unavailable. Please try again shortly." }, 503);
+    }
+    if (rateResult.allowed === false) {
       const retryAfter = String(Math.max(1, Number(rateResult.reset_in_seconds || 60)));
       return json({ error: "Too many checkout requests. Please wait a moment and try again." }, 429, { "Retry-After": retryAfter });
     }

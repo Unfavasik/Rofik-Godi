@@ -53,10 +53,7 @@ export function isPublicCatalogDataRequest(url: URL, method: string, origin: str
   if (normalizedMethod !== 'GET') return false;
 
   if (url.pathname === '/rest/v1/products') {
-    const isActiveFilter = url.searchParams.get('is_active') === 'eq.true';
-    const selectParam = url.searchParams.get('select') || '';
-    const isGuaranteeLookup = selectParam.includes('guarantee_valid_until');
-    return isActiveFilter || isGuaranteeLookup;
+    return url.searchParams.get('is_active') === 'eq.true';
   }
 
   if (url.pathname === '/rest/v1/product_rating_summary') {

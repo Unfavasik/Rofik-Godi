@@ -11,14 +11,6 @@ function json(body: Record<string, unknown>, status = 200, extraHeaders?: Record
   });
 }
 
-function getClientIp(req: Request): string {
-  const cf = req.headers.get("cf-connecting-ip")?.trim();
-  if (cf) return cf.slice(0, 64);
-  const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  if (forwarded) return forwarded.slice(0, 64);
-  const realIp = req.headers.get("x-real-ip")?.trim();
-  return (realIp || "unknown").slice(0, 64);
-}
 
 async function readBoundedBytes(req: Request, maxBytes = MAX_WEBHOOK_BYTES): Promise<Uint8Array> {
   const declared = Number(req.headers.get("content-length") || 0);
@@ -85,23 +77,26 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Invalid webhook payload." }, 400);
   }
 
+  const signature = req.headers.get("x-razorpay-signature") || "";
+  if (!await verifyWebhookSignature(rawBody, signature, webhookSecret)) {
+    return json({ error: "Invalid Razorpay webhook signature." }, 401);
+  }
+
   const serviceClient = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const { data: rateResult, error: rateError } = await serviceClient.rpc("enforce_edge_rate_limit", {
     p_scope: "edge:razorpay-webhook",
-    p_subject: getClientIp(req),
-    p_limit: 120,
+    p_subject: "verified-webhook",
+    p_limit: 240,
     p_window_seconds: 60,
   });
-  if (!rateError && rateResult && rateResult.allowed === false) {
+  if (rateError || !rateResult) {
+    return json({ error: "Webhook rate limiting is temporarily unavailable." }, 503);
+  }
+  if (rateResult.allowed === false) {
     const retryAfter = String(Math.max(1, Number(rateResult.reset_in_seconds || 60)));
     return json({ error: "Too many webhook requests." }, 429, { "Retry-After": retryAfter });
-  }
-
-  const signature = req.headers.get("x-razorpay-signature") || "";
-  if (!await verifyWebhookSignature(rawBody, signature, webhookSecret)) {
-    return json({ error: "Invalid Razorpay webhook signature." }, 401);
   }
 
   let event: { event?: string; payload?: { payment?: { entity?: {

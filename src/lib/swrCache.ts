@@ -29,7 +29,24 @@ function readEntryFromStorage<T>(storage: Storage | null, key: string): { data: 
   }
 }
 
+const SENSITIVE_KEY_PATTERNS = [
+  /^user:pickup-qr:/i,
+  /^admin:/i,
+  /:pickup-qr:/i,
+  /:orders(?::|$)/i,
+  /:order-detail(?::|$)/i,
+  /:support(?::|$)/i,
+  /:customer-profile(?::|$)/i,
+  /:activity(?::|$)/i,
+  /:campaigns?(?::|$)/i,
+];
+
+function isSensitiveCacheKey(key: string): boolean {
+  return SENSITIVE_KEY_PATTERNS.some((pattern) => pattern.test(key));
+}
+
 function readStoredEntry<T>(key: string): { data: T; savedAt: number } | undefined {
+  if (isSensitiveCacheKey(key)) return undefined;
   return (
     readEntryFromStorage<T>(getStorage('sessionStorage'), key) ??
     readEntryFromStorage<T>(getStorage('localStorage'), key)
@@ -52,6 +69,7 @@ export function readSwrCache<T>(key: string, maxAgeMs?: number): T | undefined {
 export function writeSwrCache<T>(key: string, data: T): T {
   const entry = { data, savedAt: Date.now() };
   memoryCache.set(key, entry);
+  if (isSensitiveCacheKey(key)) return data;
   const serialized = JSON.stringify(entry);
   for (const kind of ['sessionStorage', 'localStorage'] as const) {
     const storage = getStorage(kind);
@@ -129,17 +147,21 @@ export function markImageLoaded(src?: string | null): void {
 }
 
 const readLocalCache = <T,>(key: string): T | null => {
+  if (isSensitiveCacheKey(key)) return null;
   try {
     const storage = typeof localStorage !== 'undefined' ? localStorage : null;
     if (!storage) return null;
     const raw = storage.getItem(SESSION_PREFIX + key);
-    return raw ? (JSON.parse(raw) as { data: T }).data : null;
+    if (!raw) return null;
+    const parsed = safeJsonParse<{ data?: T }>(raw, 2_000_000);
+    return parsed && typeof parsed === 'object' && 'data' in parsed ? (parsed.data as T) : null;
   } catch {
     return null;
   }
 };
 
 const writeLocalCache = <T,>(key: string, data: T) => {
+  if (isSensitiveCacheKey(key)) return;
   try {
     const storage = typeof localStorage !== 'undefined' ? localStorage : null;
     if (!storage) return;

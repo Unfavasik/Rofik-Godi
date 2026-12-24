@@ -476,9 +476,9 @@ export const AdminCustomerProfile: React.FC<AdminCustomerProfileProps> = ({
               </span>
             </div>
             <div className="mt-2 flex flex-col items-center gap-x-4 gap-y-2 text-[13px] text-[#6E6E73] sm:flex-row sm:flex-wrap sm:items-center">
-              {customer.email ? (
+              {customer.email && /^[^\s@<>"]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(customer.email.trim()) ? (
                 <a
-                  href={`mailto:${customer.email}`}
+                  href={`mailto:${encodeURIComponent(customer.email.trim()).replace(/%40/g, '@')}`}
                   className="inline-flex max-w-full min-w-0 items-center gap-2 rounded-xl transition-opacity hover:opacity-80"
                   aria-label={`Email ${customer.name}`}
                 >

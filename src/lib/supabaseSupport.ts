@@ -1,5 +1,5 @@
 import { supabase } from './supabase';
-import { isValidSafeId, validatePostgrestCursor } from './security';
+import { isValidSafeId, sanitizeUrl, validatePostgrestCursor } from './security';
 
 export type SupportRequestCategory =
   | 'Order issue'
@@ -275,8 +275,14 @@ export async function listSupportMessages(requestId: string, expectedUserId?: st
   const messages = newestFirst.reverse();
   const signedMessages = await Promise.all(messages.map(async (message) => {
     const attachments = await Promise.all((Array.isArray(message.attachments) ? message.attachments : []).map(async (attachment) => {
+      if (!attachment.path || attachment.path.includes('..') || attachment.path.includes('\\') || attachment.path.startsWith('/')) {
+        return { ...attachment, signed_url: undefined };
+      }
       const { data: signed, error: signedError } = await supabase!.storage.from('support-attachments').createSignedUrl(attachment.path, 3600);
-      return { ...attachment, signed_url: signedError ? undefined : signed?.signedUrl };
+      const safeSignedUrl = !signedError && signed?.signedUrl
+        ? sanitizeUrl(signed.signedUrl, { allowRelative: false })
+        : null;
+      return { ...attachment, signed_url: safeSignedUrl ?? undefined };
     }));
     return { ...message, attachments };
   }));

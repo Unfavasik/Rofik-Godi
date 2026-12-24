@@ -114,7 +114,10 @@ Deno.serve(async (req: Request) => {
       p_limit: 30,
       p_window_seconds: 300,
     });
-    if (!rateError && rateResult && rateResult.allowed === false) {
+    if (rateError || !rateResult) {
+      return json({ error: "Payment verification rate limiting is temporarily unavailable. Please retry shortly." }, 503);
+    }
+    if (rateResult.allowed === false) {
       const retryAfter = String(Math.max(1, Number(rateResult.reset_in_seconds || 60)));
       return json({ error: "Too many payment verification attempts. Please wait a moment." }, 429, { "Retry-After": retryAfter });
     }

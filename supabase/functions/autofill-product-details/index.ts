@@ -182,20 +182,39 @@ async function waitBeforeRetry(response: Response, attempt: number): Promise<voi
   await new Promise((resolve) => setTimeout(resolve, retryDelayMs(response, attempt)));
 }
 
+function detectImageMimeType(bytes: Uint8Array): string | null {
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return 'image/jpeg';
+  }
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 &&
+    bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a
+  ) {
+    return 'image/png';
+  }
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+  ) {
+    return 'image/webp';
+  }
+  return null;
+}
+
 function validImageUrl(rawUrl: unknown, supabaseUrl: string): URL | null {
   if (typeof rawUrl !== 'string' || rawUrl.length > 2048) return null;
+  if (rawUrl.includes('\\')) return null;
   try {
     const url = new URL(rawUrl);
     const expected = new URL(supabaseUrl);
     if (url.protocol !== 'https:' || url.origin !== expected.origin) return null;
+    if (url.username || url.password || url.search || url.hash) return null;
     if (!url.pathname.startsWith(IMAGE_PATH_PREFIX)) return null;
-    if (
-      url.pathname
-        .slice(IMAGE_PATH_PREFIX.length)
-        .split('/')
-        .some((part) => part === '..')
-    )
-      return null;
+    const relativePath = url.pathname.slice(IMAGE_PATH_PREFIX.length);
+    if (!relativePath || /%(?:2e|2f|5c|00)/i.test(relativePath)) return null;
+    if (relativePath.split('/').some((part) => !part || part === '.' || part === '..')) return null;
     return url;
   } catch {
     return null;
@@ -245,7 +264,10 @@ Deno.serve(async (request) => {
     p_limit: 20,
     p_window_seconds: 300,
   });
-  if (!rateError && rateResult && rateResult.allowed === false) {
+  if (rateError || !rateResult) {
+    return jsonResponse({ error: 'Autofill rate limiting is temporarily unavailable. Please try again shortly.' }, 503, origin);
+  }
+  if (rateResult.allowed === false) {
     const retryAfter = String(Math.max(1, Number(rateResult.reset_in_seconds || 60)));
     return jsonResponse({ error: 'Too many autofill requests. Please wait a moment.' }, 429, origin, {
       'Retry-After': retryAfter,
@@ -294,6 +316,10 @@ Deno.serve(async (request) => {
     );
   }
   if (!imageBytes.length) return jsonResponse({ error: 'The uploaded image is empty.' }, 400, origin);
+  const detectedMimeType = detectImageMimeType(imageBytes);
+  if (!detectedMimeType || !ALLOWED_IMAGE_TYPES.has(detectedMimeType)) {
+    return jsonResponse({ error: 'The uploaded file is not a valid JPG, PNG, or WebP image.' }, 415, origin);
+  }
 
   let geminiResponse: Response | null = null;
   try {
@@ -303,7 +329,7 @@ Deno.serve(async (request) => {
           role: 'user',
           parts: [
             { text: GEMINI_PROMPT },
-            { inline_data: { mime_type: contentType, data: toBase64(imageBytes) } },
+            { inline_data: { mime_type: detectedMimeType, data: toBase64(imageBytes) } },
           ],
         },
       ],

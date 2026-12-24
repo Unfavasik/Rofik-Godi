@@ -90,7 +90,20 @@ export async function saveAddress(address: Record<string, unknown>) {
   if (!supabase) return { data: null, error: null };
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) return { data: null, error: new Error('Sign in required') };
-  return supabase.from('customer_addresses').upsert({ ...address, user_id: userData.user.id }).select().single();
+  const payload: Record<string, unknown> = {
+    user_id: userData.user.id,
+    label: typeof address.label === 'string' && address.label.trim() ? address.label.trim().slice(0, 60) : 'Home',
+    recipient_name: typeof address.recipient_name === 'string' ? address.recipient_name.trim().slice(0, 120) : '',
+    phone: typeof address.phone === 'string' ? address.phone.trim().slice(0, 30) : '',
+    address_line: typeof address.address_line === 'string' ? address.address_line.trim().slice(0, 300) : '',
+    city: typeof address.city === 'string' ? address.city.trim().slice(0, 100) : '',
+    pincode: typeof address.pincode === 'string' ? address.pincode.trim().slice(0, 20) : '',
+    is_default: Boolean(address.is_default),
+  };
+  if (typeof address.id === 'string' && isValidUuid(address.id)) {
+    payload.id = address.id;
+  }
+  return supabase.from('customer_addresses').upsert(payload).select().single();
 }
 
 export async function listMyWishlist() {

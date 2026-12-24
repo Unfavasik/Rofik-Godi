@@ -78,6 +78,12 @@ describe('SWR cache utility and warm-cache screen hydration', () => {
     vi.stubGlobal('window', { sessionStorage: storage });
 
     writeSwrCache('admin:reviews', [{ id: 'rev-1' }]);
+    writeSwrCache('user:pickup-qr:RGC-123456789012', 'secret-token');
+    expect(storage.length).toBe(0);
+    expect(readSwrCache('admin:reviews')).toEqual([{ id: 'rev-1' }]);
+    expect(readSwrCache('user:pickup-qr:RGC-123456789012')).toBe('secret-token');
+
+    writeSwrCache('public:customer-coupons', [{ code: 'WELCOME10' }]);
     expect(storage.length).toBe(1);
 
     // Simulate reload where in-memory map was cleared before window.sessionStorage
@@ -93,6 +99,8 @@ describe('SWR cache utility and warm-cache screen hydration', () => {
 
     clearSwrCache();
     expect(readSwrCache('admin:reviews')).toBeUndefined();
+    expect(readSwrCache('user:pickup-qr:RGC-123456789012')).toBeUndefined();
+    expect(readSwrCache('public:customer-coupons')).toBeUndefined();
     expect(readSwrCache('user:abc:profile')).toBeUndefined();
     expect(isImageLoaded('https://cdn.example.com/avatar.webp')).toBe(false);
     expect(storage.length).toBe(0);
@@ -197,20 +205,25 @@ describe('SWR cache utility and warm-cache screen hydration', () => {
     expect(warmHtml).toContain('Stitching check before pickup');
   });
 
-  it('provides useCachedResource that renders saved localStorage data immediately without a loader', () => {
+  it('provides useCachedResource that hydrates non-sensitive localStorage data while blocking sensitive orders', () => {
     const local = createMemoryStorage();
+    local.setItem(
+      'rofik-godi:swr:v1:catalog:banners',
+      JSON.stringify({ savedAt: Date.now(), data: [{ id: 'banner-9' }] }),
+    );
     local.setItem(
       'rofik-godi:swr:v1:user:u-9:orders',
       JSON.stringify({ savedAt: Date.now(), data: [{ id: 'ord-cached-9' }] }),
     );
     vi.stubGlobal('localStorage', local);
 
-    function OrdersProbe({ cacheKey }: { cacheKey: string | null }) {
+    function Probe({ cacheKey }: { cacheKey: string | null }) {
       const { data } = useCachedResource<{ id: string }[]>(cacheKey, async () => []);
       return <div>{data ? data.map((row) => row.id).join(',') : 'empty'}</div>;
     }
 
-    expect(renderToStaticMarkup(<OrdersProbe cacheKey="user:u-9:orders" />)).toContain('ord-cached-9');
-    expect(renderToStaticMarkup(<OrdersProbe cacheKey={null} />)).toContain('empty');
+    expect(renderToStaticMarkup(<Probe cacheKey="catalog:banners" />)).toContain('banner-9');
+    expect(renderToStaticMarkup(<Probe cacheKey="user:u-9:orders" />)).toContain('empty');
+    expect(renderToStaticMarkup(<Probe cacheKey={null} />)).toContain('empty');
   });
 });

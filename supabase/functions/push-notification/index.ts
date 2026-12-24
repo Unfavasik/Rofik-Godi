@@ -268,7 +268,17 @@ async function resolveNotificationImageUrl(
   supabase: ReturnType<typeof createClient>,
   notification: NotificationRow,
 ) {
-  if (notification.image_url) return notification.image_url;
+  if (notification.image_url) {
+    try {
+      const parsed = new URL(notification.image_url);
+      if (parsed.protocol === 'https:' && !parsed.username && !parsed.password) {
+        return parsed.toString();
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
   if (notification.kind === 'order') {
     const orderNumber = `${notification.title} ${notification.body} ${notification.action_url || ''}`
       .match(/\bRGC-[A-Z0-9]{8,32}\b/i)?.[0]?.toUpperCase();

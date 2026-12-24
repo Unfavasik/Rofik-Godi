@@ -98,10 +98,20 @@ export async function uploadOnboardingSlideImage(
   onProgress?: (percent: number) => void,
 ) {
   if (!supabase) return { url: null, error: new Error('Supabase is not configured') };
-  if (!file.type.startsWith('image/')) return { url: null, error: new Error('Choose an image file') };
+  const allowedTypes: Record<string, string> = {
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp',
+  };
+  const ext = allowedTypes[file.type.toLowerCase()];
+  if (!ext) return { url: null, error: new Error('Choose a JPG, PNG, or WebP image file') };
   if (file.size > MAX_IMAGE_BYTES) return { url: null, error: new Error('Image must be 5 MB or smaller') };
-  const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-  const path = `${folder}/slide-${slideIndex + 1}-${Date.now()}.${ext}`;
+  const safeFolder = folder
+    .split('/')
+    .map((segment) => segment.replace(/[^a-zA-Z0-9_-]/g, ''))
+    .filter(Boolean)
+    .join('/') || 'onboarding';
+  const path = `${safeFolder}/slide-${slideIndex + 1}-${Date.now()}.${ext}`;
 
   if (onProgress && typeof XMLHttpRequest !== 'undefined') {
     const client = supabase;

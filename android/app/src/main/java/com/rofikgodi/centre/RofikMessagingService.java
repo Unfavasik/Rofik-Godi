@@ -278,10 +278,17 @@ public final class RofikMessagingService extends FirebaseMessagingService {
         try {
             URL url = new URL(rawUrl);
             if (!"https".equalsIgnoreCase(url.getProtocol())) return null;
+            if (url.getUserInfo() != null) return null;
+            String host = url.getHost() == null ? "" : url.getHost().toLowerCase(java.util.Locale.ROOT);
+            boolean trustedHost = host.endsWith(".supabase.co")
+                || host.equals("rofikgodicenter.pages.dev")
+                || host.equals("lh3.googleusercontent.com")
+                || host.equals("images.unsplash.com");
+            if (!trustedHost) return null;
             connection = (HttpURLConnection) url.openConnection();
             connection.setConnectTimeout(2500);
             connection.setReadTimeout(3000);
-            connection.setInstanceFollowRedirects(true);
+            connection.setInstanceFollowRedirects(false);
             connection.setRequestProperty("Accept", "image/*");
             if (connection.getResponseCode() < 200 || connection.getResponseCode() >= 300) return null;
             try (InputStream input = connection.getInputStream(); ByteArrayOutputStream output = new ByteArrayOutputStream()) {

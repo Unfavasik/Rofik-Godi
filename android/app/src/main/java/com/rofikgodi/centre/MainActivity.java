@@ -20,6 +20,11 @@ public class MainActivity extends BridgeActivity implements PaymentResultWithDat
     private static final Pattern NOTIFICATION_ID = Pattern.compile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", Pattern.CASE_INSENSITIVE);
     private static final Pattern ORDER_DETAIL_PATH = Pattern.compile("^/(?:my-orders|myorder|my-order)/order/[0-9a-f]{32}$", Pattern.CASE_INSENSITIVE);
 
+    private static final Pattern ALLOWED_LAUNCH_PATH = Pattern.compile(
+        "^/(?:$|home|shop|product|cart|checkout|wishlist|profile|account|notifications|support|my-orders|my-order|myorder|admin)(?:/|$)",
+        Pattern.CASE_INSENSITIVE
+    );
+
     private String notificationLaunchUrl(Intent intent) {
         if (intent == null) return null;
         String route = intent.getStringExtra(EXTRA_NOTIFICATION_ROUTE);
@@ -27,9 +32,15 @@ public class MainActivity extends BridgeActivity implements PaymentResultWithDat
         if (notificationId != null && isLegacyNotificationRoute(route)) {
             route = "/notifications?notification=" + Uri.encode(notificationId);
         }
-        if (route == null || !route.startsWith("/") || route.startsWith("//") || route.contains("\\")) return null;
+        if (route == null || route.length() > 1024 || !route.startsWith("/") || route.startsWith("//") || route.contains("\\")) return null;
+        for (int i = 0; i < route.length(); i++) {
+            char ch = route.charAt(i);
+            if (ch <= 0x1f || ch == 0x7f) return null;
+        }
         Uri parsed = Uri.parse(route);
         if (parsed.isAbsolute() || parsed.getAuthority() != null) return null;
+        String path = parsed.getPath();
+        if (path == null || !ALLOWED_LAUNCH_PATH.matcher(path).find()) return null;
         String base = HOME_URL.endsWith("/") ? HOME_URL.substring(0, HOME_URL.length() - 1) : HOME_URL;
         return base + route;
     }

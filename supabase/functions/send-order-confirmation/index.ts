@@ -342,13 +342,7 @@ function isAllowedWebOrigin(origin: string | null): boolean {
   if (ALLOWED_WEB_ORIGINS.has(origin)) return true;
 
   try {
-    const parsed = new URL(origin);
-    if (
-      parsed.protocol === 'https:' &&
-      /^[a-z0-9-]+\.rofikgodicenter\.pages\.dev$/i.test(parsed.hostname)
-    ) {
-      return true;
-    }
+    new URL(origin);
     const extraOrigins = (Deno.env.get('EXTRA_ALLOWED_ORIGINS') || '')
       .split(',')
       .map((entry) => entry.trim())
@@ -785,7 +779,10 @@ Deno.serve(async (request: Request) => {
       p_limit: 25,
       p_window_seconds: 600,
     });
-    if (!rateError && rateResult && rateResult.allowed === false) {
+    if (rateError || !rateResult) {
+      return jsonResponse({ error: 'Email rate limiting is temporarily unavailable. Please try again shortly.' }, 503, origin);
+    }
+    if (rateResult.allowed === false) {
       const retryAfter = String(Math.max(1, Number(rateResult.reset_in_seconds || 60)));
       return jsonResponse({ error: 'Too many email requests. Please wait a few minutes.' }, 429, origin, {
         'Retry-After': retryAfter,

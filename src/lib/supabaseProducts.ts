@@ -511,6 +511,12 @@ export const deleteSupabaseProduct = async (product: Product) => {
 
 export const uploadProductImage = async (file: File) => {
   if (!supabase) throw new Error('Supabase is not configured');
+  if (!file.type || !['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'].includes(file.type.toLowerCase())) {
+    throw new Error('Choose a JPG, PNG, WebP, GIF, or AVIF image file.');
+  }
+  if (file.size <= 0 || file.size > 15 * 1024 * 1024) {
+    throw new Error('Image must be between 1 byte and 15 MB.');
+  }
   // Product photos are always stored as an 800x800 square WebP, regardless of
   // the uploaded size or shape — the storefront displays them in square frames.
   const webp = await convertImageToWebP(file, { squareSize: 800 });

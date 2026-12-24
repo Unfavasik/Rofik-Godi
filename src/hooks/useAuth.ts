@@ -5,6 +5,7 @@ import { getMyProfile } from '../lib/supabaseCustomer';
 import { clearSwrCache, readSwrCache, writeSwrCache } from '../lib/swrCache';
 import { readCachedSessionUser, type CachedSessionUser } from '../lib/cachedSession';
 import { requestWelcomeEmailIfEligible, type WelcomeEmailSessionLike } from '../lib/welcomeEmail';
+import { safeJsonParse } from '../lib/security';
 
 export type AuthStatus = 'AUTH_LOADING' | 'AUTHENTICATED' | 'UNAUTHENTICATED';
 
@@ -20,7 +21,7 @@ const ADMIN_VERIFICATION_KEY = 'rofik-godi:admin-verification:v1';
 
 const readCachedAdminVerification = (userId: string): boolean | null => {
   try {
-    const cached = JSON.parse(localStorage.getItem(ADMIN_VERIFICATION_KEY) || 'null') as { userId?: string; isAdmin?: boolean } | null;
+    const cached = safeJsonParse<{ userId?: string; isAdmin?: boolean }>(localStorage.getItem(ADMIN_VERIFICATION_KEY), 4096);
     return cached?.userId === userId && typeof cached.isAdmin === 'boolean' ? cached.isAdmin : null;
   } catch {
     return null;
@@ -125,12 +126,12 @@ export function useAuth() {
       setAuthStatus('AUTHENTICATED');
       const cachedAdmin = readCachedAdminVerification(user.id);
       setIsAdmin(cachedAdmin);
-      const adminPromise = cachedAdmin === null
-        ? checkIsAdmin().then((admin) => {
+      const adminPromise = checkIsAdmin().then((admin) => {
+        if (active && resolutionId === currentResolution && activeUserId === user.id) {
           writeCachedAdminVerification(user.id, admin);
-          return admin;
-        })
-        : Promise.resolve(cachedAdmin);
+        }
+        return admin;
+      });
       void Promise.all([adminPromise, getMyProfile(user.id).catch(() => null)]).then(([admin, profile]) => {
         if (!active || resolutionId !== currentResolution || activeUserId !== user.id) return;
         setIsAdmin(admin);
